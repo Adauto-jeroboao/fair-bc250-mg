@@ -1,0 +1,60 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix geom: <https://w3id.org/fair-bc250-mg/geometry/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix wb: <https://w3id.org/fair-bc250-mg/waterbody/> .
+@prefix wbo: <https://w3id.org/fair-bc250-mg/ontology#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wb:148829 a geo:Feature,
+        wbo:Lake,
+        wbo:WaterBody ;
+    rdfs:label "Lagoa Exu"@pt ;
+    geo:hasGeometry geom:148829 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.148829> ;
+    wbo:hasDrainageStretch false ;
+    wbo:hasRegime wbo:Permanent ;
+    wbo:ibgeFeatureId "148829" ;
+    wbo:isSaline false .
+
+wb:148837 a geo:Feature,
+        wbo:Lake,
+        wbo:WaterBody ;
+    geo:hasGeometry geom:148837 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.148837> ;
+    wbo:hasDrainageStretch false ;
+    wbo:hasRegime wbo:Temporary ;
+    wbo:ibgeFeatureId "148837" ;
+    wbo:isSaline false .
+
+wb:150039 a geo:Feature,
+        wbo:Lake,
+        wbo:WaterBody ;
+    rdfs:label "Lagoa Jabuticaba"@pt ;
+    geo:hasGeometry geom:150039 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.150039> ;
+    wbo:hasDrainageStretch false ;
+    wbo:hasRegime wbo:Permanent ;
+    wbo:ibgeFeatureId "150039" ;
+    wbo:isSaline false .
+
+geom:148829 a geo:Geometry,
+        sf:Polygon ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-15.8935499 -41.8536861, -15.8957119 -41.8533258, -15.8973333 -41.8520647, -15.8949912 -41.8508035, -15.8933698 -41.8511639, -15.8935499 -41.8536861))"^^geo:wktLiteral ;
+    wbo:isApproximate false .
+
+geom:148837 a geo:Geometry,
+        sf:Polygon ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-14.8192764 -43.4669083, -14.8212287 -43.4679596, -14.8234814 -43.4672838, -14.8246078 -43.4650311, -14.8238569 -43.4627033, -14.8222049 -43.4612766, -14.8201024 -43.4630037, -14.8196518 -43.4648809, -14.8192764 -43.4669083))"^^geo:wktLiteral ;
+    wbo:isApproximate false .
+
+geom:150039 a geo:Geometry,
+        sf:Polygon ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-15.8225634 -41.8291161, -15.8241331 -41.8301339, -15.8245436 -41.8301655, -15.8281543 -41.8292153, -15.8296745 -41.8267449, -15.8290446 -41.8256519, -15.8279636 -41.8243007, -15.8262071 -41.8241655, -15.8232344 -41.8263275, -15.8225634 -41.8291161))"^^geo:wktLiteral ;
+    wbo:isApproximate false .
+

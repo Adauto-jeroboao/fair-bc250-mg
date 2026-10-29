@@ -1,0 +1,25 @@
+# Local FAIR Data Point, based on docs.fairdatapoint.org (local deployment).
+# Client: http://localhost:8080
+services:
+
+  fdp:
+    image: fairdata/fairdatapoint:1.16
+    volumes:
+      - ./application.yml:/fdp/application.yml:ro
+      - ./fdp-store:/fdp-store
+    depends_on:
+      - mongo
+
+  fdp-client:
+    image: fairdata/fairdatapoint-client:1.16
+    ports:
+      - 8080:80
+    environment:
+      - FDP_HOST=fdp
+    depends_on:
+      - fdp
+
+  mongo:
+    image: mongo:4.0.12
+    volumes:
+      - ./mongo/data:/data/db

@@ -1,0 +1,13 @@
+instance:
+  clientUrl: http://localhost:8080
+
+# Native RDF store on a mounted folder, so metadata survives restarts
+# (the default in-memory store loses everything on `docker compose down`).
+repository:
+  type: 2
+  native:
+    dir: /fdp-store
+
+# A localhost FDP cannot be reached by the public FDP Index; don't announce it.
+ping:
+  enabled: false

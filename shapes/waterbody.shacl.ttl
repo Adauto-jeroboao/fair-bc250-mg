@@ -1,0 +1,158 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix geo:    <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:     <http://www.opengis.net/ont/sf#> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix wbo:    <https://w3id.org/fair-bc250-mg/ontology#> .
+@prefix wbs:    <https://w3id.org/fair-bc250-mg/shapes#> .
+
+# SHACL shapes for the FAIRified BC250 water bodies of Minas Gerais.
+# They check the data graph (data/processed/waterbodies_mg.ttl) against the
+# model in ontology/wbmg.ttl. Run: python scripts/05_validate_shacl.py
+
+<https://w3id.org/fair-bc250-mg/shapes>
+    a owl:Ontology ;
+    rdfs:label "SHACL shapes for the BC250 water bodies of Minas Gerais"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:imports <https://w3id.org/fair-bc250-mg/ontology> .
+
+# ---------------------------------------------------------------------
+#  Water body
+# ---------------------------------------------------------------------
+
+wbs:WaterBodyShape
+    a sh:NodeShape ;
+    sh:targetClass wbo:WaterBody ;
+    rdfs:label "Water body"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/waterbody/[0-9]+$" ;
+    # Only the properties of the model are allowed (catches typos in property names).
+    # dct:identifier is allowed because RDFS reasoning infers it from wbo:ibgeFeatureId.
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type dct:identifier ) ;
+
+    # Type: at most one of the tipomassadagua subclasses (unknown type = none)
+    sh:property [
+        sh:path rdf:type ;
+        sh:name "water body type" ;
+        sh:qualifiedValueShape [ sh:in ( wbo:Lake wbo:Reservoir wbo:WideRiverStretch
+                                         wbo:AbandonedMeander wbo:Lagoon wbo:Bay
+                                         wbo:OtherWaterBody ) ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A water body has at most one water body type." ;
+    ] ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue geo:Feature ;
+        sh:message "A water body must also be typed geo:Feature (GeoSPARQL)." ;
+    ] ;
+
+    # Identifier
+    sh:property [
+        sh:path wbo:ibgeFeatureId ;
+        sh:name "IBGE feature id" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9]+$" ;
+    ] ;
+
+    # Name (optional: 1,186 of 1,607 water bodies have none)
+    sh:property [
+        sh:path rdfs:label ;
+        sh:name "name" ;
+        sh:maxCount 1 ;
+        sh:datatype rdf:langString ;
+        sh:languageIn ( "pt" ) ;
+        sh:minLength 1 ;
+    ] ;
+
+    # Code lists
+    sh:property [
+        sh:path wbo:hasRegime ;
+        sh:maxCount 1 ;
+        sh:in ( wbo:Permanent wbo:PermanentHighVariation wbo:Temporary
+                wbo:TemporaryPermanentBed wbo:Dry ) ;
+    ] ;
+    sh:property [
+        sh:path wbo:hasJurisdiction ;
+        sh:maxCount 1 ;
+        sh:in ( wbo:Federal wbo:State ) ;
+    ] ;
+
+    # Yes/no attributes: absent when IBGE says "unknown"
+    sh:property [ sh:path wbo:isSaline ;          sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path wbo:isArtificial ;      sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path wbo:hasDrainageStretch ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+
+    # Geometry
+    sh:property [
+        sh:path geo:hasGeometry ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class geo:Geometry ;
+        sh:node wbs:GeometryShape ;
+    ] ;
+
+    # Location: inside Minas Gerais
+    sh:property [
+        sh:path geo:sfWithin ;
+        sh:minCount 1 ;
+        sh:hasValue wd:Q39109 ;
+        sh:message "Every water body must be linked to Minas Gerais (wd:Q39109)." ;
+    ] ;
+
+    # Provenance: the IBGE source feature
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://geoservicos\\.ibge\\.gov\\.br/geoserver/wfs\\?.*featureID=BC250_2025_hid_massa_dagua_a\\.[0-9]+$" ;
+    ] ;
+
+    # Links to Wikidata (added by 03_link_wikidata.py)
+    sh:property [
+        sh:path owl:sameAs ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ;
+    ] ;
+    sh:property [
+        sh:path skos:closeMatch ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ;
+    ] .
+
+# ---------------------------------------------------------------------
+#  Geometry
+# ---------------------------------------------------------------------
+
+wbs:GeometryShape
+    a sh:NodeShape ;
+    sh:targetClass geo:Geometry ;
+    rdfs:label "Geometry"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue sf:Polygon ;
+    ] ;
+    sh:property [
+        sh:path geo:asWKT ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype geo:wktLiteral ;
+        # SIRGAS 2000 CRS IRI, and latitude first: the first coordinate must be a
+        # latitude inside Minas Gerais (-14 to -23), which also catches swapped axes.
+        sh:pattern "^<http://www\\.opengis\\.net/def/crs/EPSG/0/4674> POLYGON \\(\\(-(1[4-9]|2[0-3])\\.[0-9]+ -[0-9.]+" ;
+        sh:message "asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order." ;
+    ] ;
+    sh:property [
+        sh:path wbo:isApproximate ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+    ] .

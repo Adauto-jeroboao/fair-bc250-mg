@@ -1,0 +1,97 @@
+Validation Report
+Conforms: False
+Results (13):
+Constraint Violation in ClosedConstraintComponent (http://www.w3.org/ns/shacl#ClosedConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: wbs:WaterBodyShape
+	Focus Node: wb:900004
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Result Path: wbo:isSalty
+	Message: Node wb:900004 is closed. It cannot have value: Literal("false" = False, datatype=xsd:boolean)
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype rdf:langString ; sh:languageIn ( Literal("pt") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minLength Literal("1", datatype=xsd:integer) ; sh:name Literal("name") ; sh:path rdfs:label ]
+	Focus Node: wb:900002
+	Value Node: Literal("Lagoa Sem Idioma")
+	Result Path: rdfs:label
+	Message: Value is not Literal with datatype rdf:langString
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:boolean ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:path wbo:isSaline ]
+	Focus Node: wb:900001
+	Value Node: Literal("Não")
+	Result Path: wbo:isSaline
+	Message: Value is not Literal with datatype xsd:boolean
+Constraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:hasValue wd:Q39109 ; sh:message Literal("Every water body must be linked to Minas Gerais (wd:Q39109).") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path geo:sfWithin ]
+	Focus Node: wb:900002
+	Result Path: geo:sfWithin
+	Message: Every water body must be linked to Minas Gerais (wd:Q39109).
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:in ( wbo:Permanent wbo:PermanentHighVariation wbo:Temporary wbo:TemporaryPermanentBed wbo:Dry ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:path wbo:hasRegime ]
+	Focus Node: wb:900001
+	Value Node: :Seasonal
+	Result Path: wbo:hasRegime
+	Message: Value :Seasonal not in list ['wbo:Temporary', 'wbo:TemporaryPermanentBed', 'wbo:Dry', 'wbo:Permanent', 'wbo:PermanentHighVariation']
+Constraint Violation in LanguageInConstraintComponent (http://www.w3.org/ns/shacl#LanguageInConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype rdf:langString ; sh:languageIn ( Literal("pt") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minLength Literal("1", datatype=xsd:integer) ; sh:name Literal("name") ; sh:path rdfs:label ]
+	Focus Node: wb:900002
+	Value Node: Literal("Lagoa Sem Idioma")
+	Result Path: rdfs:label
+	Message: String language is not in ( Literal("pt") )
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class geo:Geometry ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:node wbs:GeometryShape ; sh:path geo:hasGeometry ]
+	Focus Node: wb:900002
+	Result Path: geo:hasGeometry
+	Message: Less than 1 values on wb:900002->geo:hasGeometry
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:hasValue wd:Q39109 ; sh:message Literal("Every water body must be linked to Minas Gerais (wd:Q39109).") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path geo:sfWithin ]
+	Focus Node: wb:900002
+	Result Path: geo:sfWithin
+	Message: Every water body must be linked to Minas Gerais (wd:Q39109).
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path prov:wasDerivedFrom ; sh:pattern Literal("^https://geoservicos\.ibge\.gov\.br/geoserver/wfs\?.*featureID=BC250_2025_hid_massa_dagua_a\.[0-9]+$") ]
+	Focus Node: wb:900002
+	Result Path: prov:wasDerivedFrom
+	Message: Less than 1 values on wb:900002->prov:wasDerivedFrom
+Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#NodeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class geo:Geometry ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:node wbs:GeometryShape ; sh:path geo:hasGeometry ]
+	Focus Node: wb:900003
+	Value Node: geom:900003
+	Result Path: geo:hasGeometry
+	Message: Value does not conform to Shape wbs:GeometryShape. See details for more information.
+	Details:
+		Constraint Violation in PatternConstraintComponent (http://www.w3.org/ns/shacl#PatternConstraintComponent):
+			Severity: sh:Violation
+			Source Shape: [ sh:datatype geo:wktLiteral ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path geo:asWKT ; sh:pattern Literal("^<http://www\.opengis\.net/def/crs/EPSG/0/4674> POLYGON \(\(-(1[4-9]|2[0-3])\.[0-9]+ -[0-9.]+") ]
+			Focus Node: geom:900003
+			Value Node: Literal("POLYGON ((-43.9 -19.9, -43.9 -19.8, -43.8 -19.8, -43.9 -19.9))", datatype=geo:wktLiteral)
+			Result Path: geo:asWKT
+			Message: asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order.
+Constraint Violation in PatternConstraintComponent (http://www.w3.org/ns/shacl#PatternConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype geo:wktLiteral ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path geo:asWKT ; sh:pattern Literal("^<http://www\.opengis\.net/def/crs/EPSG/0/4674> POLYGON \(\(-(1[4-9]|2[0-3])\.[0-9]+ -[0-9.]+") ]
+	Focus Node: geom:900003
+	Value Node: Literal("POLYGON ((-43.9 -19.9, -43.9 -19.8, -43.8 -19.8, -43.9 -19.9))", datatype=geo:wktLiteral)
+	Result Path: geo:asWKT
+	Message: asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order.
+Constraint Violation in PatternConstraintComponent (http://www.w3.org/ns/shacl#PatternConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path owl:sameAs ; sh:pattern Literal("^http://www\.wikidata\.org/entity/Q[0-9]+$") ]
+	Focus Node: wb:900004
+	Value Node: <https://www.wikidata.org/wiki/Q123>
+	Result Path: owl:sameAs
+	Message: Value does not match pattern '^http://www\.wikidata\.org/entity/Q[0-9]+$'
+Constraint Violation in QualifiedValueShapeConstraintComponent (http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("A water body has at most one water body type.") ; sh:name Literal("water body type") ; sh:path rdf:type ; sh:qualifiedMaxCount Literal("1", datatype=xsd:integer) ; sh:qualifiedValueShape [ sh:in ( wbo:Lake wbo:Reservoir wbo:WideRiverStretch wbo:AbandonedMeander wbo:Lagoon wbo:Bay wbo:OtherWaterBody ) ] ]
+	Focus Node: wb:900001
+	Result Path: rdf:type
+	Message: A water body has at most one water body type.
