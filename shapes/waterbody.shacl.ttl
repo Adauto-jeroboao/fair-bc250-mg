@@ -20,6 +20,8 @@
     a owl:Ontology ;
     rdfs:label "SHACL shapes for the BC250 water bodies of Minas Gerais"@en ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    # Consistency rules written as SPARQL over the ontology, after Ding et al. (2021)
+    dct:references <https://doi.org/10.1007/s10707-019-00384-9> ;
     owl:imports <https://w3id.org/fair-bc250-mg/ontology> .
 
 # ---------------------------------------------------------------------
@@ -114,6 +116,18 @@ wbs:WaterBodyShape
         sh:pattern "^https://geoservicos\\.ibge\\.gov\\.br/geoserver/wfs\\?.*featureID=BC250_2025_hid_massa_dagua_a\\.[0-9]+$" ;
     ] ;
 
+    # Consistency rule: only a named water body can be identified with a Wikidata item
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "owl:sameAs to Wikidata needs a name (rdfs:label) to justify the match." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this owl:sameAs ?value .
+                FILTER NOT EXISTS { $this rdfs:label ?name }
+            }""" ;
+    ] ;
+
     # Links to Wikidata (added by 03_link_wikidata.py)
     sh:property [
         sh:path owl:sameAs ;
@@ -156,3 +170,8 @@ wbs:GeometryShape
         sh:maxCount 1 ;
         sh:datatype xsd:boolean ;
     ] .
+
+# Prefixes used by the SPARQL constraints above
+wbs:prefixes
+    sh:declare [ sh:prefix "owl" ;  sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .

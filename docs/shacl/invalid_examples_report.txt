@@ -1,6 +1,6 @@
 Validation Report
 Conforms: False
-Results (13):
+Results (14):
 Constraint Violation in ClosedConstraintComponent (http://www.w3.org/ns/shacl#ClosedConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: wbs:WaterBodyShape
@@ -34,7 +34,7 @@ Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InCons
 	Focus Node: wb:900001
 	Value Node: :Seasonal
 	Result Path: wbo:hasRegime
-	Message: Value :Seasonal not in list ['wbo:Temporary', 'wbo:TemporaryPermanentBed', 'wbo:Dry', 'wbo:Permanent', 'wbo:PermanentHighVariation']
+	Message: Value :Seasonal not in list ['wbo:Permanent', 'wbo:PermanentHighVariation', 'wbo:Dry', 'wbo:Temporary', 'wbo:TemporaryPermanentBed']
 Constraint Violation in LanguageInConstraintComponent (http://www.w3.org/ns/shacl#LanguageInConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: [ sh:datatype rdf:langString ; sh:languageIn ( Literal("pt") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minLength Literal("1", datatype=xsd:integer) ; sh:name Literal("name") ; sh:path rdfs:label ]
@@ -95,3 +95,14 @@ Constraint Violation in QualifiedValueShapeConstraintComponent (http://www.w3.or
 	Focus Node: wb:900001
 	Result Path: rdf:type
 	Message: A water body has at most one water body type.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: wbs:WaterBodyShape
+	Focus Node: wb:900004
+	Value Node: <https://www.wikidata.org/wiki/Q123>
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("owl:sameAs to Wikidata needs a name (rdfs:label) to justify the match.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this owl:sameAs ?value .
+                FILTER NOT EXISTS { $this rdfs:label ?name }
+            }") ]
+	Message: owl:sameAs to Wikidata needs a name (rdfs:label) to justify the match.

@@ -12,6 +12,8 @@
 @prefix vann:   <http://purl.org/vocab/vann/> .
 # OGC HY_Features. Its terms are SKOS concepts, not OWL classes, so we align with skos:closeMatch.
 @prefix hyf:    <https://www.opengis.net/def/schema/hy_features/hyf/> .
+# WHOW Hydrography ontology (EU Water Framework Directive classes)
+@prefix whow:   <https://w3id.org/whow/onto/hydrography/> .
 
 # =====================================================================
 #  Ontology header
@@ -19,11 +21,14 @@
 
 <https://w3id.org/fair-bc250-mg/ontology>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.1.0> ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.2.0> ;
+    owl:versionInfo "0.2.0 - alignments to WHOW Hydrography and more ENVO classes" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.1.0> ;
     rdfs:label "Water bodies of Minas Gerais ontology (BC250)"@en ,
                "Ontologia de massas d'água de Minas Gerais (BC250)"@pt ;
-    dct:description "Ontology for the FAIRified water bodies (massa d'água) of IBGE's BC250 2025 cartographic base, clipped to Minas Gerais. Reuses GeoSPARQL for geometry, ENVO for water body types, SKOS for code lists and PROV-O for provenance."@en ;
+    dct:description "Ontology for the FAIRified water bodies (massa d'água) of IBGE's BC250 2025 cartographic base, clipped to Minas Gerais. Reuses GeoSPARQL for geometry, ENVO for water body types, SKOS for code lists and PROV-O for provenance, and aligns with OGC HY_Features and the WHOW Hydrography ontology. Follows the water feature analysis of Brodaric, Hahmann and Gruninger (2019)."@en ;
+    dct:references <https://doi.org/10.3233/AO-190205> , <https://w3id.org/whow/onto/hydrography> ,
+                   <https://www.opengis.net/def/schema/hy_features/hyf/> ;
     dct:creator "Prajit Vijayyan" , "Felipe Torres Schowantz" ;
     dct:created "2026-10-29"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -37,10 +42,13 @@ dct:creator     a owl:AnnotationProperty .
 dct:created     a owl:AnnotationProperty .
 dct:license     a owl:AnnotationProperty .
 dct:source      a owl:AnnotationProperty .
+dct:references  a owl:AnnotationProperty .
 skos:definition a owl:AnnotationProperty .
 skos:prefLabel  a owl:AnnotationProperty .
 skos:notation   a owl:AnnotationProperty .
 skos:closeMatch a owl:AnnotationProperty .
+skos:broadMatch a owl:AnnotationProperty .
+skos:scopeNote  a owl:AnnotationProperty .
 vann:preferredNamespacePrefix a owl:AnnotationProperty .
 vann:preferredNamespaceUri    a owl:AnnotationProperty .
 
@@ -72,6 +80,15 @@ obo:ENVO_00000020 a owl:Class ; rdfs:label "lake"@en ;       rdfs:isDefinedBy ob
 obo:ENVO_00000025 a owl:Class ; rdfs:label "reservoir"@en ;  rdfs:isDefinedBy obo:envo.owl .
 obo:ENVO_00000022 a owl:Class ; rdfs:label "river"@en ;      rdfs:isDefinedBy obo:envo.owl .
 obo:ENVO_00000038 a owl:Class ; rdfs:label "lagoon"@en ;     rdfs:isDefinedBy obo:envo.owl .
+obo:ENVO_00000202 a owl:Class ; rdfs:label "oxbow lake"@en ; rdfs:isDefinedBy obo:envo.owl .
+obo:ENVO_00000032 a owl:Class ; rdfs:label "bay"@en ;        rdfs:isDefinedBy obo:envo.owl .
+
+whow:WaterFeature a owl:Class ;
+    rdfs:label "Water Feature"@en ;
+    rdfs:isDefinedBy <https://w3id.org/whow/onto/hydrography> .
+whow:WaterBody         a owl:Class ; rdfs:label "Water Body"@en ;       rdfs:isDefinedBy <https://w3id.org/whow/onto/hydrography> .
+whow:LakeWaterBody     a owl:Class ; rdfs:label "Lake Water Body"@en ;  rdfs:isDefinedBy <https://w3id.org/whow/onto/hydrography> .
+whow:RiverWaterBody    a owl:Class ; rdfs:label "River Water Body"@en ; rdfs:isDefinedBy <https://w3id.org/whow/onto/hydrography> .
 
 skos:Concept a owl:Class .
 skos:ConceptScheme a owl:Class .
@@ -82,32 +99,37 @@ prov:Entity a owl:Class .
 # =====================================================================
 
 :WaterBody a owl:Class ;
-    rdfs:subClassOf geo:Feature , obo:ENVO_00000063 , prov:Entity ;
+    rdfs:subClassOf geo:Feature , obo:ENVO_00000063 , whow:WaterFeature , prov:Entity ;
     rdfs:label "Water body"@en , "Massa d'água"@pt ;
     skos:definition "A polygon feature of the BC250 hydrography theme representing a body of surface water (lake, reservoir, wide river stretch, abandoned meander, lagoon or other)."@en ;
     skos:notation "HID_Massa_Dagua_A" ;
-    rdfs:seeAlso <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> ;
-    skos:closeMatch hyf:HY_WaterBody .
+    skos:scopeNote "Following Brodaric, Hahmann and Gruninger (2019), a water feature is a whole whose essential parts are a water body (the persistent water), its container (bed) and void. BC250 maps the feature by the surface extent of its water body; that extent is the geo:Geometry. Water matter and the container are not described by the source data."@en ;
+    rdfs:seeAlso <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> , <https://doi.org/10.3233/AO-190205> ;
+    skos:closeMatch hyf:HY_WaterBody , whow:WaterBody .
 
 # One subclass per value of IBGE attribute 'tipomassadagua' (ET-EDGV 3.0)
 :Lake a owl:Class ;
     rdfs:subClassOf :WaterBody , obo:ENVO_00000020 ;
     rdfs:label "Lake / pond"@en , "Lago / lagoa"@pt ;
     skos:definition "Natural body of standing water (tipomassadagua = Lago/Lagoa)."@en ;
-    skos:closeMatch hyf:HY_Lake .
+    skos:closeMatch hyf:HY_Lake , whow:LakeWaterBody .
 
 :Reservoir a owl:Class ;
     rdfs:subClassOf :WaterBody , obo:ENVO_00000025 ;
     rdfs:label "Reservoir"@en , "Represa / açude"@pt ;
-    skos:definition "Body of water impounded by a dam (tipomassadagua = Represa/Açude)."@en .
+    skos:definition "Body of water impounded by a dam (tipomassadagua = Represa/Açude)."@en ;
+    skos:broadMatch whow:LakeWaterBody .
 
 :WideRiverStretch a owl:Class ;
-    rdfs:subClassOf :WaterBody , obo:ENVO_00000022 ;
+    rdfs:subClassOf :WaterBody ;
     rdfs:label "Wide river stretch"@en , "Trecho de rio"@pt ;
-    skos:definition "Stretch of a river wide enough to be mapped as a polygon at 1:250,000 (tipomassadagua = Rio)."@en .
+    skos:definition "Stretch of a river wide enough to be mapped as a polygon at 1:250,000 (tipomassadagua = Rio)."@en ;
+    skos:scopeNote "A section of a river, not the whole river, so it is not a subclass of envo:river. It matches a WFD river water body, which is also a discrete section of a river."@en ;
+    skos:closeMatch whow:RiverWaterBody ;
+    skos:broadMatch obo:ENVO_00000022 .
 
 :AbandonedMeander a owl:Class ;
-    rdfs:subClassOf :WaterBody ;
+    rdfs:subClassOf :WaterBody , obo:ENVO_00000202 ;
     rdfs:label "Abandoned meander"@en , "Meandro abandonado"@pt ;
     skos:definition "Water body in a former river meander cut off from the main channel (oxbow lake)."@en .
 
@@ -119,7 +141,9 @@ prov:Entity a owl:Class .
 :Bay a owl:Class ;
     rdfs:subClassOf :WaterBody ;
     rdfs:label "Bay"@en , "Baía"@pt ;
-    skos:definition "Water body recorded by IBGE as 'Baía' (tipomassadagua = Baía)."@en .
+    skos:definition "Water body recorded by IBGE as 'Baía' (tipomassadagua = Baía)."@en ;
+    skos:scopeNote "Inland 'baías' (open lakes on floodplains) are not marine bays, so envo:bay is only a close match."@en ;
+    skos:closeMatch obo:ENVO_00000032 .
 
 :OtherWaterBody a owl:Class ;
     rdfs:subClassOf :WaterBody ;
