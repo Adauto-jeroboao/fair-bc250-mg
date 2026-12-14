@@ -1,0 +1,139 @@
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix gn:     <https://www.geonames.org/ontology#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix geo:    <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:     <http://www.opengis.net/ont/sf#> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix edgv:   <https://w3id.org/fair-bc250-mg/edgv/3.0/> .
+@prefix tmd:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/> .
+@prefix reg:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> .
+@prefix wbo:    <https://w3id.org/fair-bc250-mg/ontology#> .
+@prefix wb:     <https://w3id.org/fair-bc250-mg/waterbody/> .
+@prefix ds:     <https://w3id.org/fair-bc250-mg/drainage/> .
+@prefix wf:     <https://w3id.org/fair-bc250-mg/feature/> .
+@prefix geom:   <https://w3id.org/fair-bc250-mg/geometry/> .
+@prefix dsgeom: <https://w3id.org/fair-bc250-mg/drainage-geometry/> .
+@prefix wfgeom: <https://w3id.org/fair-bc250-mg/feature-geometry/> .
+
+# Records that are valid in our model (no sh:Violation) but break an ET-ADGV 3.0
+# consistency rule (sh:Warning) or disagree with their geometry (sh:Info).
+# 05_validate_shacl.py checks that each rule fires on the record meant for it.
+
+# 1. ET-ADGV Tabela 3: tipoMassaDagua = Rio with possuiTrechoDrenagem = false
+#    -> wbs:AdgvRiverHasDrainageRule
+wb:910001 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:WideRiverStretch ;
+    wbo:ibgeFeatureId "910001" ;
+    edgv:tipoMassaDagua tmd:Rio ;
+    edgv:possuiTrechoDrenagem false ;
+    wbo:isPartOf wf:910001 ;
+    geo:hasGeometry geom:910001 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.910001> .
+wf:910001 a wbo:WaterFeature , geo:Feature , wbo:River ;
+    wbo:hasPart wb:910001 ;
+    geo:sfWithin wd:Q39109 ;
+    geo:hasGeometry wfgeom:910000 .
+
+# 2. ET-ADGV Tabela 3: tipoMassaDagua = Baia with regime Temporario
+#    -> wbs:AdgvMarinePermanentRule
+wb:910002 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Bay ;
+    wbo:ibgeFeatureId "910002" ;
+    edgv:tipoMassaDagua tmd:Baia ;
+    edgv:regime reg:Temporario ;
+    wbo:isPartOf wf:910002 ;
+    geo:hasGeometry geom:910001 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.910002> .
+wf:910002 a wbo:WaterFeature , geo:Feature ;
+    wbo:hasPart wb:910002 ;
+    geo:sfWithin wd:Q39109 ;
+    geo:hasGeometry wfgeom:910000 .
+
+# 3. possuiTrechoDrenagem = false although a drainage line crosses the lake
+#    -> wbs:DrainageFlagMatchesGeometryRule (sh:Info)
+wb:910003 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Lake , wbo:StandingWaterBody ;
+    wbo:ibgeFeatureId "910003" ;
+    rdfs:label "Lagoa Teste"@pt ;
+    edgv:nome "Lagoa Teste" ;
+    edgv:tipoMassaDagua tmd:LagoOuLagoa ;
+    edgv:possuiTrechoDrenagem false ;
+    edgv:contemTrechoDrenagem ds:910004 ;
+    wbo:isPartOf wf:910003 ;
+    geo:hasGeometry geom:910001 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.910003> .
+ds:910004 a edgv:Trecho_Drenagem , geo:Feature ;
+    wbo:ibgeFeatureId "910004" ;
+    edgv:dentroDeMassaDagua wb:910003 ;
+    wbo:isPartOf wf:910003 ;
+    geo:hasGeometry dsgeom:910004 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.910004> .
+wf:910003 a wbo:WaterFeature , geo:Feature , wbo:LakeFeature ;
+    rdfs:label "Lagoa Teste"@pt ;
+    wbo:hasPart wb:910003 , ds:910004 ;
+    geo:sfWithin wd:Q39109 ;
+    geo:hasGeometry wfgeom:910000 .
+
+# 4. Wikidata and GeoNames agree on reservoir, IBGE says lake
+#    -> wbs:GazetteerVersusIbgeRule (sh:Warning)
+wb:910005 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Lake , wbo:StandingWaterBody ;
+    wbo:ibgeFeatureId "910005" ;
+    rdfs:label "Lagoa Teste Dois"@pt ;
+    edgv:nome "Lagoa Teste Dois" ;
+    edgv:tipoMassaDagua tmd:LagoOuLagoa ;
+    wbo:isPartOf wf:910005 ;
+    geo:hasGeometry geom:910001 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.910005> .
+wf:910005 a wbo:WaterFeature , geo:Feature , wbo:LakeFeature , wbo:ReservoirFeature ;
+    rdfs:label "Lagoa Teste Dois"@pt ;
+    wbo:hasPart wb:910005 ;
+    skos:closeMatch wd:Q910005 ;
+    wbo:externalClassification [
+        a wbo:ExternalClassification , wbo:ReservoirByGazetteers ;
+        wbo:wikidataItem wd:Q910005 ;
+        wbo:wikidataClass wd:Q131681 ;
+        wbo:geonamesFeature <https://sws.geonames.org/910005/> ;
+        wbo:geonamesFeatureCode gn:H.RSV ;
+        prov:wasDerivedFrom <https://www.wikidata.org/w/index.php?title=Q910005&oldid=1> ,
+                            <https://sws.geonames.org/910005/about.rdf> ;
+        prov:generatedAtTime "2026-12-13T00:00:00+00:00"^^xsd:dateTime ] ;
+    geo:sfWithin wd:Q39109 ;
+    geo:hasGeometry wfgeom:910000 .
+
+# 5. No IBGE type; Wikidata says lake, GeoNames says reservoir: no class taken
+#    -> wbs:GazetteersDisagreeRule (sh:Info)
+wb:910006 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature ;
+    wbo:ibgeFeatureId "910006" ;
+    rdfs:label "Represa Teste Tres"@pt ;
+    edgv:nome "Represa Teste Tres" ;
+    wbo:isPartOf wf:910006 ;
+    geo:hasGeometry geom:910001 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.910006> .
+wf:910006 a wbo:WaterFeature , geo:Feature ;
+    rdfs:label "Represa Teste Tres"@pt ;
+    wbo:hasPart wb:910006 ;
+    skos:closeMatch wd:Q910006 ;
+    wbo:externalClassification [
+        a wbo:ExternalClassification ;
+        wbo:wikidataItem wd:Q910006 ;
+        wbo:wikidataClass wd:Q23397 ;
+        wbo:geonamesFeature <https://sws.geonames.org/910006/> ;
+        wbo:geonamesFeatureCode gn:H.RSV ;
+        prov:wasDerivedFrom <https://www.wikidata.org/w/index.php?title=Q910006&oldid=1> ,
+                            <https://sws.geonames.org/910006/about.rdf> ;
+        prov:generatedAtTime "2026-12-13T00:00:00+00:00"^^xsd:dateTime ] ;
+    geo:sfWithin wd:Q39109 ;
+    geo:hasGeometry wfgeom:910000 .
+
+# Shared geometries
+geom:910001 a geo:Geometry , sf:Polygon ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-19.9 -43.9, -19.8 -43.9, -19.8 -43.8, -19.9 -43.9))"^^geo:wktLiteral .
+dsgeom:910004 a geo:Geometry , sf:LineString ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> LINESTRING (-19.85 -43.95, -19.85 -43.85)"^^geo:wktLiteral .
+wfgeom:910000 a geo:Geometry , sf:GeometryCollection ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> GEOMETRYCOLLECTION (POLYGON ((-19.9 -43.9, -19.8 -43.9, -19.8 -43.8, -19.9 -43.9)))"^^geo:wktLiteral .

@@ -1,48 +1,122 @@
-@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix owl:  <http://www.w3.org/2002/07/owl#> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
-@prefix sf:   <http://www.opengis.net/ont/sf#> .
-@prefix wd:   <http://www.wikidata.org/entity/> .
-@prefix wb:   <https://w3id.org/fair-bc250-mg/waterbody/> .
-@prefix geom: <https://w3id.org/fair-bc250-mg/geometry/> .
-@prefix wbo:  <https://w3id.org/fair-bc250-mg/ontology#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix gn:     <https://www.geonames.org/ontology#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix geo:    <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:     <http://www.opengis.net/ont/sf#> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix edgv:   <https://w3id.org/fair-bc250-mg/edgv/3.0/> .
+@prefix edgv213: <https://w3id.org/fair-bc250-mg/edgv/2.1.3/> .
+@prefix tmd:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/> .
+@prefix reg:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> .
+@prefix wbo:    <https://w3id.org/fair-bc250-mg/ontology#> .
+@prefix wb:     <https://w3id.org/fair-bc250-mg/waterbody/> .
+@prefix ds:     <https://w3id.org/fair-bc250-mg/drainage/> .
+@prefix wf:     <https://w3id.org/fair-bc250-mg/feature/> .
+@prefix geom:   <https://w3id.org/fair-bc250-mg/geometry/> .
+@prefix dsgeom: <https://w3id.org/fair-bc250-mg/drainage-geometry/> .
+@prefix wfgeom: <https://w3id.org/fair-bc250-mg/feature-geometry/> .
 
-# Deliberately broken records. Each one must produce at least one SHACL violation;
-# the comment says which rule it breaks.
+# Deliberately broken records. Each one must produce at least one sh:Violation;
+# the comment says which rules it breaks. 05_validate_shacl.py checks that every
+# focus node listed in EXPECTED_INVALID is reported.
 
-# 1. Two water body types, regime outside the code list, boolean as text
-wb:900001 a wbo:WaterBody , geo:Feature , wbo:Lake , wbo:Reservoir ;
+# A valid feature for the broken parts to point at
+wf:900000 a wbo:WaterFeature , geo:Feature , wbo:LakeFeature ;
+    wbo:hasPart wb:900001 ;
+    geo:sfWithin wd:Q39109 ;
+    geo:hasGeometry wfgeom:900000 .
+wfgeom:900000 a geo:Geometry , sf:GeometryCollection ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> GEOMETRYCOLLECTION (POLYGON ((-19.9 -43.9, -19.8 -43.9, -19.8 -43.8, -19.9 -43.9)))"^^geo:wktLiteral .
+
+# 1. Two water body types, class not matching tipoMassaDagua, regime outside the
+#    code list, "Desconhecido" written instead of left out, boolean as text
+wb:900001 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Lake , wbo:Reservoir , wbo:StandingWaterBody ;
     wbo:ibgeFeatureId "900001" ;
-    wbo:hasRegime wbo:Seasonal ;
-    wbo:isSaline "Não" ;
+    edgv:tipoMassaDagua tmd:Desconhecido ;
+    edgv:regime reg:Sazonal ;
+    edgv:salgada "Não" ;
+    wbo:isPartOf wf:900000 ;
     geo:hasGeometry geom:900001 ;
     geo:sfWithin wd:Q39109 ;
     prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900001> .
 geom:900001 a geo:Geometry , sf:Polygon ;
     geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-19.9 -43.9, -19.8 -43.9, -19.8 -43.8, -19.9 -43.9))"^^geo:wktLiteral .
 
-# 2. No geometry, no link to Minas Gerais, no provenance, name without language tag
-wb:900002 a wbo:WaterBody , geo:Feature ;
+# 2. No geometry, no water feature, no link to Minas Gerais, no provenance,
+#    name without language tag, missing wbo:WaterBody type
+wb:900002 a edgv:Massa_Dagua , geo:Feature ;
     wbo:ibgeFeatureId "900002" ;
     rdfs:label "Lagoa Sem Idioma" .
 
-# 3. Axis order swapped (longitude first) and no CRS IRI
-wb:900003 a wbo:WaterBody , geo:Feature ;
+# 3. Axis order swapped (longitude first), no CRS IRI, line geometry on a polygon
+wb:900003 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature ;
     wbo:ibgeFeatureId "900003" ;
+    wbo:isPartOf wf:900000 ;
     geo:hasGeometry geom:900003 ;
     geo:sfWithin wd:Q39109 ;
     prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900003> .
-geom:900003 a geo:Geometry , sf:Polygon ;
-    geo:asWKT "POLYGON ((-43.9 -19.9, -43.9 -19.8, -43.8 -19.8, -43.9 -19.9))"^^geo:wktLiteral .
+geom:900003 a geo:Geometry , sf:LineString ;
+    geo:asWKT "LINESTRING (-43.9 -19.9, -43.9 -19.8)"^^geo:wktLiteral .
 
-# 4. Typo in a property name (closed shape) and Wikidata link that is not an entity
-wb:900004 a wbo:WaterBody , geo:Feature ;
+# 4. ET-EDGV 2.1.3 attribute (salinidade, replaced by salgada in 3.0), Wikidata link
+#    that is a web page and not an entity, reservoir that says it is not artificial
+wb:900004 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Reservoir , wbo:StandingWaterBody ;
     wbo:ibgeFeatureId "900004" ;
-    wbo:isSalty false ;
+    rdfs:label "Represa Teste"@pt ;
+    edgv:tipoMassaDagua tmd:RepresaAcude ;
+    edgv:artificial false ;
+    edgv213:salinidade "Doce" ;
     owl:sameAs <https://www.wikidata.org/wiki/Q123> ;
+    wbo:isPartOf wf:900000 ;
     geo:hasGeometry geom:900001 ;
     geo:sfWithin wd:Q39109 ;
     prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900004> .
+
+# 5. Drainage line outside every water body, negative width, code from the wrong
+#    code list (a Tipo_Massa_Dagua value as tipoTrechoDrenagem)
+ds:900005 a edgv:Trecho_Drenagem , geo:Feature ;
+    wbo:ibgeFeatureId "900005" ;
+    edgv:tipoTrechoDrenagem tmd:Rio ;
+    edgv:larguraMedia -3.0 ;
+    wbo:isPartOf wf:900006 ;
+    geo:hasGeometry dsgeom:900005 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.900005> .
+dsgeom:900005 a geo:Geometry , sf:LineString ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> LINESTRING (-19.9 -43.9, -19.8 -43.9)"^^geo:wktLiteral .
+
+# 6. Water feature typed River and LakeFeature although its only part is a line
+#    (River is right, LakeFeature is not), and a part that does not point back
+wf:900006 a wbo:WaterFeature , geo:Feature , wbo:River , wbo:LakeFeature ;
+    wbo:hasPart ds:900005 , wb:900003 ;
+    geo:sfWithin wd:Q39109 ;
+    geo:hasGeometry wfgeom:900000 .
+
+# 7. Wikidata link on an unnamed feature, and an external classification typed
+#    ReservoirByGazetteers although Wikidata and GeoNames both say lake
+#    -> WaterFeatureShape (closeMatch needs a label), ExternalClassificationShape
+wf:900007 a wbo:WaterFeature , geo:Feature , wbo:LakeFeature , wbo:ReservoirFeature ;
+    wbo:hasPart wb:900008 ;
+    skos:closeMatch wd:Q123 ;
+    wbo:externalClassification [
+        a wbo:ExternalClassification , wbo:ReservoirByGazetteers ;
+        wbo:wikidataItem wd:Q123 ;
+        wbo:wikidataClass wd:Q23397 ;
+        wbo:geonamesFeature <https://sws.geonames.org/123/> ;
+        wbo:geonamesFeatureCode gn:H.LK ;
+        prov:wasDerivedFrom <https://www.wikidata.org/w/index.php?title=Q123&oldid=1> ,
+                            <https://sws.geonames.org/123/about.rdf> ;
+        prov:generatedAtTime "2026-12-13T00:00:00+00:00"^^xsd:dateTime ] ;
+    geo:sfWithin wd:Q39109 ;
+    geo:hasGeometry wfgeom:900000 .
+wb:900008 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Lake , wbo:StandingWaterBody ;
+    wbo:ibgeFeatureId "900008" ;
+    edgv:tipoMassaDagua tmd:LagoOuLagoa ;
+    wbo:isPartOf wf:900007 ;
+    geo:hasGeometry geom:900001 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900008> .

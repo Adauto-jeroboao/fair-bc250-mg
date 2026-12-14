@@ -1,0 +1,14 @@
+# title: One river with all its parts
+# question: A river in ET-EDGV is spread over two classes: Massa_Dagua polygons (tipoMassaDagua = Rio) where it is wide, and Trecho_Drenagem lines. What are all the parts of the Rio Matipó?
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX wbo:  <https://w3id.org/fair-bc250-mg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?feature ?part ?etEdgvClass ?type ?ibgeId WHERE {
+    ?feature a wbo:River ; rdfs:label "Rio Matipó"@pt ; wbo:hasPart ?part .
+    ?part a ?etEdgvClass ; wbo:ibgeFeatureId ?ibgeId .
+    FILTER (?etEdgvClass IN (edgv:Massa_Dagua, edgv:Trecho_Drenagem))
+    OPTIONAL { ?part edgv:tipoMassaDagua|edgv:tipoTrechoDrenagem ?type }
+}
+ORDER BY ?etEdgvClass ?ibgeId

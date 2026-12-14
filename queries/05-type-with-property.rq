@@ -1,0 +1,16 @@
+# title: Water bodies of a type with a given property
+# question: Which standing water bodies (lakes, reservoirs, abandoned meanders, lagoons) are not permanent, i.e. their regime is anything other than Permanente?
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX reg:  <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/>
+PREFIX wbo:  <https://w3id.org/fair-bc250-mg/ontology#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?class ?regime (COUNT(?wb) AS ?polygons) (SAMPLE(?n) AS ?example) WHERE {
+    ?wb a wbo:StandingWaterBody , ?class ; edgv:regime ?r .
+    FILTER (?class IN (wbo:Lake, wbo:Reservoir, wbo:AbandonedMeander, wbo:Lagoon))
+    FILTER (?r != reg:Permanente)
+    ?r skos:prefLabel ?regime . FILTER (lang(?regime) = "pt")
+    OPTIONAL { ?wb edgv:nome ?n }
+}
+GROUP BY ?class ?regime
+ORDER BY ?class ?regime

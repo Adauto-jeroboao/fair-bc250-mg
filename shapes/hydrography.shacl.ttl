@@ -1,0 +1,631 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix geo:    <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:     <http://www.opengis.net/ont/sf#> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix edgv:   <https://w3id.org/fair-bc250-mg/edgv/3.0/> .
+@prefix tmd:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/> .
+@prefix reg:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> .
+@prefix jur:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/> .
+@prefix ttd:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/> .
+@prefix wbo:    <https://w3id.org/fair-bc250-mg/ontology#> .
+@prefix wbs:    <https://w3id.org/fair-bc250-mg/shapes#> .
+
+# SHACL shapes for the FAIRified BC250 hydrography of Minas Gerais.
+# They check data/processed/waterbodies_mg.ttl against ontology/edgv-hidrografia.ttl
+# (ET-EDGV 3.0 layer) and ontology/wbmg.ttl (application layer).
+# Run: python scripts/05_validate_shacl.py
+#
+# Severity levels:
+#   sh:Violation  the record breaks our model (structure, code lists, geometry)
+#   sh:Warning    the record breaks an ET-ADGV 3.0 consistency rule (Tabela 3, p. 3-3).
+#                 These are data-quality findings about the IBGE source, not errors of ours.
+#   sh:Info       the record's attributes disagree with its geometry (our own derived check)
+
+<https://w3id.org/fair-bc250-mg/shapes>
+    a owl:Ontology ;
+    rdfs:label "SHACL shapes for the BC250 hydrography of Minas Gerais"@en ;
+    owl:versionInfo "0.5.0" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    # Consistency rules written as SPARQL over the ontology, after Ding et al. (2021)
+    dct:references <https://doi.org/10.1007/s10707-019-00384-9> ;
+    dct:source "DSG. ET-ADGV 3.0 (EB80-N-72.005), 2018, section 3.2, Tabela 3."@en ;
+    owl:imports <https://w3id.org/fair-bc250-mg/ontology> ,
+                <https://w3id.org/fair-bc250-mg/edgv> .
+
+# =====================================================================
+#  1. Massa_Dagua (water body polygon)
+# =====================================================================
+
+wbs:MassaDaguaShape
+    a sh:NodeShape ;
+    sh:targetClass edgv:Massa_Dagua ;
+    rdfs:label "Massa_Dagua (water body)"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/waterbody/[0-9]+$" ;
+    # Only the properties below are allowed: catches typos and ET-EDGV 2.1.3 names
+    # (e.g. salinidade). dct:identifier is inferred from wbo:ibgeFeatureId.
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type dct:identifier ) ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue wbo:WaterBody ;
+        sh:message "edgv:Massa_Dagua and wbo:WaterBody are equivalent; both types must be asserted." ;
+    ] ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue geo:Feature ;
+        sh:message "A water body must also be typed geo:Feature (GeoSPARQL)." ;
+    ] ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:qualifiedValueShape [ sh:in ( wbo:Lake wbo:Reservoir wbo:WideRiverStretch
+                                         wbo:AbandonedMeander wbo:Lagoon wbo:Bay
+                                         wbo:Inlet wbo:Ocean wbo:OtherWaterBody ) ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A water body has at most one water body type." ;
+    ] ;
+
+    # Identifier and name
+    sh:property wbs:ibgeFeatureId , wbs:label , wbs:nome ;
+
+    # ET-EDGV 3.0 attributes (ANEXOS, class 1.3.12). Unknown values are absent:
+    # the "Desconhecido" code is never written, so it is not in the lists below.
+    sh:property [
+        sh:path edgv:tipoMassaDagua ;
+        sh:name "tipoMassaDagua" ;
+        sh:maxCount 1 ;
+        sh:in ( tmd:Baia tmd:Enseada tmd:LagoOuLagoa tmd:Laguna tmd:MeandroAbandonado
+                tmd:Oceano tmd:RepresaAcude tmd:Rio tmd:Outros ) ;
+        sh:message "tipoMassaDagua must be a Tipo_Massa_Dagua code (3.113), without Desconhecido." ;
+    ] ;
+    sh:property wbs:regime ;
+    sh:property [
+        sh:path edgv:dominialidade ;
+        sh:maxCount 1 ;
+        sh:in ( jur:Internacional jur:Federal jur:EstadualDistrital jur:Municipal
+                jur:PropriedadeParticular ) ;
+    ] ;
+    sh:property [ sh:path edgv:salgada ;              sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path edgv:artificial ;           sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path edgv:possuiTrechoDrenagem ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property wbs:geometriaAproximada ;
+
+    # Drainage lines found inside the polygon (computed from the geometries)
+    sh:property [
+        sh:path edgv:contemTrechoDrenagem ;
+        sh:class edgv:Trecho_Drenagem ;
+    ] ;
+
+    # Water feature it belongs to, geometry, location, provenance
+    sh:property wbs:isPartOf , wbs:sfWithin ;
+    sh:property [
+        sh:path geo:hasGeometry ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node wbs:PolygonShape ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://geoservicos\\.ibge\\.gov\\.br/geoserver/wfs\\?.*featureID=BC250_2025_hid_massa_dagua_a\\.[0-9]+$" ;
+    ] ;
+
+    # Wikidata links are made on the water feature (the whole lake), not on a polygon:
+    # the closed shape rejects owl:sameAs / skos:closeMatch here.
+
+    # The asserted wbo class must match tipoMassaDagua (wbo:Lake = tipo LagoOuLagoa, ...).
+    # The ontology defines the classes this way; the converter asserts them so SPARQL
+    # works without a reasoner, and this rule keeps the two from drifting apart.
+    # The pairs (class, code) are read from the owl:equivalentClass definitions in
+    # wbmg.ttl, so the mapping is written once, in the ontology.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Asserted class {?value} does not match tipoMassaDagua." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?value owl:equivalentClass/owl:intersectionOf/rdf:rest*/rdf:first ?r .
+                ?r owl:onProperty edgv:tipoMassaDagua ; owl:hasValue ?code .
+                { $this edgv:tipoMassaDagua ?code . FILTER NOT EXISTS { $this a ?value } }
+                UNION
+                { $this a ?value . FILTER NOT EXISTS { $this edgv:tipoMassaDagua ?code } }
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "wbo:StandingWaterBody must be asserted exactly for Lake, Reservoir, AbandonedMeander and Lagoon." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                BIND (EXISTS { $this a ?c .
+                               FILTER (?c IN (wbo:Lake, wbo:Reservoir, wbo:AbandonedMeander, wbo:Lagoon)) }
+                      AS ?shouldBe)
+                BIND (EXISTS { $this a wbo:StandingWaterBody } AS ?is)
+                FILTER (?shouldBe != ?is)
+                BIND (wbo:StandingWaterBody AS ?value)
+            }""" ;
+    ] ;
+
+    # Inverse links must agree with the drainage lines
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "contemTrechoDrenagem {?value} has no matching dentroDeMassaDagua." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this edgv:contemTrechoDrenagem ?value .
+                FILTER NOT EXISTS { ?value edgv:dentroDeMassaDagua $this }
+            }""" ;
+    ] .
+
+# Reservoirs are artificial: wbo:Reservoir ⊑ edgv:artificial value true, after the
+# ET-EDGV definition of Represa/açude ("acúmulo das águas represadas").
+# A reservoir that says artificial = false makes the ontology inconsistent.
+wbs:ReservoirArtificialRule
+    a sh:NodeShape ;
+    sh:targetClass wbo:Reservoir ;
+    rdfs:label "Reservoir is artificial"@en ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path edgv:artificial ;
+        sh:not [ sh:hasValue false ] ;
+        sh:message "Represa/açude with artificial = false contradicts wbo:Reservoir ⊑ artificial true." ;
+    ] .
+
+# =====================================================================
+#  2. Trecho_Drenagem (drainage line)
+# =====================================================================
+
+wbs:TrechoDrenagemShape
+    a sh:NodeShape ;
+    sh:targetClass edgv:Trecho_Drenagem ;
+    rdfs:label "Trecho_Drenagem (drainage line)"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/drainage/[0-9]+$" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type dct:identifier ) ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue geo:Feature ;
+        sh:message "A drainage line must also be typed geo:Feature (GeoSPARQL)." ;
+    ] ;
+    sh:property wbs:ibgeFeatureId , wbs:label , wbs:nome , wbs:regime , wbs:geometriaAproximada ;
+
+    # ET-EDGV 3.0 attributes (ANEXOS, class 1.3.19)
+    sh:property [
+        sh:path edgv:tipoTrechoDrenagem ;
+        sh:maxCount 1 ;
+        sh:in ( ttd:CursoDagua ttd:Pluvial ) ;
+        sh:message "tipoTrechoDrenagem must be a Tipo_Trecho_Drenagem code (3.141)." ;
+    ] ;
+    sh:property [ sh:path edgv:navegavel ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path edgv:encoberto ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [
+        sh:path edgv:larguraMedia ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+    ] ;
+
+    # Scope: we only keep lines that cross a Minas Gerais water body
+    sh:property [
+        sh:path edgv:dentroDeMassaDagua ;
+        sh:minCount 1 ;
+        sh:class edgv:Massa_Dagua ;
+        sh:message "Only drainage lines that cross a water body are in scope." ;
+    ] ;
+
+    sh:property wbs:isPartOf , wbs:sfWithin ;
+    sh:property [
+        sh:path geo:hasGeometry ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node wbs:LineShape ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://geoservicos\\.ibge\\.gov\\.br/geoserver/wfs\\?.*featureID=BC250_2025_hid_trecho_drenagem_l\\.[0-9]+$" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "dentroDeMassaDagua {?value} has no matching contemTrechoDrenagem." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this edgv:dentroDeMassaDagua ?value .
+                FILTER NOT EXISTS { ?value edgv:contemTrechoDrenagem $this }
+            }""" ;
+    ] .
+
+# =====================================================================
+#  3. WaterFeature (a whole river or lake)
+# =====================================================================
+
+wbs:WaterFeatureShape
+    a sh:NodeShape ;
+    sh:targetClass wbo:WaterFeature ;
+    rdfs:label "Water feature (whole river or lake)"@en ;
+    sh:nodeKind sh:IRI ;
+    # named after its first polygon, or "d" + first line when it has no polygon
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/feature/d?[0-9]+$" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue geo:Feature ;
+    ] ;
+    # A feature may carry several names (e.g. a river whose stretches have variants)
+    sh:property [
+        sh:path rdfs:label ;
+        sh:datatype rdf:langString ;
+        sh:languageIn ( "pt" ) ;
+        sh:minLength 1 ;
+    ] ;
+    sh:property [
+        sh:path wbo:hasPart ;
+        sh:minCount 1 ;
+        sh:or ( [ sh:class edgv:Massa_Dagua ] [ sh:class edgv:Trecho_Drenagem ] ) ;
+        sh:message "A water feature is made of Massa_Dagua polygons and Trecho_Drenagem lines." ;
+    ] ;
+    sh:property wbs:sfWithin ;
+    sh:property [
+        sh:path geo:hasGeometry ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node wbs:CollectionShape ;
+    ] ;
+    # Link to Wikidata (03_link_wikidata.py). skos:closeMatch, never owl:sameAs:
+    # IBGE splits some reservoirs into several features, and sameAs would merge them.
+    sh:property [
+        sh:path skos:closeMatch ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ;
+    ] ;
+    sh:property [
+        sh:path wbo:externalClassification ;
+        sh:maxCount 1 ;
+        sh:node wbs:ExternalClassificationShape ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A Wikidata link needs a name (rdfs:label) to justify the match, and must be the item of its external classification." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this skos:closeMatch ?value .
+                FILTER (NOT EXISTS { $this rdfs:label ?name }
+                        || NOT EXISTS { $this wbo:externalClassification/wbo:wikidataItem ?value })
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "hasPart {?value} has no matching isPartOf." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this wbo:hasPart ?value .
+                FILTER NOT EXISTS { ?value wbo:isPartOf $this }
+            }""" ;
+    ] ;
+    # The asserted feature class must follow from the parts, or from Wikidata and
+    # GeoNames agreeing, as wbmg.ttl defines it:
+    #   River            ≡ has a WideRiverStretch, or has lines and every polygon part
+    #                      is a WideRiverStretch, or RiverByGazetteers
+    #   LakeFeature      ≡ has a Lake part, or LakeByGazetteers
+    #   ReservoirFeature ≡ has a Reservoir part, or ReservoirByGazetteers
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Feature class {?value} does not follow from its parts." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                BIND (EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } AS ?wide)
+                BIND (EXISTS { $this wbo:hasPart/a edgv:Trecho_Drenagem } AS ?lines)
+                BIND (EXISTS { $this wbo:hasPart ?p . ?p a edgv:Massa_Dagua .
+                               FILTER NOT EXISTS { ?p a wbo:WideRiverStretch } } AS ?otherPolygon)
+                BIND (EXISTS { $this wbo:hasPart/a wbo:Lake } AS ?lake)
+                BIND (EXISTS { $this wbo:hasPart/a wbo:Reservoir } AS ?reservoir)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:RiverByGazetteers } AS ?gRiver)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:LakeByGazetteers } AS ?gLake)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:ReservoirByGazetteers } AS ?gReservoir)
+                { BIND (wbo:River AS ?value) }
+                UNION { BIND (wbo:LakeFeature AS ?value) }
+                UNION { BIND (wbo:ReservoirFeature AS ?value) }
+                BIND (IF(?value = wbo:River, ?wide || (?lines && !?otherPolygon) || ?gRiver,
+                      IF(?value = wbo:LakeFeature, ?lake || ?gLake, ?reservoir || ?gReservoir)) AS ?expected)
+                BIND (EXISTS { $this a ?value } AS ?asserted)
+                FILTER (?expected != ?asserted)
+            }""" ;
+    ] .
+
+# What Wikidata and GeoNames say a water feature is (wbo:ExternalClassification,
+# a blank node). The *ByGazetteers classes asserted on it must follow from its
+# values; the (Wikidata class, GeoNames codes) pairs are read from their
+# owl:equivalentClass definitions in wbmg.ttl, so they are written only once.
+wbs:ExternalClassificationShape
+    a sh:NodeShape ;
+    sh:targetClass wbo:ExternalClassification ;
+    rdfs:label "External classification (Wikidata + GeoNames)"@en ;
+    sh:nodeKind sh:BlankNode ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path wbo:wikidataItem ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ;
+    ] ;
+    sh:property [
+        sh:path wbo:wikidataClass ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ;
+    ] ;
+    sh:property [
+        sh:path wbo:geonamesFeature ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://sws\\.geonames\\.org/[0-9]+/$" ;
+    ] ;
+    sh:property [
+        sh:path wbo:geonamesFeatureCode ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://www\\.geonames\\.org/ontology#[A-Z]\\.[A-Z0-9]+$" ;
+    ] ;
+    # the exact Wikidata revision and the GeoNames record that were read
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ; sh:maxCount 2 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^(https://www\\.wikidata\\.org/w/index\\.php\\?title=Q[0-9]+&oldid=[0-9]+|https://sws\\.geonames\\.org/[0-9]+/about\\.rdf)$" ;
+    ] ;
+    sh:property [
+        sh:path prov:generatedAtTime ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Asserted {?value} does not follow from the Wikidata class and GeoNames code." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?value owl:equivalentClass/owl:intersectionOf ?list .
+                ?list rdf:rest*/rdf:first ?r1 .
+                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
+                ?list rdf:rest*/rdf:first ?r2 .
+                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
+                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
+                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
+                BIND (EXISTS { $this a ?value } AS ?asserted)
+                FILTER (?expected != ?asserted)
+            }""" ;
+    ] .
+
+# Finding: Wikidata and GeoNames agree on a type that the IBGE polygons contradict
+# (the IBGE types give the feature another class, and not this one).
+wbs:GazetteerVersusIbgeRule
+    a sh:NodeShape ;
+    sh:targetClass wbo:WaterFeature ;
+    sh:severity sh:Warning ;
+    rdfs:label "Wikidata and GeoNames contradict the IBGE type"@en ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }""" ;
+    ] .
+
+# Finding: the two gazetteers do not agree on any type we use.
+wbs:GazetteersDisagreeRule
+    a sh:NodeShape ;
+    sh:targetSubjectsOf wbo:externalClassification ;   # reported on the feature, not the blank node
+    sh:severity sh:Info ;
+    rdfs:label "Wikidata and GeoNames disagree"@en ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code""" ;
+    ] .
+
+# =====================================================================
+#  4. Geometries
+# =====================================================================
+
+# Every geometry: one WKT literal with the SIRGAS 2000 CRS IRI, latitude first.
+# The first coordinate must be a latitude near Minas Gerais (-13 to -24) followed by a
+# longitude (-39 to -52). The two ranges do not overlap, so swapped axes are caught.
+wbs:GeometryShape
+    a sh:NodeShape ;
+    sh:targetClass geo:Geometry ;
+    rdfs:label "Geometry"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path geo:asWKT ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype geo:wktLiteral ;
+        sh:pattern "^<http://www\\.opengis\\.net/def/crs/EPSG/0/4674> [A-Z]+ \\(+([A-Z]+ \\(+)?-(1[3-9]|2[0-4])\\.[0-9]+ -(39|4[0-9]|5[0-2])\\.[0-9]+" ;
+        sh:message "asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order." ;
+    ] .
+
+wbs:PolygonShape
+    a sh:NodeShape ;
+    rdfs:label "Polygon geometry of a Massa_Dagua"@en ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sf:Polygon ] ;
+    sh:property [ sh:path geo:asWKT ; sh:pattern "> POLYGON \\(\\(" ] .
+
+wbs:LineShape
+    a sh:NodeShape ;
+    rdfs:label "Line geometry of a Trecho_Drenagem"@en ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sf:LineString ] ;
+    sh:property [ sh:path geo:asWKT ; sh:pattern "> LINESTRING \\(" ] .
+
+wbs:CollectionShape
+    a sh:NodeShape ;
+    rdfs:label "Geometry collection of a WaterFeature"@en ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sf:GeometryCollection ] ;
+    sh:property [ sh:path geo:asWKT ; sh:pattern "> GEOMETRYCOLLECTION \\(" ] .
+
+# =====================================================================
+#  5. ET-ADGV 3.0 consistency rules (Tabela 3, section 3.2, p. 3-3)  -> sh:Warning
+# =====================================================================
+
+wbs:AdgvRiverHasDrainageRule
+    a sh:NodeShape ;
+    sh:targetClass edgv:Massa_Dagua ;
+    rdfs:label "ET-ADGV 3.0: Rio ⇒ possuiTrechoDrenagem"@en ;
+    rdfs:comment "Se o atributo \"tipoMassaDagua\" for igual a \"Rio\", então o atributo \"possuiTrechoDrenagem\" deve ser verdadeiro."@pt ;
+    dct:source "ET-ADGV 3.0, Tabela 3, Massa_Dagua, rule 2 (p. 3-3)"@en ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "ET-ADGV 3.0 Tabela 3: tipoMassaDagua = Rio requires possuiTrechoDrenagem = true (found {?value})." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this edgv:tipoMassaDagua tmd:Rio .
+                OPTIONAL { $this edgv:possuiTrechoDrenagem ?flag }
+                FILTER (!BOUND(?flag) || ?flag = false)
+                BIND (COALESCE(STR(?flag), "unknown") AS ?value)
+            }""" ;
+    ] .
+
+wbs:AdgvMarinePermanentRule
+    a sh:NodeShape ;
+    sh:targetClass edgv:Massa_Dagua ;
+    rdfs:label "ET-ADGV 3.0: Oceano/Baia/Enseada ⇒ regime Permanente"@en ;
+    rdfs:comment "Se o atributo \"tipoMassaDagua\" recebe os valores \"Oceano\", \"Baia\" ou \"Enseada\", deve ter o atributo \"regime\" com o valor \"Permanente\"."@pt ;
+    dct:source "ET-ADGV 3.0, Tabela 3, Massa_Dagua, rule 1 (p. 3-3)"@en ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "ET-ADGV 3.0 Tabela 3: Oceano, Baia and Enseada require regime = Permanente (found {?value})." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this edgv:tipoMassaDagua ?type .
+                FILTER (?type IN (tmd:Oceano, tmd:Baia, tmd:Enseada))
+                OPTIONAL { $this edgv:regime ?regime }
+                FILTER (!BOUND(?regime) || ?regime != reg:Permanente)
+                BIND (COALESCE(?regime, "unknown") AS ?value)
+            }""" ;
+    ] .
+
+# =====================================================================
+#  6. Attribute vs geometry (our own check)  -> sh:Info
+# =====================================================================
+
+# possuiTrechoDrenagem is an attribute filled by IBGE; contemTrechoDrenagem is what
+# we computed from the geometries. When they disagree, one of them is wrong.
+wbs:DrainageFlagMatchesGeometryRule
+    a sh:NodeShape ;
+    sh:targetClass edgv:Massa_Dagua ;
+    rdfs:label "possuiTrechoDrenagem agrees with the drainage lines found"@en ;
+    sh:severity sh:Info ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "possuiTrechoDrenagem = {?value}, but the geometry says otherwise." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }""" ;
+    ] .
+
+# =====================================================================
+#  Reusable property shapes
+# =====================================================================
+
+wbs:ibgeFeatureId
+    sh:path wbo:ibgeFeatureId ;
+    sh:name "IBGE feature id" ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:pattern "^[0-9]+$" .
+
+wbs:label
+    sh:path rdfs:label ;
+    sh:name "name" ;
+    sh:maxCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "pt" ) ;
+    sh:minLength 1 .
+
+wbs:nome
+    sh:path edgv:nome ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 .
+
+wbs:regime
+    sh:path edgv:regime ;
+    sh:maxCount 1 ;
+    sh:in ( reg:Permanente reg:PermanenteComGrandeVariacao reg:Temporario
+            reg:TemporarioComLeitoPermanente reg:Seco ) ;
+    sh:message "regime must be a Regime code (3.47), without Desconhecido." .
+
+wbs:geometriaAproximada
+    sh:path edgv:geometriaAproximada ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:boolean .
+
+wbs:isPartOf
+    sh:path wbo:isPartOf ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:class wbo:WaterFeature ;
+    sh:message "Every polygon and line belongs to exactly one water feature." .
+
+wbs:sfWithin
+    sh:path geo:sfWithin ;
+    sh:minCount 1 ;
+    sh:hasValue wd:Q39109 ;
+    sh:message "Every feature must be linked to Minas Gerais (wd:Q39109)." .
+
+# Prefixes used by the SPARQL constraints above
+wbs:prefixes
+    sh:declare [ sh:prefix "owl" ;  sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdf" ;  sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
+               [ sh:prefix "edgv" ; sh:namespace "https://w3id.org/fair-bc250-mg/edgv/3.0/"^^xsd:anyURI ] ,
+               [ sh:prefix "tmd" ;  sh:namespace "https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"^^xsd:anyURI ] ,
+               [ sh:prefix "reg" ;  sh:namespace "https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"^^xsd:anyURI ] ,
+               [ sh:prefix "wbo" ;  sh:namespace "https://w3id.org/fair-bc250-mg/ontology#"^^xsd:anyURI ] ,
+               [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .

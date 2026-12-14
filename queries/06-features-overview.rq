@@ -1,0 +1,14 @@
+# title: Water features (whole rivers and lakes)
+# question: How many water features are there of each kind, and how many polygons and drainage lines do they group? A feature with both a river stretch and a reservoir counts in both rows.
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX wbo:  <https://w3id.org/fair-bc250-mg/ontology#>
+
+SELECT ?kind (COUNT(DISTINCT ?f) AS ?features) (SUM(?isPolygon) AS ?polygons) (SUM(?isLine) AS ?lines) WHERE {
+    ?f a wbo:WaterFeature ; wbo:hasPart ?part .
+    OPTIONAL { ?f a ?k . FILTER (?k IN (wbo:River, wbo:LakeFeature, wbo:ReservoirFeature)) }
+    BIND (COALESCE(?k, "unclassified") AS ?kind)
+    BIND (IF(EXISTS { ?part a edgv:Massa_Dagua }, 1, 0) AS ?isPolygon)
+    BIND (IF(EXISTS { ?part a edgv:Trecho_Drenagem }, 1, 0) AS ?isLine)
+}
+GROUP BY ?kind
+ORDER BY DESC(?features)

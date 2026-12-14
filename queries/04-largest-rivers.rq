@@ -1,0 +1,20 @@
+# title: Rivers with the most parts
+# question: Which named rivers are represented by the most polygons and drainage lines inside Minas Gerais water bodies?
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX wbo:  <https://w3id.org/fair-bc250-mg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?feature ?river (SUM(?isPolygon) AS ?polygons) (SUM(?isLine) AS ?lines) WHERE {
+    {
+        SELECT ?feature (MIN(?name) AS ?river) WHERE {
+            ?feature a wbo:River ; rdfs:label ?name .
+            FILTER (STRSTARTS(?name, "Rio "))
+        } GROUP BY ?feature
+    }
+    ?feature wbo:hasPart ?part .
+    BIND (IF(EXISTS { ?part a edgv:Massa_Dagua }, 1, 0) AS ?isPolygon)
+    BIND (IF(EXISTS { ?part a edgv:Trecho_Drenagem }, 1, 0) AS ?isLine)
+}
+GROUP BY ?feature ?river
+ORDER BY DESC(SUM(?isPolygon) + SUM(?isLine))
+LIMIT 10

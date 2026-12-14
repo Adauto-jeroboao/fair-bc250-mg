@@ -1,0 +1,78 @@
+Validation Report
+Conforms: True
+Results (5):
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:910003
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:910006
+	Value Node: wf:910006
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q910006, P31 http://www.wikidata.org/entity/Q23397) and GeoNames (https://www.geonames.org/ontology#H.RSV) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:AdgvMarinePermanentRule
+	Focus Node: wb:910002
+	Value Node: reg:Temporario
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("ET-ADGV 3.0 Tabela 3: Oceano, Baia and Enseada require regime = Permanente (found {?value}).") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:tipoMassaDagua ?type .
+                FILTER (?type IN (tmd:Oceano, tmd:Baia, tmd:Enseada))
+                OPTIONAL { $this edgv:regime ?regime }
+                FILTER (!BOUND(?regime) || ?regime != reg:Permanente)
+                BIND (COALESCE(?regime, "unknown") AS ?value)
+            }") ]
+	Message: ET-ADGV 3.0 Tabela 3: Oceano, Baia and Enseada require regime = Permanente (found https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario).
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:AdgvRiverHasDrainageRule
+	Focus Node: wb:910001
+	Value Node: Literal("false")
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("ET-ADGV 3.0 Tabela 3: tipoMassaDagua = Rio requires possuiTrechoDrenagem = true (found {?value}).") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:tipoMassaDagua tmd:Rio .
+                OPTIONAL { $this edgv:possuiTrechoDrenagem ?flag }
+                FILTER (!BOUND(?flag) || ?flag = false)
+                BIND (COALESCE(STR(?flag), "unknown") AS ?value)
+            }") ]
+	Message: ET-ADGV 3.0 Tabela 3: tipoMassaDagua = Rio requires possuiTrechoDrenagem = true (found false).
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:910005
+	Value Node: :ReservoirFeature
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#ReservoirFeature; the IBGE types of its polygons say otherwise.

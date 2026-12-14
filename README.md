@@ -1,7 +1,8 @@
 # FAIR BC250 – Water bodies of Minas Gerais (Group 22)
 
 FAIRification of the IBGE BC250 (2025) layer `CCAR:BC250_2025_hid_massa_dagua_a`
-(water bodies), clipped to the state of Minas Gerais, published in a FAIR Data Point.
+(water bodies), clipped to the state of Minas Gerais, with the drainage lines
+(`CCAR:BC250_2025_hid_trecho_drenagem_l`) that cross them, published in a FAIR Data Point.
 
 Group 22: Prajit Vijayyan (s3470458), Felipe Torres Schowantz (s3992004)
 
@@ -11,23 +12,28 @@ Group 22: Prajit Vijayyan (s3470458), Felipe Torres Schowantz (s3992004)
 |---|---|
 | `data/raw/` | Untouched downloads from the IBGE WFS (GML 3.2 + XSD). Never edited. |
 | `data/interim/` | Clipped and cleaned tables (CSV with WKT geometry). |
-| `data/processed/` | Final RDF (Turtle) of the water bodies. |
+| `data/processed/` | Final RDF (Turtle): water bodies, drainage lines, water features. |
 | `scripts/` | Pipeline, run in numeric order. |
-| `ontology/` | Semantic model and the project's SKOS vocabularies (`.ttl`, Protégé files). |
-| `shapes/` | SHACL shapes for the data and for the FDP metadata. |
+| `ontology/` | `edgv-hidrografia.ttl` (ET-EDGV 3.0 in OWL/SKOS), `wbmg.ttl` (application ontology), Protégé files. |
+| `shapes/` | SHACL shapes (`hydrography.shacl.ttl`) and test records (`tests/`). |
+| `queries/` | SPARQL queries for the motivating question "where do I find a lake or a river?". |
 | `metadata/` | DCAT metadata for the FDP: catalog, dataset, distributions. |
 | `fdp/` | Local FAIR Data Point (Docker Compose). |
-| `docs/` | Report drafts, FAIRification plan, figures. |
+| `docs/` | Diagram, term mapping, ontology decision report (pt), query results, validation reports. |
 
 ## Pipeline
 
 ```
-python scripts/01_fetch_ibge_wfs.py     # WFS -> data/raw/
-python scripts/02_clip_clean.py         # clip to MG, clean -> data/interim/
-python scripts/03_link_wikidata.py      # match named water bodies -> data/interim/
+python scripts/01_fetch_ibge_wfs.py     # WFS -> data/raw/ (water bodies, MG boundary, drainage lines)
+python scripts/02_clip_clean.py         # clip to MG, clean, select crossing drainage -> data/interim/
+python scripts/03_link_wikidata.py      # named features -> Wikidata item + Wikidata/GeoNames type (cached, ~2.5 h first run)
 python scripts/04_to_rdf.py             # CSV -> data/processed/*.ttl
-python scripts/05_validate_shacl.py     # pySHACL against shapes/
+python scripts/05_validate_shacl.py     # pySHACL against shapes/ (+ negative and warning tests)
 python scripts/06_publish_fdp.py        # push metadata to the FDP
+python scripts/07_protege_files.py      # .owl files + example individuals for Protégé
+python scripts/08_check_reasoner.py     # HermiT: consistency and classification (needs Java)
+python scripts/09_run_queries.py        # queries/*.rq -> docs/sparql-queries.md
+python scripts/10_term_mapping.py       # ontologies -> docs/term-mapping.md
 ```
 
 ## Setup
@@ -39,6 +45,19 @@ pip install -r requirements.txt
 ```
 
 FAIR Data Point: see `fdp/README.md`.
+
+HermiT runs on the Java bundled with Protégé; set `JAVA_EXE` to use another one.
+
+## Documents
+
+| File | Contents |
+|---|---|
+| `docs/semantic-model.png` | Diagram of both ontology layers |
+| `docs/term-mapping.md` | ET-EDGV term → our IRI → external vocabularies (generated) |
+| `docs/decisoes-ontologias.md` | Which ontologies were chosen and why (Portuguese) |
+| `docs/sparql-queries.md` | Queries and results (generated) |
+| `docs/shacl/findings.csv` | Data-quality findings from the SHACL warnings |
+| `docs/reasoner-check.txt` | HermiT output |
 
 ## Licence
 

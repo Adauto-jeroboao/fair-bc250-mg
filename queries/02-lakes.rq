@@ -1,0 +1,17 @@
+# title: All lakes, the ET-EDGV way and the application way
+# question: Where do I find the lakes? In ET-EDGV a lake is a Massa_Dagua whose attribute tipoMassaDagua has the value "Lago ou lagoa"; in the application ontology it is simply wbo:Lake. Both queries must return the same polygons.
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX tmd:  <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/>
+PREFIX wbo:  <https://w3id.org/fair-bc250-mg/ontology#>
+
+SELECT ?approach (COUNT(DISTINCT ?wb) AS ?lakes) (COUNT(DISTINCT ?named) AS ?named_lakes) WHERE {
+    {
+        BIND ("ET-EDGV: Massa_Dagua + tipoMassaDagua = LagoOuLagoa" AS ?approach)
+        ?wb a edgv:Massa_Dagua ; edgv:tipoMassaDagua tmd:LagoOuLagoa .
+    } UNION {
+        BIND ("Application: a wbo:Lake" AS ?approach)
+        ?wb a wbo:Lake .
+    }
+    OPTIONAL { ?wb edgv:nome ?n . BIND (?wb AS ?named) }
+}
+GROUP BY ?approach

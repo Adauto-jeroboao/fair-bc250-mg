@@ -1,0 +1,26 @@
+# title: Water bodies per ET-EDGV type
+# question: How many water body polygons of each tipoMassaDagua are there, and which application class does each type define?
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?etEdgvType ?wboClass ?polygons WHERE {
+    {
+        SELECT ?code (COUNT(?wb) AS ?polygons) WHERE {
+            ?wb a edgv:Massa_Dagua .
+            OPTIONAL { ?wb edgv:tipoMassaDagua ?c }
+            BIND (COALESCE(?c, "none") AS ?code)
+        } GROUP BY ?code
+    }
+    OPTIONAL { ?code skos:prefLabel ?label . FILTER (lang(?label) = "pt") }
+    # the application class whose OWL definition uses this code
+    OPTIONAL {
+        ?r owl:onProperty edgv:tipoMassaDagua ; owl:hasValue ?code .
+        ?list rdf:first ?r .
+        ?cls owl:equivalentClass/owl:intersectionOf/rdf:rest* ?list .
+    }
+    BIND (COALESCE(STR(?label), "(Desconhecido: no triple)") AS ?etEdgvType)
+    BIND (COALESCE(?cls, "-") AS ?wboClass)
+}
+ORDER BY DESC(?polygons)

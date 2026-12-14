@@ -1,9 +1,18 @@
-﻿"""Convert the cleaned table to RDF following the model in ontology/wbmg.ttl.
+﻿"""Convert the cleaned tables to RDF following ontology/edgv-hidrografia.ttl and ontology/wbmg.ttl.
 
 In:  data/interim/waterbodies_mg.csv
+     data/interim/drainage_mg.csv
      data/interim/wikidata_links.csv   (optional, from 03_link_wikidata.py)
 Out: data/processed/waterbodies_mg.ttl
      data/processed/waterbodies_mg_sample.ttl   (a few records, for the report)
+
+Three kinds of resources:
+ - water bodies (edgv:Massa_Dagua = wbo:WaterBody), typed also with the wbo
+   class that their tipoMassaDagua defines (wbo:Lake, ...), so SPARQL finds
+   them without a reasoner;
+ - drainage lines (edgv:Trecho_Drenagem) that cross those water bodies;
+ - water features (wbo:WaterFeature): a whole river or lake, grouping the
+   polygons and lines that represent it.
 
 Geometry: WKT with the SIRGAS 2000 CRS IRI. GeoSPARQL follows the axis order of
 the CRS, and EPSG:4674 is latitude/longitude, so coordinates are written lat lon.
@@ -11,133 +20,361 @@ Missing values (IBGE "Desconhecido") produce no triple.
 """
 import urllib.parse
 
+import geopandas as gpd
 import pandas as pd
 import shapely
 from shapely import wkt
-from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import OWL, PROV, RDF, RDFS, SKOS, XSD
+from rdflib import BNode, Graph, Literal, URIRef
+from rdflib.namespace import PROV, RDF, RDFS, SKOS, XSD
 
 import config
-from config import GEO, GEOM, SF, WB
-
-WBO = Namespace("https://w3id.org/fair-bc250-mg/ontology#")
+from config import DS, DSGEOM, EDGV, GEO, GEOM, GN, JUR, REG, SF, TMD, TTD, WB, WBO, WD, WF, WFGEOM
 
 IN_CSV = config.INTERIM / "waterbodies_mg.csv"
+DRAINAGE_CSV = config.INTERIM / "drainage_mg.csv"
 LINKS_CSV = config.INTERIM / "wikidata_links.csv"
 OUT = config.PROCESSED / "waterbodies_mg.ttl"
 SAMPLE = config.PROCESSED / "waterbodies_mg_sample.ttl"
 
+# Feature geometries are simplified to the product scale: 0.0005 degrees is
+# about 50 m, a quarter of the 0.8 mm x 250,000 = 200 m acquisition threshold.
+FEATURE_TOLERANCE = 0.0005
+
+# IBGE value -> (ET-EDGV code value, wbo class defined by it)
 TYPES = {
-    "Lago/Lagoa": WBO.Lake,
-    "Represa/açude": WBO.Reservoir,
-    "Rio": WBO.WideRiverStretch,
-    "Meandro abandonado": WBO.AbandonedMeander,
-    "Laguna": WBO.Lagoon,
-    "Baía": WBO.Bay,
-    "Outros": WBO.OtherWaterBody,
+    "Lago/Lagoa": (TMD.LagoOuLagoa, WBO.Lake),
+    "Represa/açude": (TMD.RepresaAcude, WBO.Reservoir),
+    "Rio": (TMD.Rio, WBO.WideRiverStretch),
+    "Meandro abandonado": (TMD.MeandroAbandonado, WBO.AbandonedMeander),
+    "Laguna": (TMD.Laguna, WBO.Lagoon),
+    "Baía": (TMD.Baia, WBO.Bay),
+    "Enseada": (TMD.Enseada, WBO.Inlet),
+    "Oceano": (TMD.Oceano, WBO.Ocean),
+    "Outros": (TMD.Outros, WBO.OtherWaterBody),
 }
 REGIMES = {
-    "Permanente": WBO.Permanent,
-    "Permanente com grande variação": WBO.PermanentHighVariation,
-    "Temporário": WBO.Temporary,
-    "Temporário com leito permanente": WBO.TemporaryPermanentBed,
-    "Seco": WBO.Dry,
+    "Permanente": REG.Permanente,
+    "Permanente com grande variação": REG.PermanenteComGrandeVariacao,
+    "Temporário": REG.Temporario,
+    "Temporário com leito permanente": REG.TemporarioComLeitoPermanente,
+    "Seco": REG.Seco,
 }
-JURISDICTIONS = {"Federal": WBO.Federal, "Estadual": WBO.State}
+JURISDICTIONS = {
+    "Internacional": JUR.Internacional, "Federal": JUR.Federal,
+    "Estadual/ Distrital": JUR.EstadualDistrital, "Estadual": JUR.EstadualDistrital,
+    "Municipal": JUR.Municipal, "Propriedade particular": JUR.PropriedadeParticular,
+}
+DRAINAGE_TYPES = {"Curso d'água": TTD.CursoDagua, "Curso dágua": TTD.CursoDagua, "Pluvial": TTD.Pluvial}
 BOOLS = {"Sim": True, "Não": False}
-BOOL_PROPS = {
-    "salgada": WBO.isSaline,
-    "artificial": WBO.isArtificial,
-    "possuitrechodrenagem": WBO.hasDrainageStretch,
-}
 
 
-def source_iri(gml_id):
+def source_iri(layer, gml_id):
     """WFS request that returns exactly this feature from IBGE."""
     q = urllib.parse.urlencode({
         "service": "WFS", "version": "2.0.0", "request": "GetFeature",
-        "typeNames": config.WATER_LAYER, "featureID": gml_id})
+        "typeNames": layer, "featureID": gml_id})
     return URIRef(config.WFS_URL + "?" + q)
 
 
-def wkt_literal(lonlat_wkt):
-    geom = shapely.transform(wkt.loads(lonlat_wkt), lambda c: c[:, ::-1])  # -> lat lon
-    text = f"<{config.CRS_IRI}> {wkt.dumps(geom, rounding_precision=7)}"
+def latlon(geom):
+    return shapely.transform(geom, lambda c: c[:, ::-1])
+
+
+def wkt_literal(geom):
+    text = f"<{config.CRS_IRI}> {wkt.dumps(latlon(geom), rounding_precision=7)}"
     return Literal(text, datatype=GEO.wktLiteral)
 
 
-def add_water_body(g, row, links):
+def add_bool(g, s, prop, value):
+    if pd.notna(value) and value in BOOLS:
+        g.add((s, prop, Literal(BOOLS[value], datatype=XSD.boolean)))
+
+
+def add_common(g, s, row, layer):
+    if pd.notna(row.nome):
+        g.add((s, RDFS.label, Literal(row.nome, lang="pt")))
+        g.add((s, EDGV.nome, Literal(row.nome)))
+    g.add((s, WBO.ibgeFeatureId, Literal(str(row.fid))))
+    add_bool(g, s, EDGV.geometriaAproximada, row.geometriaaproximada)
+    if pd.notna(row.regime):
+        g.add((s, EDGV.regime, REGIMES[row.regime]))
+    g.add((s, GEO.sfWithin, config.MINAS_GERAIS))
+    g.add((s, PROV.wasDerivedFrom, source_iri(layer, row.gml_id)))
+
+
+def add_water_body(g, row, feature_of, lines_in):
     wb = WB[str(row.fid)]
     geom = GEOM[str(row.fid)]
-
+    g.add((wb, RDF.type, EDGV.Massa_Dagua))
     g.add((wb, RDF.type, WBO.WaterBody))
     g.add((wb, RDF.type, GEO.Feature))
     if pd.notna(row.tipomassadagua):
-        g.add((wb, RDF.type, TYPES[row.tipomassadagua]))
-    if pd.notna(row.nome):
-        g.add((wb, RDFS.label, Literal(row.nome, lang="pt")))
-    g.add((wb, WBO.ibgeFeatureId, Literal(str(row.fid))))
-    if pd.notna(row.regime):
-        g.add((wb, WBO.hasRegime, REGIMES[row.regime]))
+        code, cls = TYPES[row.tipomassadagua]
+        g.add((wb, EDGV.tipoMassaDagua, code))
+        g.add((wb, RDF.type, cls))
+        if cls in (WBO.Lake, WBO.Reservoir, WBO.AbandonedMeander, WBO.Lagoon):
+            g.add((wb, RDF.type, WBO.StandingWaterBody))
+    add_common(g, wb, row, config.WATER_LAYER)
+    add_bool(g, wb, EDGV.salgada, row.salgada)
+    add_bool(g, wb, EDGV.artificial, row.artificial)
+    add_bool(g, wb, EDGV.possuiTrechoDrenagem, row.possuitrechodrenagem)
     if pd.notna(row.dominialidade):
-        g.add((wb, WBO.hasJurisdiction, JURISDICTIONS[row.dominialidade]))
-    for col, prop in BOOL_PROPS.items():
-        value = getattr(row, col)
-        if pd.notna(value):
-            g.add((wb, prop, Literal(BOOLS[value], datatype=XSD.boolean)))
-    g.add((wb, GEO.sfWithin, config.MINAS_GERAIS))
-    g.add((wb, PROV.wasDerivedFrom, source_iri(row.gml_id)))
+        g.add((wb, EDGV.dominialidade, JURISDICTIONS[row.dominialidade]))
+    for line_fid in lines_in.get(row.fid, []):
+        g.add((wb, EDGV.contemTrechoDrenagem, DS[str(line_fid)]))
+    g.add((wb, WBO.isPartOf, feature_of[("p", row.fid)]))
 
     g.add((wb, GEO.hasGeometry, geom))
     g.add((geom, RDF.type, GEO.Geometry))
     g.add((geom, RDF.type, SF.Polygon))
-    g.add((geom, GEO.asWKT, wkt_literal(row.wkt)))
-    if pd.notna(row.geometriaaproximada):
-        g.add((geom, WBO.isApproximate,
-               Literal(BOOLS[row.geometriaaproximada], datatype=XSD.boolean)))
+    g.add((geom, GEO.asWKT, wkt_literal(row.geometry)))
 
-    for qid, match in links.get(row.fid, []):
-        prop = OWL.sameAs if match == "exact" else SKOS.closeMatch
-        g.add((wb, prop, config.WD[qid]))
 
+def add_drainage(g, row, feature_of):
+    ds = DS[str(row.fid)]
+    geom = DSGEOM[str(row.fid)]
+    g.add((ds, RDF.type, EDGV.Trecho_Drenagem))
+    g.add((ds, RDF.type, GEO.Feature))
+    add_common(g, ds, row, config.DRAINAGE_LAYER)
+    if pd.notna(row.tipotrechodrenagem):
+        g.add((ds, EDGV.tipoTrechoDrenagem, DRAINAGE_TYPES[row.tipotrechodrenagem]))
+    add_bool(g, ds, EDGV.navegavel, row.navegavel)
+    add_bool(g, ds, EDGV.encoberto, row.encoberto)
+    # IBGE fills larguraMedia with 0 when it was not measured (all 319 filled values
+    # in MG are 0); a width of 0 m is not a value, so it is treated as missing.
+    if pd.notna(row.larguramedia) and row.larguramedia > 0:
+        g.add((ds, EDGV.larguraMedia, Literal(f"{row.larguramedia:g}", datatype=XSD.decimal)))
+    for water_fid in str(row.water_fids).split(";"):
+        g.add((ds, EDGV.dentroDeMassaDagua, WB[water_fid]))
+    g.add((ds, WBO.isPartOf, feature_of[("l", row.fid)]))
+
+    g.add((ds, GEO.hasGeometry, geom))
+    g.add((geom, RDF.type, GEO.Geometry))
+    g.add((geom, RDF.type, SF.LineString))
+    g.add((geom, GEO.asWKT, wkt_literal(row.geometry)))
+
+
+# --------------------------------------------------------------- water features
+
+class UnionFind:
+    def __init__(self, items):
+        self.parent = {i: i for i in items}
+
+    def find(self, i):
+        while self.parent[i] != i:
+            self.parent[i] = self.parent[self.parent[i]]
+            i = self.parent[i]
+        return i
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra != rb:
+            self.parent[max(ra, rb)] = min(ra, rb)
+
+
+def same_name_touching(gdf, kind):
+    """Pairs of parts of one kind that share a name and touch or overlap."""
+    named = gdf[gdf.nome.notna()][["fid", "nome", "geometry"]]
+    pairs = gpd.sjoin(named, named, predicate="intersects")
+    pairs = pairs[(pairs.fid_left < pairs.fid_right) & (pairs.nome_left == pairs.nome_right)]
+    return [((kind, a), (kind, b)) for a, b in zip(pairs.fid_left, pairs.fid_right)]
+
+
+def group_features(water, drainage):
+    """Assign every polygon and line to a water feature.
+
+    Parts join one feature when they share a name and touch (polygon-polygon,
+    line-line, line-polygon). An unnamed line joins the feature of the polygon
+    that holds the longest part of it. An unnamed polygon is its own feature.
+    """
+    uf = UnionFind([("p", f) for f in water.fid] + [("l", f) for f in drainage.fid])
+    for a, b in same_name_touching(water, "p") + same_name_touching(drainage, "l"):
+        uf.union(a, b)
+    water_name = dict(zip(water.fid, water.nome))
+    for row in drainage.itertuples(index=False):
+        crossed = [int(f) for f in str(row.water_fids).split(";")]
+        if pd.isna(row.nome):
+            uf.union(("l", row.fid), ("p", row.main_water_fid))
+        else:
+            for f in crossed:
+                if water_name.get(f) == row.nome:
+                    uf.union(("l", row.fid), ("p", f))
+
+    members = {}
+    for part in uf.parent:
+        members.setdefault(uf.find(part), []).append(part)
+
+    feature_of, features = {}, []
+    for root, parts in members.items():
+        polys = sorted(f for k, f in parts if k == "p")
+        lines = sorted(f for k, f in parts if k == "l")
+        iri = WF[str(polys[0])] if polys else WF["d" + str(lines[0])]
+        for p in parts:
+            feature_of[p] = iri
+        features.append((iri, polys, lines))
+    return feature_of, features
+
+
+# What Wikidata (P31) and GeoNames (feature code) must both say for a feature
+# class. Mirrors wbo:ReservoirByGazetteers, LakeByGazetteers, RiverByGazetteers.
+GAZETTEER_TYPES = {
+    WBO.ReservoirByGazetteers: (WBO.ReservoirFeature, "Q131681", {"H.RSV", "H.RSVI"}),
+    WBO.LakeByGazetteers: (WBO.LakeFeature, "Q23397", {"H.LK", "H.LKI", "H.LKS"}),
+    WBO.RiverByGazetteers: (WBO.River, "Q4022", {"H.STM", "H.STMI"}),
+}
+
+
+def add_external(g, iri, link):
+    """skos:closeMatch to the Wikidata item and a wbo:ExternalClassification node.
+
+    Returns the feature classes on which Wikidata and GeoNames agree."""
+    node = BNode()
+    qid = link.qid
+    p31 = str(link.p31).split(";") if pd.notna(link.p31) else []
+    g.add((iri, SKOS.closeMatch, WD[qid]))
+    g.add((iri, WBO.externalClassification, node))
+    g.add((node, RDF.type, WBO.ExternalClassification))
+    g.add((node, WBO.wikidataItem, WD[qid]))
+    for c in p31:
+        g.add((node, WBO.wikidataClass, WD[c]))
+    g.add((node, PROV.wasDerivedFrom,
+           URIRef(f"https://www.wikidata.org/w/index.php?title={qid}&oldid={int(link.revision)}")))
+    code = link.geonames_code if pd.notna(link.geonames_code) else None
+    if pd.notna(link.geonames_id):
+        gid = str(link.geonames_id).split(".")[0]
+        g.add((node, WBO.geonamesFeature, URIRef(f"https://sws.geonames.org/{gid}/")))
+        g.add((node, PROV.wasDerivedFrom, URIRef(f"https://sws.geonames.org/{gid}/about.rdf")))
+    if code:
+        g.add((node, WBO.geonamesFeatureCode, GN[code]))
+    g.add((node, PROV.generatedAtTime, Literal(link.retrieved, datatype=XSD.dateTime)))
+    agreed = set()
+    for evidence, (feature_class, wd_class, gn_codes) in GAZETTEER_TYPES.items():
+        if wd_class in p31 and code in gn_codes:
+            g.add((node, RDF.type, evidence))
+            agreed.add(feature_class)
+    return agreed
+
+
+def add_feature(g, iri, polys, lines, water_by_fid, drainage_by_fid, link=None):
+    geom = WFGEOM[iri.rsplit("/", 1)[-1]]
+    g.add((iri, RDF.type, WBO.WaterFeature))
+    g.add((iri, RDF.type, GEO.Feature))
+    parts_geom, kinds, names = [], set(), set()
+    for f in polys:
+        row = water_by_fid[f]
+        g.add((iri, WBO.hasPart, WB[str(f)]))
+        parts_geom.append(row.geometry)
+        if pd.notna(row.tipomassadagua):
+            kinds.add(TYPES[row.tipomassadagua][1])
+        if pd.notna(row.nome):
+            names.add(row.nome)
+    for f in lines:
+        row = drainage_by_fid[f]
+        g.add((iri, WBO.hasPart, DS[str(f)]))
+        parts_geom.append(row.geometry)
+        if pd.notna(row.nome):
+            names.add(row.nome)
+
+    # asserted here so SPARQL works without a reasoner; wbo defines them
+    # River: a wide river stretch among the parts, or only lines (and river polygons).
+    # A polygon of another type, or of unknown type, keeps the feature unclassified.
+    only_river_parts = all(pd.notna(water_by_fid[f].tipomassadagua)
+                           and TYPES[water_by_fid[f].tipomassadagua][1] == WBO.WideRiverStretch
+                           for f in polys)
+    classes = set()
+    if WBO.WideRiverStretch in kinds or (lines and only_river_parts):
+        classes.add(WBO.River)
+    if WBO.Lake in kinds:
+        classes.add(WBO.LakeFeature)
+    if WBO.Reservoir in kinds:
+        classes.add(WBO.ReservoirFeature)
+    if link is not None:
+        classes |= add_external(g, iri, link)
+    for c in classes:
+        g.add((iri, RDF.type, c))
+    for name in sorted(names):
+        g.add((iri, RDFS.label, Literal(name, lang="pt")))
+    g.add((iri, GEO.sfWithin, config.MINAS_GERAIS))
+
+    collection = shapely.GeometryCollection(
+        [p.simplify(FEATURE_TOLERANCE, preserve_topology=True) for p in parts_geom])
+    g.add((iri, GEO.hasGeometry, geom))
+    g.add((geom, RDF.type, GEO.Geometry))
+    g.add((geom, RDF.type, SF.GeometryCollection))
+    g.add((geom, GEO.asWKT, wkt_literal(collection)))
+
+
+# --------------------------------------------------------------- main
 
 def load_links():
+    """Feature local name -> row of wikidata_links.csv (from 03_link_wikidata.py)."""
     if not LINKS_CSV.exists():
         print("no", LINKS_CSV.name, "yet - writing without Wikidata links")
         return {}
-    links = {}
-    for r in pd.read_csv(LINKS_CSV).itertuples():
-        links.setdefault(r.fid, []).append((r.qid, r.match))
-    return links
+    return {r.feature: r for r in pd.read_csv(LINKS_CSV, dtype=str).itertuples(index=False)}
+
+
+def load(path):
+    df = pd.read_csv(path, dtype={"fid": int})
+    df = df.astype({c: "object" for c in df.columns if df[c].dtype == "string"})
+    return gpd.GeoDataFrame(df, geometry=gpd.GeoSeries.from_wkt(df.pop("wkt")), crs=config.CRS)
 
 
 def new_graph():
     g = Graph()
     for prefix, ns in config.PREFIXES.items():
         g.bind(prefix, ns)
-    g.bind("wbo", WBO)
+    return g
+
+
+def build(water, drainage, links, feature_of, features, only_features=None):
+    lines_in = {}
+    for row in drainage.itertuples(index=False):
+        for f in str(row.water_fids).split(";"):
+            lines_in.setdefault(int(f), []).append(row.fid)
+    water_by_fid = {r.fid: r for r in water.itertuples(index=False)}
+    drainage_by_fid = {r.fid: r for r in drainage.itertuples(index=False)}
+
+    g = new_graph()
+    for iri, polys, lines in features:
+        if only_features is not None and iri not in only_features:
+            continue
+        add_feature(g, iri, polys, lines, water_by_fid, drainage_by_fid,
+                    links.get(iri.rsplit("/", 1)[-1]))
+        for f in polys:
+            add_water_body(g, water_by_fid[f], feature_of, lines_in)
+        for f in lines:
+            add_drainage(g, drainage_by_fid[f], feature_of)
     return g
 
 
 def main():
-    df = pd.read_csv(IN_CSV, dtype={"fid": int}, keep_default_na=True)
+    water = load(IN_CSV)
+    drainage = load(DRAINAGE_CSV)
     links = load_links()
+    feature_of, features = group_features(water, drainage)
 
-    g = new_graph()
-    for row in df.itertuples(index=False):
-        add_water_body(g, row, links)
-
+    g = build(water, drainage, links, feature_of, features)
     config.PROCESSED.mkdir(parents=True, exist_ok=True)
     g.serialize(OUT, format="turtle", encoding="utf-8")
-    print(f"{len(df)} water bodies, {len(g)} triples -> {OUT}")
+    rivers = sum(1 for _ in g.subjects(RDF.type, WBO.River))
+    print(f"{len(water)} water bodies, {len(drainage)} drainage lines, {len(features)} water features "
+          f"({rivers} rivers), {len(g)} triples -> {OUT}")
 
-    # Sample for the report: two named and one unnamed water body
-    sample_rows = pd.concat([df[df.nome.notna()].head(2), df[df.nome.isna()].head(1)])
-    s = new_graph()
-    for row in sample_rows.itertuples(index=False):
-        add_water_body(s, row, links)
-    s.serialize(SAMPLE, format="turtle", encoding="utf-8")
-    print("sample ->", SAMPLE)
+    # Sample for the report: a small named river feature and a small named lake feature
+    sizes = {iri: (polys, lines) for iri, polys, lines in features}
+    named = water[water.nome.notna()]
+    pick = []
+    for kind in ("Rio", "Lago/Lagoa"):
+        for fid in named[named.tipomassadagua == kind].fid:
+            iri = feature_of[("p", fid)]
+            polys, lines = sizes[iri]
+            if len(polys) == 1 and 1 <= len(lines) <= 3:
+                pick.append(iri)
+                break
+    sample = build(water, drainage, links, feature_of, features, only_features=set(pick))
+    sample.serialize(SAMPLE, format="turtle", encoding="utf-8")
+    print("sample ->", SAMPLE, [str(i) for i in pick])
 
 
 if __name__ == "__main__":

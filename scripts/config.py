@@ -15,26 +15,41 @@ METADATA = ROOT / "metadata"
 # Source
 WFS_URL = "https://geoservicos.ibge.gov.br/geoserver/wfs"
 WATER_LAYER = "CCAR:BC250_2025_hid_massa_dagua_a"
+DRAINAGE_LAYER = "CCAR:BC250_2025_hid_trecho_drenagem_l"
 CRS = "EPSG:4674"  # SIRGAS 2000
 CRS_IRI = "http://www.opengis.net/def/crs/EPSG/0/4674"
 
 # Our identifiers. Placeholder until a w3id.org redirect is registered.
 BASE = Namespace("https://w3id.org/fair-bc250-mg/")
-WB = Namespace(BASE + "waterbody/")       # one IRI per FID
-GEOM = Namespace(BASE + "geometry/")
-VOC = Namespace(BASE + "vocab/")          # SKOS concepts for IBGE codes
+WB = Namespace(BASE + "waterbody/")       # one IRI per water body FID
+DS = Namespace(BASE + "drainage/")        # one IRI per drainage line FID
+WF = Namespace(BASE + "feature/")         # water features (whole river or lake)
+GEOM = Namespace(BASE + "geometry/")      # water body geometries
+DSGEOM = Namespace(BASE + "drainage-geometry/")
+WFGEOM = Namespace(BASE + "feature-geometry/")
+WBO = Namespace(BASE + "ontology#")
+
+# ET-EDGV 3.0 layer (ontology/edgv-hidrografia.ttl) and its code lists
+EDGV = Namespace(BASE + "edgv/3.0/")
+TMD = Namespace(EDGV + "Tipo_Massa_Dagua/")
+REG = Namespace(EDGV + "Regime/")
+JUR = Namespace(EDGV + "Jurisdicao/")
+TTD = Namespace(EDGV + "Tipo_Trecho_Drenagem/")
 
 # External vocabularies
 GEO = Namespace("http://www.opengis.net/ont/geosparql#")
 SF = Namespace("http://www.opengis.net/ont/sf#")
 ENVO = Namespace("http://purl.obolibrary.org/obo/ENVO_")
 WD = Namespace("http://www.wikidata.org/entity/")
+GN = Namespace("https://www.geonames.org/ontology#")
 SCHEMA = Namespace("https://schema.org/")
 
 MINAS_GERAIS = WD.Q39109
 
 PREFIXES = {
-    "wb": WB, "geom": GEOM, "voc": VOC, "geo": GEO, "sf": SF, "envo": ENVO,
-    "wd": WD, "schema": SCHEMA, "dcat": DCAT, "dct": DCTERMS, "owl": OWL,
+    "wb": WB, "ds": DS, "wf": WF, "geom": GEOM, "dsgeom": DSGEOM, "wfgeom": WFGEOM,
+    "wbo": WBO, "edgv": EDGV, "tmd": TMD, "reg": REG, "jur": JUR, "ttd": TTD,
+    "geo": GEO, "sf": SF, "envo": ENVO,
+    "wd": WD, "gn": GN, "schema": SCHEMA, "dcat": DCAT, "dct": DCTERMS, "owl": OWL,
     "prov": PROV, "rdf": RDF, "rdfs": RDFS, "skos": SKOS, "xsd": XSD,
 }

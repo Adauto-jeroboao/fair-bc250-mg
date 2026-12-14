@@ -14,6 +14,7 @@ Run in PowerShell:
     python fetch_ibge_wfs.py
 """
 
+import json
 import os
 import re
 import sys
@@ -40,6 +41,13 @@ LAYERS = {
     "CCAR:BC250_2025_lml_unidade_federacao_a":
         {"CQL_FILTER": "sigla='MG'"},
 }
+
+# Drainage lines (Trecho_Drenagem): ~185,000 in the MG box, so they are
+# fetched as GeoJSON only (no GML/CSV copy) in larger pages, then reduced in
+# 02_clip_clean.py to the lines that cross MG water bodies.
+DRAINAGE_LAYER = "CCAR:BC250_2025_hid_trecho_drenagem_l"
+DRAINAGE_PARAMS = {"bbox": "-23.0,-51.1,-14.2,-39.8,urn:ogc:def:crs:EPSG::4674"}
+DRAINAGE_PAGE = 5000
 
 # Older editions, same two themes, if you want a different year:
 #   2023: CCAR:BC250_2023_Massa_Dagua_A     CCAR:BC250_2023_Trecho_Drenagem_L
@@ -129,7 +137,7 @@ def base_params(layer):
         "typeNames": layer,
         "srsName": SRS,
     }
-    p.update(LAYERS[layer])
+    p.update(LAYERS.get(layer) or DRAINAGE_PARAMS)
     return p
 
 
@@ -258,6 +266,32 @@ def fetch_csv(layer):
     print("       columns:", (header or "").strip()[:200])
 
 
+def fetch_geojson(layer):
+    """Pages through a large layer and writes one GeoJSON FeatureCollection."""
+    features = []
+    start = 0
+    while True:
+        p = base_params(layer)
+        p.update({
+            "request": "GetFeature",
+            "outputFormat": "application/json",
+            "count": str(DRAINAGE_PAGE),
+            "startIndex": str(start),
+        })
+        page = json.loads(get(p))
+        n = len(page["features"])
+        features.extend(page["features"])
+        print("       page at", start, "->", n, "features")
+        if n < DRAINAGE_PAGE:
+            break
+        start += DRAINAGE_PAGE
+
+    path = os.path.join(OUTDIR, safe_name(layer) + ".geojson")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"type": "FeatureCollection", "features": features}, f)
+    print("    ->", path, len(features), "features")
+
+
 # ----------------------------------------------------------------- main
 
 
@@ -268,6 +302,13 @@ def main():
     # python fetch_ibge_wfs.py --list agua     -> only layers matching "agua"
     if len(sys.argv) > 1 and sys.argv[1] == "--list":
         list_layers(sys.argv[2] if len(sys.argv) > 2 else "")
+        return
+
+    # python fetch_ibge_wfs.py --drainage      -> only the drainage lines
+    if len(sys.argv) > 1 and sys.argv[1] == "--drainage":
+        print(DRAINAGE_LAYER)
+        fetch_schema(DRAINAGE_LAYER)
+        fetch_geojson(DRAINAGE_LAYER)
         return
 
     print("capabilities")
@@ -291,6 +332,10 @@ def main():
                 fn(layer)
             except Exception as e:
                 print("    !!", type(e).__name__, e)
+
+    print("\n" + DRAINAGE_LAYER)
+    fetch_schema(DRAINAGE_LAYER)
+    fetch_geojson(DRAINAGE_LAYER)
 
     print("\ndone. files are in " + OUTDIR)
 

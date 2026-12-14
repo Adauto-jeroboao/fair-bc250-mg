@@ -1,0 +1,467 @@
+# Escolha de ontologias e vocabulários: processo de decisão
+
+**Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
+**Disciplina:** FAIR Data, Universidade de Twente, Grupo 22 (Felipe Torres Schowantz, Prajit Vijayyan)
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.4.0 e à camada `edgv` 0.1.0
+
+Este documento registra quais ontologias e vocabulários existentes foram avaliados, com que
+critérios, quais foram adotados e por quê. Registra também a decisão sobre as versões da ET-EDGV.
+A tabela termo a termo está em `docs/term-mapping.md` (gerada a partir das ontologias); as
+consultas que mostram o resultado estão em `docs/sparql-queries.md`.
+
+---
+
+## 1. Pergunta de partida
+
+O dado de origem é a camada `CCAR:BC250_2025_hid_massa_dagua_a`, publicada pelo IBGE como WFS/GML
+e estruturada pela ET-EDGV 3.0. A ET-EDGV é uma especificação em diagramas OMT-G e tabelas em PDF;
+não existe versão legível por máquina. Para tornar os dados interoperáveis (FAIR I1–I3, R1.3), era
+preciso decidir:
+
+1. se já havia um modelo semântico para a hidrografia da ET-EDGV que pudesse ser reutilizado;
+2. quais vocabulários externos usar para que os conceitos sejam reconhecidos fora do Brasil;
+3. como tratar as diferentes versões da ET-EDGV;
+4. qual das opções é a mais adequada do ponto de vista cartográfico.
+
+O problema prático que orientou as escolhas foi a consulta "onde encontro um lago ou um rio?".
+Na ET-EDGV, o tipo de uma massa d'água não é uma classe, e sim o valor do atributo `tipoMassaDagua`;
+e um rio aparece em duas classes, `Massa_Dagua` (polígono, onde o rio é largo) e `Trecho_Drenagem`
+(linhas). O modelo precisava permitir perguntar diretamente por "rios" e "lagos".
+
+## 2. Existe um modelo pronto? Não.
+
+Busca feita em duas rodadas (29/10/2026 e 04/12/2026), em repositórios (GitHub, LOV, BioPortal/OLS),
+literatura e sites das instituições:
+
+- O IBGE publica a BC250 apenas como dado SIG (WFS, GML, shapefile) com metadados ISO 19115, sem RDF,
+  ontologia ou endpoint SPARQL.
+- Não foi encontrada nenhuma versão OWL ou SKOS da hidrografia da ET-EDGV.
+- O trabalho mais próximo é a ontologia OWL da EDGV feita na UFPR (Souza e Camboim, 2026), que cobre
+  apenas a categoria *Edificações* e cita a hidrografia como trabalho futuro.
+- Machado (2020, tese UFPR) alinhou a ET-EDGV 3.0 às etiquetas do OpenStreetMap; os quadros estão
+  publicados como imagens, não como dados.
+
+**Decisão 1:** construir uma camada própria que codifica a própria ET-EDGV em OWL + SKOS
+(`ontology/edgv-hidrografia.ttl`), fiel ao texto da especificação, e uma ontologia de aplicação
+separada (`ontology/wbmg.ttl`) que responde às perguntas dos usuários. Os vocabulários externos
+entram por mapeamentos, não substituindo os termos da ET-EDGV.
+
+A separação em duas camadas foi escolhida para que a codificação da norma não seja "contaminada"
+por decisões nossas: quem quiser só a ET-EDGV legível por máquina usa a primeira camada; as
+classes como `wbo:Lake` e `wbo:River`, que são interpretação nossa, ficam na segunda.
+
+## 3. Critérios de avaliação
+
+Cada candidato foi avaliado em seis critérios, com nota 0, 1 ou 2:
+
+| Critério | O que se verificou | 0 | 1 | 2 |
+|---|---|---|---|---|
+| C1 Tipos | Cobre os tipos de `Tipo_Massa_Dagua` presentes nos dados (lago, represa, rio, meandro abandonado, laguna) | nenhum ou só classes genéricas | parte | quase todos |
+| C2 Atributos | Tem equivalentes para os atributos (regime, artificial) | não | parcial | sim, como lista de códigos |
+| C3 Cartografia | Foi feito por agência de mapeamento ou infraestrutura de dados espaciais, para dados topográficos | não | uso cartográfico indireto | sim |
+| C4 Disponível | Os IRIs resolvem e o vocabulário é mantido | namespace morto | resolve, sem manutenção recente | resolve e é mantido |
+| C5 Licença | Licença aberta declarada | nenhuma ou restritiva | não verificada | aberta |
+| C6 Reuso seguro | Pode ser ligado sem trazer axiomas que contradigam o modelo | importação traria conflitos | exige cuidado | SKOS ou classes compatíveis |
+
+Os critérios C3 e C1/C2 respondem diretamente às duas perguntas do coordenador (melhor para
+cartografia; conceitos da ET-EDGV). C4 e C5 vêm dos princípios FAIR (identificadores persistentes,
+licença clara). C6 evita um problema conhecido: importar uma ontologia traz todos os seus axiomas, e
+alguns contradizem o nosso modelo (exemplos na seção 6).
+
+## 4. Candidatos avaliados
+
+**Primeira rodada (29/10/2026), vocabulários de base:** GeoSPARQL 1.1, PROV-O, SKOS, ENVO,
+OGC HY_Features, WHOW Hydrography, HyFO (Brodaric, Hahmann e Gruninger, 2019) e a ontologia EDGV da
+UFPR. Desta rodada saíram as escolhas de infraestrutura (GeoSPARQL para geometria, PROV-O para
+proveniência, SKOS para listas de códigos) e os primeiros alinhamentos.
+
+**Segunda rodada (04/12/2026), após a reunião com o coordenador:** 15 candidatos com foco em
+cartografia e nos tipos da ET-EDGV. Cada IRI foi testado ao vivo; o que não foi possível verificar
+está marcado como "não verificado".
+
+| # | Candidato | O que é | Forma | Situação em 04/12/2026 |
+|---|---|---|---|---|
+| A | INSPIRE Hydrography | Especificação da infraestrutura de dados espaciais da UE | SKOS (feature concepts e code lists) | Registro transferido em 07/2026 para o EU Vocabularies; IRIs antigos redirecionam |
+| B | IGN France `topo` | Ontologia da base topográfica da agência de mapeamento francesa | OWL | Resolve; versão 1.1 de 2019 |
+| C | GeoNames | Gazetteer mundial, códigos de feição | OWL + SKOS (códigos são `skos:Concept`) | Resolve; v3.3, 2023 |
+| D | Wikidata | Grafo de conhecimento aberto | RDF, não é ontologia | Resolve |
+| E | schema.org | Vocabulário para a web | RDFS | Resolve |
+| F | SWEET (realmHydroBody) | Ontologia de ciências da Terra (ESIP) | OWL | Resolve; última versão 2022 |
+| G | USGS The National Map | Ontologias topográficas dos EUA | OWL em zip | Sem namespace resolvível; namespaces antigos mortos |
+| H | Ordnance Survey Hydrology | Ontologia da agência de mapeamento britânica | OWL-DL | Só no Wayback Machine; OS Linked Data foi descontinuado |
+| I | hydrOntology | Ontologia a partir dos catálogos do IGN da Espanha | OWL | Arquivo acessível, namespace morto (falha de DNS) |
+| J | HyFO em OWL (SAWGraph, Geoconnex) | Adaptações OWL do HyFO | OWL | Dois namespaces divergentes, nenhum resolve para a ontologia |
+| K | OSM, LinkedGeoData, OSMonto | Vocabulários do OpenStreetMap | Etiquetas; OWL antigo | Etiquetas sem IRIs estáveis; LinkedGeoData fora do ar |
+| L | Trabalhos brasileiros (UFPR) | EDGV em OWL; alinhamento ET-EDGV ↔ OSM | OWL (só Edificações); imagens | Hidrografia não coberta |
+| M | TOP10NL (Kadaster, Holanda) | Modelo topográfico nacional | OWL + SHACL | Resolve; listas de valores não resolvem |
+| N | AGROVOC (FAO) | Tesauro agrícola com rótulos em português | SKOS | Resolve |
+| O | GEMET; DGIWG DFDD / NSG | Tesauro ambiental europeu; dicionário de feições militar | - | Nenhum RDF verificável encontrado |
+
+Além desses, ENVO, WHOW e HY_Features (primeira rodada) foram reavaliados com os mesmos critérios.
+
+## 5. Matriz de pontuação
+
+Notas atribuídas pela equipe a partir do que foi verificado em cada fonte (seção 4 e seção 9).
+A soma serve para ordenar; a decisão final considera também o papel de cada vocabulário (seção 6).
+
+| Candidato | C1 Tipos | C2 Atributos | C3 Cartografia | C4 Disponível | C5 Licença | C6 Reuso seguro | Total | Decisão |
+|---|---|---|---|---|---|---|---|---|
+| INSPIRE Hydrography | 1 | 2 | 2 | 2 | 1 | 2 | **10** | Adotado (atributos, classes gerais) |
+| GeoNames | 2 | 1 | 1 | 2 | 2 | 2 | **10** | Adotado (tipos) |
+| IGN France `topo` | 1 | 2 | 2 | 1 | 2 | 1 | **9** | Adotado (classe Massa_Dagua, atributos) |
+| Wikidata | 2 | 1 | 0 | 2 | 2 | 2 | **9** | Adotado (tipos, rótulos em português) |
+| ENVO | 2 | 0 | 0 | 2 | 2 | 1 | **7** | Mantido (superclasses semânticas) |
+| HY_Features (OGC) | 1 | 0 | 1 | 2 | 1 | 2 | **7** | Mantido (alinhamento hidrológico) |
+| WHOW Hydrography | 1 | 0 | 1 | 2 | 1 | 2 | **7** | Mantido (alinhamento hidrológico) |
+| OS Hydrology | 2 | 1 | 2 | 0 | 0 | 1 | 6 | Só citado |
+| hydrOntology | 2 | 1 | 2 | 0 | 0 | 1 | 6 | Só citado |
+| AGROVOC | 1 | 0 | 0 | 2 | 1 | 2 | 6 | Não usado |
+| SWEET | 1 | 0 | 0 | 2 | 2 | 0 | 5 | Rejeitado |
+| OSM / LinkedGeoData | 2 | 1 | 1 | 0 | 1 | 0 | 5 | Rejeitado (citado via Machado 2020) |
+| TOP10NL | 0 | 0 | 2 | 1 | 1 | 1 | 5 | Só citado (precedente) |
+| USGS | 1 | 1 | 2 | 0 | 2 | 0 | 6 | Só citado |
+| schema.org | 1 | 0 | 0 | 2 | 1 | 0 | 4 | Rejeitado |
+| HyFO em OWL | 0 | 0 | 0 | 0 | 1 | 1 | 2 | Rejeitado (o artigo de 2019 é a base conceitual) |
+| GEMET, DGIWG | 0 | 0 | 1 | 0 | 1 | 0 | 2 | Rejeitado |
+
+Notas "1" em C5 indicam licença não verificada nesta busca (INSPIRE, HY_Features, WHOW, AGROVOC,
+schema.org), não licença restritiva.
+
+## 6. Decisões e justificativas
+
+### 6.1 Ligar por mapeamentos SKOS, sem importar
+
+**Decisão 2:** nenhuma ontologia externa é importada (`owl:imports`). As ligações são mapeamentos
+SKOS (`exactMatch`, `closeMatch`, `broadMatch`). As exceções são deliberadas e poucas:
+`rdfs:subClassOf` para classes do ENVO e `wbo:WaterFeature ⊑ whow:WaterFeature`, porque nesses casos
+os axiomas da classe externa valem para as nossas.
+
+Motivo: importar traz os axiomas da outra ontologia. Três exemplos concretos encontrados na avaliação:
+
+- No **SWEET**, `River ⊑ BodyOfWater`. No nosso modelo, o polígono de rio (`wbo:WideRiverStretch`) é
+  só um trecho largo, e o rio inteiro é uma feição (`wbo:River`). Importar o SWEET misturaria os dois.
+- No **schema.org**, `BodyOfWater ⊑ Landform ⊑ Place`, uma hierarquia de lugares para a web que não
+  corresponde à ET-EDGV.
+- No **IGN `topo`**, a classe `topo:Reservoir` é um **reservatório construído (tanque, edificação)**,
+  subclasse de `topo:Bati`, e não um lago de represa. Ligar `wbo:Reservoir` a ela seria um erro;
+  a ligação correta é só no nível de `topo:SurfaceDEau`.
+
+Com SKOS, a correspondência fica explícita e graduada (exata, próxima, mais ampla), sem que o
+raciocinador tire conclusões erradas.
+
+### 6.2 Papel de cada vocabulário adotado
+
+| Para quê | Vocabulário | Como | Por quê |
+|---|---|---|---|
+| Atributo `regime` | INSPIRE `HydrologicalPersistenceValue` | `reg:Permanente = hp:perennial`, `reg:Temporario ≈ hp:intermittent`, `reg:Seco = hp:ephemeral` | É a lista oficial de uma infraestrutura de dados espaciais para a mesma informação. A ET-EDGV diz que "Seco" é "também conhecido como efêmero" |
+| Atributo `artificial` | INSPIRE `OriginValue` (natural, manMade) e IGN `topo:artif` | `rdfs:seeAlso` com nota de correspondência | Mesmo conceito, mas booleano na ET-EDGV e lista de códigos no INSPIRE |
+| Classe `Massa_Dagua` | IGN `topo:SurfaceDEau` | `skos:closeMatch` | A definição francesa ("superfície de água não marinha: canal largo, lago, rio largo...") é quase a mesma da ET-EDGV, e também vem de uma agência de mapeamento |
+| Água parada | INSPIRE `StandingWater` | `broadMatch` a partir de Lake, Reservoir, AbandonedMeander, Lagoon | O INSPIRE não tem lago, represa ou laguna separados; só a classe geral |
+| Tipos de massa d'água | GeoNames | `skos:closeMatch` para cada tipo (H.LK, H.PND, H.RSV, H.STMX, H.LKO, H.LGN, H.BAY) | Único vocabulário que cobre todos os tipos presentes nos dados, inclusive o trecho de rio (H.STMX) |
+| Tipos e rótulos | Wikidata | `skos:closeMatch` (Q23397, Q131681, Q209333, Q187223, Q39594...) | Cobertura ampla, rótulos em português, CC0; permite ligar depois cada lago nomeado ao seu item |
+| Tipos (semântica) | ENVO | `rdfs:subClassOf` (lake, reservoir, oxbow lake, lagoon, bay) | Ontologia de referência em ciências ambientais, estável e aberta; IDs conferidos no EBI OLS em 30/11/2026 |
+| Hidrologia | WHOW, HY_Features | `closeMatch` / `broadMatch` | Padrões de hidrologia (Diretiva-Quadro da Água da UE e OGC). Não são cartográficos, mas são o vocabulário de quem usa os dados para gestão de recursos hídricos |
+| Feição × massa d'água | HyFO (artigo de 2019) | Base conceitual de `wbo:WaterFeature` | Distingue a feição hídrica (o rio, o lago como um todo) da massa d'água que a compõe, que é exatamente o problema do rio dividido em polígonos e linhas |
+| Geometria, proveniência | GeoSPARQL 1.1, PROV-O | Uso direto | Padrões W3C/OGC; sem alternativa equivalente |
+
+### 6.3 Cuidados na direção dos mapeamentos
+
+Durante a modelagem, três mapeamentos precisaram ser corrigidos, e a correção é parte da decisão:
+
+- **Rio:** o polígono `Rio` da ET-EDGV não é um rio, é o trecho largo de um rio. Por isso
+  `wbo:WideRiverStretch` tem `broadMatch` (e não `subClassOf`) para `envo:river` e `wd:Q4022`; quem é
+  subclasse de rio é a feição `wbo:River`.
+- **Baía:** a ET-EDGV 3.0 define baía como "reentrância da costa", ou seja, marinha. Uma versão
+  anterior do nosso modelo dizia "baía interior"; foi corrigida.
+- **Lagoa/laguna:** a ET-EDGV separa "Lago ou lagoa" de "Laguna" (costeira, separada do mar por uma
+  restinga). GeoNames e Wikidata fazem a mesma separação (H.LK × H.LGN; Q23397 × Q187223), e o
+  mapeamento segue isso, apesar de "lagoa" e "laguna" serem confundidas no uso comum.
+
+### 6.4 O que ficou de fora e por quê
+
+- **OS Hydrology, hydrOntology, USGS:** feitos por agências de mapeamento e com boa cobertura de tipos,
+  mas os namespaces não resolvem mais e as licenças não são abertas ou não estão declaradas. Ligar a
+  IRIs mortos contraria o princípio F1/A1. São citados como trabalhos relacionados, com os endereços
+  de arquivo.
+- **HyFO em OWL:** existem duas versões (SAWGraph e Geoconnex) com namespaces diferentes, nenhum
+  resolvendo. Citamos o artigo de 2019 em vez de IRIs instáveis.
+- **SWEET, schema.org:** hierarquias incompatíveis (seção 6.1).
+- **OSM:** as etiquetas (`water=lake|reservoir|oxbow|lagoon|river`) são a melhor correspondência
+  conceitual com a ET-EDGV, mas não têm IRIs estáveis, e o LinkedGeoData está fora do ar.
+- **AGROVOC:** tem rótulos em português, mas é um tesauro agrícola e não acrescenta nada que GeoNames
+  e Wikidata não cubram.
+- **TOP10NL:** precedente útil de um modelo topográfico nacional em OWL + SHACL, mas as listas de
+  valores não resolvem.
+- **Wikidata Q3253281 (pond):** o rótulo em inglês mudou para "artificial pond" durante a busca; por ser
+  instável, não foi usado.
+
+### 6.5 Lacunas conhecidas
+
+Os tipos Enseada, Oceano e Outros não têm equivalentes externos no modelo: não foram verificados IDs
+para eles e nenhum ocorre em Minas Gerais. Para Barragem e Trecho_Drenagem os mapeamentos existem
+(INSPIRE DamOrWeir e WatercourseLink, GeoNames S.DAM, Wikidata Q12323).
+
+## 7. Qual é o mais adequado para cartografia
+
+Ordenação pelo critério C3, desempatada por C4 e C5:
+
+1. **INSPIRE Hydrography.** É a especificação oficial de uma infraestrutura de dados espaciais para dados
+   hidrográficos e topográficos, com listas de códigos mantidas e resolvíveis. Tem papel equivalente ao
+   da ET-EDGV na INDE. Limite: não separa lago, represa e laguna.
+2. **IGN France `topo`.** Ontologia da base topográfica de uma agência nacional de mapeamento, ainda
+   acessível e com licença aberta. É o análogo estrutural mais próximo da ET-EDGV: uma classe de
+   superfície de água com atributos de regime e de origem artificial, em vez de uma classe por tipo.
+3. **GeoNames.** Usado na tipificação de feições em gazetteers e mapas; melhor cobertura de tipos.
+
+OS Hydrology e hydrOntology seriam os seguintes em autoridade cartográfica, mas estão fora do ar.
+
+**Conclusão:** para cartografia, a combinação adotada é **INSPIRE + IGN `topo`** para a estrutura (classe
+e atributos) e **GeoNames** para os tipos. Wikidata, ENVO, WHOW e HY_Features não são cartográficos;
+entram para descoberta e para ligar os dados à hidrologia e às ciências ambientais.
+
+## 8. Versões da ET-EDGV
+
+### 8.1 Versões consideradas
+
+| Versão | Documentos usados | Situação |
+|---|---|---|
+| ET-EDGV 2.1 / ET-ADGV 2.1.3 | ET-ADGV 2.1.3 (DSG, 2011) | Substituída |
+| ET-EDGV 3.0 / ET-ADGV 3.0 | ET-EDGV 3.0, 1ª Parte, Anexos (CONCAR/DSG, 2017); ET-ADGV 3.0 (DSG, Portaria 115-DCT, 2018) | Vigente |
+
+### 8.2 Decisão
+
+**Decisão 3:** a versão 3.0 é a normativa do modelo. Os termos da 2.1.3 que foram fundidos, renomeados
+ou removidos são mantidos como `owl:deprecated` no espaço `edgv213:`, cada um com o substituto
+(`dct:isReplacedBy`), uma nota de mudança com a página da fonte e, quando possível, um axioma que
+leva dados antigos para as classes novas.
+
+Justificativa:
+
+- **Os dados seguem a 3.0.** A BC250 2025 tem os atributos `salgada`, `artificial` e
+  `possuiTrechoDrenagem`, que só existem na 3.0, e os tipos `Rio` e `Laguna` em `tipoMassaDagua`, que na
+  2.1.3 ficavam em outra classe.
+- **A 3.0 é a versão vigente** e é a usada na BC250 2025.
+- **Manter a 2.1.3 tem uso:** podem existir dados produzidos pela 2.1.3. Com os axiomas de
+  mapeamento, um registro antigo é lido no modelo novo sem conversão manual.
+
+### 8.3 O que mudou de 2.1.3 para 3.0 (hidrografia)
+
+| Mudança | Na 2.1.3 | Na 3.0 | Como foi modelado |
+|---|---|---|---|
+| Fusão | `Trecho_Massa_Dagua` (rio, canal, represa, laguna), especialização de `Massa_Dagua` | Fundido em `Massa_Dagua`; canal virou a classe `Canal` | `edgv213:Trecho_Massa_Dagua ⊑ (Massa_Dagua ⊓ ∃tipoMassaDagua.{Rio, Represa/açude, Laguna, Outros}) ⊔ Canal` |
+| Renomeação | `salinidade` (Doce, Salgada, Desconhecida) | `salgada` (Sim, Não, Desconhecido) | Depreciado, substituído por `edgv:salgada` |
+| Renomeação | `tipoTrechoMassa` | Valores passam para `tipoMassaDagua` | Depreciado, substituído por `edgv:tipoMassaDagua` |
+| Novo | - | `artificial`, `possuiTrechoDrenagem` | Codificados na camada 3.0 |
+| Removido | `Curso_Dagua`, `Trecho_Curso_Dagua` (classes complexas que agregavam um curso d'água) | Não existem | `Curso_Dagua` substituído por `wbo:River`, que reconstrói o curso d'água inteiro |
+| Removido | `Reservatorio_Hidrico` (uso principal do reservatório) | Não existe | `closeMatch` com `wbo:ReservoirFeature` |
+| Removido | `dentroDePoligono` (atributo da linha) | Não existe | Substituído pela relação `edgv:dentroDeMassaDagua`, que também diz qual polígono |
+
+Teste: um registro sintético da 2.1.3 (`Trecho_Massa_Dagua` com tipo Rio) é classificado pelo HermiT
+como `Massa_Dagua` da 3.0 e como `wbo:WideRiverStretch` (`docs/reasoner-check.txt`).
+
+### 8.4 Qual versão é melhor para cartografia
+
+A 3.0. Além de ser a vigente, ela simplifica o modelo (uma só classe de polígono de água em vez de
+`Massa_Dagua` + `Trecho_Massa_Dagua`), declara explicitamente se a massa d'água é artificial e se tem
+fluxo, e a ET-ADGV 3.0 traz regras de aquisição verificáveis: o limiar de 0,8 mm na escala para
+adquirir como polígono e as regras de consistência entre atributos (Tabela 3). Essas regras foram
+transformadas em validação automática (seção 10).
+
+Em contrapartida, a 3.0 perdeu a classe que representava o curso d'água inteiro (`Curso_Dagua`). Para
+a pergunta "onde está o rio X?", essa perda é justamente o problema; a ontologia de aplicação o
+resolve com `wbo:WaterFeature` e `wbo:River`.
+
+## 9. Como "é um tipo de" ficou legível por máquina
+
+A pedido do coordenador, os conceitos da ET-EDGV foram codificados como estão na norma:
+
+- **Hierarquia de classes** ("é um tipo de" = `rdfs:subClassOf`): `Canal ⊑ Canal_Vala ⊑
+  Alteracao_Fisiografica_Antropica ⊑ Elemento_Fisiografico`; `Ilha ⊑ Elemento_Fisiografico_Natural ⊑
+  Elemento_Fisiografico`. `Massa_Dagua` e `Trecho_Drenagem` não têm superclasse na 3.0, e isso foi
+  respeitado.
+- **Atributos** com as multiplicidades das tabelas (restrições de cardinalidade OWL).
+- **Listas de códigos** como esquemas SKOS, com todas as definições copiadas do Anexo B e o número da
+  página.
+- **Tipos como classes definidas:** `wbo:Lake ≡ Massa_Dagua ⊓ ∃tipoMassaDagua.{Lago ou lagoa}`, e o
+  mesmo para represa, rio, meandro abandonado, laguna, baía, enseada, oceano e outros. Um raciocinador
+  deduz a classe a partir do atributo, que é o "é um tipo de" que a ET-EDGV expressa só por valor de
+  atributo.
+
+## 10. Verificação
+
+| Verificação | Ferramenta | Resultado |
+|---|---|---|
+| Consistência das duas ontologias com exemplos reais | HermiT (via owlready2, JRE do Protégé) | Consistente, nenhuma classe insatisfatível |
+| Classes deduzidas = classes declaradas pelo conversor | HermiT | 12 de 12 instâncias iguais, inclusive uma represa classificada só pela evidência externa (Lagoa dos Ingleses) |
+| Mapeamento 2.1.3 → 3.0 | HermiT | Registro sintético classificado corretamente |
+| Represa com `artificial = falso` | HermiT | Inconsistente, como esperado |
+| Estrutura e listas de códigos dos 185.390 triplos | pySHACL | 0 violações |
+| Regras da ET-ADGV 3.0, Tabela 3 | pySHACL (`sh:Warning`) | 1 registro viola "Rio ⇒ possuiTrechoDrenagem" |
+| Tipo do IBGE × tipo de Wikidata e GeoNames | pySHACL (`sh:Warning`, `sh:Info`) | 10 feições com tipos diferentes; 11 ligações em que as duas fontes discordam |
+| Consulta "todos os lagos" pelos dois caminhos | SPARQL | 768 = 768 |
+
+## 11. Decisões tomadas durante a conversão
+
+Decisões de modelagem menores, registradas para rastreabilidade:
+
+- **"Desconhecido" não é escrito.** Valor desconhecido = ausência de triplo (mundo aberto). Os valores
+  `Desconhecido` existem nas listas SKOS, mas não são usados nos dados.
+- **`larguraMedia = 0` é tratado como ausente.** Todos os 319 valores preenchidos em MG são 0, que não é
+  uma largura possível; a ET-EDGV define o atributo como 0..1 "a ser preenchido".
+- **Represa é artificial.** Pela definição da ET-EDGV ("acúmulo das águas represadas"), a ontologia
+  declara `wbo:Reservoir ⊑ artificial = verdadeiro`. Isso preenche por inferência os 419 casos em que o
+  IBGE informa "Desconhecido", e é registrado como inferência, não como dado da fonte.
+- **Agrupamento em feições:** polígonos e linhas com o mesmo nome que se tocam formam uma feição; uma
+  linha sem nome entra na feição do polígono que contém a maior parte dela. Não se agrupa só pelo nome,
+  porque há rios diferentes com o mesmo nome (duas feições "Rio Grande" nos dados).
+- **Regra de rio (revista na versão 0.4.1):** uma feição é `wbo:River` se tiver um polígono do tipo Rio,
+  ou se tiver linhas de drenagem e todos os seus polígonos forem do tipo Rio (ou nenhum polígono). Uma
+  linha dentro de um lago é o fluxo através do lago, não um rio próprio. A regra anterior ("linhas e
+  nenhuma massa d'água parada") classificava como rio as feições com polígonos sem tipo, como Furnas e
+  Três Marias; a nova regra não atribui classe quando a geometria não decide.
+
+### 11.1 Tipo das feições que o IBGE deixou sem tipo: Wikidata e GeoNames
+
+**Problema.** Na Represa de Furnas, 12 dos 19 polígonos estão sem tipo (`tipoMassaDagua` desconhecido);
+na Represa de Três Marias, todos os 12. Com a regra revista elas deixam de ser rio, mas ficam sem classe,
+ou recebem a classe só pelos poucos polígonos com tipo.
+
+**O que dizem as ontologias e fontes existentes** (consultadas em 13/12/2026):
+
+| Fonte | Furnas / Três Marias | Represa dentro de um rio |
+|---|---|---|
+| Wikidata | Q18624357 "Furnas Reservoir" e Q22033747 "Três Marias Reservoir": instância de reservatório (Q131681); Três Marias tem afluente Paraopeba e efluente São Francisco | O rio e a represa são itens diferentes, ligados por afluente/efluente |
+| GeoNames | 8477231, 3462778 (Furnas) e 3446095 (Três Marias): código `H.RSV` (reservatório) | Classes diferentes (`H.STM` × `H.RSV`) |
+| ENVO | reservoir (ENVO_00000025): "corpo d'água artificial, geralmente contido por uma barragem", subclasse de *artificial lake* | Lago e rio em ramos diferentes (lentic × watercourse) |
+| INSPIRE Hydrography | `StandingWater` "pode ser represada por barragem"; origem `manMade` inclui reservatórios | O `WatercourseLink` atravessa o lago como ligação fictícia ("link through a lake") |
+| OGC HY_Features | Sem classe para represa; a rede hidrográfica é "agregado de rios, lagos e reservatórios" | Lagos e reservatórios são partes da rede, não do rio |
+| Diretiva-Quadro da Água (CIS Guidance n.º 4) | Reservatório = corpo d'água fortemente modificado, classificado pela categoria a que mais se assemelha | Um rio represado passa a ser tratado como lago |
+
+Todas as fontes tratam Furnas e Três Marias como reservatórios, e nenhuma trata a represa como parte do
+rio. Isso confirma a regra de rio revista: a linha de drenagem dentro da represa é o fluxo através dela.
+
+**Opções consideradas.**
+1. *Inferir o tipo pelo nome* ("Represa ...", "Lagoa ..."): simples, mas é uma regra nossa que outra
+   pessoa não pode conferir, e o nome nem sempre diz o tipo (muitas represas se chamam "Lagoa").
+2. *Ligar ao Wikidata e usar o tipo de lá*: fonte aberta e consultável, mas o Wikidata tem erros. O item
+   duplicado Q22041748 "Reprêsa de Furnas" está como lago (Q23397), enquanto o seu próprio registro
+   GeoNames (3462778) diz reservatório.
+3. *Ligar ao Wikidata e conferir com o GeoNames* (adotada): o tipo só é aceito quando as duas fontes
+   concordam.
+
+**Decisão.**
+- Cada feição nomeada é ligada ao item do Wikidata de mesmo nome específico ("Represa de", "Lagoa", "Rio"
+  etc. removidos; corrente × parada não pode se contradizer), com coordenada a até 10 km da geometria e
+  com ID GeoNames (P1566). Havendo vários, vence o mais próximo.
+- A ligação fica na feição (`skos:closeMatch`), não no polígono: o item do Wikidata é o lago ou o rio
+  inteiro.
+- O que as duas fontes dizem fica num nó `wbo:ExternalClassification` com o item, as classes P31, o
+  registro GeoNames, o código de feição, a revisão exata do Wikidata lida (`oldid`) e a data
+  (`prov:generatedAtTime`). Assim qualquer pessoa pode abrir a mesma versão que usamos.
+- A ontologia define `wbo:ReservoirByGazetteers` ≡ P31 = Q131681 **e** código GeoNames em {H.RSV, H.RSVI};
+  o mesmo para `LakeByGazetteers` (Q23397; H.LK, H.LKI, H.LKS) e `RiverByGazetteers` (Q4022; H.STM, H.STMI).
+  `wbo:ReservoirFeature`, `LakeFeature` e `River` passam a ser satisfeitas também por essa evidência.
+- O valor do IBGE nunca é alterado. O tipo externo é evidência separada, com proveniência.
+- Divergências viram achados do SHACL: IBGE × gazetteers como aviso (`wbs:GazetteerVersusIbgeRule`),
+  Wikidata × GeoNames como informação (`wbs:GazetteersDisagreeRule`).
+
+**Duas correções descobertas ao conferir as ligações.**
+- *Homônimos.* Na primeira rodada, 33 de 140 ligações apontavam para municípios ou povoados (GeoNames
+  A.ADM2, P.PPL): "Rio Paraíba do Sul" → município de Paraíba do Sul, "Lagoa Santa" → município. Passou
+  a valer só item cujo registro GeoNames é de classe H (hidrografia).
+- *Palavra genérica.* "Córrego Lagoa Grande" é um córrego chamado "Lagoa Grande", não uma lagoa; o
+  tipo passou a ser dado pela primeira palavra genérica do nome (ou pela última, nos rótulos em inglês).
+  E um item descreve uma só feição: o alias "Represa da Codorna" de Q10315820 (Lagoa dos Ingleses)
+  ligava também uma represa a 6,4 km; fica só a feição mais próxima.
+
+**Resultado** (Wikidata e GeoNames lidos em 13/12/2026):
+
+| | Feições |
+|---|---|
+| Feições com nome | 1.987 |
+| Ligadas a um item do Wikidata (hidrográfico no GeoNames) | 107 |
+| As duas fontes concordam: rio / lago / represa | 78 / 14 / 4 |
+| As duas fontes discordam ou o tipo não está nas três classes | 11 |
+
+- Furnas (wf:243952 → Q18624357) e Três Marias (wf:241330 → Q22033747) passam a `wbo:ReservoirFeature`
+  pela evidência externa. Lagoa dos Ingleses (Laguna no IBGE) também é represa segundo as duas fontes.
+- Nos 11 casos de discordância, 5 são o mesmo padrão de Q22041748: itens criados por robô a partir do
+  GeoNames, marcados como lago (Q23397) quando o GeoNames diz reservatório (H.RSV). Nos outros 6, o
+  Wikidata usa outra classe que não rio (riacho Q47521, curso d'água Q355304, corpo d'água Q15324,
+  Q63565252) ou o GeoNames usa o código de lagoa pequena (H.PND, H.PNDI).
+- 10 feições ficam com duas classes, e o SHACL as aponta como aviso: 6 "Lagoa ..." com polígono do
+  tipo Rio no IBGE, 3 rios (Araguari, Quebra-Anzol, Uberaba) com um polígono de represa com o nome
+  do rio, e o Córrego Piraquara, que no IBGE já mistura os dois tipos.
+- Feições sem classe: de 70 para 67. Rio Paraíba do Sul continua sem classe: não há item hidrográfico
+  com coordenada a até 10 km.
+
+**Por que não a consulta SPARQL do Wikidata (WDQS).** Durante o trabalho o serviço estava limitado a uma
+consulta por minuto ("criada durante uma interrupção ativa do WDQS"). Usou-se a API de busca do Wikidata
+(`haswbstatement:P1566 nearcoord:...`), uma busca por feição, com cache local para que a execução seja
+repetível sem rede.
+
+## 12. Achados de qualidade nos dados de origem
+
+Encontrados ao aplicar o modelo e as regras da norma:
+
+| Achado | Registros | Origem da regra |
+|---|---|---|
+| Polígono tipo Rio com `possuiTrechoDrenagem = Não` (wb:204063) | 1 | ET-ADGV 3.0, Tabela 3 |
+| `possuiTrechoDrenagem` em desacordo com as linhas que cruzam o polígono | 134 (133 "Não" com linha; 1 "Sim" sem linha) | Comparação atributo × geometria |
+| `larguraMedia` preenchida com 0 | 319 linhas | Definição do atributo |
+| Polígonos sem tipo (`tipoMassaDagua` desconhecido), incluindo 12 dos 19 da Represa de Furnas e os 12 da Represa de Três Marias | 43 | - |
+| Lagunas (tipo costeiro) em um estado sem litoral, incluindo a Lagoa dos Ingleses | 4 | Definição de Laguna, Anexo B 3.113 |
+| `artificial` desconhecido em todas as represas | 419 | - |
+| `dominialidade` desconhecida | 100% | - |
+
+Consequência: as feições de Furnas e Três Marias só são classificadas como represa pela evidência do
+Wikidata e do GeoNames (seção 11.1).
+
+## 13. Próximos passos
+
+- Definir o esquema de URIs e registrar o redirecionamento w3id.org (adiado por decisão do coordenador).
+- Comunicar ao Wikidata o erro de Q22041748 (lago × reservatório) e a duplicata de Furnas.
+- Verificar IDs externos para Enseada, Oceano e Outros, e as licenças marcadas como não verificadas.
+- Enviar os achados da seção 12 ao IBGE.
+
+## 14. Fontes (consultadas em 29/10/2026, 30/11/2026, 04/12/2026 e 13/12/2026)
+
+**Normas**
+- CONCAR/DSG. ET-EDGV 3.0, 1ª Parte, Anexos. 2017. <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf>
+- DSG. ET-ADGV 3.0 (EB80-N-72.005). Portaria 115-DCT, 2018.
+- DSG. ET-ADGV 2.1.3. 2011.
+
+**Vocabulários adotados**
+- INSPIRE Hydrography, feature concepts e code lists: <http://inspire.ec.europa.eu/featureconcept/StandingWater>, <http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue>, <http://inspire.ec.europa.eu/codelist/OriginValue>; registro: <https://op.europa.eu/en/web/eu-vocabularies/inspire-registry>
+- IGN France, ontologia `topo` v1.1: <http://data.ign.fr/def/topo>
+- GeoNames Ontology v3.3: <https://www.geonames.org/ontology/ontology_v3.3.rdf>; códigos: <https://www.geonames.org/export/codes.html>
+- Wikidata: <https://www.wikidata.org>
+- ENVO (via EBI OLS): <https://www.ebi.ac.uk/ols4/ontologies/envo>
+- WHOW Hydrography: <https://w3id.org/whow/onto/hydrography>
+- OGC HY_Features: <https://www.opengis.net/def/schema/hy_features/hyf/>
+- OGC GeoSPARQL 1.1; W3C PROV-O; W3C SKOS.
+
+**Avaliados e não adotados**
+- SWEET realmHydroBody: <http://sweetontology.net/realmHydroBody/>
+- schema.org: <https://schema.org/BodyOfWater>
+- Ordnance Survey Hydrology v2.0 (arquivo): <http://web.archive.org/web/20120825081109id_/http://www.ordnancesurvey.co.uk/oswebsite/ontology/Hydrology/v2.0/Hydrology.owl>
+- hydrOntology: <https://oeg.upm.es/files/hydrontology/hydrOntology_GeoLinkedData.owl>
+- USGS Surface Water Ontology: <https://www.usgs.gov/media/files/surface-water-ontology>
+- SAWGraph / Geoconnex: <https://github.com/SAWGraph/water-kg>, <https://github.com/internetofwater/ontologies.geoconnex.us>
+- OpenStreetMap, chave `water`: <https://wiki.openstreetmap.org/wiki/Key:water>
+- TOP10NL: <https://brt.basisregistraties.overheid.nl/def/top10nl>
+- AGROVOC: <http://aims.fao.org/aos/agrovoc>
+
+**Classificação de Furnas e Três Marias (seção 11.1)**
+- Wikidata: <https://www.wikidata.org/wiki/Q18624357>, <https://www.wikidata.org/wiki/Q22033747>, <https://www.wikidata.org/wiki/Q22041748>; API de busca: <https://www.wikidata.org/w/api.php>
+- GeoNames: <https://sws.geonames.org/8477231/>, <https://sws.geonames.org/3462778/>, <https://sws.geonames.org/3446095/>
+- ENVO reservoir: <http://purl.obolibrary.org/obo/ENVO_00000025>
+- INSPIRE Data Specification on Hydrography, Technical Guidelines: <https://inspire.ec.europa.eu/id/document/tg/hy>
+- OGC 14-111r6, HY_Features: <https://docs.ogc.org/is/14-111r6/14-111r6.html>
+- Comissão Europeia. WFD CIS Guidance Document No. 4, *Identification and Designation of Heavily Modified and Artificial Water Bodies*, 2003.
+
+**Literatura**
+- Brodaric, B.; Hahmann, T.; Gruninger, M. Water features and their parts. *Applied Ontology* 14(1):1–42, 2019. <https://doi.org/10.3233/AO-190205>
+- Ding et al. Regras de consistência baseadas em ontologia para geodados abertos. *GeoInformatica*, 2021. <https://doi.org/10.1007/s10707-019-00384-9>
+- Machado. Tese de doutorado (alinhamento ET-EDGV 3.0 ↔ OpenStreetMap), UFPR, 2020. <https://acervodigital.ufpr.br/xmlui/handle/1884/67520>
+- Souza e Camboim. Ontologia OWL da EDGV, categoria Edificações. *ISPRS International Journal of Geo-Information* 15(2):87, 2026. <https://doi.org/10.3390/ijgi15020087>; código: <https://github.com/LabgeolivreUFPR/reasoning_ontology>

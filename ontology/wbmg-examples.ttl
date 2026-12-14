@@ -1,0 +1,328 @@
+@prefix ds: <https://w3id.org/fair-bc250-mg/drainage/> .
+@prefix dsgeom: <https://w3id.org/fair-bc250-mg/drainage-geometry/> .
+@prefix edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/> .
+@prefix edgv213: <https://w3id.org/fair-bc250-mg/edgv/2.1.3/> .
+@prefix ex: <https://w3id.org/fair-bc250-mg/ontology/examples#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix geom: <https://w3id.org/fair-bc250-mg/geometry/> .
+@prefix gn: <https://www.geonames.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reg: <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix tmd: <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/> .
+@prefix ttd: <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/> .
+@prefix wb: <https://w3id.org/fair-bc250-mg/waterbody/> .
+@prefix wbo: <https://w3id.org/fair-bc250-mg/ontology#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix wf: <https://w3id.org/fair-bc250-mg/feature/> .
+@prefix wfgeom: <https://w3id.org/fair-bc250-mg/feature-geometry/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/fair-bc250-mg/ontology/examples> a owl:Ontology ;
+    rdfs:label "Example water features of Minas Gerais (BC250)"@en ;
+    rdfs:comment "6 real water features with all their polygons and drainage lines, copied from data/processed/waterbodies_mg.ttl without the wbo classes the converter asserts (a reasoner infers them) and without WKT literals (geo:wktLiteral is not an OWL 2 datatype)."@en ;
+    owl:imports <https://w3id.org/fair-bc250-mg/ontology> .
+
+ex:Legacy213RiverStretch a owl:NamedIndividual,
+        edgv213:Trecho_Massa_Dagua ;
+    rdfs:label "Synthetic ET-EDGV 2.1.3 river stretch"@en ;
+    rdfs:comment "Not from the BC250 data: a test individual for the 2.1.3 -> 3.0 mapping."@en ;
+    edgv:tipoMassaDagua tmd:Rio .
+
+dsgeom:10131152 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual .
+
+dsgeom:15859953 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual .
+
+dsgeom:15889707 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual .
+
+dsgeom:15889708 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual .
+
+wfgeom:150925 a geo:Geometry,
+        sf:GeometryCollection,
+        owl:NamedIndividual .
+
+wfgeom:154709 a geo:Geometry,
+        sf:GeometryCollection,
+        owl:NamedIndividual .
+
+wfgeom:173290 a geo:Geometry,
+        sf:GeometryCollection,
+        owl:NamedIndividual .
+
+wfgeom:173986 a geo:Geometry,
+        sf:GeometryCollection,
+        owl:NamedIndividual .
+
+wfgeom:191187 a geo:Geometry,
+        sf:GeometryCollection,
+        owl:NamedIndividual .
+
+wfgeom:204034 a geo:Geometry,
+        sf:GeometryCollection,
+        owl:NamedIndividual .
+
+wf:150925 a geo:Feature,
+        owl:NamedIndividual,
+        wbo:WaterFeature ;
+    rdfs:label "Lagoa da Água Limpa"@pt ;
+    geo:hasGeometry wfgeom:150925 ;
+    geo:sfWithin wd:Q39109 ;
+    wbo:hasPart wb:150925 .
+
+wf:173290 a geo:Feature,
+        owl:NamedIndividual,
+        wbo:WaterFeature ;
+    rdfs:label "Represa do Rio Todos Os Santos"@pt ;
+    geo:hasGeometry wfgeom:173290 ;
+    geo:sfWithin wd:Q39109 ;
+    wbo:hasPart wb:173290 .
+
+wf:191187 a geo:Feature,
+        owl:NamedIndividual,
+        wbo:WaterFeature ;
+    rdfs:label "Lagoa do Cedro"@pt ;
+    geo:hasGeometry wfgeom:191187 ;
+    geo:sfWithin wd:Q39109 ;
+    wbo:hasPart wb:191187 .
+
+wf:204034 a geo:Feature,
+        owl:NamedIndividual,
+        wbo:WaterFeature ;
+    rdfs:label "Lagoa dos Ingleses"@pt ;
+    geo:hasGeometry wfgeom:204034 ;
+    geo:sfWithin wd:Q39109 ;
+    skos:closeMatch wd:Q10315820 ;
+    wbo:externalClassification ex:classification-204034 ;
+    wbo:hasPart wb:204034 .
+
+geom:150925 a geo:Geometry,
+        sf:Polygon,
+        owl:NamedIndividual .
+
+geom:154709 a geo:Geometry,
+        sf:Polygon,
+        owl:NamedIndividual .
+
+geom:173290 a geo:Geometry,
+        sf:Polygon,
+        owl:NamedIndividual .
+
+geom:173986 a geo:Geometry,
+        sf:Polygon,
+        owl:NamedIndividual .
+
+geom:191187 a geo:Geometry,
+        sf:Polygon,
+        owl:NamedIndividual .
+
+geom:204034 a geo:Geometry,
+        sf:Polygon,
+        owl:NamedIndividual .
+
+ex:classification-204034 a owl:NamedIndividual,
+        wbo:ExternalClassification ;
+    prov:generatedAtTime "2026-12-13T09:21:11+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <https://sws.geonames.org/7571577/about.rdf>,
+        <https://www.wikidata.org/w/index.php?title=Q10315820&oldid=2119910239> ;
+    wbo:geonamesFeature <https://sws.geonames.org/7571577/> ;
+    wbo:geonamesFeatureCode gn:H.RSV ;
+    wbo:wikidataClass wd:Q131681,
+        wd:Q23397 ;
+    wbo:wikidataItem wd:Q10315820 .
+
+wb:150925 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Massa_Dagua ;
+    rdfs:label "Lagoa da Água Limpa"@pt ;
+    geo:hasGeometry geom:150925 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.150925> ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Lagoa da Água Limpa" ;
+    edgv:possuiTrechoDrenagem false ;
+    edgv:regime reg:Permanente ;
+    edgv:salgada false ;
+    edgv:tipoMassaDagua tmd:Outros ;
+    wbo:ibgeFeatureId "150925" ;
+    wbo:isPartOf wf:150925 .
+
+wb:173290 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Massa_Dagua ;
+    rdfs:label "Represa do Rio Todos Os Santos"@pt ;
+    geo:hasGeometry geom:173290 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.173290> ;
+    edgv:contemTrechoDrenagem ds:11619680 ;
+    edgv:geometriaAproximada true ;
+    edgv:nome "Represa do Rio Todos Os Santos" ;
+    edgv:possuiTrechoDrenagem true ;
+    edgv:regime reg:Permanente ;
+    edgv:salgada false ;
+    edgv:tipoMassaDagua tmd:RepresaAcude ;
+    wbo:ibgeFeatureId "173290" ;
+    wbo:isPartOf wf:173290 .
+
+wb:191187 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Massa_Dagua ;
+    rdfs:label "Lagoa do Cedro"@pt ;
+    geo:hasGeometry geom:191187 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.191187> ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Lagoa do Cedro" ;
+    edgv:possuiTrechoDrenagem false ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoMassaDagua tmd:MeandroAbandonado ;
+    wbo:ibgeFeatureId "191187" ;
+    wbo:isPartOf wf:191187 .
+
+wb:204034 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Massa_Dagua ;
+    rdfs:label "Lagoa dos Ingleses"@pt ;
+    geo:hasGeometry geom:204034 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.204034> ;
+    edgv:contemTrechoDrenagem ds:14220221 ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Lagoa dos Ingleses" ;
+    edgv:possuiTrechoDrenagem false ;
+    edgv:regime reg:Permanente ;
+    edgv:salgada false ;
+    edgv:tipoMassaDagua tmd:Laguna ;
+    wbo:ibgeFeatureId "204034" ;
+    wbo:isPartOf wf:204034 .
+
+ds:10131152 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    geo:hasGeometry dsgeom:10131152 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10131152> ;
+    edgv:dentroDeMassaDagua wb:154709 ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10131152" ;
+    wbo:isPartOf wf:154709 .
+
+ds:15859953 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:15859953 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.15859953> ;
+    edgv:dentroDeMassaDagua wb:173986 ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "15859953" ;
+    wbo:isPartOf wf:173986 .
+
+ds:15889707 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:15889707 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.15889707> ;
+    edgv:dentroDeMassaDagua wb:173986 ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "15889707" ;
+    wbo:isPartOf wf:173986 .
+
+ds:15889708 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:15889708 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.15889708> ;
+    edgv:dentroDeMassaDagua wb:173986 ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "15889708" ;
+    wbo:isPartOf wf:173986 .
+
+wf:154709 a geo:Feature,
+        owl:NamedIndividual,
+        wbo:WaterFeature ;
+    rdfs:label "Lagoa Preta"@pt ;
+    geo:hasGeometry wfgeom:154709 ;
+    geo:sfWithin wd:Q39109 ;
+    wbo:hasPart ds:10131152,
+        wb:154709 .
+
+wb:154709 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Massa_Dagua ;
+    rdfs:label "Lagoa Preta"@pt ;
+    geo:hasGeometry geom:154709 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.154709> ;
+    edgv:contemTrechoDrenagem ds:10131152 ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Lagoa Preta" ;
+    edgv:possuiTrechoDrenagem false ;
+    edgv:regime reg:Permanente ;
+    edgv:salgada false ;
+    edgv:tipoMassaDagua tmd:LagoOuLagoa ;
+    wbo:ibgeFeatureId "154709" ;
+    wbo:isPartOf wf:154709 .
+
+wf:173986 a geo:Feature,
+        owl:NamedIndividual,
+        wbo:WaterFeature ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry wfgeom:173986 ;
+    geo:sfWithin wd:Q39109 ;
+    wbo:hasPart ds:15859953,
+        ds:15889707,
+        ds:15889708,
+        wb:173986 .
+
+wb:173986 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Massa_Dagua ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry geom:173986 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.173986> ;
+    edgv:contemTrechoDrenagem ds:11984776,
+        ds:15859953,
+        ds:15860958,
+        ds:15889707,
+        ds:15889708,
+        ds:9629863 ;
+    edgv:geometriaAproximada true ;
+    edgv:nome "Rio Matipó" ;
+    edgv:possuiTrechoDrenagem true ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoMassaDagua tmd:Rio ;
+    wbo:ibgeFeatureId "173986" ;
+    wbo:isPartOf wf:173986 .
+

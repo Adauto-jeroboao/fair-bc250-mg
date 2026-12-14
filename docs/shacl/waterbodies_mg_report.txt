@@ -1,2 +1,1999 @@
 Validation Report
 Conforms: True
+Results (156):
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:149998
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:150018
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:150266
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:150665
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:151016
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:151749
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:152454
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:152683
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:152698
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:153109
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:153923
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:154709
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:154851
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:155059
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:155589
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:155637
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:155666
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:155717
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:155785
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:155787
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:155793
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156289
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156346
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156363
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156475
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156545
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156562
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156684
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156686
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156730
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156769
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156790
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156805
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:156925
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:160025
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:160146
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:160328
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:160359
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:160441
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:160460
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:160465
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:160626
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:160656
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:161062
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:162004
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:162614
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:171436
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:171525
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:174502
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:190480
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:190789
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:190833
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:190850
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:190870
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:190988
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:191137
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:191159
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:191967
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:192041
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:192095
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:192152
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:192158
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:192161
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:192253
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:192863
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:192885
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:192894
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:195440
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:197990
+	Value Node: Literal("true" = True, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = true, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:199267
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:199359
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:199469
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:199558
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:199597
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:199625
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:199713
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:202624
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:202663
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:203349
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:204034
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:204548
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:204635
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:211663
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:226449
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:226466
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:226568
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:227750
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:229067
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:229626
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:229730
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:229969
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:229980
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230007
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230033
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230042
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230064
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230071
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230091
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230194
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230217
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230306
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230320
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230330
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230332
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230352
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230365
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230406
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230414
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230454
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230462
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230486
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230494
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230504
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230596
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230853
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:230855
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:231666
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:231772
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:231794
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:231894
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:231896
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:231955
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:231958
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:232100
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:232111
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:232114
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:232119
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:232123
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:239115
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:239300
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:239339
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:239342
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:239383
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:DrainageFlagMatchesGeometryRule
+	Focus Node: wb:240255
+	Value Node: Literal("false" = False, datatype=xsd:boolean)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("possuiTrechoDrenagem = {?value}, but the geometry says otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:possuiTrechoDrenagem ?value .
+                BIND (EXISTS { $this edgv:contemTrechoDrenagem ?line } AS ?found)
+                FILTER (?value != ?found)
+            }") ]
+	Message: possuiTrechoDrenagem = false, but the geometry says otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:194692
+	Value Node: wf:194692
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q22071774, P31 http://www.wikidata.org/entity/Q23397) and GeoNames (https://www.geonames.org/ontology#H.RSV) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:228485
+	Value Node: wf:228485
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q22071939, P31 http://www.wikidata.org/entity/Q23397) and GeoNames (https://www.geonames.org/ontology#H.RSV) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:228531
+	Value Node: wf:228531
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q22068140, P31 http://www.wikidata.org/entity/Q23397) and GeoNames (https://www.geonames.org/ontology#H.RSV) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:228604
+	Value Node: wf:228604
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q22068507, P31 http://www.wikidata.org/entity/Q23397) and GeoNames (https://www.geonames.org/ontology#H.RSV) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:230060
+	Value Node: wf:230060
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q22049296, P31 http://www.wikidata.org/entity/Q23397) and GeoNames (https://www.geonames.org/ontology#H.RSV) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:230500
+	Value Node: wf:230500
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q22051570, P31 http://www.wikidata.org/entity/Q23397) and GeoNames (https://www.geonames.org/ontology#H.PNDI) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:232107
+	Value Node: wf:232107
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q22044653, P31 http://www.wikidata.org/entity/Q23397) and GeoNames (https://www.geonames.org/ontology#H.PND) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:d11639385
+	Value Node: wf:d11639385
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q99671068, P31 http://www.wikidata.org/entity/Q355304) and GeoNames (https://www.geonames.org/ontology#H.STM) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:d15866192
+	Value Node: wf:d15866192
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q22047287, P31 http://www.wikidata.org/entity/Q63565252) and GeoNames (https://www.geonames.org/ontology#H.STMI) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:d15870325
+	Value Node: wf:d15870325
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q10360954, P31 http://www.wikidata.org/entity/Q15324) and GeoNames (https://www.geonames.org/ontology#H.STM) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:GazetteersDisagreeRule
+	Focus Node: wf:d15890875
+	Value Node: wf:d15890875
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata ({?item}, P31 {?classes}) and GeoNames ({?code}) do not agree on a type; the feature class is not taken from them.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?item ?code (GROUP_CONCAT(STR(?class); separator=" ") AS ?classes) WHERE {
+                $this wbo:externalClassification ?c .
+                ?c wbo:wikidataItem ?item ; wbo:geonamesFeatureCode ?code ; wbo:wikidataClass ?class .
+                FILTER NOT EXISTS { ?c a wbo:RiverByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:LakeByGazetteers }
+                FILTER NOT EXISTS { ?c a wbo:ReservoirByGazetteers }
+            }
+            GROUP BY $this ?item ?code") ]
+	Message: Wikidata (http://www.wikidata.org/entity/Q22033395, P31 http://www.wikidata.org/entity/Q47521) and GeoNames (https://www.geonames.org/ontology#H.STMI) do not agree on a type; the feature class is not taken from them.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:AdgvRiverHasDrainageRule
+	Focus Node: wb:204063
+	Value Node: Literal("false")
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("ET-ADGV 3.0 Tabela 3: tipoMassaDagua = Rio requires possuiTrechoDrenagem = true (found {?value}).") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this edgv:tipoMassaDagua tmd:Rio .
+                OPTIONAL { $this edgv:possuiTrechoDrenagem ?flag }
+                FILTER (!BOUND(?flag) || ?flag = false)
+                BIND (COALESCE(STR(?flag), "unknown") AS ?value)
+            }") ]
+	Message: ET-ADGV 3.0 Tabela 3: tipoMassaDagua = Rio requires possuiTrechoDrenagem = true (found false).
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:199794
+	Value Node: :LakeFeature
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#LakeFeature; the IBGE types of its polygons say otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:204034
+	Value Node: :ReservoirFeature
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#ReservoirFeature; the IBGE types of its polygons say otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:210330
+	Value Node: :LakeFeature
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#LakeFeature; the IBGE types of its polygons say otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:211674
+	Value Node: :LakeFeature
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#LakeFeature; the IBGE types of its polygons say otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:226592
+	Value Node: :LakeFeature
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#LakeFeature; the IBGE types of its polygons say otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:228133
+	Value Node: :LakeFeature
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#LakeFeature; the IBGE types of its polygons say otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:231840
+	Value Node: :River
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#River; the IBGE types of its polygons say otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:231963
+	Value Node: :River
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#River; the IBGE types of its polygons say otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:232094
+	Value Node: :LakeFeature
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#LakeFeature; the IBGE types of its polygons say otherwise.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: wbs:GazetteerVersusIbgeRule
+	Focus Node: wf:243896
+	Value Node: :River
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
+            }") ]
+	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#River; the IBGE types of its polygons say otherwise.

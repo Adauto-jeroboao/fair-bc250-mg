@@ -1,0 +1,506 @@
+@prefix edgv:    <https://w3id.org/fair-bc250-mg/edgv/3.0/> .
+@prefix edgv213: <https://w3id.org/fair-bc250-mg/edgv/2.1.3/> .
+@prefix tmd:     <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/> .
+@prefix reg:     <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> .
+@prefix jur:     <https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/> .
+@prefix aux:     <https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/> .
+@prefix ttd:     <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+
+# =====================================================================
+#  ET-EDGV hydrography, made machine-readable
+#
+#  A faithful OWL + SKOS encoding of the ET-EDGV classes, attributes and
+#  code lists used by IBGE's BC250 water bodies. Names, definitions and
+#  multiplicities are copied from the specification; page numbers point to
+#  the PDF page of the source document.
+#
+#  Sources (cited in skos:editorialNote as [ANEXOS], [ADGV3], [ADGV213]):
+#   [ANEXOS]  ET-EDGV 3.0, 1a Parte, Anexos (CONCAR/DSG, 2017)
+#   [ADGV3]   ET-ADGV 3.0 (DSG, Portaria 115-DCT, 20 Nov 2018)
+#   [ADGV213] ET-ADGV 2.1.3 (DSG, 2011), acquisition rules for ET-EDGV 2.1
+#
+#  Version 3.0 is normative (BC250 2025 follows it). Version 2.1.3 terms that
+#  were merged, renamed or dropped are kept in the edgv213: namespace as
+#  owl:deprecated, each with its 3.0 replacement and a change note.
+#
+#  Only the selected hydrography classes are encoded. Rules that need a
+#  closed-world check (ET-ADGV 3.0 Tabela 3) are SHACL shapes, not OWL axioms:
+#  see shapes/hydrography.shacl.ttl.
+# =====================================================================
+
+<https://w3id.org/fair-bc250-mg/edgv>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/edgv/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:label "ET-EDGV 3.0 hydrography (machine-readable subset)"@en ,
+               "ET-EDGV 3.0 Hidrografia (subconjunto legível por máquina)"@pt ;
+    dct:description "OWL and SKOS encoding of the ET-EDGV 3.0 hydrography classes Massa_Dagua, Trecho_Drenagem, Barragem, Canal_Vala, Canal, Vala and Ilha, their abstract superclasses and code lists, with the ET-EDGV 2.1.3 terms they replaced."@en ;
+    dct:creator "Prajit Vijayyan" , "Felipe Torres Schowantz" ;
+    dct:created "2026-12-04"^^xsd:date ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "ET-EDGV 3.0, 1a Parte, Anexos A and B (CONCAR, 2017)" ,
+               "ET-ADGV 3.0 (DSG, 2018)" , "ET-ADGV 2.1.3 (DSG, 2011)" .
+
+dct:description a owl:AnnotationProperty .
+dct:creator     a owl:AnnotationProperty .
+dct:created     a owl:AnnotationProperty .
+dct:license     a owl:AnnotationProperty .
+dct:source      a owl:AnnotationProperty .
+dct:isReplacedBy a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:prefLabel  a owl:AnnotationProperty .
+skos:notation   a owl:AnnotationProperty .
+skos:scopeNote  a owl:AnnotationProperty .
+skos:changeNote a owl:AnnotationProperty .
+skos:editorialNote a owl:AnnotationProperty .
+skos:inScheme   a owl:ObjectProperty .
+skos:Concept    a owl:Class .
+skos:ConceptScheme a owl:Class .
+
+# =====================================================================
+#  Abstract superclasses (ET-EDGV 3.0, category 1.6 Relevo)
+#  "é um tipo de" = rdfs:subClassOf
+# =====================================================================
+
+edgv:Elemento_Fisiografico a owl:Class ;
+    rdfs:label "Elemento fisiográfico"@pt , "Physiographic element"@en ;
+    skos:notation "1.6.9" ;
+    skos:definition "Elemento fisiográfico representa as formações naturais do relevo ou as alterações antrópicas sobre ele."@pt ;
+    skos:scopeNote "Abstract (not instantiable): its attributes nome and geometriaAproximada are inherited by its subclasses."@en ;
+    skos:editorialNote "[ANEXOS] 1.6.9, PDF p.49-50" .
+
+edgv:Elemento_Fisiografico_Natural a owl:Class ;
+    rdfs:subClassOf edgv:Elemento_Fisiografico ;
+    rdfs:label "Elemento fisiográfico natural"@pt , "Natural physiographic element"@en ;
+    skos:notation "1.6.10" ;
+    skos:definition "Elemento fisiográfico natural é uma formação na superfície terrestre originada por fenômenos naturais."@pt ;
+    skos:editorialNote "[ANEXOS] 1.6.10, PDF p.50" .
+
+edgv:Alteracao_Fisiografica_Antropica a owl:Class ;
+    rdfs:subClassOf edgv:Elemento_Fisiografico ;
+    rdfs:label "Alteração fisiográfica antrópica"@pt , "Anthropic physiographic alteration"@en ;
+    skos:notation "1.6.1" ;
+    skos:definition "Alteração fisiográfica antrópica é a alteração que o relevo sofre em função da ocupação humana do terreno para um determinado fim."@pt ;
+    skos:editorialNote "[ANEXOS] 1.6.1, PDF p.47" .
+
+# =====================================================================
+#  Hydrography classes (ET-EDGV 3.0, category 1.3 Hidrografia)
+# =====================================================================
+
+edgv:Massa_Dagua a owl:Class ;
+    rdfs:label "Massa d'água"@pt , "Water body"@en ;
+    skos:notation "1.3.12" ;
+    skos:definition "Massa d' água é um corpo d'água representado por polígono, tais como oceano, baías, rios, enseadas, meandros abandonados, lagos, lagoas, lagunas e as represas/açudes."@pt ;
+    skos:scopeNote "Geometry: polygon only. ET-EDGV 3.0 gives it no superclass. Acquired as an area when its smallest dimension is at least 0.8 mm at the product scale ([ADGV3] Tabela 1, PDF p.19)."@en ;
+    skos:editorialNote "[ANEXOS] 1.3.12, PDF p.22-23; [ADGV3] 1.3.12, PDF p.52" ;
+    # multiplicities from the attribute table ([ANEXOS] PDF p.23)
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty edgv:nome ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:geometriaAproximada ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:tipoMassaDagua ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:regime ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:salgada ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:dominialidade ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:artificial ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:possuiTrechoDrenagem ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+# "Um objeto desta classe, cujo tipoMassaDagua seja 'Rio', possui um ou mais
+#  objetos da classe Trecho_Drenagem." ([ADGV3] PDF p.52)
+[] a owl:Class ;
+    owl:intersectionOf ( edgv:Massa_Dagua [ a owl:Restriction ; owl:onProperty edgv:tipoMassaDagua ; owl:hasValue tmd:Rio ] ) ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty edgv:contemTrechoDrenagem ; owl:someValuesFrom edgv:Trecho_Drenagem ] .
+
+edgv:Trecho_Drenagem a owl:Class ;
+    rdfs:label "Trecho de drenagem"@pt , "Drainage stretch"@en ;
+    skos:notation "1.3.19" ;
+    skos:definition "Trecho de drenagem é a representação aproximada dos fluxos de corrente presentes em um trecho de curso d'água."@pt ;
+    skos:scopeNote "Geometry: line only. Drainage stretches are the arcs of a graph; inside a Massa_Dagua they describe the main flow of the current ([ADGV3] PDF p.58). In ET-EDGV 2.1.3 its nome is the name of the watercourse ([ADGV213] PDF p.39)."@en ;
+    skos:editorialNote "[ANEXOS] 1.3.19, PDF p.26-27; [ADGV3] 1.3.19, PDF p.58-60" ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty edgv:nome ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:geometriaAproximada ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:tipoTrechoDrenagem ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:navegavel ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:larguraMedia ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:regime ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty edgv:encoberto ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+edgv:Barragem a owl:Class ;
+    rdfs:label "Barragem"@pt , "Dam"@en ;
+    skos:notation "1.3.3" ;
+    skos:definition "Barragem é uma estrutura construída transversalmente a um curso d'água ou a um talvegue, com o objetivo de deter o fluxo da água parcialmente para acumular água ou elevar o seu nível."@pt ;
+    skos:scopeNote "Geometry: point, line or polygon. ET-EDGV 3.0 states no association between Barragem and Massa_Dagua; in 2.1.3 a Massa_Dagua 'pode encontrar ou ser adjacente a um objeto da classe Barragem' ([ADGV213] PDF p.33). Encoded for the model only: BC250 dams are not in this dataset."@en ;
+    skos:editorialNote "[ANEXOS] 1.3.3, PDF p.19; [ADGV3] PDF p.45" .
+
+edgv:Canal_Vala a owl:Class ;
+    rdfs:subClassOf edgv:Alteracao_Fisiografica_Antropica ;
+    rdfs:label "Canal ou vala"@pt , "Canal or ditch"@en ;
+    skos:notation "1.3.5" ;
+    skos:definition "Canal ou vala é uma escavação ou fosso que conduz águas, que se especializa em canal ou vala."@pt ;
+    skos:scopeNote "Not acquired directly: use the specialization Canal or Vala ([ADGV3] PDF p.23)."@en ;
+    skos:editorialNote "[ANEXOS] 1.3.5, PDF p.20" .
+
+edgv:Canal a owl:Class ;
+    rdfs:subClassOf edgv:Canal_Vala ;
+    rdfs:label "Canal"@pt , "Canal"@en ;
+    skos:notation "1.3.4" ;
+    skos:definition "Canal é uma escavação ou construção pela qual possibilita a ligação de duas ou mais massas d'água, ou ainda para desviar por completo ou parte significativa do fluxo de um curso d'água. É uma estrutura criada pela ação humana. Normalmente caracterizada por uma obra de engenharia de médio ou grande porte."@pt ;
+    skos:editorialNote "[ANEXOS] 1.3.4, PDF p.19" .
+
+edgv:Vala a owl:Class ;
+    rdfs:subClassOf edgv:Canal_Vala ;
+    rdfs:label "Vala"@pt , "Ditch"@en ;
+    skos:notation "1.3.20" ;
+    skos:definition "Vala é uma escavação no terreno, geralmente com a finalidade de drenagem de águas pluviais e de pequeno porte."@pt ;
+    skos:editorialNote "[ANEXOS] 1.3.20, PDF p.27" .
+
+edgv:Ilha a owl:Class ;
+    rdfs:subClassOf edgv:Elemento_Fisiografico_Natural ;
+    rdfs:label "Ilha"@pt , "Island"@en ;
+    skos:notation "1.3.11" ;
+    skos:definition "Ilha é a porção de terra emersa circundada de água doce ou salgada em toda a sua periferia."@pt ;
+    skos:scopeNote "Islands are holes in the Massa_Dagua polygon and exist only inside a Massa_Dagua ([ADGV3] PDF p.51-52)."@en ;
+    skos:editorialNote "[ANEXOS] 1.3.11, PDF p.22" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( edgv:Massa_Dagua edgv:Trecho_Drenagem edgv:Barragem edgv:Canal_Vala edgv:Ilha ) .
+
+# =====================================================================
+#  Attributes
+#  Auxiliar (Sim / Não / Desconhecido) and Booleano become xsd:boolean;
+#  "Desconhecido" is not stated (open world): a missing value means unknown.
+# =====================================================================
+
+edgv:nome a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "nome"@pt , "name"@en ;
+    skos:definition "Indica o nome completo da instância."@pt ;
+    skos:scopeNote "Alfanumérico (80)."@en ;
+    skos:editorialNote "[ANEXOS] PDF p.23 and p.27" .
+
+edgv:geometriaAproximada a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "geometria aproximada"@pt , "approximate geometry"@en ;
+    skos:definition "Indica que a geometria adquirida é aproximada em relação à escala prevista para o produto cartográfico."@pt ;
+    skos:editorialNote "[ANEXOS] PDF p.23 and p.27" .
+
+edgv:tipoMassaDagua a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Massa_Dagua ;
+    rdfs:range edgv:Tipo_Massa_Dagua ;
+    rdfs:label "tipo de massa d'água"@pt , "water body type"@en ;
+    skos:definition "Indica o tipo da massa d'água."@pt ;
+    skos:editorialNote "[ANEXOS] PDF p.23, domain section 3.113" .
+
+edgv:regime a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( edgv:Massa_Dagua edgv:Trecho_Drenagem ) ] ;
+    rdfs:range edgv:Regime ;
+    rdfs:label "regime"@pt , "regime"@en ;
+    skos:definition "Indica o regime da ocorrência da água, para a massa dágua."@pt ;
+    skos:editorialNote "[ANEXOS] PDF p.23 and p.27, domain section 3.47" .
+
+edgv:salgada a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Massa_Dagua ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "salgada"@pt , "saline"@en ;
+    skos:definition "Indica se a água possui salinidade igual ou superior a 30%."@pt ;
+    skos:scopeNote "ET-EDGV type Auxiliar (section 3.4): Sim = true, Não = false, Desconhecido = not stated."@en ;
+    skos:editorialNote "[ANEXOS] PDF p.23" .
+
+edgv:artificial a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Massa_Dagua ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "artificial"@pt , "artificial"@en ;
+    skos:definition "Indica se a massa d'água é artificial ou não."@pt ;
+    skos:scopeNote "ET-EDGV type Auxiliar (section 3.4): Sim = true, Não = false, Desconhecido = not stated."@en ;
+    skos:editorialNote "[ANEXOS] PDF p.23; new in 3.0" .
+
+edgv:dominialidade a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Massa_Dagua ;
+    rdfs:range edgv:Jurisdicao ;
+    rdfs:label "dominialidade"@pt , "jurisdiction"@en ;
+    skos:definition "Indica a jurisdição do curso d'água."@pt ;
+    skos:editorialNote "[ANEXOS] PDF p.23, domain section 3.29" .
+
+edgv:possuiTrechoDrenagem a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Massa_Dagua ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "possui trecho de drenagem"@pt , "has drainage stretch"@en ;
+    skos:definition "Indica se a Massa D'água possui fluxo corrente."@pt ;
+    skos:scopeNote "A flag on the polygon. The drainage lines themselves are linked with edgv:contemTrechoDrenagem."@en ;
+    skos:editorialNote "[ANEXOS] PDF p.23; new in 3.0" .
+
+edgv:tipoTrechoDrenagem a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Trecho_Drenagem ;
+    rdfs:range edgv:Tipo_Trecho_Drenagem ;
+    rdfs:label "tipo de trecho de drenagem"@pt , "drainage stretch type"@en ;
+    skos:definition "Indica o tipo de trecho de drenagem, ou seja se é um curso formado naturalmente ou por águas pluviais."@pt ;
+    skos:editorialNote "[ANEXOS] PDF p.27, domain section 3.141" .
+
+edgv:navegavel a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Trecho_Drenagem ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "navegável"@pt , "navigable"@en ;
+    skos:definition "Indica se o trecho de drenagem é navegável ou não."@pt ;
+    skos:scopeNote "ET-EDGV type Auxiliar: Desconhecido = not stated."@en ;
+    skos:editorialNote "[ANEXOS] PDF p.27, domain section 3.4" .
+
+edgv:larguraMedia a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Trecho_Drenagem ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "largura média"@pt , "mean width"@en ;
+    skos:definition "Indica a largura média do trecho de drenagem, em metros (m)."@pt ;
+    skos:scopeNote "Real; 'A ser preenchido'."@en ;
+    skos:editorialNote "[ANEXOS] PDF p.27" .
+
+edgv:encoberto a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Trecho_Drenagem ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "encoberto"@pt , "covered"@en ;
+    skos:definition "Indica se o trecho de drenagem está encoberto por uma superfície. Exemplo: trechos de drenagem em cursos d'água, em áreas urbanas, em valas fechadas."@pt ;
+    skos:editorialNote "[ANEXOS] PDF p.27" .
+
+# Spatial relationship stated in the acquisition rules (ET-ADGV), not in the
+# ET-EDGV attribute tables. In 2.1.3 it was the attribute dentroDePoligono.
+edgv:contemTrechoDrenagem a owl:ObjectProperty ;
+    rdfs:domain edgv:Massa_Dagua ;
+    rdfs:range edgv:Trecho_Drenagem ;
+    owl:inverseOf edgv:dentroDeMassaDagua ;
+    rdfs:label "contém trecho de drenagem"@pt , "contains drainage stretch"@en ;
+    skos:definition "Dentro de objetos do tipo Massa_Dagua, os objetos Trecho_Drenagem descrevem o fluxo principal da corrente."@pt ;
+    skos:scopeNote "Holds when the drainage line runs inside or crosses the water body polygon."@en ;
+    skos:editorialNote "[ADGV3] PDF p.52 and p.58" .
+
+edgv:dentroDeMassaDagua a owl:ObjectProperty ;
+    rdfs:label "dentro de massa d'água"@pt , "within water body"@en ;
+    skos:scopeNote "Inverse of contemTrechoDrenagem. Replaces the 2.1.3 flag dentroDePoligono and also says which polygon."@en ;
+    skos:editorialNote "[ADGV3] PDF p.58" .
+
+# =====================================================================
+#  Code lists (ET-EDGV 3.0, Anexo B)
+#  Each code list is a SKOS concept scheme and an OWL class of its values.
+# =====================================================================
+
+edgv:Tipo_Massa_Dagua a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Tipo de massa d'água"@pt , "Water body type"@en .
+edgv:Regime a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Regime"@pt , "Regime"@en .
+edgv:Jurisdicao a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Jurisdição"@pt , "Jurisdiction"@en .
+edgv:Auxiliar a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Auxiliar"@pt , "Auxiliary (yes/no/unknown)"@en .
+edgv:Tipo_Trecho_Drenagem a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Tipo de trecho de drenagem"@pt , "Drainage stretch type"@en .
+
+# ---- 3.113 Tipo_Massa_Dagua ([ANEXOS] B-57/58, PDF p.193-194)
+tmd: a skos:ConceptScheme , owl:NamedIndividual ;
+    skos:prefLabel "Tipo_Massa_Dagua"@pt ;
+    skos:notation "3.113" ;
+    skos:definition "Indica o tipo de massa d'água."@pt ;
+    skos:editorialNote "[ANEXOS] 3.113, PDF p.193-194" .
+
+tmd:Baia a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Baia"@pt , "Bay"@en ;
+    skos:definition "Reentrância da costa, porém, menor que a de um golfo, pela qual o mar penetra no interior das terras. A porção do mar que avança dentro dessa reentrância do litoral é menor que a verificada nos golfos e, além do mais, existe um estreitamento na entrada da baía. Podem servir de abrigo às embarcações."@pt .
+tmd:Enseada a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Enseada"@pt , "Inlet"@en ;
+    skos:definition "Reentrância da costa bem aberta em direção, porém, com pequena penetração deste, ou em outras palavras, uma baía na qual aparecem dois promontórios distanciados um do outro."@pt .
+tmd:LagoOuLagoa a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Lago ou lagoa"@pt , "Lake or pond"@en ;
+    skos:definition "Lago: Depressões do solo produzidas por causas diversas e cheias de águas confinadas, mais ou menos tranquilas, pois dependem da área/ Lagoa: Depressão, de forma variada, principalmente tendendo a circular, de profundidade pequena, e cheia de água doce ou salgada. As lagoas também podem ser definidas como lago de pequena extensão ou profundidade, sem fluxo de corrente."@pt .
+tmd:Laguna a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Laguna"@pt , "Lagoon"@en ;
+    skos:definition "Águas quietas, separadas do mar apenas por uma restinga de areia e com o qual mantém comunicação intermitente. Esta situação ocorrerá no final de cursos d'águas."@pt .
+tmd:MeandroAbandonado a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Meandro abandonado"@pt , "Abandoned meander"@en ;
+    skos:definition "Lago formado por avulsão de canal no meandro, destacado e individualizado do canal principal, fechado por diques marginais e/ou barras em pontal. Ocorre em planícies fluviais de grande extensão e em planícies fluviolacustres."@pt .
+tmd:Oceano a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Oceano"@pt , "Ocean"@en ;
+    skos:definition "Compreendem a vasta extensão de águas salgadas que cobre a maior parte do planeta Terra."@pt .
+tmd:RepresaAcude a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Represa/açude"@pt , "Reservoir"@en ;
+    skos:definition "Depósito d´água formada pelo acúmulo das águas represadas para irrigação, piscicultura, abastecimento ou outras finalidades."@pt .
+tmd:Rio a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Rio"@pt , "River"@en ;
+    skos:definition "Corrente contínua de água, mais ou menos caudalosa, que deságua noutra, no mar ou num lago."@pt .
+tmd:Outros a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Outros"@pt , "Other"@en ;
+    skos:definition "Outro valor não listado."@pt .
+tmd:Desconhecido a owl:NamedIndividual , edgv:Tipo_Massa_Dagua ; skos:inScheme tmd: ;
+    skos:prefLabel "Desconhecido"@pt , "Unknown"@en ;
+    skos:definition "Valor desconhecido."@pt ;
+    skos:scopeNote "Not used in the data: an unknown type is left unstated."@en .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( tmd:Baia tmd:Enseada tmd:LagoOuLagoa tmd:Laguna
+    tmd:MeandroAbandonado tmd:Oceano tmd:RepresaAcude tmd:Rio tmd:Outros tmd:Desconhecido ) .
+
+# ---- 3.47 Regime ([ANEXOS] B-23/24, PDF p.159-160)
+reg: a skos:ConceptScheme , owl:NamedIndividual ;
+    skos:prefLabel "Regime"@pt ;
+    skos:notation "3.47" ;
+    skos:definition "Indica o regime do curso d´água."@pt ;
+    skos:editorialNote "[ANEXOS] 3.47, PDF p.159-160" .
+
+reg:Permanente a owl:NamedIndividual , edgv:Regime ; skos:inScheme reg: ;
+    skos:prefLabel "Permanente"@pt , "Permanent"@en ;
+    skos:definition "Nunca seca, mesmo no período de estiagem, podendo, porém, ser de nível variável."@pt .
+reg:PermanenteComGrandeVariacao a owl:NamedIndividual , edgv:Regime ; skos:inScheme reg: ;
+    skos:prefLabel "Permanente com grande variação"@pt , "Permanent with large variation"@en ;
+    skos:broader reg:Permanente ;
+    skos:definition "Possui água durante todo o ano, mas apresenta grande variação de nível em função do regime de chuvas."@pt .
+reg:Temporario a owl:NamedIndividual , edgv:Regime ; skos:inScheme reg: ;
+    skos:prefLabel "Temporário"@pt , "Temporary"@en ;
+    skos:definition "Possui volume de água inconstante em função do regime de chuvas, podendo ser intermitente ou periódico."@pt .
+reg:TemporarioComLeitoPermanente a owl:NamedIndividual , edgv:Regime ; skos:inScheme reg: ;
+    skos:prefLabel "Temporário com leito permanente"@pt , "Temporary with permanent bed"@en ;
+    skos:broader reg:Temporario ;
+    skos:definition "Possui volume de água inconstante em função do regime de chuvas, podendo ser intermitente ou periódico, porém mantém bem definida a calha original."@pt .
+reg:Seco a owl:NamedIndividual , edgv:Regime ; skos:inScheme reg: ;
+    skos:prefLabel "Seco"@pt , "Dry"@en ;
+    skos:definition "Cuja existência é condicionada às enxurradas do período chuvoso, passado o qual, geralmente, seca ou fica reduzido a um filete d'água, sendo que seu leito está sujeito a mudança de posição, mais ou menos frequente. Também conhecido como efêmero."@pt .
+reg:Desconhecido a owl:NamedIndividual , edgv:Regime ; skos:inScheme reg: ;
+    skos:prefLabel "Desconhecido"@pt , "Unknown"@en ;
+    skos:definition "Valor desconhecido."@pt ;
+    skos:scopeNote "Not used in the data: an unknown regime is left unstated."@en .
+
+skos:broader a owl:ObjectProperty .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( reg:Permanente reg:PermanenteComGrandeVariacao
+    reg:Temporario reg:TemporarioComLeitoPermanente reg:Seco reg:Desconhecido ) .
+
+# ---- 3.29 Jurisdicao ([ANEXOS] B-17, PDF p.153)
+jur: a skos:ConceptScheme , owl:NamedIndividual ;
+    skos:prefLabel "Jurisdicao"@pt ;
+    skos:notation "3.29" ;
+    skos:definition "Indica a jurisdição aplicada."@pt ;
+    skos:editorialNote "[ANEXOS] 3.29, PDF p.153" .
+
+jur:Internacional a owl:NamedIndividual , edgv:Jurisdicao ; skos:inScheme jur: ;
+    skos:prefLabel "Internacional"@pt , "International"@en .
+jur:Federal a owl:NamedIndividual , edgv:Jurisdicao ; skos:inScheme jur: ;
+    skos:prefLabel "Federal"@pt , "Federal"@en .
+jur:EstadualDistrital a owl:NamedIndividual , edgv:Jurisdicao ; skos:inScheme jur: ;
+    skos:prefLabel "Estadual/ Distrital"@pt , "State/District"@en .
+jur:Municipal a owl:NamedIndividual , edgv:Jurisdicao ; skos:inScheme jur: ;
+    skos:prefLabel "Municipal"@pt , "Municipal"@en .
+jur:PropriedadeParticular a owl:NamedIndividual , edgv:Jurisdicao ; skos:inScheme jur: ;
+    skos:prefLabel "Propriedade particular"@pt , "Private property"@en ;
+    skos:definition "Localizada em propriedade particular, cuja responsabilidade é do proprietário do imóvel."@pt .
+jur:Desconhecida a owl:NamedIndividual , edgv:Jurisdicao ; skos:inScheme jur: ;
+    skos:prefLabel "Desconhecida"@pt , "Unknown"@en ;
+    skos:definition "Valor desconhecido"@pt ;
+    skos:scopeNote "Not used in the data. All 1,607 MG water bodies have this value in the source."@en .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( jur:Internacional jur:Federal jur:EstadualDistrital
+    jur:Municipal jur:PropriedadeParticular jur:Desconhecida ) .
+
+# ---- 3.4 Auxiliar ([ANEXOS] B-2, PDF p.138), encoded for reference;
+#      the data uses xsd:boolean for these attributes
+aux: a skos:ConceptScheme , owl:NamedIndividual ;
+    skos:prefLabel "Auxiliar"@pt ;
+    skos:notation "3.4" ;
+    skos:definition "Indica um valor booleano ou desconhecido."@pt ;
+    skos:editorialNote "[ANEXOS] 3.4, PDF p.138" .
+aux:Sim a owl:NamedIndividual , edgv:Auxiliar ; skos:inScheme aux: ;
+    skos:prefLabel "Sim"@pt , "Yes"@en ; skos:definition "Valor booleano “verdadeiro”."@pt ;
+    skos:scopeNote "Encoded as \"true\"^^xsd:boolean."@en .
+aux:Nao a owl:NamedIndividual , edgv:Auxiliar ; skos:inScheme aux: ;
+    skos:prefLabel "Não"@pt , "No"@en ; skos:definition "Valor booleano “falso”."@pt ;
+    skos:scopeNote "Encoded as \"false\"^^xsd:boolean."@en .
+aux:Desconhecido a owl:NamedIndividual , edgv:Auxiliar ; skos:inScheme aux: ;
+    skos:prefLabel "Desconhecido"@pt , "Unknown"@en ; skos:definition "Valor desconhecido."@pt ;
+    skos:scopeNote "Encoded by leaving the attribute unstated."@en .
+
+# ---- 3.141 Tipo_Trecho_Drenagem ([ANEXOS] B-71, PDF p.207)
+ttd: a skos:ConceptScheme , owl:NamedIndividual ;
+    skos:prefLabel "Tipo_Trecho_Drenagem"@pt ;
+    skos:notation "3.141" ;
+    skos:definition "Indica o tipo de trecho de drenagem."@pt ;
+    skos:editorialNote "[ANEXOS] 3.141, PDF p.207. The list has no Desconhecido value." .
+ttd:CursoDagua a owl:NamedIndividual , edgv:Tipo_Trecho_Drenagem ; skos:inScheme ttd: ;
+    skos:prefLabel "Curso d'água"@pt , "Watercourse"@en .
+ttd:Pluvial a owl:NamedIndividual , edgv:Tipo_Trecho_Drenagem ; skos:inScheme ttd: ;
+    skos:prefLabel "Pluvial"@pt , "Pluvial (storm water)"@en .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( ttd:CursoDagua ttd:Pluvial ) .
+
+# =====================================================================
+#  ET-EDGV 2.1.3 terms replaced in 3.0
+#  ([ADGV213] = acquisition rules for ET-EDGV 2.1; [ADGV3] p.13: "A presente
+#  edição desta norma atualiza a ET-ADGV versão 2.1.3 (DSG, 2011) em face das
+#  modificações realizadas na estrutura nacional de dados, publicadas na
+#  ET-EDGV 3.0.")
+# =====================================================================
+
+edgv213:Massa_Dagua a owl:Class ;
+    # canal stretches (Trecho_Massa_Dagua tipo Canal) became the class Canal in 3.0
+    rdfs:subClassOf [ a owl:Class ; owl:unionOf ( edgv:Massa_Dagua edgv:Canal ) ] ;
+    rdfs:label "Massa d'água (ET-EDGV 2.1.3)"@pt , "Water body (ET-EDGV 2.1.3)"@en ;
+    skos:notation "1.04" ;
+    skos:definition "Em princípio, um objeto da classe Massa_Dagua possui superfície equipotencial (não devendo ser consideradas variações de maré). Nesta modelagem, enseadas em cursos d'água não são enquadradas nesta classe, sendo consideradas nomes geográficos."@pt ;
+    skos:changeNote "3.0 keeps the class and widens it: the 2.1.3 specialization Trecho_Massa_Dagua (rivers, canals, reservoirs, lagoons) is merged into it, and tipoMassaDagua gains Rio, Laguna and Outros. Every 2.1.3 water body is therefore a 3.0 Massa_Dagua, except canal stretches, which became the class Canal."@en ;
+    skos:editorialNote "[ADGV213] 1.04, PDF p.33" .
+
+edgv213:Trecho_Massa_Dagua a owl:Class ;
+    rdfs:subClassOf edgv213:Massa_Dagua ;
+    owl:deprecated true ;
+    dct:isReplacedBy edgv:Massa_Dagua , edgv:Canal ;
+    rdfs:label "Trecho de massa d'água (ET-EDGV 2.1.3)"@pt , "Water body stretch (ET-EDGV 2.1.3)"@en ;
+    skos:notation "1.05" ;
+    skos:definition "Representa os corpos d'água (tipoTrechoMassa = 'Rio' ou 'Canal' ou 'Represa/Açude' ou 'Laguna'), cuja geometria das margens possam ser adquiridas."@pt ;
+    skos:changeNote "Merged into Massa_Dagua in 3.0. tipoTrechoMassa Rio, Represa/Açude, Laguna and Outros became tipoMassaDagua values; Canal became the class Canal (1.3.4)."@en ;
+    skos:editorialNote "[ADGV213] 1.05, PDF p.34-35" ;
+    # its 3.0 equivalent: a Massa_Dagua of one of four types, or a Canal
+    rdfs:subClassOf [ a owl:Class ; owl:unionOf (
+        [ a owl:Class ; owl:intersectionOf ( edgv:Massa_Dagua
+            [ a owl:Restriction ; owl:onProperty edgv:tipoMassaDagua ;
+              owl:someValuesFrom [ a owl:Class ; owl:oneOf ( tmd:Rio tmd:RepresaAcude tmd:Laguna tmd:Outros ) ] ] ) ]
+        edgv:Canal ) ] .
+
+edgv213:tipoTrechoMassa a owl:ObjectProperty ;
+    owl:deprecated true ;
+    dct:isReplacedBy edgv:tipoMassaDagua ;
+    rdfs:label "tipo de trecho de massa d'água (ET-EDGV 2.1.3)"@pt ;
+    skos:changeNote "Values Rio, Represa/Açude, Laguna, Outros → tipoMassaDagua; value Canal → class edgv:Canal."@en ;
+    skos:editorialNote "[ADGV213] PDF p.34" .
+
+edgv213:salinidade a owl:ObjectProperty ;
+    owl:deprecated true ;
+    dct:isReplacedBy edgv:salgada ;
+    rdfs:label "salinidade (ET-EDGV 2.1.3)"@pt ;
+    skos:changeNote "Values Doce / Salgada / Desconhecida became the boolean attribute salgada (Não / Sim / Desconhecido)."@en ;
+    skos:editorialNote "[ADGV213] PDF p.33-34" .
+
+edgv213:Curso_Dagua a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Curso d'água (ET-EDGV 2.1.3)"@pt , "Watercourse (ET-EDGV 2.1.3)"@en ;
+    skos:notation "1.02" ;
+    skos:changeNote "Complex class (aggregates the stretches of one watercourse); dropped in 3.0, which keeps only Trecho_Drenagem lines and Massa_Dagua polygons. The application ontology restores the whole watercourse as wbo:River."@en ;
+    skos:editorialNote "[ADGV213] 1.02, PDF p.31" .
+
+edgv213:Trecho_Curso_Dagua a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Trecho de curso d'água (ET-EDGV 2.1.3)"@pt ;
+    skos:notation "1.03" ;
+    skos:changeNote "Complex class; dropped in 3.0."@en ;
+    skos:editorialNote "[ADGV213] 1.03, PDF p.32" .
+
+edgv213:Reservatorio_Hidrico a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Reservatório hídrico (ET-EDGV 2.1.3)"@pt , "Water reservoir (ET-EDGV 2.1.3)"@en ;
+    skos:notation "1.26" ;
+    skos:definition "Deve conter ou coincidir com um objeto da classe Massa_Dagua."@pt ;
+    skos:changeNote "Recorded a reservoir's main use at maximum level (data from ANEEL); dropped in 3.0, where a reservoir is only a Massa_Dagua with tipoMassaDagua = Represa/açude."@en ;
+    skos:editorialNote "[ADGV213] 1.26, PDF p.65" .
+
+edgv213:dentroDePoligono a owl:DatatypeProperty ;
+    owl:deprecated true ;
+    dct:isReplacedBy edgv:dentroDeMassaDagua ;
+    rdfs:label "dentro de polígono (ET-EDGV 2.1.3)"@pt ;
+    skos:changeNote "A Trecho_Drenagem flag in 2.1.3 (Sim inside a polygon); dropped in 3.0. Replaced here by the explicit relation dentroDeMassaDagua, which also says which polygon."@en ;
+    skos:editorialNote "[ADGV213] PDF p.39" .
