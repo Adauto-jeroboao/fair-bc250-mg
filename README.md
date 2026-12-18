@@ -18,7 +18,7 @@ An extension of the FAIR Data course project (University of Twente).
 | `ontology/` | `edgv-hidrografia.ttl` (ET-EDGV 3.0 in OWL/SKOS), `wbmg.ttl` (application ontology), Protégé files. |
 | `shapes/` | SHACL shapes (`hydrography.shacl.ttl`) and test records (`tests/`). |
 | `queries/` | SPARQL queries for the motivating question "where do I find a lake or a river?". |
-| `metadata/` | DCAT metadata for the FDP: catalog, dataset, distributions. |
+| `metadata/` | `catalog.ttl`: DCAT 3 catalogue records (catalogue, datasets, distributions, IBGE source), ready for a FAIR Data Point. |
 | `fdp/` | Local FAIR Data Point (Docker Compose). |
 | `docs/` | Diagram, term mapping, ontology decision report (pt), query results, validation reports. |
 
@@ -30,11 +30,13 @@ python scripts/02_clip_clean.py         # clip to MG, clean, select crossing dra
 python scripts/03_link_wikidata.py      # named features -> Wikidata item + Wikidata/GeoNames type, docs/wikidata-links.md (cached, ~2.5 h first run)
 python scripts/04_to_rdf.py             # CSV -> data/processed/*.ttl
 python scripts/05_validate_shacl.py     # pySHACL against shapes/ (+ negative and warning tests)
-python scripts/06_publish_fdp.py        # push metadata to the FDP
+python scripts/06_publish_fdp.py        # push metadata to the FDP (to do: load metadata/catalog.ttl)
 python scripts/07_protege_files.py      # .owl files + example individuals for Protégé
 python scripts/08_check_reasoner.py     # HermiT: consistency and classification (needs Java)
 python scripts/09_run_queries.py        # queries/*.rq -> docs/sparql-queries.md
 python scripts/10_term_mapping.py       # ontologies -> docs/term-mapping.md
+python scripts/11_report_figures.py     # ontology figures for the report (Graphviz)
+python scripts/12_catalog.py            # DCAT catalogue records -> metadata/catalog.ttl
 ```
 
 ## Setup

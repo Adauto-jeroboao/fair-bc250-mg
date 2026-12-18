@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Copyright (c) 2026 Felipe Torres Schowantz
+
+The data, ontologies, code and documents in this repository are licensed under
+CC BY 4.0. You may share and adapt them for any purpose, provided you give
+appropriate credit, link to the licence and indicate if changes were made.
+
+The water body and drainage data are derived from IBGE, Base Cartográfica
+Contínua do Brasil 1:250.000 (BC250), 2025 edition, open government data
+(Decree 8.777/2016). Reuse must also credit IBGE as the source.
+
+The ontology encodes the ET-EDGV 3.0 of DSG and CONCAR; the specification
+itself belongs to its authors.

@@ -1,0 +1,49 @@
+{
+  "upload_type": "dataset",
+  "title": "Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology",
+  "description": "<p>FAIRified version of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) water bodies inside Minas Gerais, Brazil: 1,607 water body polygons, the 6,837 drainage lines that cross them and the 3,173 water features (whole rivers, lakes and reservoirs) they form, in RDF (Turtle).</p><p>Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR, encoded as an OWL/SKOS ontology with definitions in Portuguese and English. An application ontology defines lakes, reservoirs and rivers from the ET-EDGV attributes and maps the terms to Wikidata, GeoNames, ENVO, INSPIRE and GeoSPARQL. Geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O).</p><p>Includes the pipeline (Python), SHACL shapes, SPARQL queries, DCAT catalogue records (metadata/catalog.ttl) and the decision report. Extension of the FAIR Data course project, University of Twente.</p><p>Source data: IBGE, BC250 2025, open government data (Decree 8.777/2016), reused with attribution.</p>",
+  "creators": [
+    {
+      "name": "Torres Schowantz, Felipe",
+      "affiliation": "University of Twente"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "0.5.3",
+  "language": "eng",
+  "keywords": [
+    "hydrography",
+    "water body",
+    "linked data",
+    "ontology",
+    "ET-EDGV",
+    "BC250",
+    "IBGE",
+    "Minas Gerais",
+    "GeoSPARQL",
+    "FAIR"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=CCAR:BC250_2025_hid_massa_dagua_a",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=CCAR:BC250_2025_hid_trecho_drenagem_l",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf",
+      "relation": "references",
+      "resource_type": "publication-standard"
+    },
+    {
+      "identifier": "https://github.com/Adauto-jeroboao/fair-bc250-mg",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
