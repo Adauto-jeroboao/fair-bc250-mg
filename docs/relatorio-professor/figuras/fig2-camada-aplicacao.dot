@@ -14,7 +14,7 @@ digraph G {
   lago [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Lago ou lagoa<BR/><FONT POINT-SIZE="13" COLOR="#555555">tipo = Lago ou lagoa</FONT>>, pos="6.96,1.89!"];
   rep [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Represa/açude<BR/><FONT POINT-SIZE="13" COLOR="#555555">tipo = Represa/açude</FONT>>, pos="9.42,1.89!"];
   wrs [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Rio (massa d'água)<BR/><FONT POINT-SIZE="13" COLOR="#555555">tipo = Rio</FONT>>, pos="11.96,1.89!"];
-  out [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Laguna, Meandro abandonado,<BR/>Baía, Enseada, Oceano, Outros>, pos="15.37,1.89!"];
+  out [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Lagoa (tipo Laguna), Meandro abandonado,<BR/>Baía, Enseada, Oceano, Outros>, pos="15.37,1.89!"];
   so -> feat; feat -> wf; feat -> wb;
   wf -> rio; wf -> lf; wf -> rf;
   wb -> lago; wb -> rep; wb -> wrs; wb -> out;

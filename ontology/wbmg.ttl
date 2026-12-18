@@ -194,7 +194,7 @@ prov:Entity a owl:Class .
     owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :WaterBody
         [ a owl:Restriction ; owl:onProperty edgv:tipoMassaDagua ; owl:hasValue tmd:Laguna ] ) ] ;
     rdfs:subClassOf obo:ENVO_00000038 ;
-    rdfs:label "Lagoon"@en , "Laguna"@pt ;
+    rdfs:label "Lagoon"@en , "Lagoa"@pt ;
     skos:definition "A water body whose ET-EDGV type is 'Laguna': quiet water separated from the sea by a sandbar."@en ;
     skos:closeMatch gn:H.LGN , wd:Q187223 ;
     skos:broadMatch inspire:StandingWater .

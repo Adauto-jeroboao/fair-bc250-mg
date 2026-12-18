@@ -107,7 +107,7 @@ def fig2():
     s += cls("lago", "Lago ou lagoa", note="tipo = Lago ou lagoa", pos=at(4.8, 1.3))
     s += cls("rep", "Represa/açude", note="tipo = Represa/açude", pos=at(6.5, 1.3))
     s += cls("wrs", "Rio (massa d'água)", note="tipo = Rio", pos=at(8.25, 1.3))
-    s += cls("out", "Laguna, Meandro abandonado,<BR/>Baía, Enseada, Oceano, Outros", pos=at(10.6, 1.3))
+    s += cls("out", "Lagoa (tipo Laguna), Meandro abandonado,<BR/>Baía, Enseada, Oceano, Outros", pos=at(10.6, 1.3))
     s += "  so -> feat; feat -> wf; feat -> wb;\n"
     s += "  wf -> rio; wf -> lf; wf -> rf;\n"
     s += "  wb -> lago; wb -> rep; wb -> wrs; wb -> out;\n"
