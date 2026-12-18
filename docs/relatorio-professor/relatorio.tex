@@ -3,7 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[brazil]{babel}
 \usepackage{lmodern}
-\usepackage[margin=1.8cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage[margin=1.6cm,top=1.3cm,bottom=1.3cm]{geometry}
 \usepackage{graphicx}
 \usepackage[font=small,labelfont=bf,skip=3pt]{caption}
 \usepackage{enumitem}
@@ -26,7 +26,9 @@
 
 \begin{center}
 {\large\bfseries Ontologia e dados RDF das massas d'água da BC250 em Minas Gerais,\\ com base na ET-EDGV 3.0}\\[3pt]
-Felipe Torres Schowantz \quad·\quad extensão do projeto da disciplina FAIR Data (University of Twente) \quad·\quad dezembro de 2026
+Relatório preliminar \quad·\quad Felipe Torres Schowantz \quad·\quad dezembro de 2026\\
+{\small Extensão do projeto da disciplina FAIR Data (University of Twente)}\\[1pt]
+{\small Repositório: \url{https://github.com/Adauto-jeroboao/fair-bc250-mg} \quad·\quad DOI: \href{https://doi.org/10.5281/zenodo.25374962}{10.5281/zenodo.25374962}}
 \end{center}
 
 \section{Pergunta inicial e objetivo}
@@ -43,8 +45,7 @@ O objetivo é tornar esses dados primeiro mais \textbf{encontráveis (F)} e, a p
 redirecionamento estão prontas e testadas, aguardando aprovação no w3id.org), o conjunto tem DOI e registros de catálogo DCAT, e o tipo vira classe, de modo que se pode
 perguntar diretamente por ``lagos'' ou ``rios'';
 \item \textbf{A}: os dados originais do IBGE, os dados em RDF, as ontologias e os metadados podem ser baixados
-por HTTPS (GitHub) e estão arquivados no Zenodo; os registros DCAT, conferidos por esquemas de metadados
-próprios (SHACL), estão num FAIR Data Point 1.18 local e copiados no repositório;
+por HTTPS (GitHub), estão arquivados no Zenodo e descritos num FAIR Data Point (seção~\ref{sec:pub});
 \item \textbf{I}: o vocabulário é o da norma brasileira (ET-EDGV), em OWL e SKOS, ligado a GeoSPARQL,
 Wikidata, GeoNames, ENVO e INSPIRE;
 \item \textbf{R}: proveniência (PROV-O) até o registro de origem no WFS, escala prevista de cada geometria,
@@ -70,7 +71,7 @@ geometria indica sua escala prevista, uma das 6 escalas-padrão do mapeamento si
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=\textwidth]{figuras/fig1-camada-edgv.pdf}
+\includegraphics[width=0.8\textwidth]{figuras/fig1-camada-edgv.pdf}
 \caption{Camada 1: as classes de hidrografia da ET-EDGV 3.0 usadas, com o número da classe na norma. Setas
 azuis: ``é um tipo de'' (subclasse); tracejadas: propriedades.}
 \label{fig:edgv}
@@ -84,7 +85,7 @@ sem importar essas ontologias.
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=\textwidth]{figuras/fig2-camada-aplicacao.pdf}
+\includegraphics[width=0.9\textwidth]{figuras/fig2-camada-aplicacao.pdf}
 \caption{Camada 2: a feição hídrica (o rio ou lago inteiro) e as classes definidas a partir do tipo da
 Massa d'água.}
 \label{fig:app}
@@ -95,15 +96,27 @@ O resultado são \textbf{197.007 triplas}, com geometrias GeoSPARQL (WKT) (Fig.~
 recebem duas classes, porque o tipo do IBGE e o dos gazetteers divergem). Onde o IBGE não deu tipo, como nas
 represas de Furnas e Três Marias, o tipo vem do Wikidata quando o GeoNames concorda (107 feições ligadas ao
 Wikidata; as duas fontes concordam em 96).
-O DOI do arquivo no Zenodo é \textbf{10.5281/zenodo.25374962}; a licença é CC BY 4.0, com crédito ao IBGE.
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=\textwidth]{figuras/fig3-exemplo-rdf.pdf}
+\includegraphics[width=0.9\textwidth]{figuras/fig3-exemplo-rdf.pdf}
 \caption{Triplas RDF de um exemplo real, a Lagoa dos Ingleses: a feição, sua massa d'água (em destaque), as
 geometrias e as ligações externas.}
 \label{fig:rdf}
 \end{figure}
+
+\section{Publicação e metadados}\label{sec:pub}
+\begin{itemize}
+\item \textbf{Zenodo}: cada versão do repositório é arquivada com DOI (atual: v0.5.5); o DOI
+\textbf{10.5281/zenodo.25374962} aponta sempre para a última. Licença CC BY 4.0, com crédito ao IBGE.
+\item \textbf{Catálogo DCAT}: 1 catálogo, 2 conjuntos (dados e ontologias) e 10 distribuições, entre elas os
+dados \emph{originais} do IBGE (GML e GeoJSON, como o WFS entrega) e os dados \emph{triplificados} (Turtle).
+\item \textbf{FAIR Data Point 1.18} (local, Docker): com esquemas de metadados próprios (SHACL) para conjunto e
+distribuição, que exigem licença, palavras-chave, cobertura espacial e norma de referência; o RDF de cada
+registro publicado foi copiado para o repositório.
+\item \textbf{w3id}: o link de download de cada distribuição é o seu identificador w3id, que redireciona para o
+arquivo no GitHub; as regras foram testadas num Apache local e aguardam aprovação do w3id.org.
+\end{itemize}
 
 \section{Verificação}
 \begin{itemize}
@@ -117,7 +130,6 @@ e cada regra dispara no registro feito para ela. As regras de consistência da E
 Achados na BC250: dominialidade desconhecida em todos os registros, 43 polígonos sem tipo (incluindo Furnas
 e Três Marias), 1 polígono de rio marcado como sem trecho de drenagem (\texttt{possuiTrechoDrenagem} = Não), 4 lagunas
 (tipo costeiro) num estado sem litoral e 319 larguras de trecho iguais a 0. Próximos passos: um FAIR Data
-Point público (hoje só local), a aprovação do redirecionamento em w3id.org e as demais camadas da BC250,
-geradas a partir da modelagem da DSG.
+Point público, a aprovação no w3id.org e as demais camadas da BC250, a partir da modelagem da DSG.
 
 \end{document}
