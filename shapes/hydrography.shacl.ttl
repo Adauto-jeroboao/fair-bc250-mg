@@ -14,6 +14,8 @@
 @prefix reg:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> .
 @prefix jur:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/> .
 @prefix ttd:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/> .
+@prefix scn:    <https://w3id.org/fair-bc250-mg/scn/> .
+@prefix escala: <https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> .
 @prefix wbo:    <https://w3id.org/fair-bc250-mg/ontology#> .
 @prefix wbs:    <https://w3id.org/fair-bc250-mg/shapes#> .
 
@@ -482,6 +484,12 @@ wbs:GeometryShape
         sh:datatype geo:wktLiteral ;
         sh:pattern "^<http://www\\.opengis\\.net/def/crs/EPSG/0/4674> [A-Z]+ \\(+([A-Z]+ \\(+)?-(1[3-9]|2[0-4])\\.[0-9]+ -(39|4[0-9]|5[0-2])\\.[0-9]+" ;
         sh:message "asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order." ;
+    ] ;
+    sh:property [
+        sh:path scn:escalaPrevista ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( escala:1-1000000 escala:1-500000 escala:1-250000 escala:1-100000 escala:1-50000 escala:1-25000 ) ;
+        sh:message "Every geometry states the one standard scale it was acquired for (Decreto-Lei 243/1967, Art. 8)." ;
     ] .
 
 wbs:PolygonShape

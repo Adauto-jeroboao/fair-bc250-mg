@@ -1,10 +1,11 @@
-# FAIR BC250 – Water bodies of Minas Gerais (Group 22)
+# FAIR BC250 – Water bodies of Minas Gerais
 
 FAIRification of the IBGE BC250 (2025) layer `CCAR:BC250_2025_hid_massa_dagua_a`
 (water bodies), clipped to the state of Minas Gerais, with the drainage lines
 (`CCAR:BC250_2025_hid_trecho_drenagem_l`) that cross them, published in a FAIR Data Point.
 
-Group 22: Prajit Vijayyan (s3470458), Felipe Torres Schowantz (s3992004)
+Author: Felipe Torres Schowantz (s3992004), with the project coordinator.
+An extension of the FAIR Data course project (University of Twente).
 
 ## Layout
 

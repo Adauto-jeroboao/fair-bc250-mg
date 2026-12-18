@@ -35,6 +35,9 @@ TMD = Namespace(EDGV + "Tipo_Massa_Dagua/")
 REG = Namespace(EDGV + "Regime/")
 JUR = Namespace(EDGV + "Jurisdicao/")
 TTD = Namespace(EDGV + "Tipo_Trecho_Drenagem/")
+SCN = Namespace(BASE + "scn/")             # Sistema Cartográfico Nacional: standard scales
+SCALE = Namespace(SCN + "Escala_Padrao/")
+BC250_SCALE = SCALE["1-250000"]            # BC250 is the 1:250.000 series
 
 # External vocabularies
 GEO = Namespace("http://www.opengis.net/ont/geosparql#")
@@ -48,7 +51,7 @@ MINAS_GERAIS = WD.Q39109
 
 PREFIXES = {
     "wb": WB, "ds": DS, "wf": WF, "geom": GEOM, "dsgeom": DSGEOM, "wfgeom": WFGEOM,
-    "wbo": WBO, "edgv": EDGV, "tmd": TMD, "reg": REG, "jur": JUR, "ttd": TTD,
+    "wbo": WBO, "edgv": EDGV, "tmd": TMD, "reg": REG, "jur": JUR, "ttd": TTD, "scn": SCN, "escala": SCALE,
     "geo": GEO, "sf": SF, "envo": ENVO,
     "wd": WD, "gn": GN, "schema": SCHEMA, "dcat": DCAT, "dct": DCTERMS, "owl": OWL,
     "prov": PROV, "rdf": RDF, "rdfs": RDFS, "skos": SKOS, "xsd": XSD,

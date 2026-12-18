@@ -39,6 +39,7 @@ CHECKS = [
         (WB["900004"], WBS.ReservoirArtificialRule, SH.Violation),
         (WB["900004"], WBS.MassaDaguaShape, SH.Violation),
         (DS["900005"], None, SH.Violation),
+        (config.DSGEOM["900005"], WBS.GeometryShape, SH.Violation),   # non-standard scale
         (WF["900006"], None, SH.Violation),
         (WF["900007"], WBS.WaterFeatureShape, SH.Violation),
         (None, WBS.ExternalClassificationShape, SH.Violation),   # focus is a blank node

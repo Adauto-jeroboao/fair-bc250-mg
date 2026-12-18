@@ -1,6 +1,6 @@
 Validation Report
 Conforms: False
-Results (31):
+Results (32):
 Constraint Violation in ClosedConstraintComponent (http://www.w3.org/ns/shacl#ClosedConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: wbs:MassaDaguaShape
@@ -41,6 +41,13 @@ Constraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#
 	Focus Node: wb:900002
 	Result Path: geo:sfWithin
 	Message: Every feature must be linked to Minas Gerais (wd:Q39109).
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:in ( escala:1-1000000 escala:1-500000 escala:1-250000 escala:1-100000 escala:1-50000 escala:1-25000 ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("Every geometry states the one standard scale it was acquired for (Decreto-Lei 243/1967, Art. 8).") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path scn:escalaPrevista ]
+	Focus Node: dsgeom:900005
+	Value Node: escala:1-10000
+	Result Path: scn:escalaPrevista
+	Message: Every geometry states the one standard scale it was acquired for (Decreto-Lei 243/1967, Art. 8).
 Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: [ sh:in ( tmd:Baia tmd:Enseada tmd:LagoOuLagoa tmd:Laguna tmd:MeandroAbandonado tmd:Oceano tmd:RepresaAcude tmd:Rio tmd:Outros ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("tipoMassaDagua must be a Tipo_Massa_Dagua code (3.113), without Desconhecido.") ; sh:name Literal("tipoMassaDagua") ; sh:path edgv:tipoMassaDagua ]

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1258" width="1500" height="1258" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <title>Semantic model v0.5: ET-EDGV 3.0 layer and application ontology (BC250, Minas Gerais)</title>
+  <title>Semantic model v0.5.1: ET-EDGV 3.0 layer and application ontology (BC250, Minas Gerais)</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
@@ -33,8 +33,8 @@
   <rect width="1500" height="1258" fill="#FFFFFF"/>
 
   <!-- Title -->
-  <text x="40" y="38" font-size="20" font-weight="700" fill="#111827">Semantic model v0.5: water bodies of Minas Gerais (IBGE BC250 2025)</text>
-  <text x="40" y="60" font-size="11" fill="#4B5563">edgv: = https://w3id.org/fair-bc250-mg/edgv/3.0/   tmd: = edgv:Tipo_Massa_Dagua/   edgv213: = …/edgv/2.1.3/   wbo: = https://w3id.org/fair-bc250-mg/ontology#   geo: GeoSPARQL · sf: Simple Features · prov: PROV-O</text>
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#111827">Semantic model v0.5.1: water bodies of Minas Gerais (IBGE BC250 2025)</text>
+  <text x="40" y="60" font-size="11" fill="#4B5563">edgv: = https://w3id.org/fair-bc250-mg/edgv/3.0/   tmd: = edgv:Tipo_Massa_Dagua/   edgv213: = …/edgv/2.1.3/   wbo: = https://w3id.org/fair-bc250-mg/ontology#   geo: GeoSPARQL · sf: Simple Features · prov: PROV-O · scn: …/scn/ (standard scales)</text>
   <text x="40" y="76" font-size="11" fill="#4B5563">envo: ENVO · gn: GeoNames · wd: Wikidata · inspire / hp: INSPIRE Hydrography · topo: IGN France · whow: WHOW Hydrography · hyf: OGC HY_Features</text>
 
   <!-- Legend -->
@@ -87,7 +87,7 @@
   <!-- Massa_Dagua -->
   <rect x="560" y="170" width="300" height="46" rx="4" class="edgv"/>
   <text x="710" y="189" class="tb">edgv:Massa_Dagua</text>
-  <text x="710" y="206" class="ts">1.3.12 · polygon · no superclass in 3.0</text>
+  <text x="710" y="206" class="ts">1.3.12 · ⊑ geo:Feature · geo:hasGeometry exactly 1 sf:Polygon</text>
   <rect x="560" y="216" width="300" height="150" class="attr"/>
   <g class="mono">
     <text x="572" y="236">nome : string [0..1]</text>
@@ -104,7 +104,7 @@
   <!-- Trecho_Drenagem -->
   <rect x="1050" y="170" width="300" height="46" rx="4" class="edgv"/>
   <text x="1200" y="189" class="tb">edgv:Trecho_Drenagem</text>
-  <text x="1200" y="206" class="ts">1.3.19 · line · geo:hasGeometry → sf:LineString</text>
+  <text x="1200" y="206" class="ts">1.3.19 · ⊑ geo:Feature · geo:hasGeometry exactly 1 sf:LineString</text>
   <rect x="1050" y="216" width="300" height="133" class="attr"/>
   <g class="mono">
     <text x="1062" y="236">nome : string [0..1]</text>
@@ -123,7 +123,14 @@
   <!-- Barragem -->
   <rect x="1050" y="400" width="150" height="46" rx="4" class="edgv"/>
   <text x="1125" y="419" class="tb">edgv:Barragem</text>
-  <text x="1125" y="436" class="ts">1.3.3 · no instances here</text>
+  <text x="1125" y="436" class="ts">1.3.3 · point, line or polygon</text>
+
+  <!-- Standard scales -->
+  <rect x="1000" y="454" width="305" height="66" rx="10" class="code"/>
+  <text x="1011" y="470" class="tl"><tspan font-weight="600">scn:Escala_Padrao</tspan> · Decreto-Lei 243/1967, Art. 8</text>
+  <text x="1011" y="484" class="tl">1:1.000.000 · 1:500.000 · <tspan font-weight="600">1:250.000 (BC250)</tspan></text>
+  <text x="1011" y="498" class="tl">1:100.000 · 1:50.000 · 1:25.000 (scn:denominador)</text>
+  <text x="1011" y="512" class="tl">each geometry: scn:escalaPrevista [1]</text>
 
   <!-- ET-EDGV 2.1.3 -->
   <rect x="640" y="400" width="335" height="108" class="old"/>

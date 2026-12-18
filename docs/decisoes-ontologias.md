@@ -1,8 +1,9 @@
 # Escolha de ontologias e vocabulários: processo de decisão
 
 **Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
-**Disciplina:** FAIR Data, Universidade de Twente, Grupo 22 (Felipe Torres Schowantz, Prajit Vijayyan)
-**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.4.0 e à camada `edgv` 0.1.0
+**Autor:** Felipe Torres Schowantz, com o coordenador do projeto
+**Origem:** extensão do projeto da disciplina FAIR Data, Universidade de Twente
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.1 e à camada `edgv` 0.2.0
 
 Este documento registra quais ontologias e vocabulários existentes foram avaliados, com que
 critérios, quais foram adotados e por quê. Registra também a decisão sobre as versões da ET-EDGV.
@@ -37,7 +38,19 @@ literatura e sites das instituições:
   ontologia ou endpoint SPARQL.
 - Não foi encontrada nenhuma versão OWL ou SKOS da hidrografia da ET-EDGV.
 - O trabalho mais próximo é a ontologia OWL da EDGV feita na UFPR (Souza e Camboim, 2026), que cobre
-  apenas a categoria *Edificações* e cita a hidrografia como trabalho futuro.
+  apenas a categoria *Edificações* e cita a hidrografia como trabalho futuro. Conferida em 18/12/2026,
+  ela não pode ser reutilizada nem alinhada formalmente: o IRI é o padrão do Protégé (não resolve),
+  as listas de valores viram subclasses aninhadas, não há geometria, "Desconhecido", multiplicidades
+  da norma nem licença. Foi feita como gabarito para testar alinhamento EDGV × OpenStreetMap com
+  modelos de linguagem. É citada como trabalho relacionado; o próprio artigo afirma que não existe
+  ontologia oficial da EDGV legível por máquina.
+- A DSG publica a sua implementação da EDGV 3.0 em JSON (`master_file_300.json`, repositório
+  `dsgoficial/modelagens`, versão 1.1.7, licença Apache-2.0): 174 classes em 19 categorias, 147 listas
+  de valores com código e rótulo, atributos com tipo e multiplicidade, e a geometria de cada classe.
+  Os atributos da Massa_Dagua batem exatamente com os da camada da BC250. Faltam definições (vêm como
+  "-"), páginas da norma e a hierarquia "é um tipo de"; e há diferenças em relação à norma (por
+  exemplo, `dominialidade` 1..1 na DSG e 0..1 na norma). É a melhor fonte para gerar a estrutura das
+  demais categorias; a norma continua sendo a autoridade para definições e multiplicidades.
 - Machado (2020, tese UFPR) alinhou a ET-EDGV 3.0 às etiquetas do OpenStreetMap; os quadros estão
   publicados como imagens, não como dados.
 
@@ -295,7 +308,7 @@ A pedido do coordenador, os conceitos da ET-EDGV foram codificados como estão n
 | Classes deduzidas = classes declaradas pelo conversor | HermiT | 12 de 12 instâncias iguais, inclusive uma represa classificada só pela evidência externa (Lagoa dos Ingleses) |
 | Mapeamento 2.1.3 → 3.0 | HermiT | Registro sintético classificado corretamente |
 | Represa com `artificial = falso` | HermiT | Inconsistente, como esperado |
-| Estrutura e listas de códigos dos 185.390 triplos | pySHACL | 0 violações |
+| Estrutura e listas de códigos dos 197.007 triplos | pySHACL | 0 violações |
 | Regras da ET-ADGV 3.0, Tabela 3 | pySHACL (`sh:Warning`) | 1 registro viola "Rio ⇒ possuiTrechoDrenagem" |
 | Tipo do IBGE × tipo de Wikidata e GeoNames | pySHACL (`sh:Warning`, `sh:Info`) | 10 feições com tipos diferentes; 11 ligações em que as duas fontes discordam |
 | Consulta "todos os lagos" pelos dois caminhos | SPARQL | 768 = 768 |
@@ -400,6 +413,52 @@ consulta por minuto ("criada durante uma interrupção ativa do WDQS"). Usou-se 
 (`haswbstatement:P1566 nearcoord:...`), uma busca por feição, com cache local para que a execução seja
 repetível sem rede.
 
+### 11.2 Geometria ("tem geometria")
+
+A ET-EDGV define a primitiva geométrica de cada classe (Massa_Dagua é polígono, Trecho_Drenagem é
+linha). Até a versão 0.1.0 da camada ET-EDGV isso estava só em texto; a restrição de geometria existia
+apenas na camada de aplicação, para `wbo:WaterBody` e `wbo:WaterFeature`, e faltava para as linhas.
+
+**Decisão (camada ET-EDGV 0.2.0):** a primitiva passa a ser axioma na camada da norma, com a
+propriedade do GeoSPARQL `geo:hasGeometry` (rótulo em português: "tem geometria") e as classes Simple
+Features (`sf:Point`, `sf:LineString`, `sf:Polygon`):
+
+| Classe | Geometria (exatamente uma) |
+|---|---|
+| Massa_Dagua | polígono |
+| Trecho_Drenagem | linha |
+| Barragem | ponto, linha ou polígono |
+| Canal_Vala (Canal, Vala) | linha ou polígono |
+| Ilha | ponto ou polígono |
+
+Todas passam a ser `geo:Feature`. As primitivas conferem com o arquivo da DSG, que as armazena como
+tipos Multi*. A camada de aplicação herda a restrição (`wbo:WaterBody ≡ edgv:Massa_Dagua`).
+
+### 11.3 Escala
+
+A cartografia sistemática brasileira trabalha com escalas-padrão. O Decreto-Lei 243/1967, Art. 8,
+lista seis: 1:1.000.000, 1:500.000, 1:250.000, 1:100.000, 1:50.000 e 1:25.000. A BC250 é a série
+1:250.000.
+
+**Decisão:**
+- As seis escalas formam a lista SKOS `scn:Escala_Padrao/`, com o denominador como número
+  (`scn:denominador`), para que uma consulta converta regras dadas em milímetros na carta em metros no
+  terreno (0,8 mm × 250.000 = 200 m).
+- A escala é da **representação**, não da feição do mundo real: cada geometria diz para qual escala
+  foi adquirida (`scn:escalaPrevista`). Assim, a mesma massa d'água pode ter uma geometria por escala.
+  O nome segue a ET-EDGV, que avalia `geometriaAproximada` em relação à "escala prevista para o
+  produto cartográfico".
+- O SHACL exige uma escala-padrão em cada geometria; um teste com escala 1:10.000 é rejeitado.
+- O prefixo `scn:` (Sistema Cartográfico Nacional) é provisório, como os demais, até a decisão do
+  esquema de URIs.
+
+### 11.4 Definições em inglês
+
+Todos os termos da camada ET-EDGV têm rótulo e definição em português e em inglês. As definições em
+português são as da norma; as em inglês são tradução nossa. Os 17 termos que a norma não define (os
+valores de Jurisdição e de Tipo_Trecho_Drenagem, os nomes das listas, alguns termos da 2.1.3) receberam
+definição nas duas línguas, marcada como nossa (`skos:editorialNote`).
+
 ## 12. Achados de qualidade nos dados de origem
 
 Encontrados ao aplicar o modelo e as regras da norma:
@@ -423,8 +482,10 @@ Wikidata e do GeoNames (seção 11.1).
 - Comunicar ao Wikidata o erro de Q22041748 (lago × reservatório) e a duplicata de Furnas.
 - Verificar IDs externos para Enseada, Oceano e Outros, e as licenças marcadas como não verificadas.
 - Enviar os achados da seção 12 ao IBGE.
+- Gerar a estrutura das demais camadas da BC250 (71 no WFS do IBGE, 15 de hidrografia) a partir do
+  arquivo da DSG, completando definições, páginas e hierarquia com a norma.
 
-## 14. Fontes (consultadas em 29/10/2026, 30/11/2026, 04/12/2026 e 13/12/2026)
+## 14. Fontes (consultadas em 29/10/2026, 30/11/2026, 04/12/2026, 13/12/2026 e 18/12/2026)
 
 **Normas**
 - CONCAR/DSG. ET-EDGV 3.0, 1ª Parte, Anexos. 2017. <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf>
@@ -459,6 +520,10 @@ Wikidata e do GeoNames (seção 11.1).
 - INSPIRE Data Specification on Hydrography, Technical Guidelines: <https://inspire.ec.europa.eu/id/document/tg/hy>
 - OGC 14-111r6, HY_Features: <https://docs.ogc.org/is/14-111r6/14-111r6.html>
 - Comissão Europeia. WFD CIS Guidance Document No. 4, *Identification and Designation of Heavily Modified and Artificial Water Bodies*, 2003.
+
+**Escala e implementação da norma**
+- Decreto-Lei nº 243, de 28/02/1967, Art. 8: <https://planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del0243.htm>
+- DSG, EDGV 3.0 em JSON, versão 1.1.7: <https://github.com/dsgoficial/modelagens/blob/master/edgv_300/master_file_300.json>
 
 **Literatura**
 - Brodaric, B.; Hahmann, T.; Gruninger, M. Water features and their parts. *Applied Ontology* 14(1):1–42, 2019. <https://doi.org/10.3233/AO-190205>

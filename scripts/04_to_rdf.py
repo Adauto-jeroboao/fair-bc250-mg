@@ -28,7 +28,7 @@ from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.namespace import PROV, RDF, RDFS, SKOS, XSD
 
 import config
-from config import DS, DSGEOM, EDGV, GEO, GEOM, GN, JUR, REG, SF, TMD, TTD, WB, WBO, WD, WF, WFGEOM
+from config import DS, DSGEOM, EDGV, GEO, GEOM, GN, JUR, REG, SCN, SF, TMD, TTD, WB, WBO, WD, WF, WFGEOM
 
 IN_CSV = config.INTERIM / "waterbodies_mg.csv"
 DRAINAGE_CSV = config.INTERIM / "drainage_mg.csv"
@@ -126,6 +126,7 @@ def add_water_body(g, row, feature_of, lines_in):
 
     g.add((wb, GEO.hasGeometry, geom))
     g.add((geom, RDF.type, GEO.Geometry))
+    g.add((geom, SCN.escalaPrevista, config.BC250_SCALE))
     g.add((geom, RDF.type, SF.Polygon))
     g.add((geom, GEO.asWKT, wkt_literal(row.geometry)))
 
@@ -150,6 +151,7 @@ def add_drainage(g, row, feature_of):
 
     g.add((ds, GEO.hasGeometry, geom))
     g.add((geom, RDF.type, GEO.Geometry))
+    g.add((geom, SCN.escalaPrevista, config.BC250_SCALE))
     g.add((geom, RDF.type, SF.LineString))
     g.add((geom, GEO.asWKT, wkt_literal(row.geometry)))
 
@@ -300,6 +302,7 @@ def add_feature(g, iri, polys, lines, water_by_fid, drainage_by_fid, link=None):
         [p.simplify(FEATURE_TOLERANCE, preserve_topology=True) for p in parts_geom])
     g.add((iri, GEO.hasGeometry, geom))
     g.add((geom, RDF.type, GEO.Geometry))
+    g.add((geom, SCN.escalaPrevista, config.BC250_SCALE))
     g.add((geom, RDF.type, SF.GeometryCollection))
     g.add((geom, GEO.asWKT, wkt_literal(collection)))
 

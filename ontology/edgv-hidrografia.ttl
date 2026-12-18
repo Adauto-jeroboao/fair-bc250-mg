@@ -11,6 +11,9 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:     <http://purl.org/dc/terms/> .
+@prefix geo:     <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:      <http://www.opengis.net/ont/sf#> .
+@prefix scn:     <https://w3id.org/fair-bc250-mg/scn/> .
 
 # =====================================================================
 #  ET-EDGV hydrography, made machine-readable
@@ -36,12 +39,13 @@
 
 <https://w3id.org/fair-bc250-mg/edgv>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/edgv/0.1.0> ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/edgv/0.2.0> ;
+    owl:versionInfo "0.2.0 - geometry primitive of each class stated as an axiom (geo:hasGeometry); English definitions; standard scales of systematic mapping (Decreto-Lei 243/1967)" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/edgv/0.1.0> ;
     rdfs:label "ET-EDGV 3.0 hydrography (machine-readable subset)"@en ,
                "ET-EDGV 3.0 Hidrografia (subconjunto legível por máquina)"@pt ;
     dct:description "OWL and SKOS encoding of the ET-EDGV 3.0 hydrography classes Massa_Dagua, Trecho_Drenagem, Barragem, Canal_Vala, Canal, Vala and Ilha, their abstract superclasses and code lists, with the ET-EDGV 2.1.3 terms they replaced."@en ;
-    dct:creator "Prajit Vijayyan" , "Felipe Torres Schowantz" ;
+    dct:creator "Felipe Torres Schowantz" ;
     dct:created "2026-12-04"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "ET-EDGV 3.0, 1a Parte, Anexos A and B (CONCAR, 2017)" ,
@@ -62,6 +66,40 @@ skos:editorialNote a owl:AnnotationProperty .
 skos:inScheme   a owl:ObjectProperty .
 skos:Concept    a owl:Class .
 skos:ConceptScheme a owl:Class .
+owl:priorVersion a owl:AnnotationProperty .
+
+# =====================================================================
+#  Geometry (OGC GeoSPARQL 1.1 and Simple Features)
+#  Every ET-EDGV class has a geometric primitive (point, line, polygon),
+#  given in the class definition and in the acquisition rules (ET-ADGV 3.0).
+#  It is stated here as "has exactly one geometry of that primitive".
+#  DSG's implementation of the model (dsgoficial/modelagens, edgv_300/
+#  master_file_300.json, v1.1.7, Apache-2.0) stores the same primitives as
+#  Multi* types; this dataset has one simple geometry per feature.
+# =====================================================================
+
+geo:SpatialObject a owl:Class ;
+    rdfs:label "Spatial object"@en , "Objeto espacial"@pt ;
+    rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .
+geo:Feature a owl:Class ;
+    rdfs:subClassOf geo:SpatialObject ;
+    rdfs:label "Feature"@en , "Feição"@pt ;
+    rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .
+geo:Geometry a owl:Class ;
+    rdfs:subClassOf geo:SpatialObject ;
+    rdfs:label "Geometry"@en , "Geometria"@pt ;
+    rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .
+geo:hasGeometry a owl:ObjectProperty ;
+    rdfs:domain geo:Feature ; rdfs:range geo:Geometry ;
+    rdfs:label "has geometry"@en , "tem geometria"@pt ;
+    rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .
+sf:Point a owl:Class ; rdfs:subClassOf geo:Geometry ;
+    rdfs:label "Point"@en , "Ponto"@pt ; rdfs:isDefinedBy <http://www.opengis.net/ont/sf> .
+sf:LineString a owl:Class ; rdfs:subClassOf geo:Geometry ;
+    rdfs:label "Line string"@en , "Linha"@pt ; rdfs:isDefinedBy <http://www.opengis.net/ont/sf> .
+sf:Polygon a owl:Class ; rdfs:subClassOf geo:Geometry ;
+    rdfs:label "Polygon"@en , "Polígono"@pt ; rdfs:isDefinedBy <http://www.opengis.net/ont/sf> .
+[] a owl:AllDisjointClasses ; owl:members ( sf:Point sf:LineString sf:Polygon ) .
 
 # =====================================================================
 #  Abstract superclasses (ET-EDGV 3.0, category 1.6 Relevo)
@@ -69,6 +107,7 @@ skos:ConceptScheme a owl:Class .
 # =====================================================================
 
 edgv:Elemento_Fisiografico a owl:Class ;
+    rdfs:subClassOf geo:Feature ;
     rdfs:label "Elemento fisiográfico"@pt , "Physiographic element"@en ;
     skos:notation "1.6.9" ;
     skos:definition "Elemento fisiográfico representa as formações naturais do relevo ou as alterações antrópicas sobre ele."@pt ;
@@ -100,7 +139,10 @@ edgv:Massa_Dagua a owl:Class ;
     skos:scopeNote "Geometry: polygon only. ET-EDGV 3.0 gives it no superclass. Acquired as an area when its smallest dimension is at least 0.8 mm at the product scale ([ADGV3] Tabela 1, PDF p.19)."@en ;
     skos:editorialNote "[ANEXOS] 1.3.12, PDF p.22-23; [ADGV3] 1.3.12, PDF p.52" ;
     # multiplicities from the attribute table ([ANEXOS] PDF p.23)
-    rdfs:subClassOf
+    rdfs:subClassOf geo:Feature ,
+        # geometry: Polygon
+        [ a owl:Restriction ; owl:onProperty geo:hasGeometry ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass sf:Polygon ] ,
         [ a owl:Restriction ; owl:onProperty edgv:nome ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
         [ a owl:Restriction ; owl:onProperty edgv:geometriaAproximada ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
         [ a owl:Restriction ; owl:onProperty edgv:tipoMassaDagua ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
@@ -122,7 +164,10 @@ edgv:Trecho_Drenagem a owl:Class ;
     skos:definition "Trecho de drenagem é a representação aproximada dos fluxos de corrente presentes em um trecho de curso d'água."@pt ;
     skos:scopeNote "Geometry: line only. Drainage stretches are the arcs of a graph; inside a Massa_Dagua they describe the main flow of the current ([ADGV3] PDF p.58). In ET-EDGV 2.1.3 its nome is the name of the watercourse ([ADGV213] PDF p.39)."@en ;
     skos:editorialNote "[ANEXOS] 1.3.19, PDF p.26-27; [ADGV3] 1.3.19, PDF p.58-60" ;
-    rdfs:subClassOf
+    rdfs:subClassOf geo:Feature ,
+        # geometry: LineString
+        [ a owl:Restriction ; owl:onProperty geo:hasGeometry ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass sf:LineString ] ,
         [ a owl:Restriction ; owl:onProperty edgv:nome ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
         [ a owl:Restriction ; owl:onProperty edgv:geometriaAproximada ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
         [ a owl:Restriction ; owl:onProperty edgv:tipoTrechoDrenagem ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
@@ -136,15 +181,23 @@ edgv:Barragem a owl:Class ;
     skos:notation "1.3.3" ;
     skos:definition "Barragem é uma estrutura construída transversalmente a um curso d'água ou a um talvegue, com o objetivo de deter o fluxo da água parcialmente para acumular água ou elevar o seu nível."@pt ;
     skos:scopeNote "Geometry: point, line or polygon. ET-EDGV 3.0 states no association between Barragem and Massa_Dagua; in 2.1.3 a Massa_Dagua 'pode encontrar ou ser adjacente a um objeto da classe Barragem' ([ADGV213] PDF p.33). Encoded for the model only: BC250 dams are not in this dataset."@en ;
-    skos:editorialNote "[ANEXOS] 1.3.3, PDF p.19; [ADGV3] PDF p.45" .
+    skos:editorialNote "[ANEXOS] 1.3.3, PDF p.19; [ADGV3] PDF p.45" ;
+    rdfs:subClassOf geo:Feature ,
+        # geometry: Point or LineString or Polygon
+        [ a owl:Restriction ; owl:onProperty geo:hasGeometry ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass [ a owl:Class ; owl:unionOf ( sf:Point sf:LineString sf:Polygon ) ] ] .
 
 edgv:Canal_Vala a owl:Class ;
     rdfs:subClassOf edgv:Alteracao_Fisiografica_Antropica ;
     rdfs:label "Canal ou vala"@pt , "Canal or ditch"@en ;
     skos:notation "1.3.5" ;
     skos:definition "Canal ou vala é uma escavação ou fosso que conduz águas, que se especializa em canal ou vala."@pt ;
-    skos:scopeNote "Not acquired directly: use the specialization Canal or Vala ([ADGV3] PDF p.23)."@en ;
-    skos:editorialNote "[ANEXOS] 1.3.5, PDF p.20" .
+    skos:scopeNote "Not acquired directly: use the specialization Canal or Vala ([ADGV3] PDF p.23). Geometry: line or polygon, inherited by Canal and Vala."@en ;
+    skos:editorialNote "[ANEXOS] 1.3.5, PDF p.20" ;
+    rdfs:subClassOf
+        # geometry: LineString or Polygon
+        [ a owl:Restriction ; owl:onProperty geo:hasGeometry ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass [ a owl:Class ; owl:unionOf ( sf:LineString sf:Polygon ) ] ] .
 
 edgv:Canal a owl:Class ;
     rdfs:subClassOf edgv:Canal_Vala ;
@@ -165,8 +218,12 @@ edgv:Ilha a owl:Class ;
     rdfs:label "Ilha"@pt , "Island"@en ;
     skos:notation "1.3.11" ;
     skos:definition "Ilha é a porção de terra emersa circundada de água doce ou salgada em toda a sua periferia."@pt ;
-    skos:scopeNote "Islands are holes in the Massa_Dagua polygon and exist only inside a Massa_Dagua ([ADGV3] PDF p.51-52)."@en ;
-    skos:editorialNote "[ANEXOS] 1.3.11, PDF p.22" .
+    skos:scopeNote "Islands are holes in the Massa_Dagua polygon and exist only inside a Massa_Dagua ([ADGV3] PDF p.51-52). Geometry: point or polygon."@en ;
+    skos:editorialNote "[ANEXOS] 1.3.11, PDF p.22" ;
+    rdfs:subClassOf
+        # geometry: Point or Polygon
+        [ a owl:Restriction ; owl:onProperty geo:hasGeometry ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass [ a owl:Class ; owl:unionOf ( sf:Point sf:Polygon ) ] ] .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( edgv:Massa_Dagua edgv:Trecho_Drenagem edgv:Barragem edgv:Canal_Vala edgv:Ilha ) .
@@ -504,3 +561,185 @@ edgv213:dentroDePoligono a owl:DatatypeProperty ;
     rdfs:label "dentro de polígono (ET-EDGV 2.1.3)"@pt ;
     skos:changeNote "A Trecho_Drenagem flag in 2.1.3 (Sim inside a polygon); dropped in 3.0. Replaced here by the explicit relation dentroDeMassaDagua, which also says which polygon."@en ;
     skos:editorialNote "[ADGV213] PDF p.39" .
+
+# =====================================================================
+#  English definitions (our translations of the ET-EDGV Portuguese text),
+#  and definitions for terms ET-EDGV does not define (marked).
+# =====================================================================
+
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/Massa_Dagua> skos:definition "In principle, a Massa_Dagua object has an equipotential surface (tidal variations are not considered). In this model, inlets in watercourses are not in this class; they are geographic names."@en .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/Reservatorio_Hidrico> skos:definition "Must contain or coincide with a Massa_Dagua object."@en .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Massa_Dagua> skos:definition "Represents the water bodies (tipoTrechoMassa = 'Rio', 'Canal', 'Represa/Açude' or 'Laguna') whose bank geometry can be acquired."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Alteracao_Fisiografica_Antropica> skos:definition "An alteration of the relief caused by human occupation of the terrain for a given purpose."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/> skos:definition "Indicates a boolean or unknown value."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/Desconhecido> skos:definition "Unknown value."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/Nao> skos:definition "Boolean value \"false\"."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/Sim> skos:definition "Boolean value \"true\"."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Barragem> skos:definition "A structure built across a watercourse or a thalweg to partly hold back the flow of water, in order to store water or raise its level."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Canal> skos:definition "An excavation or construction that connects two or more water bodies, or diverts all or a significant part of the flow of a watercourse. It is a human-made structure, usually a medium or large engineering work."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala> skos:definition "An excavation or trench that carries water; it is specialized into canal or ditch."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico> skos:definition "Represents the natural landforms of the relief or the human alterations made to them."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico_Natural> skos:definition "A formation on the Earth's surface originated by natural phenomena."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Ilha> skos:definition "A portion of emerged land surrounded by fresh or salt water along its whole periphery."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/> skos:definition "Indicates the jurisdiction that applies."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Desconhecida> skos:definition "Unknown value."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/PropriedadeParticular> skos:definition "Located on private property, under the responsibility of the property owner."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua> skos:definition "A body of water represented by a polygon, such as oceans, bays, rivers, inlets, abandoned meanders, lakes, ponds, lagoons and reservoirs/weirs."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> skos:definition "Indicates the regime of the watercourse."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Desconhecido> skos:definition "Unknown value."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente> skos:definition "Never dries up, not even in the dry season, although its level may vary."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/PermanenteComGrandeVariacao> skos:definition "Has water all year round, but its level varies greatly with the rainfall regime."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Seco> skos:definition "Exists only with the runoff of the rainy season, after which it usually dries up or shrinks to a trickle; its bed may change position more or less often. Also known as ephemeral."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario> skos:definition "Its volume of water varies with the rainfall regime; it may be intermittent or periodic."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/TemporarioComLeitoPermanente> skos:definition "Its volume of water varies with the rainfall regime and it may be intermittent or periodic, but it keeps a well-defined original channel."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/> skos:definition "Indicates the type of water body."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Baia> skos:definition "An indentation of the coast, smaller than a gulf, through which the sea enters the land. The part of the sea inside it is smaller than in a gulf and the entrance narrows. It can shelter vessels."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Desconhecido> skos:definition "Unknown value."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Enseada> skos:definition "A wide-open indentation of the coast with little penetration of the sea; in other words, a bay between two promontories far apart."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa> skos:definition "Lake: a depression of the ground, produced by various causes, filled with confined, more or less still water, depending on its area. Pond (lagoa): a depression of varied, mostly roundish shape, shallow, filled with fresh or salt water; also defined as a lake of small extent or depth, without current."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Laguna> skos:definition "Still water separated from the sea only by a sand barrier (restinga), with which it communicates intermittently. It occurs at the end of watercourses."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado> skos:definition "A lake formed by channel avulsion in a meander, cut off from the main channel and closed by levees and/or point bars. It occurs in large river plains and in fluvio-lacustrine plains."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Oceano> skos:definition "The vast extent of salt water that covers most of planet Earth."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros> skos:definition "Another value, not listed."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/RepresaAcude> skos:definition "A store of water formed by the accumulation of dammed water, for irrigation, fish farming, water supply or other purposes."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio> skos:definition "A continuous stream of water, of greater or smaller flow, that flows into another stream, the sea or a lake."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/> skos:definition "Indicates the type of drainage stretch."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem> skos:definition "The approximate representation of the current flows in a stretch of a watercourse."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Vala> skos:definition "A small excavation in the ground, usually to drain rainwater."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/artificial> skos:definition "Indicates whether the water body is artificial."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/contemTrechoDrenagem> skos:definition "Inside Massa_Dagua objects, the Trecho_Drenagem objects describe the main flow of the current."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/dominialidade> skos:definition "Indicates the jurisdiction of the watercourse."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/encoberto> skos:definition "Indicates whether the drainage stretch is covered by a surface, e.g. drainage stretches of watercourses in urban areas or in closed ditches."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada> skos:definition "Indicates that the acquired geometry is approximate with respect to the scale intended for the cartographic product."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/larguraMedia> skos:definition "Indicates the mean width of the drainage stretch, in metres (m)."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/navegavel> skos:definition "Indicates whether the drainage stretch is navigable."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/nome> skos:definition "Indicates the full name of the instance."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/possuiTrechoDrenagem> skos:definition "Indicates whether the water body has a flowing current."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/regime> skos:definition "Indicates the regime of occurrence of the water, for the water body."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/salgada> skos:definition "Indicates whether the water has a salinity of 30‰ or more."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua> skos:definition "Indicates the type of the water body."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/tipoTrechoDrenagem> skos:definition "Indicates the type of drainage stretch, i.e. whether it is a naturally formed course or one formed by rainwater."@en .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/Curso_Dagua> skos:definition "Conjunto dos trechos de um mesmo curso d'água (classe complexa da ET-EDGV 2.1.3, removida na 3.0)."@pt , "The set of stretches of one watercourse (an ET-EDGV 2.1.3 complex class, dropped in 3.0)."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Curso_Dagua> skos:definition "Trecho de um curso d'água na ET-EDGV 2.1.3, removido na 3.0."@pt , "A stretch of a watercourse in ET-EDGV 2.1.3, dropped in 3.0."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/dentroDePoligono> skos:definition "Indicava, na ET-EDGV 2.1.3, se o trecho de drenagem está dentro de um polígono de massa d'água."@pt , "In ET-EDGV 2.1.3, indicated whether the drainage stretch lies inside a water body polygon."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/salinidade> skos:definition "Salinidade da água na ET-EDGV 2.1.3 (doce ou salgada), substituída por salgada na 3.0."@pt , "Salinity of the water in ET-EDGV 2.1.3 (fresh or salt), replaced by salgada in 3.0."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/tipoTrechoMassa> skos:definition "Tipo de trecho de massa d'água na ET-EDGV 2.1.3, incorporado a tipoMassaDagua na 3.0."@pt , "Type of water body stretch in ET-EDGV 2.1.3, merged into tipoMassaDagua in 3.0."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar> skos:definition "Lista de valores Sim, Não e Desconhecido."@pt , "The code list Yes, No and Unknown."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao> skos:definition "Lista de valores da jurisdição aplicada."@pt , "The code list of the jurisdiction that applies."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Regime> skos:definition "Lista de valores do regime da água."@pt , "The code list of the water regime."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua> skos:definition "Lista de valores do tipo de massa d'água."@pt , "The code list of water body types."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem> skos:definition "Lista de valores do tipo de trecho de drenagem."@pt , "The code list of drainage stretch types."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Federal> skos:definition "Sob jurisdição federal."@pt , "Under federal jurisdiction."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/EstadualDistrital> skos:definition "Sob jurisdição estadual ou do Distrito Federal."@pt , "Under state or Federal District jurisdiction."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Municipal> skos:definition "Sob jurisdição municipal."@pt , "Under municipal jurisdiction."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Internacional> skos:definition "Sob jurisdição internacional."@pt , "Under international jurisdiction."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua> skos:definition "Trecho de um curso d'água formado naturalmente."@pt , "A stretch of a naturally formed watercourse."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/Pluvial> skos:definition "Trecho formado por águas pluviais."@pt , "A stretch formed by rainwater."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/dentroDeMassaDagua> skos:definition "Liga um trecho de drenagem à massa d'água que ele atravessa ou em que está contido (inversa de contemTrechoDrenagem)."@pt , "Links a drainage stretch to the water body it crosses or lies in (inverse of contemTrechoDrenagem)."@en ;
+    skos:editorialNote "Definition written for this ontology: ET-EDGV gives none." .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Curso_Dagua> rdfs:label "Watercourse stretch (ET-EDGV 2.1.3)"@en .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/dentroDePoligono> rdfs:label "inside polygon (ET-EDGV 2.1.3)"@en .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/salinidade> rdfs:label "salinity (ET-EDGV 2.1.3)"@en .
+<https://w3id.org/fair-bc250-mg/edgv/2.1.3/tipoTrechoMassa> rdfs:label "water body stretch type (ET-EDGV 2.1.3)"@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/> rdfs:label "Auxiliary (code list 3.4)"@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/> rdfs:label "Jurisdiction (code list 3.29)"@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> rdfs:label "Regime (code list 3.47)"@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/> rdfs:label "Water body type (code list 3.113)"@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/> rdfs:label "Drainage stretch type (code list 3.141)"@en .
+
+# =====================================================================
+#  Scale: standard scales of Brazilian systematic mapping
+#  Decreto-Lei 243/1967 (Diretrizes e Bases da Cartografia Brasileira),
+#  Art. 8: the Cartografia Sistemática Terrestre Básica represents the
+#  national territory "através de séries de cartas gerais contínuas,
+#  homogêneas e articuladas, nas escalas-padrão": 1:1.000.000, 1:500.000,
+#  1:250.000, 1:100.000, 1:50.000 and 1:25.000. BC250 is the 1:250.000 one.
+#  Scale belongs to a representation (a geometry or a dataset), not to the
+#  real-world feature: one water body can have one geometry per scale.
+#  ET-EDGV uses the same notion: geometriaAproximada is judged against
+#  "a escala prevista para o produto cartográfico".
+# =====================================================================
+
+scn:Escala_Padrao a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Escala-padrão do mapeamento sistemático"@pt , "Standard scale of systematic mapping"@en ;
+    skos:definition "Escala de uma das séries de cartas gerais contínuas, homogêneas e articuladas da Cartografia Sistemática Terrestre Básica."@pt ,
+                    "The scale of one of the series of continuous, homogeneous and joined general maps of Brazil's basic terrestrial systematic mapping."@en ;
+    skos:editorialNote "Decreto-Lei nº 243, de 28/02/1967, Art. 8 (https://planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del0243.htm)" .
+
+<https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> a skos:ConceptScheme ;
+    rdfs:label "Escalas-padrão (Decreto-Lei 243/1967, Art. 8)"@pt , "Standard scales (Decree-Law 243/1967, Art. 8)"@en ;
+    skos:definition "As seis escalas-padrão da Cartografia Sistemática Terrestre Básica."@pt ,
+                    "The six standard scales of Brazil's basic terrestrial systematic mapping."@en ;
+    skos:editorialNote "Decreto-Lei nº 243, de 28/02/1967, Art. 8 (https://planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del0243.htm)" .
+
+scn:escalaPrevista a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:range scn:Escala_Padrao ;
+    rdfs:label "escala prevista"@pt , "intended scale"@en ;
+    skos:definition "Liga uma geometria (ou um conjunto de dados) à escala-padrão para a qual foi adquirida."@pt ,
+                    "Links a geometry (or a dataset) to the standard scale it was acquired for."@en ;
+    skos:scopeNote "The wording follows ET-EDGV, which judges geometriaAproximada against 'a escala prevista para o produto cartográfico'. No domain is stated, so it can describe both geometries and datasets."@en .
+
+scn:denominador a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain scn:Escala_Padrao ; rdfs:range xsd:positiveInteger ;
+    rdfs:label "denominador da escala"@pt , "scale denominator"@en ;
+    skos:definition "O denominador N da escala 1:N."@pt , "The denominator N of the scale 1:N."@en ;
+    skos:scopeNote "Lets a query turn an acquisition rule given in map millimetres into ground metres, e.g. 0.8 mm × 250 000 = 200 m."@en .
+
+<https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-1000000> a owl:NamedIndividual , scn:Escala_Padrao ;
+    skos:inScheme <https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> ;
+    skos:prefLabel "1:1.000.000"@pt , "1:1,000,000"@en ;
+    skos:notation "1" ;
+    scn:denominador "1000000"^^xsd:positiveInteger ;
+    skos:definition "Série de cartas na escala 1:1.000.000."@pt , "Map series at the scale 1:1,000,000."@en .
+
+<https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-500000> a owl:NamedIndividual , scn:Escala_Padrao ;
+    skos:inScheme <https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> ;
+    skos:prefLabel "1:500.000"@pt , "1:500,000"@en ;
+    skos:notation "2" ;
+    scn:denominador "500000"^^xsd:positiveInteger ;
+    skos:definition "Série de cartas na escala 1:500.000."@pt , "Map series at the scale 1:500,000."@en .
+
+<https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000> a owl:NamedIndividual , scn:Escala_Padrao ;
+    skos:inScheme <https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> ;
+    skos:prefLabel "1:250.000"@pt , "1:250,000"@en ;
+    skos:notation "3" ;
+    scn:denominador "250000"^^xsd:positiveInteger ;
+    skos:definition "Série de cartas na escala 1:250.000."@pt , "Map series at the scale 1:250,000."@en .
+
+<https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-100000> a owl:NamedIndividual , scn:Escala_Padrao ;
+    skos:inScheme <https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> ;
+    skos:prefLabel "1:100.000"@pt , "1:100,000"@en ;
+    skos:notation "4" ;
+    scn:denominador "100000"^^xsd:positiveInteger ;
+    skos:definition "Série de cartas na escala 1:100.000."@pt , "Map series at the scale 1:100,000."@en .
+
+<https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-50000> a owl:NamedIndividual , scn:Escala_Padrao ;
+    skos:inScheme <https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> ;
+    skos:prefLabel "1:50.000"@pt , "1:50,000"@en ;
+    skos:notation "5" ;
+    scn:denominador "50000"^^xsd:positiveInteger ;
+    skos:definition "Série de cartas na escala 1:50.000."@pt , "Map series at the scale 1:50,000."@en .
+
+<https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-25000> a owl:NamedIndividual , scn:Escala_Padrao ;
+    skos:inScheme <https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> ;
+    skos:prefLabel "1:25.000"@pt , "1:25,000"@en ;
+    skos:notation "6" ;
+    scn:denominador "25000"^^xsd:positiveInteger ;
+    skos:definition "Série de cartas na escala 1:25.000."@pt , "Map series at the scale 1:25,000."@en .

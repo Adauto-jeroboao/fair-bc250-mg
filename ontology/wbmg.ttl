@@ -44,18 +44,18 @@
 <https://w3id.org/fair-bc250-mg/ontology>
     a owl:Ontology ;
     owl:imports <https://w3id.org/fair-bc250-mg/edgv> ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.0> ;
-    owl:versionInfo "0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
-    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.3.0> ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.1> ;
+    owl:versionInfo "0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.0> ;
     rdfs:label "Water bodies of Minas Gerais ontology (BC250)"@en ,
                "Ontologia de massas d'água de Minas Gerais (BC250)"@pt ;
     dct:description "Application ontology for the FAIRified water bodies of IBGE's BC250 2025, clipped to Minas Gerais. Built on an OWL/SKOS encoding of ET-EDGV 3.0 hydrography; reuses GeoSPARQL, PROV-O and SKOS; aligned with ENVO, GeoNames, Wikidata, INSPIRE Hydrography, IGN France topo, WHOW Hydrography and OGC HY_Features; follows the water feature analysis of Brodaric, Hahmann and Gruninger (2019)."@en ;
     dct:references <https://doi.org/10.3233/AO-190205> , <https://w3id.org/whow/onto/hydrography> ,
                    <https://www.opengis.net/def/schema/hy_features/hyf/> , <http://data.ign.fr/def/topo> ,
                    <https://www.geonames.org/ontology> , <http://inspire.ec.europa.eu/featureconcept> ;
-    dct:creator "Prajit Vijayyan" , "Felipe Torres Schowantz" ;
+    dct:creator "Felipe Torres Schowantz" ;
     dct:created "2026-10-29"^^xsd:date ;
-    dct:modified "2026-12-13"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source <https://geoservicos.ibge.gov.br/geoserver/wfs> ;
     vann:preferredNamespacePrefix "wbo" ;
@@ -124,9 +124,7 @@ prov:Entity a owl:Class .
 :WaterBody a owl:Class ;
     owl:equivalentClass edgv:Massa_Dagua ;
     rdfs:subClassOf geo:Feature , obo:ENVO_00000063 , prov:Entity ,
-        # exactly one polygon geometry
-        [ a owl:Restriction ; owl:onProperty geo:hasGeometry ;
-          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass sf:Polygon ] ,
+        # exactly one polygon geometry: inherited from edgv:Massa_Dagua
         # exactly one IBGE feature id
         [ a owl:Restriction ; owl:onProperty :ibgeFeatureId ;
           owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
@@ -387,7 +385,7 @@ edgv213:Curso_Dagua dct:isReplacedBy :River .
 
 geo:hasGeometry a owl:ObjectProperty ;
     rdfs:domain geo:Feature ; rdfs:range geo:Geometry ;
-    rdfs:label "has geometry"@en ;
+    rdfs:label "has geometry"@en , "tem geometria"@pt ;
     rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .
 
 geo:sfWithin a owl:ObjectProperty ;
