@@ -15,9 +15,22 @@ digraph G {
   rep [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Represa/açude<BR/><FONT POINT-SIZE="13" COLOR="#555555">tipo = Represa/açude</FONT>>, pos="9.42,1.89!"];
   wrs [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Rio (massa d'água)<BR/><FONT POINT-SIZE="13" COLOR="#555555">tipo = Rio</FONT>>, pos="11.96,1.89!"];
   out [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Laguna, Meandro<BR/>abandonado, Baía, Enseada,<BR/>Oceano, Outros>, pos="15.59,1.89!"];
-  so -> feat; feat -> wf; feat -> wb;
-  wf -> rio; wf -> lf; wf -> rf;
-  wb -> lago; wb -> rep; wb -> wrs; wb -> out;
+  feat -> so [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#6F9CC9">é um tipo de</FONT></TD></TR></TABLE>>];
+  j_feat [shape=point, width=0.07, color="#6F9CC9", label="", pos="8.12,4.35!"];
+  wf -> j_feat [arrowhead=none];
+  wb -> j_feat [arrowhead=none];
+  j_feat -> feat [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#6F9CC9">é um tipo de</FONT></TD></TR></TABLE>>];
+  j_wf [shape=point, width=0.07, color="#6F9CC9", label="", pos="2.46,2.68!"];
+  rio -> j_wf [arrowhead=none];
+  lf -> j_wf [arrowhead=none];
+  rf -> j_wf [arrowhead=none];
+  j_wf -> wf [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#6F9CC9">é um tipo de</FONT></TD></TR></TABLE>>];
+  j_wb [shape=point, width=0.07, color="#6F9CC9", label="", pos="9.28,2.75!"];
+  lago -> j_wb [arrowhead=none];
+  rep -> j_wb [arrowhead=none];
+  wrs -> j_wb [arrowhead=none];
+  out -> j_wb [arrowhead=none];
+  j_wb -> wb [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#6F9CC9">é um tipo de</FONT></TD></TR></TABLE>>];
   wf -> wb [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#9B3FC4">tem parte</FONT></TD></TR></TABLE>>, style=dashed, color="#9B3FC4", arrowhead=normal];
   wf -> ext [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#3A9A5B">classificação externa</FONT></TD></TR></TABLE>>, style=dashed, color="#3A9A5B", arrowhead=normal];
 }

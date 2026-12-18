@@ -67,6 +67,24 @@ def prop(a, b, label, color, dir_=True, constraint=True):
     return f'  {a} -> {b} [label={lab}, style=dashed, color="{color}", arrowhead={arrow}{c}];\n'
 
 
+ISA = (f'<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD>'
+       f'<FONT COLOR="{SUB}">é um tipo de</FONT></TD></TR></TABLE>>')
+
+
+def isa(parent, children, x=None, y=None):
+    """Subclass link, drawn from the subclasses to the superclass and named "é um tipo de".
+
+    Several subclasses of one class share one arrow, as in UML: their lines meet at a
+    point (x, y) and a single named arrow goes from there to the superclass.
+    """
+    if len(children) == 1:
+        return f'  {children[0]} -> {parent} [label={ISA}];\n'
+    j = f"j_{parent}"
+    out = f'  {j} [shape=point, width=0.07, color="{SUB}", label=""{at(x, y)}];\n'
+    out += "".join(f'  {c} -> {j} [arrowhead=none];\n' for c in children)
+    return out + f'  {j} -> {parent} [label={ISA}];\n'
+
+
 def fig1():
     s = HEAD.replace("rankdir=TB,", "layout=neato, splines=line, overlap=true,")
     s += cls("so", "Objeto espacial", key=True, pos=at(7.6, 5.0))
@@ -83,9 +101,11 @@ def fig1():
     s += cls("ilha", "Ilha", pos=at(1.0, 1.1))
     s += cls("cv", "Canal ou vala", pos=at(3.6, 1.1))
     s += cls("canal", "Canal", pos=at(3.0, 0.3)) + cls("vala", "Vala", pos=at(4.2, 0.3))
-    s += "  so -> feat; so -> geom;\n"
-    s += "  feat -> ef; feat -> bar; feat -> wb; feat -> td;\n"
-    s += "  ef -> efn; ef -> afa; efn -> ilha; afa -> cv; cv -> canal; cv -> vala;\n"
+    s += isa("so", ["feat", "geom"], 7.6, 4.5)
+    s += isa("feat", ["ef", "bar", "wb", "td"], 5.5, 3.6)
+    s += isa("ef", ["efn", "afa"], 1.0, 2.5)
+    s += isa("efn", ["ilha"]) + isa("afa", ["cv"])
+    s += isa("cv", ["canal", "vala"], 3.6, 0.72)
     s += prop("feat", "geom", "tem geometria", GEOM)
     s += prop("geom", "esc", "escala prevista", TYPE)
     s += prop("wb", "td", "contém", PART)
@@ -108,9 +128,10 @@ def fig2():
     s += cls("rep", "Represa/açude", note="tipo = Represa/açude", pos=at(6.5, 1.3))
     s += cls("wrs", "Rio (massa d'água)", note="tipo = Rio", pos=at(8.25, 1.3))
     s += cls("out", "Laguna, Meandro<BR/>abandonado, Baía, Enseada,<BR/>Oceano, Outros", pos=at(10.75, 1.3))
-    s += "  so -> feat; feat -> wf; feat -> wb;\n"
-    s += "  wf -> rio; wf -> lf; wf -> rf;\n"
-    s += "  wb -> lago; wb -> rep; wb -> wrs; wb -> out;\n"
+    s += isa("so", ["feat"])
+    s += isa("feat", ["wf", "wb"], 5.6, 3.0)
+    s += isa("wf", ["rio", "lf", "rf"], 1.7, 1.85)
+    s += isa("wb", ["lago", "rep", "wrs", "out"], 6.4, 1.9)
     s += prop("wf", "wb", "tem parte", PART)
     s += prop("wf", "ext", "classificação externa", LINK)
     return s + "}\n"
