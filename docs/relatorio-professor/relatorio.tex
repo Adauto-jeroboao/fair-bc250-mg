@@ -29,10 +29,25 @@
 Felipe Torres Schowantz \quad·\quad extensão do projeto da disciplina FAIR Data (University of Twente) \quad·\quad dezembro de 2026
 \end{center}
 
-\section{Objetivo e dados}
-Tornar FAIR a camada de massas d'água da Base Cartográfica Contínua do Brasil na escala 1:250.000
-(BC250, edição 2025, IBGE), recortada para Minas Gerais: \textbf{1.607 polígonos de massa d'água} e os
-\textbf{6.837 trechos de drenagem} que os cruzam, obtidos do serviço WFS do IBGE (GML, SIRGAS 2000).
+\section{Pergunta inicial e objetivo}
+A pergunta de partida é: \emph{como eu acho esses dados?} As massas d'água da Base Cartográfica
+Contínua do Brasil (BC250, escala 1:250.000, edição 2025, IBGE) são abertas, mas para encontrar um lago
+ou um rio de Minas Gerais é preciso saber que a camada existe, conhecer o nome técnico dela no serviço
+WFS (\texttt{CCAR:BC250\_2025\_\allowbreak hid\_massa\_dagua\_a}) e saber que o tipo da feição está guardado num
+código de atributo. Um rio, além disso, fica espalhado entre polígonos e linhas de drenagem.
+
+O objetivo é tornar esses dados primeiro mais \textbf{encontráveis (F)} e, a partir daí,
+\textbf{acessíveis, interoperáveis e reutilizáveis (A, I, R)}. A contribuição do trabalho é:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{F}: cada massa d'água, trecho e feição tem identificador próprio (IRI), e o tipo vira
+classe, de modo que se pode perguntar diretamente por ``lagos'' ou ``rios'';
+\item \textbf{A}: os dados ficam em RDF e cada registro aponta para o registro de origem no WFS;
+\item \textbf{I}: o vocabulário é o da norma brasileira (ET-EDGV), em OWL e SKOS, ligado a GeoSPARQL,
+Wikidata, GeoNames, ENVO e INSPIRE;
+\item \textbf{R}: proveniência (PROV-O), escala prevista de cada geometria e definições da norma.
+\end{itemize}
+O recorte é Minas Gerais: \textbf{1.607 polígonos de massa d'água} e os \textbf{6.837 trechos de
+drenagem} que os cruzam (GML, SIRGAS 2000).
 
 \section{Escolha da base: ET-EDGV 3.0}
 Escolhi seguir a \textbf{ET-EDGV 3.0}, porque é a especificação que a BC250 2025 segue: os atributos do WFS
