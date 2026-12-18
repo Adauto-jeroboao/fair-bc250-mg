@@ -15,15 +15,15 @@ ET-EDGV 3.0 classes encoded in `ontology/edgv-hidrografia.ttl` ("é um tipo de" 
 | ET-EDGV 3.0 class | No. | Is a kind of | Source | Application class | ENVO | GeoNames | Wikidata | INSPIRE | IGN topo | WHOW | HY_Features |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `edgv:Barragem`<br>Barragem | 1.3.3 | `geo:Feature` | ANEXOS 1.3.3, PDF p.19; ADGV 3.0 PDF p.45 | - |  | ≈ [gn:S.DAM](https://www.geonames.org/ontology#S.DAM) | ≈ [wd:Q12323](http://www.wikidata.org/entity/Q12323) | ≈ [inspire:DamOrWeir](http://inspire.ec.europa.eu/featureconcept/DamOrWeir) |  |  |  |
-| `edgv:Canal`<br>Canal | 1.3.4 | `edgv:Canal_Vala` | ANEXOS 1.3.4, PDF p.19 | - |  |  |  |  |  |  |  |
-| `edgv:Canal_Vala`<br>Canal ou vala | 1.3.5 | `edgv:Alteracao_Fisiografica_Antropica` | ANEXOS 1.3.5, PDF p.20 | - |  |  |  |  |  |  |  |
-| `edgv:Ilha`<br>Ilha | 1.3.11 | `edgv:Elemento_Fisiografico_Natural` | ANEXOS 1.3.11, PDF p.22 | - |  |  |  |  |  |  |  |
+| `edgv:Canal`<br>Canal | 1.3.4 | `edgv:Canal_Vala` | ANEXOS 1.3.4, PDF p.19 | - |  | ≈ [gn:H.CNL](https://www.geonames.org/ontology#H.CNL) | ≈ [wd:Q12284](http://www.wikidata.org/entity/Q12284) | ↑ [inspire:Watercourse](http://inspire.ec.europa.eu/featureconcept/Watercourse) |  |  |  |
+| `edgv:Canal_Vala`<br>Canal ou vala | 1.3.5 | `edgv:Alteracao_Fisiografica_Antropica` | ANEXOS 1.3.5, PDF p.20 | - |  |  |  | ↑ [inspire:Watercourse](http://inspire.ec.europa.eu/featureconcept/Watercourse) |  |  |  |
+| `edgv:Ilha`<br>Ilha | 1.3.11 | `edgv:Elemento_Fisiografico_Natural` | ANEXOS 1.3.11, PDF p.22 | - | ↑ [envo:00000098](http://purl.obolibrary.org/obo/ENVO_00000098) | ≈ [gn:T.ISL](https://www.geonames.org/ontology#T.ISL) | = [wd:Q23442](http://www.wikidata.org/entity/Q23442), ↓ [wd:Q162602](http://www.wikidata.org/entity/Q162602) |  |  |  |  |
 | `edgv:Massa_Dagua`<br>Massa d'água | 1.3.12 | `geo:Feature` | ANEXOS 1.3.12, PDF p.22-23; ADGV 3.0 1.3.12, PDF p.52 | ≡ `wbo:WaterBody` | ⊑ [envo:00000063](http://purl.obolibrary.org/obo/ENVO_00000063) |  | ≈ [wd:Q15324](http://www.wikidata.org/entity/Q15324) |  | ≈ [topo:SurfaceDEau](http://data.ign.fr/def/topo#SurfaceDEau) | ≈ [whow:WaterBody](https://w3id.org/whow/onto/hydrography/WaterBody) | ≈ [hyf:HY_WaterBody](https://www.opengis.net/def/schema/hy_features/hyf/HY_WaterBody) |
 | `edgv:Trecho_Drenagem`<br>Trecho de drenagem | 1.3.19 | `geo:Feature` | ANEXOS 1.3.19, PDF p.26-27; ADGV 3.0 1.3.19, PDF p.58-60 | - |  |  |  | ≈ [inspire:WatercourseLink](http://inspire.ec.europa.eu/featureconcept/WatercourseLink) |  |  |  |
-| `edgv:Vala`<br>Vala | 1.3.20 | `edgv:Canal_Vala` | ANEXOS 1.3.20, PDF p.27 | - |  |  |  |  |  |  |  |
-| `edgv:Alteracao_Fisiografica_Antropica`<br>Alteração fisiográfica antrópica | 1.6.1 | `edgv:Elemento_Fisiografico` | ANEXOS 1.6.1, PDF p.47 | - |  |  |  |  |  |  |  |
-| `edgv:Elemento_Fisiografico`<br>Elemento fisiográfico | 1.6.9 | `geo:Feature` | ANEXOS 1.6.9, PDF p.49-50 | - |  |  |  |  |  |  |  |
-| `edgv:Elemento_Fisiografico_Natural`<br>Elemento fisiográfico natural | 1.6.10 | `edgv:Elemento_Fisiografico` | ANEXOS 1.6.10, PDF p.50 | - |  |  |  |  |  |  |  |
+| `edgv:Vala`<br>Vala | 1.3.20 | `edgv:Canal_Vala` | ANEXOS 1.3.20, PDF p.27 | - | ≈ [envo:00000037](http://purl.obolibrary.org/obo/ENVO_00000037) | ≈ [gn:H.DTCH](https://www.geonames.org/ontology#H.DTCH) | ≈ [wd:Q2048319](http://www.wikidata.org/entity/Q2048319) |  |  |  |  |
+| `edgv:Alteracao_Fisiografica_Antropica`<br>Alteração fisiográfica antrópica | 1.6.1 | `edgv:Elemento_Fisiografico` | ANEXOS 1.6.1, PDF p.47 | - |  |  | ≈ [wd:Q12529452](http://www.wikidata.org/entity/Q12529452) | ≈ [inspire:AnthropogenicGeomorphologicFeature](http://inspire.ec.europa.eu/featureconcept/AnthropogenicGeomorphologicFeature) |  |  |  |
+| `edgv:Elemento_Fisiografico`<br>Elemento fisiográfico | 1.6.9 | `geo:Feature` | ANEXOS 1.6.9, PDF p.49-50 | - | ≈ [envo:01001886](http://purl.obolibrary.org/obo/ENVO_01001886) |  | ≈ [wd:Q271669](http://www.wikidata.org/entity/Q271669) |  |  |  |  |
+| `edgv:Elemento_Fisiografico_Natural`<br>Elemento fisiográfico natural | 1.6.10 | `edgv:Elemento_Fisiografico` | ANEXOS 1.6.10, PDF p.50 | - |  |  |  | ≈ [inspire:NaturalGeomorphologicFeature](http://inspire.ec.europa.eu/featureconcept/NaturalGeomorphologicFeature) |  |  |  |
 
 ## 2. Attributes
 
@@ -35,14 +35,14 @@ Attributes of Massa_Dagua and Trecho_Drenagem. Multiplicity as in the ET-EDGV at
 | `edgv:contemTrechoDrenagem` | contém trecho de drenagem | `edgv:Massa_Dagua` | - | `edgv:Trecho_Drenagem` | ADGV 3.0 PDF p.52 and p.58 |  |
 | `edgv:dentroDeMassaDagua` | dentro de massa d'água | - | - | - | ADGV 3.0 PDF p.58 |  |
 | `edgv:dominialidade` | dominialidade | `edgv:Massa_Dagua` | 0..1 | `edgv:Jurisdicao` | ANEXOS PDF p.23, domain section 3.29 |  |
-| `edgv:encoberto` | encoberto | `edgv:Trecho_Drenagem` | 1 | `xsd:boolean` | ANEXOS PDF p.27 |  |
+| `edgv:encoberto` | encoberto | `edgv:Trecho_Drenagem` | 1 | `xsd:boolean` | ANEXOS PDF p.27 | see [inspire-codelist:VerticalPositionValue/underground](http://inspire.ec.europa.eu/codelist/VerticalPositionValue/underground), see [wd:Q108263503](http://www.wikidata.org/entity/Q108263503) |
 | `edgv:geometriaAproximada` | geometria aproximada | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 1, 1 | `xsd:boolean` | ANEXOS PDF p.23 and p.27 |  |
 | `edgv:larguraMedia` | largura média | `edgv:Trecho_Drenagem` | 0..1 | `xsd:decimal` | ANEXOS PDF p.27 |  |
 | `edgv:navegavel` | navegável | `edgv:Trecho_Drenagem` | 1 | `xsd:boolean` | ANEXOS PDF p.27, domain section 3.4 |  |
-| `edgv:nome` | nome | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 0..1, 0..1 | `xsd:string` | ANEXOS PDF p.23 and p.27 |  |
+| `edgv:nome` | nome | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 0..1, 0..1 | `xsd:string` | ANEXOS PDF p.23 and p.27 | see `http://www.geonames.org/ontology#name`, see `https://schema.org/name` |
 | `edgv:possuiTrechoDrenagem` | possui trecho de drenagem | `edgv:Massa_Dagua` | 1 | `xsd:boolean` | ANEXOS PDF p.23; new in 3.0 |  |
 | `edgv:regime` | regime | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 1, 1 | `edgv:Regime` | ANEXOS PDF p.23 and p.27, domain section 3.47 | see [inspire-codelist:HydrologicalPersistenceValue](http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue), see [topo:regime](http://data.ign.fr/def/topo#regime) |
-| `edgv:salgada` | salgada | `edgv:Massa_Dagua` | 1 | `xsd:boolean` | ANEXOS PDF p.23 |  |
+| `edgv:salgada` | salgada | `edgv:Massa_Dagua` | 1 | `xsd:boolean` | ANEXOS PDF p.23 | see [inspire-codelist:WaterSalinityValue/salineWater](http://inspire.ec.europa.eu/codelist/WaterSalinityValue/salineWater), see [envo:00002010](http://purl.obolibrary.org/obo/ENVO_00002010), see [wd:Q496805](http://www.wikidata.org/entity/Q496805) |
 | `edgv:tipoMassaDagua` | tipo de massa d'água | `edgv:Massa_Dagua` | 1 | `edgv:Tipo_Massa_Dagua` | ANEXOS PDF p.23, domain section 3.113 |  |
 | `edgv:tipoTrechoDrenagem` | tipo de trecho de drenagem | `edgv:Trecho_Drenagem` | 1 | `edgv:Tipo_Trecho_Drenagem` | ANEXOS PDF p.27, domain section 3.141 |  |
 
@@ -54,11 +54,11 @@ Each value defines an application class: `wbo:Lake ≡ wbo:WaterBody ⊓ ∃edgv
 |---|---|---|---|---|---|---|---|---|---|
 | `tmd:Baia`<br>Baia | "Baía" | `wbo:Bay` | ⊑ [envo:00000032](http://purl.obolibrary.org/obo/ENVO_00000032) | ≈ [gn:H.BAY](https://www.geonames.org/ontology#H.BAY) | ≈ [wd:Q39594](http://www.wikidata.org/entity/Q39594) |  |  |  |  |
 | `tmd:Desconhecido`<br>Desconhecido | not written (= unknown) | - |  |  |  |  |  |  |  |
-| `tmd:Enseada`<br>Enseada | "Enseada" | `wbo:Inlet` |  |  |  |  |  |  |  |
+| `tmd:Enseada`<br>Enseada | "Enseada" | `wbo:Inlet` |  | ≈ [gn:H.BGHT](https://www.geonames.org/ontology#H.BGHT) | ≈ [wd:Q17018380](http://www.wikidata.org/entity/Q17018380), ↑ [wd:Q39594](http://www.wikidata.org/entity/Q39594) |  |  |  |  |
 | `tmd:LagoOuLagoa`<br>Lago ou lagoa | "Lago/Lagoa" | `wbo:Lake` | ⊑ [envo:00000020](http://purl.obolibrary.org/obo/ENVO_00000020) | ≈ [gn:H.LK](https://www.geonames.org/ontology#H.LK), ≈ [gn:H.PND](https://www.geonames.org/ontology#H.PND) | ≈ [wd:Q23397](http://www.wikidata.org/entity/Q23397) | ↑ [inspire:StandingWater](http://inspire.ec.europa.eu/featureconcept/StandingWater) |  | ≈ [whow:LakeWaterBody](https://w3id.org/whow/onto/hydrography/LakeWaterBody) | ≈ [hyf:HY_Lake](https://www.opengis.net/def/schema/hy_features/hyf/HY_Lake) |
 | `tmd:Laguna`<br>Laguna | "Laguna" | `wbo:Lagoon` | ⊑ [envo:00000038](http://purl.obolibrary.org/obo/ENVO_00000038) | ≈ [gn:H.LGN](https://www.geonames.org/ontology#H.LGN) | ≈ [wd:Q187223](http://www.wikidata.org/entity/Q187223) | ↑ [inspire:StandingWater](http://inspire.ec.europa.eu/featureconcept/StandingWater) |  |  |  |
 | `tmd:MeandroAbandonado`<br>Meandro abandonado | "Meandro abandonado" | `wbo:AbandonedMeander` | ⊑ [envo:00000202](http://purl.obolibrary.org/obo/ENVO_00000202) | ≈ [gn:H.LKO](https://www.geonames.org/ontology#H.LKO) | ≈ [wd:Q209333](http://www.wikidata.org/entity/Q209333) | ↑ [inspire:StandingWater](http://inspire.ec.europa.eu/featureconcept/StandingWater) |  |  |  |
-| `tmd:Oceano`<br>Oceano | "Oceano" | `wbo:Ocean` |  |  |  |  |  |  |  |
+| `tmd:Oceano`<br>Oceano | "Oceano" | `wbo:Ocean` | ≈ [envo:00000015](http://purl.obolibrary.org/obo/ENVO_00000015) | ≈ [gn:H.OCN](https://www.geonames.org/ontology#H.OCN) | = [wd:Q9430](http://www.wikidata.org/entity/Q9430) |  |  |  |  |
 | `tmd:Outros`<br>Outros | "Outros" | `wbo:OtherWaterBody` |  |  |  |  |  |  |  |
 | `tmd:RepresaAcude`<br>Represa/açude | "Represa/açude" | `wbo:Reservoir` | ⊑ [envo:00000025](http://purl.obolibrary.org/obo/ENVO_00000025) | ≈ [gn:H.RSV](https://www.geonames.org/ontology#H.RSV) | ≈ [wd:Q131681](http://www.wikidata.org/entity/Q131681) | ↑ [inspire:StandingWater](http://inspire.ec.europa.eu/featureconcept/StandingWater) |  | ↑ [whow:LakeWaterBody](https://w3id.org/whow/onto/hydrography/LakeWaterBody) |  |
 | `tmd:Rio`<br>Rio | "Rio" | `wbo:WideRiverStretch` | ↑ [envo:00000022](http://purl.obolibrary.org/obo/ENVO_00000022) | ≈ [gn:H.STMX](https://www.geonames.org/ontology#H.STMX) | ↑ [wd:Q4022](http://www.wikidata.org/entity/Q4022) | ↑ [inspire:Watercourse](http://inspire.ec.europa.eu/featureconcept/Watercourse) |  | ≈ [whow:RiverWaterBody](https://w3id.org/whow/onto/hydrography/RiverWaterBody) |  |
@@ -79,7 +79,7 @@ Each value defines an application class: `wbo:Lake ≡ wbo:WaterBody ⊓ ∃edgv
 | Jurisdicao 3.29 | `jur:Internacional`<br>Internacional | International | "Internacional" |  |
 | Jurisdicao 3.29 | `jur:Municipal`<br>Municipal | Municipal | "Municipal" |  |
 | Jurisdicao 3.29 | `jur:PropriedadeParticular`<br>Propriedade particular | Private property | "Propriedade particular" |  |
-| Tipo_Trecho_Drenagem 3.141 | `ttd:CursoDagua`<br>Curso d'água | Watercourse | "Curso d'água", "Curso dágua" |  |
+| Tipo_Trecho_Drenagem 3.141 | `ttd:CursoDagua`<br>Curso d'água | Watercourse | "Curso d'água", "Curso dágua" | ≈ [gn:H.STM](https://www.geonames.org/ontology#H.STM), ↑ [wd:Q355304](http://www.wikidata.org/entity/Q355304), ↑ [inspire:Watercourse](http://inspire.ec.europa.eu/featureconcept/Watercourse) |
 | Tipo_Trecho_Drenagem 3.141 | `ttd:Pluvial`<br>Pluvial | Pluvial (storm water) | "Pluvial" |  |
 | Auxiliar 3.4 | `aux:Desconhecido`<br>Desconhecido | Unknown | not written |  |
 | Auxiliar 3.4 | `aux:Nao`<br>Não | No | `false` |  |

@@ -3,7 +3,7 @@
 **Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
 **Autor:** Felipe Torres Schowantz, com o coordenador do projeto
 **Origem:** extensão do projeto da disciplina FAIR Data, Universidade de Twente
-**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.1 e à camada `edgv` 0.2.0
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.2 e à camada `edgv` 0.2.0
 
 Este documento registra quais ontologias e vocabulários existentes foram avaliados, com que
 critérios, quais foram adotados e por quê. Registra também a decisão sobre as versões da ET-EDGV.
@@ -210,9 +210,11 @@ Durante a modelagem, três mapeamentos precisaram ser corrigidos, e a correção
 
 ### 6.5 Lacunas conhecidas
 
-Os tipos Enseada, Oceano e Outros não têm equivalentes externos no modelo: não foram verificados IDs
-para eles e nenhum ocorre em Minas Gerais. Para Barragem e Trecho_Drenagem os mapeamentos existem
-(INSPIRE DamOrWeir e WatercourseLink, GeoNames S.DAM, Wikidata Q12323).
+Depois da seção 11.5, ficam sem equivalente externo, de propósito, os termos para os quais nenhum
+conceito publicado tem o mesmo significado: o valor Outros, o tipo de trecho Pluvial, os valores de
+Jurisdição e de Auxiliar (Sim/Não/Desconhecido), `geometriaAproximada`, `larguraMedia`, `navegavel`,
+`possuiTrechoDrenagem` e a relação `contemTrechoDrenagem`/`dentroDeMassaDagua`. Um mapeamento errado é
+pior que nenhum.
 
 ## 7. Qual é o mais adequado para cartografia
 
@@ -459,6 +461,47 @@ português são as da norma; as em inglês são tradução nossa. Os 17 termos q
 valores de Jurisdição e de Tipo_Trecho_Drenagem, os nomes das listas, alguns termos da 2.1.3) receberam
 definição nas duas línguas, marcada como nossa (`skos:editorialNote`).
 
+### 11.5 Ligações externas dos termos restantes da norma
+
+As definições vêm da ET-EDGV e não foram trocadas; as ligações externas servem à interoperabilidade
+(dizer que o nosso termo é o mesmo conceito, ou um conceito próximo, de outro vocabulário). Cada alvo
+foi aberto e sua definição lida em 18/12/2026 (Wikidata API, lista de códigos do GeoNames, ENVO pelo
+EBI OLS, registro INSPIRE). As ligações ficam na camada de aplicação (`wbmg.ttl` 0.5.2), como as
+anteriores, para a camada ET-EDGV continuar uma codificação fiel da norma.
+
+| Termo | Ligação | Tipo | Motivo |
+|---|---|---|---|
+| Ilha | Wikidata Q23442 (ilha) | exato | "porção de terra circundada de água", mesma definição |
+| | GeoNames T.ISL | próximo | define "na maré alta" |
+| | ENVO_00000098 | mais amplo | inclui terra cercada por área úmida |
+| | Wikidata Q162602 (ilha fluvial) | mais estreito | caso particular |
+| Canal | Wikidata Q12284, GeoNames H.CNL | próximo | a norma acrescenta finalidade e porte da obra |
+| | INSPIRE Watercourse | mais amplo | o INSPIRE não tem Canal; canal é Watercourse de origem artificial |
+| Vala | Wikidata Q2048319, GeoNames H.DTCH, ENVO_00000037 | próximo | pequena escavação para drenar ou irrigar |
+| Canal_Vala | INSPIRE Watercourse | mais amplo | nenhuma fonte tem "canal artificial" como classe-mãe |
+| Elemento_Fisiografico | Wikidata Q271669, ENVO_01001886 (landform) | próximo | forma do relevo natural ou antrópica |
+| Elemento_Fisiografico_Natural | INSPIRE NaturalGeomorphologicFeature | próximo | |
+| Alteracao_Fisiografica_Antropica | INSPIRE AnthropogenicGeomorphologicFeature, Wikidata Q12529452 | próximo | |
+| Enseada | GeoNames H.BGHT, Wikidata Q17018380 (bight) | próximo | reentrância aberta da costa |
+| | Wikidata Q39594 (baía) | mais amplo | |
+| Oceano | Wikidata Q9430 | exato | |
+| | GeoNames H.OCN, ENVO_00000015 | próximo | |
+| Curso d'água (tipo de trecho) | GeoNames H.STM | próximo | |
+| | Wikidata Q355304, INSPIRE Watercourse | mais amplo | incluem cursos artificiais |
+| nome | GeoNames name, schema.org name | ver também | atributo: o SKOS liga conceitos, não atributos |
+| encoberto | INSPIRE VerticalPositionValue/underground, Wikidata Q108263503 | ver também | `true` = curso enterrado |
+| salgada | INSPIRE WaterSalinityValue/salineWater, ENVO_00002010, Wikidata Q496805 | ver também | `true` (≥ 30‰) é caso particular de água salina (ENVO começa em 1 a 3‰) |
+
+Rejeitados, e por quê:
+
+- **ENVO_00000014 (canal):** o ENVO diz que o termo é a água contida no canal, não o canal.
+- **Wikidata Q31615 e GeoNames H.COVE para Enseada:** são enseadas *pequenas* ("menor que uma baía"),
+  embora o rótulo em português de Q31615 seja "enseada"; a norma define Enseada como reentrância
+  "ampla", entre promontórios distantes.
+- **Wikidata Q9261370 (anthropogenic landform):** quase duplicata de Q12529452, sem descrição.
+- **Atributos do INSPIRE** (`width`, `level`, `geographicalName`, `fictitious`, `delineationKnown`): só
+  existem no esquema XML, sem IRI; foram citados na nota do atributo quando úteis, mas não ligados.
+
 ## 12. Achados de qualidade nos dados de origem
 
 Encontrados ao aplicar o modelo e as regras da norma:
@@ -480,7 +523,7 @@ Wikidata e do GeoNames (seção 11.1).
 
 - Definir o esquema de URIs e registrar o redirecionamento w3id.org (adiado por decisão do coordenador).
 - Comunicar ao Wikidata o erro de Q22041748 (lago × reservatório) e a duplicata de Furnas.
-- Verificar IDs externos para Enseada, Oceano e Outros, e as licenças marcadas como não verificadas.
+- Verificar as licenças marcadas como não verificadas.
 - Enviar os achados da seção 12 ao IBGE.
 - Gerar a estrutura das demais camadas da BC250 (71 no WFS do IBGE, 15 de hidrografia) a partir do
   arquivo da DSG, completando definições, páginas e hierarquia com a norma.

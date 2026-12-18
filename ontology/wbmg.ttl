@@ -3,6 +3,7 @@
 @prefix edgv213: <https://w3id.org/fair-bc250-mg/edgv/2.1.3/> .
 @prefix tmd:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/> .
 @prefix reg:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> .
+@prefix ttd:    <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
@@ -44,9 +45,9 @@
 <https://w3id.org/fair-bc250-mg/ontology>
     a owl:Ontology ;
     owl:imports <https://w3id.org/fair-bc250-mg/edgv> ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.1> ;
-    owl:versionInfo "0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
-    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.0> ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.2> ;
+    owl:versionInfo "0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.1> ;
     rdfs:label "Water bodies of Minas Gerais ontology (BC250)"@en ,
                "Ontologia de massas d'água de Minas Gerais (BC250)"@pt ;
     dct:description "Application ontology for the FAIRified water bodies of IBGE's BC250 2025, clipped to Minas Gerais. Built on an OWL/SKOS encoding of ET-EDGV 3.0 hydrography; reuses GeoSPARQL, PROV-O and SKOS; aligned with ENVO, GeoNames, Wikidata, INSPIRE Hydrography, IGN France topo, WHOW Hydrography and OGC HY_Features; follows the water feature analysis of Brodaric, Hahmann and Gruninger (2019)."@en ;
@@ -436,6 +437,53 @@ edgv:artificial rdfs:seeAlso <http://inspire.ec.europa.eu/codelist/OriginValue> 
 edgv:regime rdfs:seeAlso <http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue> , topo:regime .
 edgv:Trecho_Drenagem skos:closeMatch inspire:WatercourseLink .
 edgv:Barragem skos:closeMatch inspire:DamOrWeir , gn:S.DAM , wd:Q12323 .
+
+# ---- Added 2026-12-18; every target was opened and its definition read on that date.
+#      Terms with no good external equivalent are left unmapped on purpose:
+#      a wrong mapping is worse than none (see docs/decisoes-ontologias.md, 6.5 and 11.5).
+
+# Island: Wikidata island = same concept; GeoNames and ENVO are close (ENVO also
+# counts land surrounded by wetland); river islands are a narrower case.
+edgv:Ilha skos:exactMatch wd:Q23442 ;
+    skos:closeMatch gn:T.ISL ;
+    skos:broadMatch obo:ENVO_00000098 ;
+    skos:narrowMatch wd:Q162602 .
+
+# Canal: artificial watercourse. Not ENVO 'canal' (ENVO_00000014), which is the
+# water in the channel, not the channel. INSPIRE has no Canal concept: a canal is
+# a Watercourse with origin manMade.
+edgv:Canal skos:closeMatch wd:Q12284 , gn:H.CNL ;
+    skos:broadMatch inspire:Watercourse .
+
+# Ditch (vala): small dug channel for drainage or irrigation.
+edgv:Vala skos:closeMatch wd:Q2048319 , gn:H.DTCH , obo:ENVO_00000037 .
+
+edgv:Canal_Vala skos:broadMatch inspire:Watercourse .
+
+# Physiographic elements = landforms, natural or anthropogenic.
+edgv:Elemento_Fisiografico skos:closeMatch wd:Q271669 , obo:ENVO_01001886 .
+edgv:Elemento_Fisiografico_Natural skos:closeMatch inspire:NaturalGeomorphologicFeature .
+edgv:Alteracao_Fisiografica_Antropica skos:closeMatch inspire:AnthropogenicGeomorphologicFeature , wd:Q12529452 .
+
+# Enseada: a wide-open bight. Not wd:Q31615 / gn:H.COVE, which are small coves,
+# although Wikidata's Portuguese label of Q31615 is "enseada".
+:Inlet skos:closeMatch gn:H.BGHT , wd:Q17018380 ;
+    skos:broadMatch wd:Q39594 .
+:Ocean skos:exactMatch wd:Q9430 ;
+    skos:closeMatch gn:H.OCN , obo:ENVO_00000015 .
+
+# Drainage stretch types. Pluvial has no good equivalent and is left unmapped.
+ttd:CursoDagua skos:closeMatch gn:H.STM ;
+    skos:broadMatch wd:Q355304 , inspire:Watercourse .
+
+# Attributes: SKOS mappings are for concepts, so attributes point to their
+# counterparts with rdfs:seeAlso and say how the values correspond.
+edgv:nome rdfs:seeAlso <http://www.geonames.org/ontology#name> , <https://schema.org/name> ;
+    skos:scopeNote "The same notion as GeoNames gn:name and schema:name; INSPIRE geographicalName has no IRI (XML schema only). The converter also copies nome into rdfs:label."@en .
+edgv:encoberto rdfs:seeAlso <http://inspire.ec.europa.eu/codelist/VerticalPositionValue/underground> , wd:Q108263503 ;
+    skos:scopeNote "true corresponds to INSPIRE Watercourse.level = underground (VerticalPositionValue) and to Wikidata 'buried watercourse'."@en .
+edgv:salgada rdfs:seeAlso <http://inspire.ec.europa.eu/codelist/WaterSalinityValue/salineWater> , obo:ENVO_00002010 , wd:Q496805 ;
+    skos:scopeNote "true (salinity of 30 per mil or more) is a narrower case of saline water as INSPIRE, ENVO and Wikidata define it (ENVO starts at about 1 to 3 per mil)."@en .
 
 # =====================================================================
 #  Terms of version 0.3.0 replaced by ET-EDGV attributes

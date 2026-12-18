@@ -7,65 +7,16 @@
    xmlns:scn="https://w3id.org/fair-bc250-mg/scn/"
    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
 >
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Desconhecido">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
-    <skos:prefLabel xml:lang="pt">Desconhecido</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Unknown</skos:prefLabel>
-    <skos:definition xml:lang="pt">Valor desconhecido.</skos:definition>
-    <skos:definition xml:lang="en">Unknown value.</skos:definition>
-    <skos:scopeNote xml:lang="en">Not used in the data: an unknown regime is left unstated.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b44">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b45"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b38">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Point"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b39"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b73">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Desconhecida"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Feature">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
-    <rdfs:label xml:lang="en">Feature</rdfs:label>
-    <rdfs:label xml:lang="pt">Feição</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/"/>
-    <skos:prefLabel xml:lang="pt">Curso d'água</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Watercourse</skos:prefLabel>
-    <skos:definition xml:lang="pt">Trecho de um curso d'água formado naturalmente.</skos:definition>
-    <skos:definition xml:lang="en">A stretch of a naturally formed watercourse.</skos:definition>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-50000">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/"/>
-    <skos:prefLabel xml:lang="pt">1:50.000</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">1:50,000</skos:prefLabel>
-    <skos:notation>5</skos:notation>
-    <scn:denominador rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">50000</scn:denominador>
-    <skos:definition xml:lang="pt">Série de cartas na escala 1:50.000.</skos:definition>
-    <skos:definition xml:lang="en">Map series at the scale 1:50,000.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala"/>
-    <rdfs:label xml:lang="pt">Canal</rdfs:label>
-    <rdfs:label xml:lang="en">Canal</rdfs:label>
-    <skos:notation>1.3.4</skos:notation>
-    <skos:definition xml:lang="pt">Canal é uma escavação ou construção pela qual possibilita a ligação de duas ou mais massas d'água, ou ainda para desviar por completo ou parte significativa do fluxo de um curso d'água. É uma estrutura criada pela ação humana. Normalmente caracterizada por uma obra de engenharia de médio ou grande porte.</skos:definition>
-    <skos:definition xml:lang="en">An excavation or construction that connects two or more water bodies, or diverts all or a significant part of the flow of a watercourse. It is a human-made structure, usually a medium or large engineering work.</skos:definition>
-    <skos:editorialNote>[ANEXOS] 1.3.4, PDF p.19</skos:editorialNote>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/encoberto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="pt">encoberto</rdfs:label>
+    <rdfs:label xml:lang="en">covered</rdfs:label>
+    <skos:definition xml:lang="pt">Indica se o trecho de drenagem está encoberto por uma superfície. Exemplo: trechos de drenagem em cursos d'água, em áreas urbanas, em valas fechadas.</skos:definition>
+    <skos:definition xml:lang="en">Indicates whether the drainage stretch is covered by a surface, e.g. drainage stretches of watercourses in urban areas or in closed ditches.</skos:definition>
+    <skos:editorialNote>[ANEXOS] PDF p.27</skos:editorialNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-100000">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -78,30 +29,30 @@
     <skos:definition xml:lang="pt">Série de cartas na escala 1:100.000.</skos:definition>
     <skos:definition xml:lang="en">Map series at the scale 1:100,000.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Alteracao_Fisiografica_Antropica">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Vala">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico"/>
-    <rdfs:label xml:lang="pt">Alteração fisiográfica antrópica</rdfs:label>
-    <rdfs:label xml:lang="en">Anthropic physiographic alteration</rdfs:label>
-    <skos:notation>1.6.1</skos:notation>
-    <skos:definition xml:lang="pt">Alteração fisiográfica antrópica é a alteração que o relevo sofre em função da ocupação humana do terreno para um determinado fim.</skos:definition>
-    <skos:definition xml:lang="en">An alteration of the relief caused by human occupation of the terrain for a given purpose.</skos:definition>
-    <skos:editorialNote>[ANEXOS] 1.6.1, PDF p.47</skos:editorialNote>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala"/>
+    <rdfs:label xml:lang="pt">Vala</rdfs:label>
+    <rdfs:label xml:lang="en">Ditch</rdfs:label>
+    <skos:notation>1.3.20</skos:notation>
+    <skos:definition xml:lang="pt">Vala é uma escavação no terreno, geralmente com a finalidade de drenagem de águas pluviais e de pequeno porte.</skos:definition>
+    <skos:definition xml:lang="en">A small excavation in the ground, usually to drain rainwater.</skos:definition>
+    <skos:editorialNote>[ANEXOS] 1.3.20, PDF p.27</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/TemporarioComLeitoPermanente">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Municipal">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
-    <skos:prefLabel xml:lang="pt">Temporário com leito permanente</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Temporary with permanent bed</skos:prefLabel>
-    <skos:broader rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario"/>
-    <skos:definition xml:lang="pt">Possui volume de água inconstante em função do regime de chuvas, podendo ser intermitente ou periódico, porém mantém bem definida a calha original.</skos:definition>
-    <skos:definition xml:lang="en">Its volume of water varies with the rainfall regime and it may be intermittent or periodic, but it keeps a well-defined original channel.</skos:definition>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
+    <skos:prefLabel xml:lang="pt">Municipal</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Municipal</skos:prefLabel>
+    <skos:definition xml:lang="pt">Sob jurisdição municipal.</skos:definition>
+    <skos:definition xml:lang="en">Under municipal jurisdiction.</skos:definition>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Massa_Dagua">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Massa_Dagua"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b80"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b80"/>
     <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
     <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
     <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal"/>
@@ -113,48 +64,45 @@
     <skos:changeNote xml:lang="en">Merged into Massa_Dagua in 3.0. tipoTrechoMassa Rio, Represa/Açude, Laguna and Outros became tipoMassaDagua values; Canal became the class Canal (1.3.4).</skos:changeNote>
     <skos:editorialNote>[ADGV213] 1.05, PDF p.34-35</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/dentroDePoligono">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Curso_Dagua">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/dentroDeMassaDagua"/>
-    <rdfs:label xml:lang="pt">dentro de polígono (ET-EDGV 2.1.3)</rdfs:label>
-    <rdfs:label xml:lang="en">inside polygon (ET-EDGV 2.1.3)</rdfs:label>
-    <skos:changeNote xml:lang="en">A Trecho_Drenagem flag in 2.1.3 (Sim inside a polygon); dropped in 3.0. Replaced here by the explicit relation dentroDeMassaDagua, which also says which polygon.</skos:changeNote>
-    <skos:editorialNote>[ADGV213] PDF p.39</skos:editorialNote>
+    <rdfs:label xml:lang="pt">Curso d'água (ET-EDGV 2.1.3)</rdfs:label>
+    <rdfs:label xml:lang="en">Watercourse (ET-EDGV 2.1.3)</rdfs:label>
+    <skos:notation>1.02</skos:notation>
+    <skos:changeNote xml:lang="en">Complex class (aggregates the stretches of one watercourse); dropped in 3.0, which keeps only Trecho_Drenagem lines and Massa_Dagua polygons. The application ontology restores the whole watercourse as wbo:River.</skos:changeNote>
+    <skos:editorialNote>[ADGV213] 1.02, PDF p.31</skos:editorialNote>
     <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-    <skos:definition xml:lang="pt">Indicava, na ET-EDGV 2.1.3, se o trecho de drenagem está dentro de um polígono de massa d'água.</skos:definition>
-    <skos:definition xml:lang="en">In ET-EDGV 2.1.3, indicated whether the drainage stretch lies inside a water body polygon.</skos:definition>
+    <skos:definition xml:lang="pt">Conjunto dos trechos de um mesmo curso d'água (classe complexa da ET-EDGV 2.1.3, removida na 3.0).</skos:definition>
+    <skos:definition xml:lang="en">The set of stretches of one watercourse (an ET-EDGV 2.1.3 complex class, dropped in 3.0).</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/escalaPrevista">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b36">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b37"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/regime">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
-    <rdfs:label xml:lang="pt">escala prevista</rdfs:label>
-    <rdfs:label xml:lang="en">intended scale</rdfs:label>
-    <skos:definition xml:lang="pt">Liga uma geometria (ou um conjunto de dados) à escala-padrão para a qual foi adquirida.</skos:definition>
-    <skos:definition xml:lang="en">Links a geometry (or a dataset) to the standard scale it was acquired for.</skos:definition>
-    <skos:scopeNote xml:lang="en">The wording follows ET-EDGV, which judges geometriaAproximada against 'a escala prevista para o produto cartográfico'. No domain is stated, so it can describe both geometries and datasets.</skos:scopeNote>
+    <rdfs:domain rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b46"/>
+    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
+    <rdfs:label xml:lang="pt">regime</rdfs:label>
+    <rdfs:label xml:lang="en">regime</rdfs:label>
+    <skos:definition xml:lang="pt">Indica o regime da ocorrência da água, para a massa dágua.</skos:definition>
+    <skos:definition xml:lang="en">Indicates the regime of occurrence of the water, for the water body.</skos:definition>
+    <skos:editorialNote>[ANEXOS] PDF p.23 and p.27, domain section 3.47</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico_Natural">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico"/>
-    <rdfs:label xml:lang="pt">Elemento fisiográfico natural</rdfs:label>
-    <rdfs:label xml:lang="en">Natural physiographic element</rdfs:label>
-    <skos:notation>1.6.10</skos:notation>
-    <skos:definition xml:lang="pt">Elemento fisiográfico natural é uma formação na superfície terrestre originada por fenômenos naturais.</skos:definition>
-    <skos:definition xml:lang="en">A formation on the Earth's surface originated by natural phenomena.</skos:definition>
-    <skos:editorialNote>[ANEXOS] 1.6.10, PDF p.50</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-1000000">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/"/>
-    <skos:prefLabel xml:lang="pt">1:1.000.000</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">1:1,000,000</skos:prefLabel>
-    <skos:notation>1</skos:notation>
-    <scn:denominador rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">1000000</scn:denominador>
-    <skos:definition xml:lang="pt">Série de cartas na escala 1:1.000.000.</skos:definition>
-    <skos:definition xml:lang="en">Map series at the scale 1:1,000,000.</skos:definition>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/dominialidade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
+    <rdfs:label xml:lang="pt">dominialidade</rdfs:label>
+    <rdfs:label xml:lang="en">jurisdiction</rdfs:label>
+    <skos:definition xml:lang="pt">Indica a jurisdição do curso d'água.</skos:definition>
+    <skos:definition xml:lang="en">Indicates the jurisdiction of the watercourse.</skos:definition>
+    <skos:editorialNote>[ANEXOS] PDF p.23, domain section 3.29</skos:editorialNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -166,38 +114,205 @@
     <skos:scopeNote xml:lang="en">Geometry: polygon only. ET-EDGV 3.0 gives it no superclass. Acquired as an area when its smallest dimension is at least 0.8 mm at the product scale ([ADGV3] Tabela 1, PDF p.19).</skos:scopeNote>
     <skos:editorialNote>[ANEXOS] 1.3.12, PDF p.22-23; [ADGV3] 1.3.12, PDF p.52</skos:editorialNote>
     <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b5"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b6"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b7"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b8"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b9"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b10"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b11"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b12"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b13"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b5"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b6"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b7"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b8"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b9"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b10"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b11"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b12"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b13"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/salinidade">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b48">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b31">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/salgada"/>
-    <rdfs:label xml:lang="pt">salinidade (ET-EDGV 2.1.3)</rdfs:label>
-    <rdfs:label xml:lang="en">salinity (ET-EDGV 2.1.3)</rdfs:label>
-    <skos:changeNote xml:lang="en">Values Doce / Salgada / Desconhecida became the boolean attribute salgada (Não / Sim / Desconhecido).</skos:changeNote>
-    <skos:editorialNote>[ADGV213] PDF p.33-34</skos:editorialNote>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-    <skos:definition xml:lang="pt">Salinidade da água na ET-EDGV 2.1.3 (doce ou salgada), substituída por salgada na 3.0.</skos:definition>
-    <skos:definition xml:lang="en">Salinity of the water in ET-EDGV 2.1.3 (fresh or salt), replaced by salgada in 3.0.</skos:definition>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
+    <rdfs:label xml:lang="pt">tipo de massa d'água</rdfs:label>
+    <rdfs:label xml:lang="en">water body type</rdfs:label>
+    <skos:definition xml:lang="pt">Indica o tipo da massa d'água.</skos:definition>
+    <skos:definition xml:lang="en">Indicates the type of the water body.</skos:definition>
+    <skos:editorialNote>[ANEXOS] PDF p.23, domain section 3.113</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-25000">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Trecho de drenagem</rdfs:label>
+    <rdfs:label xml:lang="en">Drainage stretch</rdfs:label>
+    <skos:notation>1.3.19</skos:notation>
+    <skos:definition xml:lang="pt">Trecho de drenagem é a representação aproximada dos fluxos de corrente presentes em um trecho de curso d'água.</skos:definition>
+    <skos:definition xml:lang="en">The approximate representation of the current flows in a stretch of a watercourse.</skos:definition>
+    <skos:scopeNote xml:lang="en">Geometry: line only. Drainage stretches are the arcs of a graph; inside a Massa_Dagua they describe the main flow of the current ([ADGV3] PDF p.58). In ET-EDGV 2.1.3 its nome is the name of the watercourse ([ADGV213] PDF p.39).</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] 1.3.19, PDF p.26-27; [ADGV3] 1.3.19, PDF p.58-60</skos:editorialNote>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b19"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b20"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b21"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b22"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b23"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b24"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b25"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b26"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Alteracao_Fisiografica_Antropica"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b32"/>
+    <rdfs:label xml:lang="pt">Canal ou vala</rdfs:label>
+    <rdfs:label xml:lang="en">Canal or ditch</rdfs:label>
+    <skos:notation>1.3.5</skos:notation>
+    <skos:definition xml:lang="pt">Canal ou vala é uma escavação ou fosso que conduz águas, que se especializa em canal ou vala.</skos:definition>
+    <skos:definition xml:lang="en">An excavation or trench that carries water; it is specialized into canal or ditch.</skos:definition>
+    <skos:scopeNote xml:lang="en">Not acquired directly: use the specialization Canal or Vala ([ADGV3] PDF p.23). Geometry: line or polygon, inherited by Canal and Vala.</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] 1.3.5, PDF p.20</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/navegavel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="pt">navegável</rdfs:label>
+    <rdfs:label xml:lang="en">navigable</rdfs:label>
+    <skos:definition xml:lang="pt">Indica se o trecho de drenagem é navegável ou não.</skos:definition>
+    <skos:definition xml:lang="en">Indicates whether the drainage stretch is navigable.</skos:definition>
+    <skos:scopeNote xml:lang="en">ET-EDGV type Auxiliar: Desconhecido = not stated.</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] PDF p.27, domain section 3.4</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Seco">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/"/>
-    <skos:prefLabel xml:lang="pt">1:25.000</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">1:25,000</skos:prefLabel>
-    <skos:notation>6</skos:notation>
-    <scn:denominador rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">25000</scn:denominador>
-    <skos:definition xml:lang="pt">Série de cartas na escala 1:25.000.</skos:definition>
-    <skos:definition xml:lang="en">Map series at the scale 1:25,000.</skos:definition>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
+    <skos:prefLabel xml:lang="pt">Seco</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Dry</skos:prefLabel>
+    <skos:definition xml:lang="pt">Cuja existência é condicionada às enxurradas do período chuvoso, passado o qual, geralmente, seca ou fica reduzido a um filete d'água, sendo que seu leito está sujeito a mudança de posição, mais ou menos frequente. Também conhecido como efêmero.</skos:definition>
+    <skos:definition xml:lang="en">Exists only with the runoff of the rainy season, after which it usually dries up or shrinks to a trickle; its bed may change position more or less often. Also known as ephemeral.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label xml:lang="pt">Tipo de trecho de drenagem</rdfs:label>
+    <rdfs:label xml:lang="en">Drainage stretch type</rdfs:label>
+    <skos:definition xml:lang="pt">Lista de valores do tipo de trecho de drenagem.</skos:definition>
+    <skos:definition xml:lang="en">The code list of drainage stretch types.</skos:definition>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b20">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/nome"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="pt">artificial</rdfs:label>
+    <rdfs:label xml:lang="en">artificial</rdfs:label>
+    <skos:definition xml:lang="pt">Indica se a massa d'água é artificial ou não.</skos:definition>
+    <skos:definition xml:lang="en">Indicates whether the water body is artificial.</skos:definition>
+    <skos:scopeNote xml:lang="en">ET-EDGV type Auxiliar (section 3.4): Sim = true, Não = false, Desconhecido = not stated.</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] PDF p.23; new in 3.0</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#inScheme">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/PermanenteComGrandeVariacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
+    <skos:prefLabel xml:lang="pt">Permanente com grande variação</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Permanent with large variation</skos:prefLabel>
+    <skos:broader rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <skos:definition xml:lang="pt">Possui água durante todo o ano, mas apresenta grande variação de nível em função do regime de chuvas.</skos:definition>
+    <skos:definition xml:lang="en">Has water all year round, but its level varies greatly with the rainfall regime.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/"/>
+    <skos:prefLabel xml:lang="pt">Curso d'água</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Watercourse</skos:prefLabel>
+    <skos:definition xml:lang="pt">Trecho de um curso d'água formado naturalmente.</skos:definition>
+    <skos:definition xml:lang="en">A stretch of a naturally formed watercourse.</skos:definition>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Desconhecida">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
+    <skos:prefLabel xml:lang="pt">Desconhecida</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Unknown</skos:prefLabel>
+    <skos:definition xml:lang="pt">Valor desconhecido</skos:definition>
+    <skos:definition xml:lang="en">Unknown value.</skos:definition>
+    <skos:scopeNote xml:lang="en">Not used in the data. All 1,607 MG water bodies have this value in the source.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala"/>
+    <rdfs:label xml:lang="pt">Canal</rdfs:label>
+    <rdfs:label xml:lang="en">Canal</rdfs:label>
+    <skos:notation>1.3.4</skos:notation>
+    <skos:definition xml:lang="pt">Canal é uma escavação ou construção pela qual possibilita a ligação de duas ou mais massas d'água, ou ainda para desviar por completo ou parte significativa do fluxo de um curso d'água. É uma estrutura criada pela ação humana. Normalmente caracterizada por uma obra de engenharia de médio ou grande porte.</skos:definition>
+    <skos:definition xml:lang="en">An excavation or construction that connects two or more water bodies, or diverts all or a significant part of the flow of a watercourse. It is a human-made structure, usually a medium or large engineering work.</skos:definition>
+    <skos:editorialNote>[ANEXOS] 1.3.4, PDF p.19</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Ilha">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico_Natural"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b36"/>
+    <rdfs:label xml:lang="pt">Ilha</rdfs:label>
+    <rdfs:label xml:lang="en">Island</rdfs:label>
+    <skos:notation>1.3.11</skos:notation>
+    <skos:definition xml:lang="pt">Ilha é a porção de terra emersa circundada de água doce ou salgada em toda a sua periferia.</skos:definition>
+    <skos:definition xml:lang="en">A portion of emerged land surrounded by fresh or salt water along its whole periphery.</skos:definition>
+    <skos:scopeNote xml:lang="en">Islands are holes in the Massa_Dagua polygon and exist only inside a Massa_Dagua ([ADGV3] PDF p.51-52). Geometry: point or polygon.</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] 1.3.11, PDF p.22</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b38">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Point"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b39"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <skos:prefLabel xml:lang="pt">Regime</skos:prefLabel>
+    <skos:notation>3.47</skos:notation>
+    <skos:definition xml:lang="pt">Indica o regime do curso d´água.</skos:definition>
+    <skos:definition xml:lang="en">Indicates the regime of the watercourse.</skos:definition>
+    <skos:editorialNote>[ANEXOS] 3.47, PDF p.159-160</skos:editorialNote>
+    <rdfs:label xml:lang="en">Regime (code list 3.47)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b81">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b88"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoTrechoDrenagem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem"/>
+    <rdfs:label xml:lang="pt">tipo de trecho de drenagem</rdfs:label>
+    <rdfs:label xml:lang="en">drainage stretch type</rdfs:label>
+    <skos:definition xml:lang="pt">Indica o tipo de trecho de drenagem, ou seja se é um curso formado naturalmente ou por águas pluviais.</skos:definition>
+    <skos:definition xml:lang="en">Indicates the type of drainage stretch, i.e. whether it is a naturally formed course or one formed by rainwater.</skos:definition>
+    <skos:editorialNote>[ANEXOS] PDF p.27, domain section 3.141</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b79">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/salgada">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
@@ -211,6 +326,47 @@
     <skos:scopeNote xml:lang="en">ET-EDGV type Auxiliar (section 3.4): Sim = true, Não = false, Desconhecido = not stated.</skos:scopeNote>
     <skos:editorialNote>[ANEXOS] PDF p.23</skos:editorialNote>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/larguraMedia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="pt">largura média</rdfs:label>
+    <rdfs:label xml:lang="en">mean width</rdfs:label>
+    <skos:definition xml:lang="pt">Indica a largura média do trecho de drenagem, em metros (m).</skos:definition>
+    <skos:definition xml:lang="en">Indicates the mean width of the drainage stretch, in metres (m).</skos:definition>
+    <skos:scopeNote xml:lang="en">Real; 'A ser preenchido'.</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] PDF p.27</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/Pluvial">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/"/>
+    <skos:prefLabel xml:lang="pt">Pluvial</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Pluvial (storm water)</skos:prefLabel>
+    <skos:definition xml:lang="pt">Trecho formado por águas pluviais.</skos:definition>
+    <skos:definition xml:lang="en">A stretch formed by rainwater.</skos:definition>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="pt">geometria aproximada</rdfs:label>
+    <rdfs:label xml:lang="en">approximate geometry</rdfs:label>
+    <skos:definition xml:lang="pt">Indica que a geometria adquirida é aproximada em relação à escala prevista para o produto cartográfico.</skos:definition>
+    <skos:definition xml:lang="en">Indicates that the acquired geometry is approximate with respect to the scale intended for the cartographic product.</skos:definition>
+    <skos:editorialNote>[ANEXOS] PDF p.23 and p.27</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/escalaPrevista">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
+    <rdfs:label xml:lang="pt">escala prevista</rdfs:label>
+    <rdfs:label xml:lang="en">intended scale</rdfs:label>
+    <skos:definition xml:lang="pt">Liga uma geometria (ou um conjunto de dados) à escala-padrão para a qual foi adquirida.</skos:definition>
+    <skos:definition xml:lang="en">Links a geometry (or a dataset) to the standard scale it was acquired for.</skos:definition>
+    <skos:scopeNote xml:lang="en">The wording follows ET-EDGV, which judges geometriaAproximada against 'a escala prevista para o produto cartográfico'. No domain is stated, so it can describe both geometries and datasets.</skos:scopeNote>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/contemTrechoDrenagem">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
@@ -223,41 +379,157 @@
     <skos:scopeNote xml:lang="en">Holds when the drainage line runs inside or crosses the water body polygon.</skos:scopeNote>
     <skos:editorialNote>[ADGV3] PDF p.52 and p.58</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b41">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b42"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Oceano">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
+    <skos:prefLabel xml:lang="pt">Oceano</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Ocean</skos:prefLabel>
+    <skos:definition xml:lang="pt">Compreendem a vasta extensão de águas salgadas que cobre a maior parte do planeta Terra.</skos:definition>
+    <skos:definition xml:lang="en">The vast extent of salt water that covers most of planet Earth.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Massa_Dagua">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b77"/>
-    <rdfs:label xml:lang="pt">Massa d'água (ET-EDGV 2.1.3)</rdfs:label>
-    <rdfs:label xml:lang="en">Water body (ET-EDGV 2.1.3)</rdfs:label>
-    <skos:notation>1.04</skos:notation>
-    <skos:definition xml:lang="pt">Em princípio, um objeto da classe Massa_Dagua possui superfície equipotencial (não devendo ser consideradas variações de maré). Nesta modelagem, enseadas em cursos d'água não são enquadradas nesta classe, sendo consideradas nomes geográficos.</skos:definition>
-    <skos:definition xml:lang="en">In principle, a Massa_Dagua object has an equipotential surface (tidal variations are not considered). In this model, inlets in watercourses are not in this class; they are geographic names.</skos:definition>
-    <skos:changeNote xml:lang="en">3.0 keeps the class and widens it: the 2.1.3 specialization Trecho_Massa_Dagua (rivers, canals, reservoirs, lagoons) is merged into it, and tipoMassaDagua gains Rio, Laguna and Outros. Every 2.1.3 water body is therefore a 3.0 Massa_Dagua, except canal stretches, which became the class Canal.</skos:changeNote>
-    <skos:editorialNote>[ADGV213] 1.04, PDF p.33</skos:editorialNote>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/dentroDeMassaDagua">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">dentro de massa d'água</rdfs:label>
+    <rdfs:label xml:lang="en">within water body</rdfs:label>
+    <skos:scopeNote xml:lang="en">Inverse of contemTrechoDrenagem. Replaces the 2.1.3 flag dentroDePoligono and also says which polygon.</skos:scopeNote>
+    <skos:editorialNote>[ADGV3] PDF p.58</skos:editorialNote>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
+    <skos:definition xml:lang="pt">Liga um trecho de drenagem à massa d'água que ele atravessa ou em que está contido (inversa de contemTrechoDrenagem).</skos:definition>
+    <skos:definition xml:lang="en">Links a drainage stretch to the water body it crosses or lies in (inverse of contemTrechoDrenagem).</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <skos:prefLabel xml:lang="pt">Tipo_Trecho_Drenagem</skos:prefLabel>
+    <skos:notation>3.141</skos:notation>
+    <skos:definition xml:lang="pt">Indica o tipo de trecho de drenagem.</skos:definition>
+    <skos:definition xml:lang="en">Indicates the type of drainage stretch.</skos:definition>
+    <skos:editorialNote>[ANEXOS] 3.141, PDF p.207. The list has no Desconhecido value.</skos:editorialNote>
+    <rdfs:label xml:lang="en">Drainage stretch type (code list 3.141)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b11">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/dominialidade"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b68">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Internacional"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b69"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <skos:prefLabel xml:lang="pt">Tipo_Massa_Dagua</skos:prefLabel>
+    <skos:notation>3.113</skos:notation>
+    <skos:definition xml:lang="pt">Indica o tipo de massa d'água.</skos:definition>
+    <skos:definition xml:lang="en">Indicates the type of water body.</skos:definition>
+    <skos:editorialNote>[ANEXOS] 3.113, PDF p.193-194</skos:editorialNote>
+    <rdfs:label xml:lang="en">Water body type (code list 3.113)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Baia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
+    <skos:prefLabel xml:lang="pt">Baia</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Bay</skos:prefLabel>
+    <skos:definition xml:lang="pt">Reentrância da costa, porém, menor que a de um golfo, pela qual o mar penetra no interior das terras. A porção do mar que avança dentro dessa reentrância do litoral é menor que a verificada nos golfos e, além do mais, existe um estreitamento na entrada da baía. Podem servir de abrigo às embarcações.</skos:definition>
+    <skos:definition xml:lang="en">An indentation of the coast, smaller than a gulf, through which the sea enters the land. The part of the sea inside it is smaller than in a gulf and the entrance narrows. It can shelter vessels.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/possuiTrechoDrenagem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="pt">possui trecho de drenagem</rdfs:label>
+    <rdfs:label xml:lang="en">has drainage stretch</rdfs:label>
+    <skos:definition xml:lang="pt">Indica se a Massa D'água possui fluxo corrente.</skos:definition>
+    <skos:definition xml:lang="en">Indicates whether the water body has a flowing current.</skos:definition>
+    <skos:scopeNote xml:lang="en">A flag on the polygon. The drainage lines themselves are linked with edgv:contemTrechoDrenagem.</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] PDF p.23; new in 3.0</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label xml:lang="pt">Tipo de massa d'água</rdfs:label>
-    <rdfs:label xml:lang="en">Water body type</rdfs:label>
-    <skos:definition xml:lang="pt">Lista de valores do tipo de massa d'água.</skos:definition>
-    <skos:definition xml:lang="en">The code list of water body types.</skos:definition>
+    <rdfs:label xml:lang="pt">Jurisdição</rdfs:label>
+    <rdfs:label xml:lang="en">Jurisdiction</rdfs:label>
+    <skos:definition xml:lang="pt">Lista de valores da jurisdição aplicada.</skos:definition>
+    <skos:definition xml:lang="en">The code list of the jurisdiction that applies.</skos:definition>
     <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/tipoTrechoMassa">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <rdfs:label xml:lang="pt">tipo de trecho de massa d'água (ET-EDGV 2.1.3)</rdfs:label>
-    <rdfs:label xml:lang="en">water body stretch type (ET-EDGV 2.1.3)</rdfs:label>
-    <skos:changeNote xml:lang="en">Values Rio, Represa/Açude, Laguna, Outros → tipoMassaDagua; value Canal → class edgv:Canal.</skos:changeNote>
-    <skos:editorialNote>[ADGV213] PDF p.34</skos:editorialNote>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-    <skos:definition xml:lang="pt">Tipo de trecho de massa d'água na ET-EDGV 2.1.3, incorporado a tipoMassaDagua na 3.0.</skos:definition>
-    <skos:definition xml:lang="en">Type of water body stretch in ET-EDGV 2.1.3, merged into tipoMassaDagua in 3.0.</skos:definition>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b89">
+    <rdf:first rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b82"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-25000">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/"/>
+    <skos:prefLabel xml:lang="pt">1:25.000</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">1:25,000</skos:prefLabel>
+    <skos:notation>6</skos:notation>
+    <scn:denominador rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">25000</scn:denominador>
+    <skos:definition xml:lang="pt">Série de cartas na escala 1:25.000.</skos:definition>
+    <skos:definition xml:lang="en">Map series at the scale 1:25,000.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b87">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b77">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b78"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-50000">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/"/>
+    <skos:prefLabel xml:lang="pt">1:50.000</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">1:50,000</skos:prefLabel>
+    <skos:notation>5</skos:notation>
+    <scn:denominador rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">50000</scn:denominador>
+    <skos:definition xml:lang="pt">Série de cartas na escala 1:50.000.</skos:definition>
+    <skos:definition xml:lang="en">Map series at the scale 1:50,000.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Alteracao_Fisiografica_Antropica">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico"/>
+    <rdfs:label xml:lang="pt">Alteração fisiográfica antrópica</rdfs:label>
+    <rdfs:label xml:lang="en">Anthropic physiographic alteration</rdfs:label>
+    <skos:notation>1.6.1</skos:notation>
+    <skos:definition xml:lang="pt">Alteração fisiográfica antrópica é a alteração que o relevo sofre em função da ocupação humana do terreno para um determinado fim.</skos:definition>
+    <skos:definition xml:lang="en">An alteration of the relief caused by human occupation of the terrain for a given purpose.</skos:definition>
+    <skos:editorialNote>[ANEXOS] 1.6.1, PDF p.47</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b17">
+    <rdf:first rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b15"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/TemporarioComLeitoPermanente">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
+    <skos:prefLabel xml:lang="pt">Temporário com leito permanente</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Temporary with permanent bed</skos:prefLabel>
+    <skos:broader rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario"/>
+    <skos:definition xml:lang="pt">Possui volume de água inconstante em função do regime de chuvas, podendo ser intermitente ou periódico, porém mantém bem definida a calha original.</skos:definition>
+    <skos:definition xml:lang="en">Its volume of water varies with the rainfall regime and it may be intermittent or periodic, but it keeps a well-defined original channel.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-500000">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/"/>
+    <skos:prefLabel xml:lang="pt">1:500.000</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">1:500,000</skos:prefLabel>
+    <skos:notation>2</skos:notation>
+    <scn:denominador rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">500000</scn:denominador>
+    <skos:definition xml:lang="pt">Série de cartas na escala 1:500.000.</skos:definition>
+    <skos:definition xml:lang="en">Map series at the scale 1:500,000.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b12">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Reservatorio_Hidrico">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -270,129 +542,154 @@
     <skos:changeNote xml:lang="en">Recorded a reservoir's main use at maximum level (data from ANEEL); dropped in 3.0, where a reservoir is only a Massa_Dagua with tipoMassaDagua = Represa/açude.</skos:changeNote>
     <skos:editorialNote>[ADGV213] 1.26, PDF p.65</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b86">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Laguna"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b87"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b21">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b59">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Desconhecido"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b66">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Desconhecido"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Desconhecida">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/PropriedadeParticular">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
     <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
-    <skos:prefLabel xml:lang="pt">Desconhecida</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Unknown</skos:prefLabel>
-    <skos:definition xml:lang="pt">Valor desconhecido</skos:definition>
-    <skos:definition xml:lang="en">Unknown value.</skos:definition>
-    <skos:scopeNote xml:lang="en">Not used in the data. All 1,607 MG water bodies have this value in the source.</skos:scopeNote>
+    <skos:prefLabel xml:lang="pt">Propriedade particular</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Private property</skos:prefLabel>
+    <skos:definition xml:lang="pt">Localizada em propriedade particular, cuja responsabilidade é do proprietário do imóvel.</skos:definition>
+    <skos:definition xml:lang="en">Located on private property, under the responsibility of the property owner.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <skos:prefLabel xml:lang="pt">Regime</skos:prefLabel>
-    <skos:notation>3.47</skos:notation>
-    <skos:definition xml:lang="pt">Indica o regime do curso d´água.</skos:definition>
-    <skos:definition xml:lang="en">Indicates the regime of the watercourse.</skos:definition>
-    <skos:editorialNote>[ANEXOS] 3.47, PDF p.159-160</skos:editorialNote>
-    <rdfs:label xml:lang="en">Regime (code list 3.47)</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-    <rdfs:label xml:lang="pt">geometria aproximada</rdfs:label>
-    <rdfs:label xml:lang="en">approximate geometry</rdfs:label>
-    <skos:definition xml:lang="pt">Indica que a geometria adquirida é aproximada em relação à escala prevista para o produto cartográfico.</skos:definition>
-    <skos:definition xml:lang="en">Indicates that the acquired geometry is approximate with respect to the scale intended for the cartographic product.</skos:definition>
-    <skos:editorialNote>[ANEXOS] PDF p.23 and p.27</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/PermanenteComGrandeVariacao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
-    <skos:prefLabel xml:lang="pt">Permanente com grande variação</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Permanent with large variation</skos:prefLabel>
-    <skos:broader rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <skos:definition xml:lang="pt">Possui água durante todo o ano, mas apresenta grande variação de nível em função do regime de chuvas.</skos:definition>
-    <skos:definition xml:lang="en">Has water all year round, but its level varies greatly with the rainfall regime.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Internacional">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
-    <skos:prefLabel xml:lang="pt">Internacional</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">International</skos:prefLabel>
-    <skos:definition xml:lang="pt">Sob jurisdição internacional.</skos:definition>
-    <skos:definition xml:lang="en">Under international jurisdiction.</skos:definition>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
-    <skos:prefLabel xml:lang="pt">Temporário</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Temporary</skos:prefLabel>
-    <skos:definition xml:lang="pt">Possui volume de água inconstante em função do regime de chuvas, podendo ser intermitente ou periódico.</skos:definition>
-    <skos:definition xml:lang="en">Its volume of water varies with the rainfall regime; it may be intermittent or periodic.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b22">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoTrechoDrenagem"/>
-    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b81">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b88"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Baia">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
-    <skos:prefLabel xml:lang="pt">Baia</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Bay</skos:prefLabel>
-    <skos:definition xml:lang="pt">Reentrância da costa, porém, menor que a de um golfo, pela qual o mar penetra no interior das terras. A porção do mar que avança dentro dessa reentrância do litoral é menor que a verificada nos golfos e, além do mais, existe um estreitamento na entrada da baía. Podem servir de abrigo às embarcações.</skos:definition>
-    <skos:definition xml:lang="en">An indentation of the coast, smaller than a gulf, through which the sea enters the land. The part of the sea inside it is smaller than in a gulf and the entrance narrows. It can shelter vessels.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label xml:lang="pt">Escala-padrão do mapeamento sistemático</rdfs:label>
-    <rdfs:label xml:lang="en">Standard scale of systematic mapping</rdfs:label>
-    <skos:definition xml:lang="pt">Escala de uma das séries de cartas gerais contínuas, homogêneas e articuladas da Cartografia Sistemática Terrestre Básica.</skos:definition>
-    <skos:definition xml:lang="en">The scale of one of the series of continuous, homogeneous and joined general maps of Brazil's basic terrestrial systematic mapping.</skos:definition>
-    <skos:editorialNote>Decreto-Lei nº 243, de 28/02/1967, Art. 8 (https://planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del0243.htm)</skos:editorialNote>
+    <rdfs:label xml:lang="pt">Tipo de massa d'água</rdfs:label>
+    <rdfs:label xml:lang="en">Water body type</rdfs:label>
+    <skos:definition xml:lang="pt">Lista de valores do tipo de massa d'água.</skos:definition>
+    <skos:definition xml:lang="en">The code list of water body types.</skos:definition>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b8">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b61">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b62"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b24">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/larguraMedia"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b37">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b80">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b38"/>
+    <owl:unionOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b90"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Desconhecido">
+  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#LineString">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdfs:label xml:lang="en">Line string</rdfs:label>
+    <rdfs:label xml:lang="pt">Linha</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b2">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Point"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/Desconhecido">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/"/>
     <skos:prefLabel xml:lang="pt">Desconhecido</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Unknown</skos:prefLabel>
     <skos:definition xml:lang="pt">Valor desconhecido.</skos:definition>
     <skos:definition xml:lang="en">Unknown value.</skos:definition>
-    <skos:scopeNote xml:lang="en">Not used in the data: an unknown type is left unstated.</skos:scopeNote>
+    <skos:scopeNote xml:lang="en">Encoded by leaving the attribute unstated.</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Curso_Dagua">
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b83">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <rdfs:label xml:lang="pt">Trecho de curso d'água (ET-EDGV 2.1.3)</rdfs:label>
-    <rdfs:label xml:lang="en">Watercourse stretch (ET-EDGV 2.1.3)</rdfs:label>
-    <skos:notation>1.03</skos:notation>
-    <skos:changeNote xml:lang="en">Complex class; dropped in 3.0.</skos:changeNote>
-    <skos:editorialNote>[ADGV213] 1.03, PDF p.32</skos:editorialNote>
+    <owl:oneOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b84"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label xml:lang="pt">Auxiliar</rdfs:label>
+    <rdfs:label xml:lang="en">Auxiliary (yes/no/unknown)</rdfs:label>
+    <skos:definition xml:lang="pt">Lista de valores Sim, Não e Desconhecido.</skos:definition>
+    <skos:definition xml:lang="en">The code list Yes, No and Unknown.</skos:definition>
     <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-    <skos:definition xml:lang="pt">Trecho de um curso d'água na ET-EDGV 2.1.3, removido na 3.0.</skos:definition>
-    <skos:definition xml:lang="en">A stretch of a watercourse in ET-EDGV 2.1.3, dropped in 3.0.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico_Natural">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico"/>
+    <rdfs:label xml:lang="pt">Elemento fisiográfico natural</rdfs:label>
+    <rdfs:label xml:lang="en">Natural physiographic element</rdfs:label>
+    <skos:notation>1.6.10</skos:notation>
+    <skos:definition xml:lang="pt">Elemento fisiográfico natural é uma formação na superfície terrestre originada por fenômenos naturais.</skos:definition>
+    <skos:definition xml:lang="en">A formation on the Earth's surface originated by natural phenomena.</skos:definition>
+    <skos:editorialNote>[ANEXOS] 1.6.10, PDF p.50</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Geometry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+    <rdfs:label xml:lang="en">Geometry</rdfs:label>
+    <rdfs:label xml:lang="pt">Geometria</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b40">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b41"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Federal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
+    <skos:prefLabel xml:lang="pt">Federal</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Federal</skos:prefLabel>
+    <skos:definition xml:lang="pt">Sob jurisdição federal.</skos:definition>
+    <skos:definition xml:lang="en">Under federal jurisdiction.</skos:definition>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <skos:prefLabel xml:lang="pt">Jurisdicao</skos:prefLabel>
+    <skos:notation>3.29</skos:notation>
+    <skos:definition xml:lang="pt">Indica a jurisdição aplicada.</skos:definition>
+    <skos:definition xml:lang="en">Indicates the jurisdiction that applies.</skos:definition>
+    <skos:editorialNote>[ANEXOS] 3.29, PDF p.153</skos:editorialNote>
+    <rdfs:label xml:lang="en">Jurisdiction (code list 3.29)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:label xml:lang="pt">Elemento fisiográfico</rdfs:label>
+    <rdfs:label xml:lang="en">Physiographic element</rdfs:label>
+    <skos:notation>1.6.9</skos:notation>
+    <skos:definition xml:lang="pt">Elemento fisiográfico representa as formações naturais do relevo ou as alterações antrópicas sobre ele.</skos:definition>
+    <skos:definition xml:lang="en">Represents the natural landforms of the relief or the human alterations made to them.</skos:definition>
+    <skos:scopeNote xml:lang="en">Abstract (not instantiable): its attributes nome and geometriaAproximada are inherited by its subclasses.</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] 1.6.9, PDF p.49-50</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
+    <skos:prefLabel xml:lang="pt">Outros</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Other</skos:prefLabel>
+    <skos:definition xml:lang="pt">Outro valor não listado.</skos:definition>
+    <skos:definition xml:lang="en">Another value, not listed.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-1000000">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/"/>
+    <skos:prefLabel xml:lang="pt">1:1.000.000</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">1:1,000,000</skos:prefLabel>
+    <skos:notation>1</skos:notation>
+    <scn:denominador rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">1000000</scn:denominador>
+    <skos:definition xml:lang="pt">Série de cartas na escala 1:1.000.000.</skos:definition>
+    <skos:definition xml:lang="en">Map series at the scale 1:1,000,000.</skos:definition>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
@@ -409,73 +706,94 @@
     <dct:source>ET-ADGV 3.0 (DSG, 2018)</dct:source>
     <dct:source>ET-ADGV 2.1.3 (DSG, 2011)</dct:source>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Enseada">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Desconhecido">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
     <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
-    <skos:prefLabel xml:lang="pt">Enseada</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Inlet</skos:prefLabel>
-    <skos:definition xml:lang="pt">Reentrância da costa bem aberta em direção, porém, com pequena penetração deste, ou em outras palavras, uma baía na qual aparecem dois promontórios distanciados um do outro.</skos:definition>
-    <skos:definition xml:lang="en">A wide-open indentation of the coast with little penetration of the sea; in other words, a bay between two promontories far apart.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoTrechoDrenagem">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem"/>
-    <rdfs:label xml:lang="pt">tipo de trecho de drenagem</rdfs:label>
-    <rdfs:label xml:lang="en">drainage stretch type</rdfs:label>
-    <skos:definition xml:lang="pt">Indica o tipo de trecho de drenagem, ou seja se é um curso formado naturalmente ou por águas pluviais.</skos:definition>
-    <skos:definition xml:lang="en">Indicates the type of drainage stretch, i.e. whether it is a naturally formed course or one formed by rainwater.</skos:definition>
-    <skos:editorialNote>[ANEXOS] PDF p.27, domain section 3.141</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-    <rdfs:label xml:lang="pt">artificial</rdfs:label>
-    <rdfs:label xml:lang="en">artificial</rdfs:label>
-    <skos:definition xml:lang="pt">Indica se a massa d'água é artificial ou não.</skos:definition>
-    <skos:definition xml:lang="en">Indicates whether the water body is artificial.</skos:definition>
-    <skos:scopeNote xml:lang="en">ET-EDGV type Auxiliar (section 3.4): Sim = true, Não = false, Desconhecido = not stated.</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] PDF p.23; new in 3.0</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/Desconhecido">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/"/>
     <skos:prefLabel xml:lang="pt">Desconhecido</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Unknown</skos:prefLabel>
     <skos:definition xml:lang="pt">Valor desconhecido.</skos:definition>
     <skos:definition xml:lang="en">Unknown value.</skos:definition>
-    <skos:scopeNote xml:lang="en">Encoded by leaving the attribute unstated.</skos:scopeNote>
+    <skos:scopeNote xml:lang="en">Not used in the data: an unknown type is left unstated.</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Federal">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
-    <skos:prefLabel xml:lang="pt">Federal</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Federal</skos:prefLabel>
-    <skos:definition xml:lang="pt">Sob jurisdição federal.</skos:definition>
-    <skos:definition xml:lang="en">Under federal jurisdiction.</skos:definition>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#hasGeometry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdfs:label xml:lang="en">has geometry</rdfs:label>
+    <rdfs:label xml:lang="pt">tem geometria</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/navegavel">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-    <rdfs:label xml:lang="pt">navegável</rdfs:label>
-    <rdfs:label xml:lang="en">navigable</rdfs:label>
-    <skos:definition xml:lang="pt">Indica se o trecho de drenagem é navegável ou não.</skos:definition>
-    <skos:definition xml:lang="en">Indicates whether the drainage stretch is navigable.</skos:definition>
-    <skos:scopeNote xml:lang="en">ET-EDGV type Auxiliar: Desconhecido = not stated.</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] PDF p.27, domain section 3.4</skos:editorialNote>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b74">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b75"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b46">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b47"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label xml:lang="pt">Escala-padrão do mapeamento sistemático</rdfs:label>
+    <rdfs:label xml:lang="en">Standard scale of systematic mapping</rdfs:label>
+    <skos:definition xml:lang="pt">Escala de uma das séries de cartas gerais contínuas, homogêneas e articuladas da Cartografia Sistemática Terrestre Básica.</skos:definition>
+    <skos:definition xml:lang="en">The scale of one of the series of continuous, homogeneous and joined general maps of Brazil's basic terrestrial systematic mapping.</skos:definition>
+    <skos:editorialNote>Decreto-Lei nº 243, de 28/02/1967, Art. 8 (https://planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del0243.htm)</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Laguna">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
+    <skos:prefLabel xml:lang="pt">Laguna</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Lagoon</skos:prefLabel>
+    <skos:definition xml:lang="pt">Águas quietas, separadas do mar apenas por uma restinga de areia e com o qual mantém comunicação intermitente. Esta situação ocorrerá no final de cursos d'águas.</skos:definition>
+    <skos:definition xml:lang="en">Still water separated from the sea only by a sand barrier (restinga), with which it communicates intermittently. It occurs at the end of watercourses.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b78">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b79"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b22">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoTrechoDrenagem"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b88">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b89"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Curso_Dagua">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <rdfs:label xml:lang="pt">Trecho de curso d'água (ET-EDGV 2.1.3)</rdfs:label>
+    <rdfs:label xml:lang="en">Watercourse stretch (ET-EDGV 2.1.3)</rdfs:label>
+    <skos:notation>1.03</skos:notation>
+    <skos:changeNote xml:lang="en">Complex class; dropped in 3.0.</skos:changeNote>
+    <skos:editorialNote>[ADGV213] 1.03, PDF p.32</skos:editorialNote>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
+    <skos:definition xml:lang="pt">Trecho de um curso d'água na ET-EDGV 2.1.3, removido na 3.0.</skos:definition>
+    <skos:definition xml:lang="en">A stretch of a watercourse in ET-EDGV 2.1.3, dropped in 3.0.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b43">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Barragem"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b44"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <rdfs:label xml:lang="pt">Escalas-padrão (Decreto-Lei 243/1967, Art. 8)</rdfs:label>
+    <rdfs:label xml:lang="en">Standard scales (Decree-Law 243/1967, Art. 8)</rdfs:label>
+    <skos:definition xml:lang="pt">As seis escalas-padrão da Cartografia Sistemática Terrestre Básica.</skos:definition>
+    <skos:definition xml:lang="en">The six standard scales of Brazil's basic terrestrial systematic mapping.</skos:definition>
+    <skos:editorialNote>Decreto-Lei nº 243, de 28/02/1967, Art. 8 (https://planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del0243.htm)</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b15">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b72">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/PropriedadeParticular"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b73"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -486,166 +804,24 @@
     <skos:definition xml:lang="pt">Lago formado por avulsão de canal no meandro, destacado e individualizado do canal principal, fechado por diques marginais e/ou barras em pontal. Ocorre em planícies fluviais de grande extensão e em planícies fluviolacustres.</skos:definition>
     <skos:definition xml:lang="en">A lake formed by channel avulsion in a meander, cut off from the main channel and closed by levees and/or point bars. It occurs in large river plains and in fluvio-lacustrine plains.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b52">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b53"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b67">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b68"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b24">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/larguraMedia"/>
-    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Alteracao_Fisiografica_Antropica"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b32"/>
-    <rdfs:label xml:lang="pt">Canal ou vala</rdfs:label>
-    <rdfs:label xml:lang="en">Canal or ditch</rdfs:label>
-    <skos:notation>1.3.5</skos:notation>
-    <skos:definition xml:lang="pt">Canal ou vala é uma escavação ou fosso que conduz águas, que se especializa em canal ou vala.</skos:definition>
-    <skos:definition xml:lang="en">An excavation or trench that carries water; it is specialized into canal or ditch.</skos:definition>
-    <skos:scopeNote xml:lang="en">Not acquired directly: use the specialization Canal or Vala ([ADGV3] PDF p.23). Geometry: line or polygon, inherited by Canal and Vala.</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] 1.3.5, PDF p.20</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <skos:prefLabel xml:lang="pt">Jurisdicao</skos:prefLabel>
-    <skos:notation>3.29</skos:notation>
-    <skos:definition xml:lang="pt">Indica a jurisdição aplicada.</skos:definition>
-    <skos:definition xml:lang="en">Indicates the jurisdiction that applies.</skos:definition>
-    <skos:editorialNote>[ANEXOS] 3.29, PDF p.153</skos:editorialNote>
-    <rdfs:label xml:lang="en">Jurisdiction (code list 3.29)</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/EstadualDistrital">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
-    <skos:prefLabel xml:lang="pt">Estadual/ Distrital</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">State/District</skos:prefLabel>
-    <skos:definition xml:lang="pt">Sob jurisdição estadual ou do Distrito Federal.</skos:definition>
-    <skos:definition xml:lang="en">Under state or Federal District jurisdiction.</skos:definition>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/encoberto">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-    <rdfs:label xml:lang="pt">encoberto</rdfs:label>
-    <rdfs:label xml:lang="en">covered</rdfs:label>
-    <skos:definition xml:lang="pt">Indica se o trecho de drenagem está encoberto por uma superfície. Exemplo: trechos de drenagem em cursos d'água, em áreas urbanas, em valas fechadas.</skos:definition>
-    <skos:definition xml:lang="en">Indicates whether the drainage stretch is covered by a surface, e.g. drainage stretches of watercourses in urban areas or in closed ditches.</skos:definition>
-    <skos:editorialNote>[ANEXOS] PDF p.27</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label xml:lang="pt">Jurisdição</rdfs:label>
-    <rdfs:label xml:lang="en">Jurisdiction</rdfs:label>
-    <skos:definition xml:lang="pt">Lista de valores da jurisdição aplicada.</skos:definition>
-    <skos:definition xml:lang="en">The code list of the jurisdiction that applies.</skos:definition>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b5">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b5">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
     <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
     <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label xml:lang="pt">Tipo de trecho de drenagem</rdfs:label>
-    <rdfs:label xml:lang="en">Drainage stretch type</rdfs:label>
-    <skos:definition xml:lang="pt">Lista de valores do tipo de trecho de drenagem.</skos:definition>
-    <skos:definition xml:lang="en">The code list of drainage stretch types.</skos:definition>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Municipal">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Enseada">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
-    <skos:prefLabel xml:lang="pt">Municipal</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Municipal</skos:prefLabel>
-    <skos:definition xml:lang="pt">Sob jurisdição municipal.</skos:definition>
-    <skos:definition xml:lang="en">Under municipal jurisdiction.</skos:definition>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/nome">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="pt">nome</rdfs:label>
-    <rdfs:label xml:lang="en">name</rdfs:label>
-    <skos:definition xml:lang="pt">Indica o nome completo da instância.</skos:definition>
-    <skos:definition xml:lang="en">Indicates the full name of the instance.</skos:definition>
-    <skos:scopeNote xml:lang="en">Alfanumérico (80).</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] PDF p.23 and p.27</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b17">
-    <rdf:first rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b15"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <skos:prefLabel xml:lang="pt">Auxiliar</skos:prefLabel>
-    <skos:notation>3.4</skos:notation>
-    <skos:definition xml:lang="pt">Indica um valor booleano ou desconhecido.</skos:definition>
-    <skos:definition xml:lang="en">Indicates a boolean or unknown value.</skos:definition>
-    <skos:editorialNote>[ANEXOS] 3.4, PDF p.138</skos:editorialNote>
-    <rdfs:label xml:lang="en">Auxiliary (code list 3.4)</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#Point">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdfs:label xml:lang="en">Point</rdfs:label>
-    <rdfs:label xml:lang="pt">Ponto</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Barragem">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Barragem</rdfs:label>
-    <rdfs:label xml:lang="en">Dam</rdfs:label>
-    <skos:notation>1.3.3</skos:notation>
-    <skos:definition xml:lang="pt">Barragem é uma estrutura construída transversalmente a um curso d'água ou a um talvegue, com o objetivo de deter o fluxo da água parcialmente para acumular água ou elevar o seu nível.</skos:definition>
-    <skos:definition xml:lang="en">A structure built across a watercourse or a thalweg to partly hold back the flow of water, in order to store water or raise its level.</skos:definition>
-    <skos:scopeNote xml:lang="en">Geometry: point, line or polygon. ET-EDGV 3.0 states no association between Barragem and Massa_Dagua; in 2.1.3 a Massa_Dagua 'pode encontrar ou ser adjacente a um objeto da classe Barragem' ([ADGV213] PDF p.33). Encoded for the model only: BC250 dams are not in this dataset.</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] 1.3.3, PDF p.19; [ADGV3] PDF p.45</skos:editorialNote>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b27"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Trecho de drenagem</rdfs:label>
-    <rdfs:label xml:lang="en">Drainage stretch</rdfs:label>
-    <skos:notation>1.3.19</skos:notation>
-    <skos:definition xml:lang="pt">Trecho de drenagem é a representação aproximada dos fluxos de corrente presentes em um trecho de curso d'água.</skos:definition>
-    <skos:definition xml:lang="en">The approximate representation of the current flows in a stretch of a watercourse.</skos:definition>
-    <skos:scopeNote xml:lang="en">Geometry: line only. Drainage stretches are the arcs of a graph; inside a Massa_Dagua they describe the main flow of the current ([ADGV3] PDF p.58). In ET-EDGV 2.1.3 its nome is the name of the watercourse ([ADGV213] PDF p.39).</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] 1.3.19, PDF p.26-27; [ADGV3] 1.3.19, PDF p.58-60</skos:editorialNote>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b19"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b20"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b21"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b22"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b23"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b24"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b25"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b26"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b7">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada"/>
-    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <rdfs:label xml:lang="pt">Escalas-padrão (Decreto-Lei 243/1967, Art. 8)</rdfs:label>
-    <rdfs:label xml:lang="en">Standard scales (Decree-Law 243/1967, Art. 8)</rdfs:label>
-    <skos:definition xml:lang="pt">As seis escalas-padrão da Cartografia Sistemática Terrestre Básica.</skos:definition>
-    <skos:definition xml:lang="en">The six standard scales of Brazil's basic terrestrial systematic mapping.</skos:definition>
-    <skos:editorialNote>Decreto-Lei nº 243, de 28/02/1967, Art. 8 (https://planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del0243.htm)</skos:editorialNote>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
+    <skos:prefLabel xml:lang="pt">Enseada</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Inlet</skos:prefLabel>
+    <skos:definition xml:lang="pt">Reentrância da costa bem aberta em direção, porém, com pequena penetração deste, ou em outras palavras, uma baía na qual aparecem dois promontórios distanciados um do outro.</skos:definition>
+    <skos:definition xml:lang="en">A wide-open indentation of the coast with little penetration of the sea; in other words, a bay between two promontories far apart.</skos:definition>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/Sim">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -657,160 +833,133 @@
     <skos:definition xml:lang="en">Boolean value "true".</skos:definition>
     <skos:scopeNote xml:lang="en">Encoded as "true"^^xsd:boolean.</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#hasGeometry">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/salinidade">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdfs:label xml:lang="en">has geometry</rdfs:label>
-    <rdfs:label xml:lang="pt">tem geometria</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
-    <skos:prefLabel xml:lang="pt">Outros</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Other</skos:prefLabel>
-    <skos:definition xml:lang="pt">Outro valor não listado.</skos:definition>
-    <skos:definition xml:lang="en">Another value, not listed.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <skos:prefLabel xml:lang="pt">Tipo_Massa_Dagua</skos:prefLabel>
-    <skos:notation>3.113</skos:notation>
-    <skos:definition xml:lang="pt">Indica o tipo de massa d'água.</skos:definition>
-    <skos:definition xml:lang="en">Indicates the type of water body.</skos:definition>
-    <skos:editorialNote>[ANEXOS] 3.113, PDF p.193-194</skos:editorialNote>
-    <rdfs:label xml:lang="en">Water body type (code list 3.113)</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#LineString">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdfs:label xml:lang="en">Line string</rdfs:label>
-    <rdfs:label xml:lang="pt">Linha</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/larguraMedia">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-    <rdfs:label xml:lang="pt">largura média</rdfs:label>
-    <rdfs:label xml:lang="en">mean width</rdfs:label>
-    <skos:definition xml:lang="pt">Indica a largura média do trecho de drenagem, em metros (m).</skos:definition>
-    <skos:definition xml:lang="en">Indicates the mean width of the drainage stretch, in metres (m).</skos:definition>
-    <skos:scopeNote xml:lang="en">Real; 'A ser preenchido'.</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] PDF p.27</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label xml:lang="pt">Regime</rdfs:label>
-    <rdfs:label xml:lang="en">Regime</rdfs:label>
-    <skos:definition xml:lang="pt">Lista de valores do regime da água.</skos:definition>
-    <skos:definition xml:lang="en">The code list of the water regime.</skos:definition>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/salgada"/>
+    <rdfs:label xml:lang="pt">salinidade (ET-EDGV 2.1.3)</rdfs:label>
+    <rdfs:label xml:lang="en">salinity (ET-EDGV 2.1.3)</rdfs:label>
+    <skos:changeNote xml:lang="en">Values Doce / Salgada / Desconhecida became the boolean attribute salgada (Não / Sim / Desconhecido).</skos:changeNote>
+    <skos:editorialNote>[ADGV213] PDF p.33-34</skos:editorialNote>
     <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
+    <skos:definition xml:lang="pt">Salinidade da água na ET-EDGV 2.1.3 (doce ou salgada), substituída por salgada na 3.0.</skos:definition>
+    <skos:definition xml:lang="en">Salinity of the water in ET-EDGV 2.1.3 (fresh or salt), replaced by salgada in 3.0.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/regime">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b46"/>
-    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
-    <rdfs:label xml:lang="pt">regime</rdfs:label>
-    <rdfs:label xml:lang="en">regime</rdfs:label>
-    <skos:definition xml:lang="pt">Indica o regime da ocorrência da água, para a massa dágua.</skos:definition>
-    <skos:definition xml:lang="en">Indicates the regime of occurrence of the water, for the water body.</skos:definition>
-    <skos:editorialNote>[ANEXOS] PDF p.23 and p.27, domain section 3.47</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/dentroDeMassaDagua">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">dentro de massa d'água</rdfs:label>
-    <rdfs:label xml:lang="en">within water body</rdfs:label>
-    <skos:scopeNote xml:lang="en">Inverse of contemTrechoDrenagem. Replaces the 2.1.3 flag dentroDePoligono and also says which polygon.</skos:scopeNote>
-    <skos:editorialNote>[ADGV3] PDF p.58</skos:editorialNote>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-    <skos:definition xml:lang="pt">Liga um trecho de drenagem à massa d'água que ele atravessa ou em que está contido (inversa de contemTrechoDrenagem).</skos:definition>
-    <skos:definition xml:lang="en">Links a drainage stretch to the water body it crosses or lies in (inverse of contemTrechoDrenagem).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
-    <skos:prefLabel xml:lang="pt">Rio</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">River</skos:prefLabel>
-    <skos:definition xml:lang="pt">Corrente contínua de água, mais ou menos caudalosa, que deságua noutra, no mar ou num lago.</skos:definition>
-    <skos:definition xml:lang="en">A continuous stream of water, of greater or smaller flow, that flows into another stream, the sea or a lake.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b19">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b32">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
     <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <owl:onClass rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b33"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Laguna">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
-    <skos:prefLabel xml:lang="pt">Laguna</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Lagoon</skos:prefLabel>
-    <skos:definition xml:lang="pt">Águas quietas, separadas do mar apenas por uma restinga de areia e com o qual mantém comunicação intermitente. Esta situação ocorrerá no final de cursos d'águas.</skos:definition>
-    <skos:definition xml:lang="en">Still water separated from the sea only by a sand barrier (restinga), with which it communicates intermittently. It occurs at the end of watercourses.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#inScheme">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b45">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Ilha"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/Pluvial">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/"/>
-    <skos:prefLabel xml:lang="pt">Pluvial</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Pluvial (storm water)</skos:prefLabel>
-    <skos:definition xml:lang="pt">Trecho formado por águas pluviais.</skos:definition>
-    <skos:definition xml:lang="en">A stretch formed by rainwater.</skos:definition>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-500000">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/"/>
-    <skos:prefLabel xml:lang="pt">1:500.000</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">1:500,000</skos:prefLabel>
-    <skos:notation>2</skos:notation>
-    <scn:denominador rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">500000</scn:denominador>
-    <skos:definition xml:lang="pt">Série de cartas na escala 1:500.000.</skos:definition>
-    <skos:definition xml:lang="en">Map series at the scale 1:500,000.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b90">
-    <rdf:first rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b81"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b91"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b9">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/regime"/>
-    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/PropriedadeParticular">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/EstadualDistrital">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
     <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
-    <skos:prefLabel xml:lang="pt">Propriedade particular</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Private property</skos:prefLabel>
-    <skos:definition xml:lang="pt">Localizada em propriedade particular, cuja responsabilidade é do proprietário do imóvel.</skos:definition>
-    <skos:definition xml:lang="en">Located on private property, under the responsibility of the property owner.</skos:definition>
+    <skos:prefLabel xml:lang="pt">Estadual/ Distrital</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">State/District</skos:prefLabel>
+    <skos:definition xml:lang="pt">Sob jurisdição estadual ou do Distrito Federal.</skos:definition>
+    <skos:definition xml:lang="en">Under state or Federal District jurisdiction.</skos:definition>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b76">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/Pluvial"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b57">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b58"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
+    <skos:prefLabel xml:lang="pt">Temporário</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Temporary</skos:prefLabel>
+    <skos:definition xml:lang="pt">Possui volume de água inconstante em função do regime de chuvas, podendo ser intermitente ou periódico.</skos:definition>
+    <skos:definition xml:lang="en">Its volume of water varies with the rainfall regime; it may be intermittent or periodic.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b28">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b29"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/nome">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">nome</rdfs:label>
+    <rdfs:label xml:lang="en">name</rdfs:label>
+    <skos:definition xml:lang="pt">Indica o nome completo da instância.</skos:definition>
+    <skos:definition xml:lang="en">Indicates the full name of the instance.</skos:definition>
+    <skos:scopeNote xml:lang="en">Alfanumérico (80).</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] PDF p.23 and p.27</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/dentroDePoligono">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/dentroDeMassaDagua"/>
+    <rdfs:label xml:lang="pt">dentro de polígono (ET-EDGV 2.1.3)</rdfs:label>
+    <rdfs:label xml:lang="en">inside polygon (ET-EDGV 2.1.3)</rdfs:label>
+    <skos:changeNote xml:lang="en">A Trecho_Drenagem flag in 2.1.3 (Sim inside a polygon); dropped in 3.0. Replaced here by the explicit relation dentroDeMassaDagua, which also says which polygon.</skos:changeNote>
+    <skos:editorialNote>[ADGV213] PDF p.39</skos:editorialNote>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
+    <skos:definition xml:lang="pt">Indicava, na ET-EDGV 2.1.3, se o trecho de drenagem está dentro de um polígono de massa d'água.</skos:definition>
+    <skos:definition xml:lang="en">In ET-EDGV 2.1.3, indicated whether the drainage stretch lies inside a water body polygon.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Barragem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Barragem</rdfs:label>
+    <rdfs:label xml:lang="en">Dam</rdfs:label>
+    <skos:notation>1.3.3</skos:notation>
+    <skos:definition xml:lang="pt">Barragem é uma estrutura construída transversalmente a um curso d'água ou a um talvegue, com o objetivo de deter o fluxo da água parcialmente para acumular água ou elevar o seu nível.</skos:definition>
+    <skos:definition xml:lang="en">A structure built across a watercourse or a thalweg to partly hold back the flow of water, in order to store water or raise its level.</skos:definition>
+    <skos:scopeNote xml:lang="en">Geometry: point, line or polygon. ET-EDGV 3.0 states no association between Barragem and Massa_Dagua; in 2.1.3 a Massa_Dagua 'pode encontrar ou ser adjacente a um objeto da classe Barragem' ([ADGV213] PDF p.33). Encoded for the model only: BC250 dams are not in this dataset.</skos:scopeNote>
+    <skos:editorialNote>[ANEXOS] 1.3.3, PDF p.19; [ADGV3] PDF p.45</skos:editorialNote>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b27"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b82">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <owl:someValuesFrom rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b83"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b18">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/contemTrechoDrenagem"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Desconhecido">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
+    <skos:prefLabel xml:lang="pt">Desconhecido</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Unknown</skos:prefLabel>
+    <skos:definition xml:lang="pt">Valor desconhecido.</skos:definition>
+    <skos:definition xml:lang="en">Unknown value.</skos:definition>
+    <skos:scopeNote xml:lang="en">Not used in the data: an unknown regime is left unstated.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#Point">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdfs:label xml:lang="en">Point</rdfs:label>
+    <rdfs:label xml:lang="pt">Ponto</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Massa_Dagua">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b77"/>
+    <rdfs:label xml:lang="pt">Massa d'água (ET-EDGV 2.1.3)</rdfs:label>
+    <rdfs:label xml:lang="en">Water body (ET-EDGV 2.1.3)</rdfs:label>
+    <skos:notation>1.04</skos:notation>
+    <skos:definition xml:lang="pt">Em princípio, um objeto da classe Massa_Dagua possui superfície equipotencial (não devendo ser consideradas variações de maré). Nesta modelagem, enseadas em cursos d'água não são enquadradas nesta classe, sendo consideradas nomes geográficos.</skos:definition>
+    <skos:definition xml:lang="en">In principle, a Massa_Dagua object has an equipotential surface (tidal variations are not considered). In this model, inlets in watercourses are not in this class; they are geographic names.</skos:definition>
+    <skos:changeNote xml:lang="en">3.0 keeps the class and widens it: the 2.1.3 specialization Trecho_Massa_Dagua (rivers, canals, reservoirs, lagoons) is merged into it, and tipoMassaDagua gains Rio, Laguna and Outros. Every 2.1.3 water body is therefore a 3.0 Massa_Dagua, except canal stretches, which became the class Canal.</skos:changeNote>
+    <skos:editorialNote>[ADGV213] 1.04, PDF p.33</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b35">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b14">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b16"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b18"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b63">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b64"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -823,40 +972,128 @@
     <skos:definition xml:lang="pt">Série de cartas na escala 1:250.000.</skos:definition>
     <skos:definition xml:lang="en">Map series at the scale 1:250,000.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b71">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Municipal"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b72"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/RepresaAcude">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
+    <skos:prefLabel xml:lang="pt">Represa/açude</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Reservoir</skos:prefLabel>
+    <skos:definition xml:lang="pt">Depósito d´água formada pelo acúmulo das águas represadas para irrigação, piscicultura, abastecimento ou outras finalidades.</skos:definition>
+    <skos:definition xml:lang="en">A store of water formed by the accumulation of dammed water, for irrigation, fish farming, water supply or other purposes.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Curso_Dagua">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
+    <skos:prefLabel xml:lang="pt">Rio</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">River</skos:prefLabel>
+    <skos:definition xml:lang="pt">Corrente contínua de água, mais ou menos caudalosa, que deságua noutra, no mar ou num lago.</skos:definition>
+    <skos:definition xml:lang="en">A continuous stream of water, of greater or smaller flow, that flows into another stream, the sea or a lake.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b54">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b55"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#notation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b55">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Oceano"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b56"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b34">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b35"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b62">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/PermanenteComGrandeVariacao"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b63"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#Concept">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b73">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Desconhecida"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b65">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Seco"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b66"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
+    <skos:prefLabel xml:lang="pt">Lago ou lagoa</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Lake or pond</skos:prefLabel>
+    <skos:definition xml:lang="pt">Lago: Depressões do solo produzidas por causas diversas e cheias de águas confinadas, mais ou menos tranquilas, pois dependem da área/ Lagoa: Depressão, de forma variada, principalmente tendendo a circular, de profundidade pequena, e cheia de água doce ou salgada. As lagoas também podem ser definidas como lago de pequena extensão ou profundidade, sem fluxo de corrente.</skos:definition>
+    <skos:definition xml:lang="en">Lake: a depression of the ground, produced by various causes, filled with confined, more or less still water, depending on its area. Pond (lagoa): a depression of varied, mostly roundish shape, shallow, filled with fresh or salt water; also defined as a lake of small extent or depth, without current.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b30">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b31"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/tipoTrechoMassa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <rdfs:label xml:lang="pt">Curso d'água (ET-EDGV 2.1.3)</rdfs:label>
-    <rdfs:label xml:lang="en">Watercourse (ET-EDGV 2.1.3)</rdfs:label>
-    <skos:notation>1.02</skos:notation>
-    <skos:changeNote xml:lang="en">Complex class (aggregates the stretches of one watercourse); dropped in 3.0, which keeps only Trecho_Drenagem lines and Massa_Dagua polygons. The application ontology restores the whole watercourse as wbo:River.</skos:changeNote>
-    <skos:editorialNote>[ADGV213] 1.02, PDF p.31</skos:editorialNote>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <rdfs:label xml:lang="pt">tipo de trecho de massa d'água (ET-EDGV 2.1.3)</rdfs:label>
+    <rdfs:label xml:lang="en">water body stretch type (ET-EDGV 2.1.3)</rdfs:label>
+    <skos:changeNote xml:lang="en">Values Rio, Represa/Açude, Laguna, Outros → tipoMassaDagua; value Canal → class edgv:Canal.</skos:changeNote>
+    <skos:editorialNote>[ADGV213] PDF p.34</skos:editorialNote>
     <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-    <skos:definition xml:lang="pt">Conjunto dos trechos de um mesmo curso d'água (classe complexa da ET-EDGV 2.1.3, removida na 3.0).</skos:definition>
-    <skos:definition xml:lang="en">The set of stretches of one watercourse (an ET-EDGV 2.1.3 complex class, dropped in 3.0).</skos:definition>
+    <skos:definition xml:lang="pt">Tipo de trecho de massa d'água na ET-EDGV 2.1.3, incorporado a tipoMassaDagua na 3.0.</skos:definition>
+    <skos:definition xml:lang="en">Type of water body stretch in ET-EDGV 2.1.3, merged into tipoMassaDagua in 3.0.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b18">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/contemTrechoDrenagem"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#SpatialObject">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b14">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">Spatial object</rdfs:label>
-    <rdfs:label xml:lang="pt">Objeto espacial</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
+    <owl:intersectionOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b16"/>
+    <rdfs:subClassOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b18"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b40">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b41"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Internacional">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
+    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/"/>
+    <skos:prefLabel xml:lang="pt">Internacional</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">International</skos:prefLabel>
+    <skos:definition xml:lang="pt">Sob jurisdição internacional.</skos:definition>
+    <skos:definition xml:lang="en">Under international jurisdiction.</skos:definition>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b1">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b2"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b25">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/regime"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b58">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b59"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b37">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b38"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/possuiTrechoDrenagem"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b64">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/TemporarioComLeitoPermanente"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b65"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b70">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/EstadualDistrital"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b71"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label xml:lang="pt">Regime</rdfs:label>
+    <rdfs:label xml:lang="en">Regime</rdfs:label>
+    <skos:definition xml:lang="pt">Lista de valores do regime da água.</skos:definition>
+    <skos:definition xml:lang="en">The code list of the water regime.</skos:definition>
+    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/scn/denominador">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
@@ -869,60 +1106,123 @@
     <skos:definition xml:lang="en">The denominator N of the scale 1:N.</skos:definition>
     <skos:scopeNote xml:lang="en">Lets a query turn an acquisition rule given in map millimetres into ground metres, e.g. 0.8 mm × 250 000 = 200 m.</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b12">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial"/>
-    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Vala">
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Feature">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala"/>
-    <rdfs:label xml:lang="pt">Vala</rdfs:label>
-    <rdfs:label xml:lang="en">Ditch</rdfs:label>
-    <skos:notation>1.3.20</skos:notation>
-    <skos:definition xml:lang="pt">Vala é uma escavação no terreno, geralmente com a finalidade de drenagem de águas pluviais e de pequeno porte.</skos:definition>
-    <skos:definition xml:lang="en">A small excavation in the ground, usually to drain rainwater.</skos:definition>
-    <skos:editorialNote>[ANEXOS] 1.3.20, PDF p.27</skos:editorialNote>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+    <rdfs:label xml:lang="en">Feature</rdfs:label>
+    <rdfs:label xml:lang="pt">Feição</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b82">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b4">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b41">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b42"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b8">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:someValuesFrom rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b83"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/dominialidade">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
-    <rdfs:label xml:lang="pt">dominialidade</rdfs:label>
-    <rdfs:label xml:lang="en">jurisdiction</rdfs:label>
-    <skos:definition xml:lang="pt">Indica a jurisdição do curso d'água.</skos:definition>
-    <skos:definition xml:lang="en">Indicates the jurisdiction of the watercourse.</skos:definition>
-    <skos:editorialNote>[ANEXOS] PDF p.23, domain section 3.29</skos:editorialNote>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b75">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b76"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#editorialNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b45">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Ilha"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#broader">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b3">
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#SpatialObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Spatial object</rdfs:label>
+    <rdfs:label xml:lang="pt">Objeto espacial</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b85">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/RepresaAcude"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b86"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b3">
     <rdf:first rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b4"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b4"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b16">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/nome"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/isReplacedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b46">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b47"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b27">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b28"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b71">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Municipal"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b72"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b91">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b16">
     <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b17"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b17"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b84">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b85"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b53">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Laguna"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b54"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b25">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/salgada"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b9">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/regime"/>
     <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b66">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Desconhecido"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b19">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <skos:prefLabel xml:lang="pt">Auxiliar</skos:prefLabel>
+    <skos:notation>3.4</skos:notation>
+    <skos:definition xml:lang="pt">Indica um valor booleano ou desconhecido.</skos:definition>
+    <skos:definition xml:lang="en">Indicates a boolean or unknown value.</skos:definition>
+    <skos:editorialNote>[ANEXOS] 3.4, PDF p.138</skos:editorialNote>
+    <rdfs:label xml:lang="en">Auxiliary (code list 3.4)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/created">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar/Nao">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -934,56 +1234,43 @@
     <skos:definition xml:lang="en">Boolean value "false".</skos:definition>
     <skos:scopeNote xml:lang="en">Encoded as "false"^^xsd:boolean.</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b72">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/PropriedadeParticular"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b73"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b49">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b50"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b91">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:about="http://www.w3.org/2002/07/owl#priorVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b79">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b84">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b85"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b86">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Laguna"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b87"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b60">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b61"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b51">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Enseada"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b52"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b90">
+    <rdf:first rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b81"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b91"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#Polygon">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:label xml:lang="pt">Elemento fisiográfico</rdfs:label>
-    <rdfs:label xml:lang="en">Physiographic element</rdfs:label>
-    <skos:notation>1.6.9</skos:notation>
-    <skos:definition xml:lang="pt">Elemento fisiográfico representa as formações naturais do relevo ou as alterações antrópicas sobre ele.</skos:definition>
-    <skos:definition xml:lang="en">Represents the natural landforms of the relief or the human alterations made to them.</skos:definition>
-    <skos:scopeNote xml:lang="en">Abstract (not instantiable): its attributes nome and geometriaAproximada are inherited by its subclasses.</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] 1.6.9, PDF p.49-50</skos:editorialNote>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdfs:label xml:lang="en">Polygon</rdfs:label>
+    <rdfs:label xml:lang="pt">Polígono</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
-    <rdfs:label xml:lang="pt">tipo de massa d'água</rdfs:label>
-    <rdfs:label xml:lang="en">water body type</rdfs:label>
-    <skos:definition xml:lang="pt">Indica o tipo da massa d'água.</skos:definition>
-    <skos:definition xml:lang="en">Indicates the type of the water body.</skos:definition>
-    <skos:editorialNote>[ANEXOS] PDF p.23, domain section 3.113</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b54">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b55"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Seco">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"/>
-    <skos:prefLabel xml:lang="pt">Seco</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Dry</skos:prefLabel>
-    <skos:definition xml:lang="pt">Cuja existência é condicionada às enxurradas do período chuvoso, passado o qual, geralmente, seca ou fica reduzido a um filete d'água, sendo que seu leito está sujeito a mudança de posição, mais ou menos frequente. Também conhecido como efêmero.</skos:definition>
-    <skos:definition xml:lang="en">Exists only with the runoff of the rainy season, after which it usually dries up or shrinks to a trickle; its bed may change position more or less often. Also known as ephemeral.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b13">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b26">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/possuiTrechoDrenagem"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/encoberto"/>
     <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente">
@@ -995,359 +1282,72 @@
     <skos:definition xml:lang="pt">Nunca seca, mesmo no período de estiagem, podendo, porém, ser de nível variável.</skos:definition>
     <skos:definition xml:lang="en">Never dries up, not even in the dry season, although its level may vary.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b70">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/EstadualDistrital"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b71"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Ilha">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico_Natural"/>
-    <rdfs:subClassOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b36"/>
-    <rdfs:label xml:lang="pt">Ilha</rdfs:label>
-    <rdfs:label xml:lang="en">Island</rdfs:label>
-    <skos:notation>1.3.11</skos:notation>
-    <skos:definition xml:lang="pt">Ilha é a porção de terra emersa circundada de água doce ou salgada em toda a sua periferia.</skos:definition>
-    <skos:definition xml:lang="en">A portion of emerged land surrounded by fresh or salt water along its whole periphery.</skos:definition>
-    <skos:scopeNote xml:lang="en">Islands are holes in the Massa_Dagua polygon and exist only inside a Massa_Dagua ([ADGV3] PDF p.51-52). Geometry: point or polygon.</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] 1.3.11, PDF p.22</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b20">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/nome"/>
-    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Geometry">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
-    <rdfs:label xml:lang="en">Geometry</rdfs:label>
-    <rdfs:label xml:lang="pt">Geometria</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b69">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Federal"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b70"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#notation">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b30">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b31"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b34">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b35"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b62">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/PermanenteComGrandeVariacao"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b63"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/RepresaAcude">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
-    <skos:prefLabel xml:lang="pt">Represa/açude</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Reservoir</skos:prefLabel>
-    <skos:definition xml:lang="pt">Depósito d´água formada pelo acúmulo das águas represadas para irrigação, piscicultura, abastecimento ou outras finalidades.</skos:definition>
-    <skos:definition xml:lang="en">A store of water formed by the accumulation of dammed water, for irrigation, fish farming, water supply or other purposes.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b11">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/dominialidade"/>
-    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b43">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Barragem"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b44"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/created">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b32">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b33"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b2">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b29">
     <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Point"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b3"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b30"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#changeNote">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b55">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Oceano"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b56"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b56">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/RepresaAcude"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b57"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b27">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b28"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/possuiTrechoDrenagem">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-    <rdfs:label xml:lang="pt">possui trecho de drenagem</rdfs:label>
-    <rdfs:label xml:lang="en">has drainage stretch</rdfs:label>
-    <skos:definition xml:lang="pt">Indica se a Massa D'água possui fluxo corrente.</skos:definition>
-    <skos:definition xml:lang="en">Indicates whether the water body has a flowing current.</skos:definition>
-    <skos:scopeNote xml:lang="en">A flag on the polygon. The drainage lines themselves are linked with edgv:contemTrechoDrenagem.</skos:scopeNote>
-    <skos:editorialNote>[ANEXOS] PDF p.23; new in 3.0</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b88">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b47">
     <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b89"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b48"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
-    <skos:prefLabel xml:lang="pt">Lago ou lagoa</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Lake or pond</skos:prefLabel>
-    <skos:definition xml:lang="pt">Lago: Depressões do solo produzidas por causas diversas e cheias de águas confinadas, mais ou menos tranquilas, pois dependem da área/ Lagoa: Depressão, de forma variada, principalmente tendendo a circular, de profundidade pequena, e cheia de água doce ou salgada. As lagoas também podem ser definidas como lago de pequena extensão ou profundidade, sem fluxo de corrente.</skos:definition>
-    <skos:definition xml:lang="en">Lake: a depression of the ground, produced by various causes, filled with confined, more or less still water, depending on its area. Pond (lagoa): a depression of varied, mostly roundish shape, shallow, filled with fresh or salt water; also defined as a lake of small extent or depth, without current.</skos:definition>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b42">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b43"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b21">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada"/>
-    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b31">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b59">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Desconhecido"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b6">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/nome"/>
-    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <skos:prefLabel xml:lang="pt">Tipo_Trecho_Drenagem</skos:prefLabel>
-    <skos:notation>3.141</skos:notation>
-    <skos:definition xml:lang="pt">Indica o tipo de trecho de drenagem.</skos:definition>
-    <skos:definition xml:lang="en">Indicates the type of drainage stretch.</skos:definition>
-    <skos:editorialNote>[ANEXOS] 3.141, PDF p.207. The list has no Desconhecido value.</skos:editorialNote>
-    <rdfs:label xml:lang="en">Drainage stretch type (code list 3.141)</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#Polygon">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdfs:label xml:lang="en">Polygon</rdfs:label>
-    <rdfs:label xml:lang="pt">Polígono</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Oceano">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua"/>
-    <skos:inScheme rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"/>
-    <skos:prefLabel xml:lang="pt">Oceano</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Ocean</skos:prefLabel>
-    <skos:definition xml:lang="pt">Compreendem a vasta extensão de águas salgadas que cobre a maior parte do planeta Terra.</skos:definition>
-    <skos:definition xml:lang="en">The vast extent of salt water that covers most of planet Earth.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b64">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/TemporarioComLeitoPermanente"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b65"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#ConceptScheme">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Auxiliar">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label xml:lang="pt">Auxiliar</rdfs:label>
-    <rdfs:label xml:lang="en">Auxiliary (yes/no/unknown)</rdfs:label>
-    <skos:definition xml:lang="pt">Lista de valores Sim, Não e Desconhecido.</skos:definition>
-    <skos:definition xml:lang="en">The code list Yes, No and Unknown.</skos:definition>
-    <skos:editorialNote>Definition written for this ontology: ET-EDGV gives none.</skos:editorialNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b50">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Baia"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b51"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b10">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/salgada"/>
-    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b26">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/encoberto"/>
-    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b51">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Enseada"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b52"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2002/07/owl#priorVersion">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b23">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b23">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/navegavel"/>
     <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b39">
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b39">
     <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b35">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b28">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b29"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b89">
-    <rdf:first rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b82"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b67">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b68"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b42">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b43"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b65">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Seco"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b66"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b29">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Point"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b30"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#Concept">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b68">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Internacional"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b69"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b74">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b75"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b61">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b62"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b49">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b50"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b57">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b58"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b15">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b48">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b60">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b61"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b53">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Laguna"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b54"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b33">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b34"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b63">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b64"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#changeNote">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b4">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b69">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Federal"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b70"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b36">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b37"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b83">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b84"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b80">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b90"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b58">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b59"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#editorialNote">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b85">
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b56">
     <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/RepresaAcude"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b86"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b57"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b75">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b76"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b52">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b53"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b87">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b76">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/Pluvial"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/isReplacedBy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b50">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Baia"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b51"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b78">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b79"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b47">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:rest rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b48"/>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b44">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala"/>
+    <rdf:rest rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b45"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel">
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b77">
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#ConceptScheme">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n126b75145f8d4bc8be0b8e8edc1a69c5b78"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b33">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n8e9bf087130e4abd97a813550e5b0420b34"/>
   </rdf:Description>
 </rdf:RDF>
