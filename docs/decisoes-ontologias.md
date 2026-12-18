@@ -191,9 +191,9 @@ Durante a modelagem, três mapeamentos precisaram ser corrigidos, e a correção
 - **Lagoa/laguna:** a ET-EDGV separa "Lago ou lagoa" de "Laguna" (costeira, separada do mar por uma
   restinga). GeoNames e Wikidata fazem a mesma separação (H.LK × H.LGN; Q23397 × Q187223), e o
   mapeamento segue isso, apesar de "lagoa" e "laguna" serem confundidas no uso comum.
-  O rótulo em português de `wbo:Lagoon` é "Lagoa", o nome usado no Brasil para as lagunas costeiras
-  (por exemplo, Lagoa dos Patos); a classe continua definida pelo valor `Laguna` da norma, e "Lago ou
-  lagoa" continua sendo `wbo:Lake`.
+  O rótulo em português de `wbo:Lagoon` é "Laguna", como na norma (a classe é definida pelo valor
+  `Laguna`), e "Lago ou lagoa" é `wbo:Lake`. Nomes próprios como "Lagoa dos Patos" (uma laguna) ou
+  "Lagoa dos Ingleses" (uma represa) não decidem a classe.
 
 ### 6.4 O que ficou de fora e por quê
 

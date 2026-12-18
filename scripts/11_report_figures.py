@@ -107,7 +107,7 @@ def fig2():
     s += cls("lago", "Lago ou lagoa", note="tipo = Lago ou lagoa", pos=at(4.8, 1.3))
     s += cls("rep", "Represa/açude", note="tipo = Represa/açude", pos=at(6.5, 1.3))
     s += cls("wrs", "Rio (massa d'água)", note="tipo = Rio", pos=at(8.25, 1.3))
-    s += cls("out", "Lagoa (tipo Laguna), Meandro<BR/>abandonado, Baía, Enseada,<BR/>Oceano, Outros", pos=at(10.75, 1.3))
+    s += cls("out", "Laguna, Meandro<BR/>abandonado, Baía, Enseada,<BR/>Oceano, Outros", pos=at(10.75, 1.3))
     s += "  so -> feat; feat -> wf; feat -> wb;\n"
     s += "  wf -> rio; wf -> lf; wf -> rf;\n"
     s += "  wb -> lago; wb -> rep; wb -> wrs; wb -> out;\n"
@@ -129,6 +129,17 @@ def fig3():
     s += ind("g1", "geom:204034", note="Polígono · escala prevista 1:250.000", pos=at(9.4, 3.05))
     s += cls("mg", "wd:Q39109", note="Minas Gerais", pos=at(9.4, 2.3))
     s += cls("ibge", "WFS do IBGE", note="registro de origem", pos=at(9.4, 1.55))
+    attrs = [("nome", "Lagoa dos Ingleses"), ("ibgeFeatureId", "204034"), ("tipoMassaDagua", "Laguna"),
+             ("regime", "Permanente"), ("salgada", "Não"), ("geometriaAproximada", "Não"),
+             ("possuiTrechoDrenagem", "Não")]
+    rows = "".join(f'<TR><TD ALIGN="LEFT"><FONT COLOR="#555555">{k}</FONT></TD><TD ALIGN="LEFT">{v}</TD></TR>'
+                   for k, v in attrs)
+    rows += ('<TR><TD ALIGN="LEFT" COLSPAN="2"><FONT POINT-SIZE="12" COLOR="#777777">artificial e dominialidade: '
+             'desconhecidos no IBGE, não gravados</FONT></TD></TR>')
+    s += (f'  at [shape=plain, style="", label=<<TABLE BORDER="1" COLOR="#9B7FB5" CELLBORDER="0" CELLSPACING="0" '
+          f'CELLPADDING="3" BGCOLOR="#FBF8FD"><TR><TD COLSPAN="2"><B>atributos (valores)</B></TD></TR>{rows}'
+          f'</TABLE>>, fontsize=14{at(1.6, 3.75)}];\n')
+    s += prop("wb", "at", "atributos da ET-EDGV", TYPE)
     s += prop("wf", "wb", "tem parte", PART)
     s += prop("wf", "g0", "tem geometria", GEOM)
     s += prop("wf", "cl", "classificação externa", LINK)
