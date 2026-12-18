@@ -46,6 +46,7 @@ python scripts/10_term_mapping.py       # ontologies -> docs/term-mapping.md
 python scripts/11_report_figures.py     # ontology figures for the report (Graphviz)
 python scripts/12_catalog.py            # DCAT catalogue records -> metadata/catalog.ttl
 python scripts/13_original_data.py      # original IBGE files -> data/original/
+python scripts/14_demo_queries.py       # demo: lakes and a whole river by SPARQL -> data/demo/*.csv (open in QGIS)
 ```
 
 ## Setup
