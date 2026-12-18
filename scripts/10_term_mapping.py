@@ -58,7 +58,9 @@ def curie(iri):
         if s.startswith(ns):
             return f"`{prefix}{s[len(ns):]}`"
     for prefix, ns in (("geo:", str(config.GEO)), ("sf:", str(config.SF)),
-                       ("xsd:", "http://www.w3.org/2001/XMLSchema#")):
+                       ("xsd:", "http://www.w3.org/2001/XMLSchema#"),
+                       ("qudt-qk:", "http://qudt.org/vocab/quantitykind/"),
+                       ("pato:", "http://purl.obolibrary.org/obo/PATO_")):
         if s.startswith(ns):
             return f"`{prefix}{s[len(ns):]}`"
     return f"`{s}`"
@@ -196,7 +198,8 @@ def section_attributes(g):
         cls_cell = ", ".join(curie(c) for c in classes) or "-"
         mult = ", ".join(multiplicity(g, c, p) for c in classes if multiplicity(g, c, p)) or "-"
         rng = g.value(p, RDFS.range)
-        ext = [f"see {curie(o)}" for o in g.objects(p, RDFS.seeAlso)]
+        ext = [f"⊑ {curie(o)}" for o in g.objects(p, RDFS.subPropertyOf)]
+        ext += [f"see {curie(o)}" for o in g.objects(p, RDFS.seeAlso)]
         md.append(row([curie(p), label(g, p, "pt"), cls_cell, mult,
                        curie(rng) if rng is not None else "-", source(g, p) or "-",
                        ", ".join(ext)]))

@@ -1,0 +1,23 @@
+digraph G {
+  graph [layout=neato, splines=line, overlap=true, splines=spline, nodesep=0.25, ranksep=0.45, fontname="Helvetica", bgcolor="white", pad=0.15];
+  node  [shape=box, style="rounded,filled", fillcolor="#EEEEF8:#D3D3E8", gradientangle=270,
+         color="#8A8AB0", penwidth=1.0, fontname="Helvetica", fontsize=17, margin="0.14,0.06", height=0.4];
+  edge  [color="#6F9CC9", arrowhead=onormal, arrowsize=1.1, penwidth=1.4, fontname="Helvetica", fontsize=15];
+  so [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> <B>Objeto espacial</B>>, fillcolor="#FFF6D5:#F2DC8C", color="#B8860B", penwidth=3, fontsize=21, pos="8.12,6.38!"];
+  feat [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Feição>, pos="8.12,5.08!"];
+  ext [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Classificação externa<BR/><FONT POINT-SIZE="13" COLOR="#555555">Wikidata P31 + código GeoNames</FONT>>, pos="2.46,5.08!"];
+  wf [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Feição hídrica<BR/><FONT POINT-SIZE="13" COLOR="#555555">o rio ou lago inteiro;<BR/>partes: massas d'água e trechos de drenagem</FONT>>, pos="2.46,3.55!"];
+  wb [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> <B>Massa d'água</B><BR/><FONT POINT-SIZE="13" COLOR="#555555">ET-EDGV 1.3.12 ≡ WaterBody</FONT>>, fillcolor="#FFF6D5:#F2DC8C", color="#B8860B", penwidth=3, fontsize=21, pos="9.28,3.62!"];
+  rio [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Rio>, pos="0.43,1.89!"];
+  lf [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Lago (feição)>, pos="2.10,1.89!"];
+  rf [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Represa (feição)>, pos="4.42,1.89!"];
+  lago [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Lago ou lagoa<BR/><FONT POINT-SIZE="13" COLOR="#555555">tipo = Lago ou lagoa</FONT>>, pos="6.96,1.89!"];
+  rep [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Represa/açude<BR/><FONT POINT-SIZE="13" COLOR="#555555">tipo = Represa/açude</FONT>>, pos="9.42,1.89!"];
+  wrs [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Rio (massa d'água)<BR/><FONT POINT-SIZE="13" COLOR="#555555">tipo = Rio</FONT>>, pos="11.96,1.89!"];
+  out [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> Laguna, Meandro abandonado,<BR/>Baía, Enseada, Oceano, Outros>, pos="15.37,1.89!"];
+  so -> feat; feat -> wf; feat -> wb;
+  wf -> rio; wf -> lf; wf -> rf;
+  wb -> lago; wb -> rep; wb -> wrs; wb -> out;
+  wf -> wb [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#9B3FC4">tem parte</FONT></TD></TR></TABLE>>, style=dashed, color="#9B3FC4", arrowhead=normal];
+  wf -> ext [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#3A9A5B">classificação externa</FONT></TD></TR></TABLE>>, style=dashed, color="#3A9A5B", arrowhead=normal];
+}

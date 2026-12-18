@@ -32,13 +32,13 @@ Attributes of Massa_Dagua and Trecho_Drenagem. Multiplicity as in the ET-EDGV at
 | Attribute | Label (pt) | Class | Multiplicity | Range / code list | Source | External |
 |---|---|---|---|---|---|---|
 | `edgv:artificial` | artificial | `edgv:Massa_Dagua` | 1 | `xsd:boolean` | ANEXOS PDF p.23; new in 3.0 | see [inspire-codelist:OriginValue](http://inspire.ec.europa.eu/codelist/OriginValue), see [topo:artif](http://data.ign.fr/def/topo#artif) |
-| `edgv:contemTrechoDrenagem` | contém trecho de drenagem | `edgv:Massa_Dagua` | - | `edgv:Trecho_Drenagem` | ADGV 3.0 PDF p.52 and p.58 |  |
-| `edgv:dentroDeMassaDagua` | dentro de massa d'água | - | - | - | ADGV 3.0 PDF p.58 |  |
+| `edgv:contemTrechoDrenagem` | contém trecho de drenagem | `edgv:Massa_Dagua` | - | `edgv:Trecho_Drenagem` | ADGV 3.0 PDF p.52 and p.58 | ⊑ `geo:sfIntersects` |
+| `edgv:dentroDeMassaDagua` | dentro de massa d'água | - | - | - | ADGV 3.0 PDF p.58 | ⊑ `geo:sfIntersects` |
 | `edgv:dominialidade` | dominialidade | `edgv:Massa_Dagua` | 0..1 | `edgv:Jurisdicao` | ANEXOS PDF p.23, domain section 3.29 |  |
 | `edgv:encoberto` | encoberto | `edgv:Trecho_Drenagem` | 1 | `xsd:boolean` | ANEXOS PDF p.27 | see [inspire-codelist:VerticalPositionValue/underground](http://inspire.ec.europa.eu/codelist/VerticalPositionValue/underground), see [wd:Q108263503](http://www.wikidata.org/entity/Q108263503) |
-| `edgv:geometriaAproximada` | geometria aproximada | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 1, 1 | `xsd:boolean` | ANEXOS PDF p.23 and p.27 |  |
-| `edgv:larguraMedia` | largura média | `edgv:Trecho_Drenagem` | 0..1 | `xsd:decimal` | ANEXOS PDF p.27 |  |
-| `edgv:navegavel` | navegável | `edgv:Trecho_Drenagem` | 1 | `xsd:boolean` | ANEXOS PDF p.27, domain section 3.4 |  |
+| `edgv:geometriaAproximada` | geometria aproximada | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 1, 1 | `xsd:boolean` | ANEXOS PDF p.23 and p.27 | see `geo:hasSpatialAccuracy`, see [topo:precPlani](http://data.ign.fr/def/topo#precPlani) |
+| `edgv:larguraMedia` | largura média | `edgv:Trecho_Drenagem` | 0..1 | `xsd:decimal` | ANEXOS PDF p.27 | see [wd:P2049](http://www.wikidata.org/entity/P2049), see `qudt-qk:Width`, see `pato:0000921` |
+| `edgv:navegavel` | navegável | `edgv:Trecho_Drenagem` | 1 | `xsd:boolean` | ANEXOS PDF p.27, domain section 3.4 | see [wd:Q140596704](http://www.wikidata.org/entity/Q140596704) |
 | `edgv:nome` | nome | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 0..1, 0..1 | `xsd:string` | ANEXOS PDF p.23 and p.27 | see `http://www.geonames.org/ontology#name`, see `https://schema.org/name` |
 | `edgv:possuiTrechoDrenagem` | possui trecho de drenagem | `edgv:Massa_Dagua` | 1 | `xsd:boolean` | ANEXOS PDF p.23; new in 3.0 |  |
 | `edgv:regime` | regime | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 1, 1 | `edgv:Regime` | ANEXOS PDF p.23 and p.27, domain section 3.47 | see [inspire-codelist:HydrologicalPersistenceValue](http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue), see [topo:regime](http://data.ign.fr/def/topo#regime) |
@@ -54,7 +54,7 @@ Each value defines an application class: `wbo:Lake ≡ wbo:WaterBody ⊓ ∃edgv
 |---|---|---|---|---|---|---|---|---|---|
 | `tmd:Baia`<br>Baia | "Baía" | `wbo:Bay` | ⊑ [envo:00000032](http://purl.obolibrary.org/obo/ENVO_00000032) | ≈ [gn:H.BAY](https://www.geonames.org/ontology#H.BAY) | ≈ [wd:Q39594](http://www.wikidata.org/entity/Q39594) |  |  |  |  |
 | `tmd:Desconhecido`<br>Desconhecido | not written (= unknown) | - |  |  |  |  |  |  |  |
-| `tmd:Enseada`<br>Enseada | "Enseada" | `wbo:Inlet` |  | ≈ [gn:H.BGHT](https://www.geonames.org/ontology#H.BGHT) | ≈ [wd:Q17018380](http://www.wikidata.org/entity/Q17018380), ↑ [wd:Q39594](http://www.wikidata.org/entity/Q39594) |  |  |  |  |
+| `tmd:Enseada`<br>Enseada | "Enseada" | `wbo:Inlet` |  | ≈ [gn:H.BGHT](https://www.geonames.org/ontology#H.BGHT) | ≈ [wd:Q17018380](http://www.wikidata.org/entity/Q17018380), ≈ [wd:Q31615](http://www.wikidata.org/entity/Q31615), ↑ [wd:Q39594](http://www.wikidata.org/entity/Q39594) |  |  |  |  |
 | `tmd:LagoOuLagoa`<br>Lago ou lagoa | "Lago/Lagoa" | `wbo:Lake` | ⊑ [envo:00000020](http://purl.obolibrary.org/obo/ENVO_00000020) | ≈ [gn:H.LK](https://www.geonames.org/ontology#H.LK), ≈ [gn:H.PND](https://www.geonames.org/ontology#H.PND) | ≈ [wd:Q23397](http://www.wikidata.org/entity/Q23397) | ↑ [inspire:StandingWater](http://inspire.ec.europa.eu/featureconcept/StandingWater) |  | ≈ [whow:LakeWaterBody](https://w3id.org/whow/onto/hydrography/LakeWaterBody) | ≈ [hyf:HY_Lake](https://www.opengis.net/def/schema/hy_features/hyf/HY_Lake) |
 | `tmd:Laguna`<br>Laguna | "Laguna" | `wbo:Lagoon` | ⊑ [envo:00000038](http://purl.obolibrary.org/obo/ENVO_00000038) | ≈ [gn:H.LGN](https://www.geonames.org/ontology#H.LGN) | ≈ [wd:Q187223](http://www.wikidata.org/entity/Q187223) | ↑ [inspire:StandingWater](http://inspire.ec.europa.eu/featureconcept/StandingWater) |  |  |  |
 | `tmd:MeandroAbandonado`<br>Meandro abandonado | "Meandro abandonado" | `wbo:AbandonedMeander` | ⊑ [envo:00000202](http://purl.obolibrary.org/obo/ENVO_00000202) | ≈ [gn:H.LKO](https://www.geonames.org/ontology#H.LKO) | ≈ [wd:Q209333](http://www.wikidata.org/entity/Q209333) | ↑ [inspire:StandingWater](http://inspire.ec.europa.eu/featureconcept/StandingWater) |  |  |  |
@@ -80,7 +80,7 @@ Each value defines an application class: `wbo:Lake ≡ wbo:WaterBody ⊓ ∃edgv
 | Jurisdicao 3.29 | `jur:Municipal`<br>Municipal | Municipal | "Municipal" |  |
 | Jurisdicao 3.29 | `jur:PropriedadeParticular`<br>Propriedade particular | Private property | "Propriedade particular" |  |
 | Tipo_Trecho_Drenagem 3.141 | `ttd:CursoDagua`<br>Curso d'água | Watercourse | "Curso d'água", "Curso dágua" | ≈ [gn:H.STM](https://www.geonames.org/ontology#H.STM), ↑ [wd:Q355304](http://www.wikidata.org/entity/Q355304), ↑ [inspire:Watercourse](http://inspire.ec.europa.eu/featureconcept/Watercourse) |
-| Tipo_Trecho_Drenagem 3.141 | `ttd:Pluvial`<br>Pluvial | Pluvial (storm water) | "Pluvial" |  |
+| Tipo_Trecho_Drenagem 3.141 | `ttd:Pluvial`<br>Pluvial | Pluvial (storm water) | "Pluvial" | ≈ [hp:ephemeral](http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/ephemeral), ≈ [wd:Q16465938](http://www.wikidata.org/entity/Q16465938) |
 | Auxiliar 3.4 | `aux:Desconhecido`<br>Desconhecido | Unknown | not written |  |
 | Auxiliar 3.4 | `aux:Nao`<br>Não | No | `false` |  |
 | Auxiliar 3.4 | `aux:Sim`<br>Sim | Yes | `true` |  |

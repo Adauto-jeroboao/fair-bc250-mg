@@ -45,9 +45,9 @@
 <https://w3id.org/fair-bc250-mg/ontology>
     a owl:Ontology ;
     owl:imports <https://w3id.org/fair-bc250-mg/edgv> ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.2> ;
-    owl:versionInfo "0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
-    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.1> ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.3> ;
+    owl:versionInfo "0.5.3 - links for Pluvial, geometriaAproximada, navegavel, larguraMedia and the drainage relations, Enseada also to Wikidata Q31615; 0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.2> ;
     rdfs:label "Water bodies of Minas Gerais ontology (BC250)"@en ,
                "Ontologia de massas d'água de Minas Gerais (BC250)"@pt ;
     dct:description "Application ontology for the FAIRified water bodies of IBGE's BC250 2025, clipped to Minas Gerais. Built on an OWL/SKOS encoding of ET-EDGV 3.0 hydrography; reuses GeoSPARQL, PROV-O and SKOS; aligned with ENVO, GeoNames, Wikidata, INSPIRE Hydrography, IGN France topo, WHOW Hydrography and OGC HY_Features; follows the water feature analysis of Brodaric, Hahmann and Gruninger (2019)."@en ;
@@ -76,6 +76,7 @@ skos:prefLabel  a owl:AnnotationProperty .
 skos:notation   a owl:AnnotationProperty .
 skos:exactMatch a owl:AnnotationProperty .
 skos:closeMatch a owl:AnnotationProperty .
+skos:relatedMatch a owl:AnnotationProperty .
 skos:broadMatch a owl:AnnotationProperty .
 skos:narrowMatch a owl:AnnotationProperty .
 skos:scopeNote  a owl:AnnotationProperty .
@@ -394,6 +395,11 @@ geo:sfWithin a owl:ObjectProperty ;
     rdfs:label "within"@en ;
     rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .
 
+geo:sfIntersects a owl:ObjectProperty ;
+    rdfs:domain geo:SpatialObject ; rdfs:range geo:SpatialObject ;
+    rdfs:label "intersects"@en , "intersecta"@pt ;
+    rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .
+
 wd:Q39109 a owl:NamedIndividual , geo:Feature ;
     rdfs:label "Minas Gerais"@pt , "Minas Gerais"@en ;
     rdfs:comment "State of Brazil. Wikidata item used as the spatial container of every water body."@en .
@@ -465,16 +471,21 @@ edgv:Elemento_Fisiografico skos:closeMatch wd:Q271669 , obo:ENVO_01001886 .
 edgv:Elemento_Fisiografico_Natural skos:closeMatch inspire:NaturalGeomorphologicFeature .
 edgv:Alteracao_Fisiografica_Antropica skos:closeMatch inspire:AnthropogenicGeomorphologicFeature , wd:Q12529452 .
 
-# Enseada: a wide-open bight. Not wd:Q31615 / gn:H.COVE, which are small coves,
-# although Wikidata's Portuguese label of Q31615 is "enseada".
-:Inlet skos:closeMatch gn:H.BGHT , wd:Q17018380 ;
+# Enseada: a wide-open bight. Also close to wd:Q31615, whose Portuguese label is
+# "enseada" (the item Portuguese speakers will find), although Wikidata describes
+# it as a small bay; gn:H.COVE is not used.
+:Inlet skos:closeMatch gn:H.BGHT , wd:Q17018380 , wd:Q31615 ;
     skos:broadMatch wd:Q39594 .
 :Ocean skos:exactMatch wd:Q9430 ;
     skos:closeMatch gn:H.OCN , obo:ENVO_00000015 .
 
-# Drainage stretch types. Pluvial has no good equivalent and is left unmapped.
+# Drainage stretch types. Pluvial (a stretch formed by rainwater) matches the
+# INSPIRE 'ephemeral' persistence ("filled and/or flowing during and immediately
+# after precipitation") and Wikidata 'seasonal river'; runoff is the process.
 ttd:CursoDagua skos:closeMatch gn:H.STM ;
     skos:broadMatch wd:Q355304 , inspire:Watercourse .
+ttd:Pluvial skos:closeMatch hp:ephemeral , wd:Q16465938 ;
+    skos:relatedMatch obo:ENVO_06105211 , wd:Q1444790 .
 
 # Attributes: SKOS mappings are for concepts, so attributes point to their
 # counterparts with rdfs:seeAlso and say how the values correspond.
@@ -484,6 +495,22 @@ edgv:encoberto rdfs:seeAlso <http://inspire.ec.europa.eu/codelist/VerticalPositi
     skos:scopeNote "true corresponds to INSPIRE Watercourse.level = underground (VerticalPositionValue) and to Wikidata 'buried watercourse'."@en .
 edgv:salgada rdfs:seeAlso <http://inspire.ec.europa.eu/codelist/WaterSalinityValue/salineWater> , obo:ENVO_00002010 , wd:Q496805 ;
     skos:scopeNote "true (salinity of 30 per mil or more) is a narrower case of saline water as INSPIRE, ENVO and Wikidata define it (ENVO starts at about 1 to 3 per mil)."@en .
+
+# Attributes without an IRI in other vocabularies: cartographic standards (DGIWG
+# FACC/NAS, IGN BD TOPO, INSPIRE data specifications, ISO 19157) define them only
+# in documents and XML schemas, so they are cited in the notes.
+edgv:geometriaAproximada rdfs:seeAlso geo:hasSpatialAccuracy , topo:precPlani ;
+    dct:source <https://portal.dgiwg.org/files/3915> ;
+    skos:scopeNote "true corresponds to DGIWG FACC attribute ACC 'Accuracy Category' value 2 'Approximate' (DIGEST Part 4 Annex B, ed. 2.1, 2000), the same notion as NAS/MGCP 'Horizontal Accuracy Category'. GeoSPARQL 1.1 geo:hasSpatialAccuracy and IGN topo:precPlani give the accuracy as a number on the geometry; ISO 19157 calls it absolute (external) positional accuracy. INSPIRE delineationKnown is not equivalent: its specification forbids using it to signal low accuracy."@en .
+edgv:navegavel rdfs:seeAlso wd:Q140596704 ;
+    skos:scopeNote "The same notion as IGN BD TOPO v3 TRONCON_HYDROGRAPHIQUE.navigabilite (boolean; Descriptif de contenu, July 2024, section 9.11) and NAS/TDS attribute NVS 'Navigability Information'. true corresponds to Wikidata 'navigable waterway' (Q140596704). None of these gives the attribute itself an IRI."@en .
+edgv:larguraMedia rdfs:seeAlso wd:P2049 , <http://qudt.org/vocab/quantitykind/Width> , obo:PATO_0000921 ;
+    skos:scopeNote "A mean value of width (Wikidata P2049, QUDT quantity kind Width, PATO width), in metres. INSPIRE Watercourse.width (WidthRange, a range) and DGIWG WID 'Width' are the cartographic counterparts; neither has an IRI."@en .
+
+# Drainage relations: a stretch that lies in or crosses a water body intersects
+# it, so both are GeoSPARQL sfIntersects (always true; sfWithin would not be).
+edgv:contemTrechoDrenagem rdfs:subPropertyOf geo:sfIntersects .
+edgv:dentroDeMassaDagua rdfs:subPropertyOf geo:sfIntersects .
 
 # =====================================================================
 #  Terms of version 0.3.0 replaced by ET-EDGV attributes

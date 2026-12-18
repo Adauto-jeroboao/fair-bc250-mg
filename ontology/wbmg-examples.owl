@@ -10,97 +10,17 @@
    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
    xmlns:wbo="https://w3id.org/fair-bc250-mg/ontology#"
 >
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/150925">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/191187">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/173986">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa do Cedro</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/191187"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.191187"/>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Lagoa do Cedro</edgv:nome>
-    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado"/>
-    <wbo:ibgeFeatureId>191187</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/191187"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/15889707">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/15889707"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/173986"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.15889707"/>
-    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173986"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>15889707</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/150925">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa da Água Limpa</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/150925"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.150925"/>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Lagoa da Água Limpa</edgv:nome>
-    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:salgada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:salgada>
-    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
-    <wbo:ibgeFeatureId>150925</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/150925"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples#classification-204034">
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-13T09:21:11+00:00</prov:generatedAtTime>
-    <prov:wasDerivedFrom rdf:resource="https://sws.geonames.org/7571577/about.rdf"/>
-    <prov:wasDerivedFrom rdf:resource="https://www.wikidata.org/w/index.php?title=Q10315820&amp;oldid=2119910239"/>
-    <wbo:geonamesFeature rdf:resource="https://sws.geonames.org/7571577/"/>
-    <wbo:geonamesFeatureCode rdf:resource="https://www.geonames.org/ontology#H.RSV"/>
-    <wbo:wikidataClass rdf:resource="http://www.wikidata.org/entity/Q131681"/>
-    <wbo:wikidataClass rdf:resource="http://www.wikidata.org/entity/Q23397"/>
-    <wbo:wikidataItem rdf:resource="http://www.wikidata.org/entity/Q10315820"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/154709">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa Preta</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/154709"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.154709"/>
-    <edgv:contemTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/drainage/10131152"/>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Lagoa Preta</edgv:nome>
-    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:salgada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:salgada>
-    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa"/>
-    <wbo:ibgeFeatureId>154709</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/154709"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
-    <owl:imports rdf:resource="https://w3id.org/fair-bc250-mg/ontology"/>
-    <rdfs:label xml:lang="en">Example water features of Minas Gerais (BC250)</rdfs:label>
-    <rdfs:comment xml:lang="en">6 real water features with all their polygons and drainage lines, copied from data/processed/waterbodies_mg.ttl without the wbo classes the converter asserts (a reasoner infers them) and without WKT literals (geo:wktLiteral is not an OWL 2 datatype).</rdfs:comment>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/15859953"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/15889707"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/15889708"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173986"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/173986">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
@@ -124,30 +44,6 @@
     <wbo:ibgeFeatureId>173986</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/154709">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/191187">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa do Cedro</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/191187"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/191187"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/150925">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa da Água Limpa</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/150925"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/150925"/>
-  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/204034">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
@@ -166,20 +62,29 @@
     <wbo:ibgeFeatureId>204034</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/204034"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/173290">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/150925">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Represa do Rio Todos Os Santos</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/173290"/>
+    <rdfs:label xml:lang="pt">Lagoa da Água Limpa</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/150925"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173290"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.150925"/>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Lagoa da Água Limpa</edgv:nome>
+    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:salgada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:salgada>
+    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
+    <wbo:ibgeFeatureId>150925</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/150925"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/15889707">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples#Legacy213RiverStretch">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Massa_Dagua"/>
+    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
+    <rdfs:label xml:lang="en">Synthetic ET-EDGV 2.1.3 river stretch</rdfs:label>
+    <rdfs:comment xml:lang="en">Not from the BC250 data: a test individual for the 2.1.3 -&gt; 3.0 mapping.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/15859953">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
@@ -198,6 +103,52 @@
     <wbo:ibgeFeatureId>15859953</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="https://w3id.org/fair-bc250-mg/ontology"/>
+    <rdfs:label xml:lang="en">Example water features of Minas Gerais (BC250)</rdfs:label>
+    <rdfs:comment xml:lang="en">6 real water features with all their polygons and drainage lines, copied from data/processed/waterbodies_mg.ttl without the wbo classes the converter asserts (a reasoner infers them) and without WKT literals (geo:wktLiteral is not an OWL 2 datatype).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/204034">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10131152">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/204034">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples#classification-204034">
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-13T09:21:11+00:00</prov:generatedAtTime>
+    <prov:wasDerivedFrom rdf:resource="https://sws.geonames.org/7571577/about.rdf"/>
+    <prov:wasDerivedFrom rdf:resource="https://www.wikidata.org/w/index.php?title=Q10315820&amp;oldid=2119910239"/>
+    <wbo:geonamesFeature rdf:resource="https://sws.geonames.org/7571577/"/>
+    <wbo:geonamesFeatureCode rdf:resource="https://www.geonames.org/ontology#H.RSV"/>
+    <wbo:wikidataClass rdf:resource="http://www.wikidata.org/entity/Q131681"/>
+    <wbo:wikidataClass rdf:resource="http://www.wikidata.org/entity/Q23397"/>
+    <wbo:wikidataItem rdf:resource="http://www.wikidata.org/entity/Q10315820"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/154709">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa Preta</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/154709"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/10131152"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/154709"/>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10131152">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
@@ -213,80 +164,23 @@
     <wbo:ibgeFeatureId>10131152</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/154709"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/191187">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/173290">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/191187">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/173986">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/154709">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/173986"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/15859953"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/15889707"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/15889708"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10131152">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/15889708">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/204034">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa dos Ingleses</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/204034"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q10315820"/>
-    <wbo:externalClassification rdf:resource="https://w3id.org/fair-bc250-mg/ontology/examples#classification-204034"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/204034"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/15859953">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/150925">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/154709">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label xml:lang="pt">Lagoa Preta</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/154709"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/154709"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/10131152"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/154709"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.154709"/>
+    <edgv:contemTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/drainage/10131152"/>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Lagoa Preta</edgv:nome>
+    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:salgada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:salgada>
+    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa"/>
+    <wbo:ibgeFeatureId>154709</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/154709"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/173290">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
@@ -306,6 +200,40 @@
     <wbo:ibgeFeatureId>173290</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173290"/>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/204034">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa dos Ingleses</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/204034"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q10315820"/>
+    <wbo:externalClassification rdf:resource="https://w3id.org/fair-bc250-mg/ontology/examples#classification-204034"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/204034"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/15889707">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/15889707"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.15889707"/>
+    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173986"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>15889707</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/150925">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/15889708">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
@@ -323,12 +251,51 @@
     <wbo:ibgeFeatureId>15889708</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples#Legacy213RiverStretch">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/191187">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Massa_Dagua"/>
-    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
-    <rdfs:label xml:lang="en">Synthetic ET-EDGV 2.1.3 river stretch</rdfs:label>
-    <rdfs:comment xml:lang="en">Not from the BC250 data: a test individual for the 2.1.3 -&gt; 3.0 mapping.</rdfs:comment>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/191187">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa do Cedro</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/191187"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/191187"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/191187">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa do Cedro</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/191187"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.191187"/>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Lagoa do Cedro</edgv:nome>
+    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado"/>
+    <wbo:ibgeFeatureId>191187</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/191187"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/15889707">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/150925">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa da Água Limpa</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/150925"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/150925"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/173290">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
@@ -336,19 +303,34 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/154709">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/173986">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/191187">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/204034">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/154709">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/173290">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Represa do Rio Todos Os Santos</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/173290"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173290"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/150925">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/173290">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -360,7 +342,25 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/204034">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/15889708">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/15859953">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/154709">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/173986">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>

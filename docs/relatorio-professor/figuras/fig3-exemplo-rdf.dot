@@ -1,0 +1,23 @@
+digraph G {
+  graph [layout=neato, splines=line, overlap=true, splines=spline, nodesep=0.25, ranksep=0.45, fontname="Helvetica", bgcolor="white", pad=0.15];
+  node  [shape=box, style="rounded,filled", fillcolor="#EEEEF8:#D3D3E8", gradientangle=270,
+         color="#8A8AB0", penwidth=1.0, fontname="Helvetica", fontsize=17, margin="0.14,0.06", height=0.4];
+  edge  [color="#6F9CC9", arrowhead=onormal, arrowsize=1.1, penwidth=1.4, fontname="Helvetica", fontsize=15];
+  wb [label=<<FONT FACE="Segoe UI Symbol" COLOR="#9B3FC4">&#9670;</FONT> <B>wb:204034  Lagoa dos Ingleses</B><BR/><FONT POINT-SIZE="13" COLOR="#555555">Massa d'água · tipo Laguna · regime Permanente</FONT>>, fillcolor="#FFF6D5:#F2DC8C", color="#B8860B", penwidth=3, fontsize=19, pos="7.68,3.92!"];
+  wf [label=<<FONT FACE="Segoe UI Symbol" COLOR="#9B3FC4">&#9670;</FONT> wf:204034  Lagoa dos Ingleses<BR/><FONT POINT-SIZE="13" COLOR="#555555">Feição hídrica → inferida Represa (feição)</FONT>>, fillcolor="#F6EEFB:#E3D3EE", color="#9B7FB5", pos="2.61,2.17!"];
+  g0 [label=<<FONT FACE="Segoe UI Symbol" COLOR="#9B3FC4">&#9670;</FONT> wfgeom:204034<BR/><FONT POINT-SIZE="13" COLOR="#555555">coleção de geometrias</FONT>>, fillcolor="#F6EEFB:#E3D3EE", color="#9B7FB5", pos="7.68,2.25!"];
+  cl [label=<<FONT FACE="Segoe UI Symbol" COLOR="#9B3FC4">&#9670;</FONT> classificação externa<BR/><FONT POINT-SIZE="13" COLOR="#555555">Wikidata: reservatório · GeoNames: H.RSV</FONT>>, fillcolor="#F6EEFB:#E3D3EE", color="#9B7FB5", pos="7.68,1.16!"];
+  wd [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> wd:Q10315820<BR/><FONT POINT-SIZE="13" COLOR="#555555">item do Wikidata</FONT>>, pos="2.61,0.43!"];
+  ds [label=<<FONT FACE="Segoe UI Symbol" COLOR="#9B3FC4">&#9670;</FONT> ds:14220221<BR/><FONT POINT-SIZE="13" COLOR="#555555">Trecho de drenagem</FONT>>, fillcolor="#F6EEFB:#E3D3EE", color="#9B7FB5", pos="13.63,5.51!"];
+  g1 [label=<<FONT FACE="Segoe UI Symbol" COLOR="#9B3FC4">&#9670;</FONT> geom:204034<BR/><FONT POINT-SIZE="13" COLOR="#555555">Polígono · escala prevista 1:250.000</FONT>>, fillcolor="#F6EEFB:#E3D3EE", color="#9B7FB5", pos="13.63,4.42!"];
+  mg [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> wd:Q39109<BR/><FONT POINT-SIZE="13" COLOR="#555555">Minas Gerais</FONT>>, pos="13.63,3.33!"];
+  ibge [label=<<FONT FACE="Segoe UI Symbol" COLOR="#D4A017">&#9679;</FONT> WFS do IBGE<BR/><FONT POINT-SIZE="13" COLOR="#555555">registro de origem</FONT>>, pos="13.63,2.25!"];
+  wf -> wb [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#9B3FC4">tem parte</FONT></TD></TR></TABLE>>, style=dashed, color="#9B3FC4", arrowhead=normal];
+  wf -> g0 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#E0803A">tem geometria</FONT></TD></TR></TABLE>>, style=dashed, color="#E0803A", arrowhead=normal];
+  wf -> cl [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#3A9A5B">classificação externa</FONT></TD></TR></TABLE>>, style=dashed, color="#3A9A5B", arrowhead=normal];
+  wf -> wd [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#3A9A5B">skos:closeMatch</FONT></TD></TR></TABLE>>, style=dashed, color="#3A9A5B", arrowhead=normal];
+  wb -> ds [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#9B3FC4">contém trecho de drenagem</FONT></TD></TR></TABLE>>, style=dashed, color="#9B3FC4", arrowhead=normal];
+  wb -> g1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#E0803A">tem geometria</FONT></TD></TR></TABLE>>, style=dashed, color="#E0803A", arrowhead=normal];
+  wb -> mg [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#3A9A5B">geo:sfWithin</FONT></TD></TR></TABLE>>, style=dashed, color="#3A9A5B", arrowhead=normal];
+  wb -> ibge [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD><FONT COLOR="#B8A019">prov:wasDerivedFrom</FONT></TD></TR></TABLE>>, style=dashed, color="#B8A019", arrowhead=normal];
+}

@@ -1,0 +1,105 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{enumitem}
+\usepackage[compact]{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat*{\section}{\normalsize\bfseries}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{6pt}
+\pagestyle{empty}
+
+\newcommand{\cls}[1]{\textsf{#1}}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Ontologia e dados RDF das massas d'água da BC250 em Minas Gerais,\\ com base na ET-EDGV 3.0}\\[3pt]
+Felipe Torres Schowantz \quad·\quad extensão do projeto da disciplina FAIR Data (University of Twente) \quad·\quad dezembro de 2026
+\end{center}
+
+\section{Objetivo e dados}
+Tornar FAIR a camada de massas d'água da Base Cartográfica Contínua do Brasil na escala 1:250.000
+(BC250, edição 2025, IBGE), recortada para Minas Gerais: \textbf{1.607 polígonos de massa d'água} e os
+\textbf{6.837 trechos de drenagem} que os cruzam, obtidos do serviço WFS do IBGE (GML, SIRGAS 2000).
+
+\section{Escolha da base: ET-EDGV 3.0}
+Escolhi seguir a \textbf{ET-EDGV 3.0}, porque é a especificação que a BC250 2025 segue: os atributos do WFS
+coincidem com os da modelagem 3.0 publicada pela DSG. Como não existe versão OWL da hidrografia da
+ET-EDGV, a parte usada foi codificada em OWL e SKOS. Também consultei a \textbf{ET-EDGV 2.1.3}, e suas definições
+foram úteis para escrever e interpretar as definições da 3.0: por exemplo, a regra de que o nome do trecho de
+drenagem é o nome do curso d'água (usada para juntar as partes de um mesmo rio) e a classe Trecho de massa
+d'água, que na 3.0 foi fundida em Massa d'água. Os termos da 2.1.3 ficaram na ontologia como obsoletos,
+cada um ligado ao termo da 3.0 que o substitui.
+
+\section{Ontologia em duas camadas}
+\textbf{Camada 1 -- a norma legível por máquina} (Fig.~\ref{fig:edgv}): classes com a hierarquia ``é um tipo de'',
+atributos com cardinalidade, listas de códigos em SKOS e definições em português (texto da norma, com a
+página) e em inglês. A geometria segue o GeoSPARQL (cada Massa d'água tem exatamente um polígono) e cada
+geometria indica sua escala prevista, uma das 6 escalas-padrão do mapeamento sistemático (Decreto-Lei
+243/1967); a da BC250 é 1:250.000.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig1-camada-edgv.pdf}
+\caption{Camada 1: as classes de hidrografia da ET-EDGV 3.0 usadas, com o número da classe na norma. Setas
+azuis: ``é um tipo de'' (subclasse); tracejadas: propriedades.}
+\label{fig:edgv}
+\end{figure}
+
+\textbf{Camada 2 -- a aplicação} (Fig.~\ref{fig:app}). Resolve a pergunta ``onde procuro um lago ou um rio?''.
+Na norma o tipo fica num atributo, e um rio fica espalhado entre polígonos e linhas. Na aplicação,
+\cls{Lago ou lagoa}, \cls{Represa/açude} etc.\ são \emph{classes definidas} (``Massa d'água cujo tipo é X''), que o
+raciocinador preenche sozinho; a \cls{Feição hídrica}, o rio ou lago inteiro (Brodaric, Hahmann e Gruninger,
+2019), agrupa suas partes. Os termos são ligados a Wikidata, GeoNames, ENVO e INSPIRE por mapeamentos SKOS,
+sem importar essas ontologias.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig2-camada-aplicacao.pdf}
+\caption{Camada 2: a feição hídrica (o rio ou lago inteiro) e as classes definidas a partir do tipo da
+Massa d'água.}
+\label{fig:app}
+\end{figure}
+
+\section{Dados em RDF}
+O resultado são \textbf{197.007 triplas}. Cada massa d'água, trecho de drenagem e feição tem IRI própria,
+geometria GeoSPARQL (WKT), escala prevista e proveniência (PROV-O) até o registro de origem no WFS
+(Fig.~\ref{fig:rdf}). São 3.173 feições hídricas: 1.937 rios, 774 lagos, 405 represas e 67 sem classe. Onde o
+IBGE não deu tipo, como nas represas de Furnas e Três Marias, o tipo vem do Wikidata quando o GeoNames
+concorda (107 ligações verificadas).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig3-exemplo-rdf.pdf}
+\caption{Triplas RDF de um exemplo real, a Lagoa dos Ingleses: a feição, sua massa d'água (em destaque), as
+geometrias e as ligações externas.}
+\label{fig:rdf}
+\end{figure}
+
+\section{Verificação}
+\begin{itemize}
+\item \textbf{HermiT} (Protégé): ontologia consistente, sem classes insatisfazíveis; classifica os exemplos pelo tipo.
+\item \textbf{SHACL}: os dados não têm violações; 35 registros escritos com erro de propósito são todos detectados.
+As regras de consistência da ET-ADGV 3.0 entram como avisos.
+\item \textbf{SPARQL}: ``todos os lagos'' devolve os mesmos 768 polígonos pela rota da norma e pela classe \cls{Lago ou lagoa}.
+\end{itemize}
+
+\section{Achados nos dados e próximos passos}
+Achados na BC250: dominialidade desconhecida em todos os registros, 43 polígonos sem tipo (incluindo Furnas
+e Três Marias), 1 polígono de rio sem trecho de drenagem, 4 lagunas (tipo costeiro) em um estado sem litoral
+e 319 larguras de trecho iguais a 0. Próximos passos: definir o esquema de URIs (w3id.org), publicar os
+metadados em um FAIR Data Point e gerar as demais camadas da BC250 a partir da modelagem da DSG.
+
+\end{document}

@@ -54,7 +54,9 @@ wbs:MassaDaguaShape
     # Only the properties below are allowed: catches typos and ET-EDGV 2.1.3 names
     # (e.g. salinidade). dct:identifier is inferred from wbo:ibgeFeatureId.
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type dct:identifier ) ;
+    # geo:sfIntersects is inferred from contemTrechoDrenagem / dentroDeMassaDagua
+    # (subproperties in wbmg 0.5.3), so it is allowed too.
+    sh:ignoredProperties ( rdf:type dct:identifier geo:sfIntersects ) ;
 
     sh:property [
         sh:path rdf:type ;
@@ -193,7 +195,9 @@ wbs:TrechoDrenagemShape
     sh:nodeKind sh:IRI ;
     sh:pattern "^https://w3id\\.org/fair-bc250-mg/drainage/[0-9]+$" ;
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type dct:identifier ) ;
+    # geo:sfIntersects is inferred from contemTrechoDrenagem / dentroDeMassaDagua
+    # (subproperties in wbmg 0.5.3), so it is allowed too.
+    sh:ignoredProperties ( rdf:type dct:identifier geo:sfIntersects ) ;
 
     sh:property [
         sh:path rdf:type ;

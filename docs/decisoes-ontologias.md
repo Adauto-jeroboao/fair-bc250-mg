@@ -3,7 +3,7 @@
 **Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
 **Autor:** Felipe Torres Schowantz, com o coordenador do projeto
 **Origem:** extensão do projeto da disciplina FAIR Data, Universidade de Twente
-**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.2 e à camada `edgv` 0.2.0
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.3 e à camada `edgv` 0.2.0
 
 Este documento registra quais ontologias e vocabulários existentes foram avaliados, com que
 critérios, quais foram adotados e por quê. Registra também a decisão sobre as versões da ET-EDGV.
@@ -210,11 +210,9 @@ Durante a modelagem, três mapeamentos precisaram ser corrigidos, e a correção
 
 ### 6.5 Lacunas conhecidas
 
-Depois da seção 11.5, ficam sem equivalente externo, de propósito, os termos para os quais nenhum
-conceito publicado tem o mesmo significado: o valor Outros, o tipo de trecho Pluvial, os valores de
-Jurisdição e de Auxiliar (Sim/Não/Desconhecido), `geometriaAproximada`, `larguraMedia`, `navegavel`,
-`possuiTrechoDrenagem` e a relação `contemTrechoDrenagem`/`dentroDeMassaDagua`. Um mapeamento errado é
-pior que nenhum.
+Depois da seção 11.5, ficam sem equivalente externo, de propósito, só os termos para os quais nenhum
+conceito publicado tem o mesmo significado: o valor Outros, os valores de Jurisdição e de Auxiliar
+(Sim/Não/Desconhecido) e `possuiTrechoDrenagem`. Um mapeamento errado é pior que nenhum.
 
 ## 7. Qual é o mais adequado para cartografia
 
@@ -483,6 +481,7 @@ anteriores, para a camada ET-EDGV continuar uma codificação fiel da norma.
 | Elemento_Fisiografico_Natural | INSPIRE NaturalGeomorphologicFeature | próximo | |
 | Alteracao_Fisiografica_Antropica | INSPIRE AnthropogenicGeomorphologicFeature, Wikidata Q12529452 | próximo | |
 | Enseada | GeoNames H.BGHT, Wikidata Q17018380 (bight) | próximo | reentrância aberta da costa |
+| | Wikidata Q31615 (rótulo pt "enseada") | próximo | é o item que quem fala português encontra; o Wikidata o descreve como "pequena baía", por isso não é exato |
 | | Wikidata Q39594 (baía) | mais amplo | |
 | Oceano | Wikidata Q9430 | exato | |
 | | GeoNames H.OCN, ENVO_00000015 | próximo | |
@@ -491,14 +490,33 @@ anteriores, para a camada ET-EDGV continuar uma codificação fiel da norma.
 | nome | GeoNames name, schema.org name | ver também | atributo: o SKOS liga conceitos, não atributos |
 | encoberto | INSPIRE VerticalPositionValue/underground, Wikidata Q108263503 | ver também | `true` = curso enterrado |
 | salgada | INSPIRE WaterSalinityValue/salineWater, ENVO_00002010, Wikidata Q496805 | ver também | `true` (≥ 30‰) é caso particular de água salina (ENVO começa em 1 a 3‰) |
+| Pluvial (tipo de trecho) | INSPIRE HydrologicalPersistenceValue/ephemeral, Wikidata Q16465938 (rio intermitente) | próximo | INSPIRE: "cheio ou correndo durante e logo após a precipitação"; Wikidata: "totalmente dependente da chuva" |
+| | ENVO_06105211 (runoff), Wikidata Q1444790 (escorrência superficial) | relacionado | descrevem o processo, não o trecho |
+| geometriaAproximada | DGIWG FACC, atributo ACC "Accuracy Category", valor 2 "Approximate" | nota + fonte | mesma ideia: `true` = ACC Approximate; o NAS/MGCP chama de "Horizontal Accuracy Category" |
+| | GeoSPARQL 1.1 `geo:hasSpatialAccuracy`, IGN `topo:precPlani` | ver também | dão a acurácia como número, na geometria; a ISO 19157 chama de acurácia posicional absoluta |
+| navegavel | IGN BD TOPO v3, `TRONCON_HYDROGRAPHIQUE.navigabilite` (booleano); NAS/TDS NVS "Navigability Information" | nota | mesmo atributo, sem IRI |
+| | Wikidata Q140596704 (via navegável) | ver também | `true` corresponde a uma via classificada como navegável |
+| larguraMedia | Wikidata P2049 (largura), QUDT `quantitykind:Width`, PATO_0000921 (width) | ver também | o nosso é a média da largura, em metros |
+| | INSPIRE `Watercourse.width` (WidthRange), DGIWG WID "Width" | nota | contrapartidas cartográficas; o INSPIRE dá um intervalo, não uma média |
+| contemTrechoDrenagem / dentroDeMassaDagua | GeoSPARQL `geo:sfIntersects` | subpropriedade | a linha está dentro do polígono ou o atravessa, então sempre o intersecta; `sfContains`/`sfWithin` exigiriam contenção total, que não é garantida |
+
+**Atributos sem IRI.** Vários padrões cartográficos definem exatamente os nossos atributos, mas só em
+documentos ou esquemas XML, sem um IRI que se possa ligar: o catálogo DGIWG FACC/NAS (`ACC`, `NVS`,
+`WID`), o BD TOPO do IGN (`navigabilite`), as especificações de dados do INSPIRE (`width`, `level`) e a
+ISO 19157 (acurácia posicional). Esses são citados na nota do atributo (`skos:scopeNote`, e
+`dct:source` no caso do FACC), e só os termos que têm IRI são ligados.
 
 Rejeitados, e por quê:
 
 - **ENVO_00000014 (canal):** o ENVO diz que o termo é a água contida no canal, não o canal.
-- **Wikidata Q31615 e GeoNames H.COVE para Enseada:** são enseadas *pequenas* ("menor que uma baía"),
-  embora o rótulo em português de Q31615 seja "enseada"; a norma define Enseada como reentrância
-  "ampla", entre promontórios distantes.
+- **GeoNames H.COVE para Enseada:** define uma enseada *pequena*, e a norma define Enseada como
+  reentrância "ampla", entre promontórios distantes. O mesmo vale para Wikidata Q31615 ("pequena
+  baía"), mas este foi ligado como próximo, por decisão do autor, porque seu rótulo em português é
+  "enseada" e a ligação ajuda a encontrar o conceito.
 - **Wikidata Q9261370 (anthropogenic landform):** quase duplicata de Q12529452, sem descrição.
+- **INSPIRE `delineationKnown` para geometriaAproximada:** a especificação proíbe usá-lo para indicar
+  acurácia baixa. O `fictitious` do INSPIRE e o `fictif` do BD TOPO também significam outra coisa
+  (geometria sem significado).
 - **Atributos do INSPIRE** (`width`, `level`, `geographicalName`, `fictitious`, `delineationKnown`): só
   existem no esquema XML, sem IRI; foram citados na nota do atributo quando úteis, mas não ligados.
 
@@ -563,6 +581,13 @@ Wikidata e do GeoNames (seção 11.1).
 - INSPIRE Data Specification on Hydrography, Technical Guidelines: <https://inspire.ec.europa.eu/id/document/tg/hy>
 - OGC 14-111r6, HY_Features: <https://docs.ogc.org/is/14-111r6/14-111r6.html>
 - Comissão Europeia. WFD CIS Guidance Document No. 4, *Identification and Designation of Heavily Modified and Artificial Water Bodies*, 2003.
+
+**Ligações dos atributos (seção 11.5)**
+- DGIWG. DIGEST Part 4, Annex B, Feature and Attribute Coding Catalogue (FACC), ed. 2.1, 2000: <https://portal.dgiwg.org/files/3915>
+- IGN. BD TOPO v3.4, Descriptif de contenu, julho de 2024, seção 9.11 (Tronçon hydrographique).
+- OGC GeoSPARQL 1.1: <http://www.opengis.net/ont/geosparql>
+- QUDT, quantity kind Width: <http://qudt.org/vocab/quantitykind/Width>
+- PATO, width: <http://purl.obolibrary.org/obo/PATO_0000921>
 
 **Escala e implementação da norma**
 - Decreto-Lei nº 243, de 28/02/1967, Art. 8: <https://planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del0243.htm>
