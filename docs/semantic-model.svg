@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1090" width="1500" height="1090" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <title>Semantic model v0.4: ET-EDGV 3.0 layer and application ontology (BC250, Minas Gerais)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1258" width="1500" height="1258" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Semantic model v0.5: ET-EDGV 3.0 layer and application ontology (BC250, Minas Gerais)</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
@@ -30,10 +30,10 @@
     </style>
   </defs>
 
-  <rect width="1500" height="1090" fill="#FFFFFF"/>
+  <rect width="1500" height="1258" fill="#FFFFFF"/>
 
   <!-- Title -->
-  <text x="40" y="38" font-size="20" font-weight="700" fill="#111827">Semantic model v0.4: water bodies of Minas Gerais (IBGE BC250 2025)</text>
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#111827">Semantic model v0.5: water bodies of Minas Gerais (IBGE BC250 2025)</text>
   <text x="40" y="60" font-size="11" fill="#4B5563">edgv: = https://w3id.org/fair-bc250-mg/edgv/3.0/   tmd: = edgv:Tipo_Massa_Dagua/   edgv213: = …/edgv/2.1.3/   wbo: = https://w3id.org/fair-bc250-mg/ontology#   geo: GeoSPARQL · sf: Simple Features · prov: PROV-O</text>
   <text x="40" y="76" font-size="11" fill="#4B5563">envo: ENVO · gn: GeoNames · wd: Wikidata · inspire / hp: INSPIRE Hydrography · topo: IGN France · whow: WHOW Hydrography · hyf: OGC HY_Features</text>
 
@@ -137,7 +137,7 @@
   </g>
 
   <!-- ============================ LAYER 2 ============================ -->
-  <rect x="30" y="540" width="1440" height="362" rx="8" class="panel2"/>
+  <rect x="30" y="540" width="1440" height="530" rx="8" class="panel2"/>
   <text x="45" y="562" class="h">Layer 2 · application ontology</text>
   <text x="270" y="562" class="tl" fill="#4B5563">ontology/wbmg.ttl · answers "where do I find a lake or a river?"</text>
 
@@ -211,37 +211,87 @@
   <rect x="1310" y="800" width="150" height="40" rx="4" class="wbo"/>
   <text x="1385" y="825" class="tb">wbo:ReservoirFeature</text>
 
-  <text x="1460" y="864" class="tl" text-anchor="end">River ≡ WaterFeature ⊓ (∃hasPart.WideRiverStretch ⊔ (∃hasPart.Trecho_Drenagem ⊓ ¬∃hasPart.StandingWaterBody))</text>
-  <text x="1460" y="882" class="tl" text-anchor="end">LakeFeature ≡ WaterFeature ⊓ ∃hasPart.Lake · ReservoirFeature ≡ WaterFeature ⊓ ∃hasPart.Reservoir</text>
+  <text x="45" y="866" class="tl">River ≡ WaterFeature ⊓ (∃hasPart.WideRiverStretch ⊔ (∃hasPart.Trecho_Drenagem ⊓ ∀hasPart.(Trecho_Drenagem ⊔ WideRiverStretch)) ⊔ ∃externalClassification.RiverByGazetteers)</text>
+  <text x="45" y="882" class="tl">LakeFeature ≡ WaterFeature ⊓ (∃hasPart.Lake ⊔ ∃externalClassification.LakeByGazetteers) · ReservoirFeature ≡ WaterFeature ⊓ (∃hasPart.Reservoir ⊔ ∃externalClassification.ReservoirByGazetteers)</text>
+
+  <!-- Feature type from Wikidata and GeoNames (v0.5) -->
+  <line x1="40" y1="896" x2="1460" y2="896" stroke="#A9C1EA" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="45" y="916" class="tl" font-weight="600" fill="#1E3A8A">Feature type from two gazetteers, for features IBGE left without a type (Furnas, Três Marias)</text>
+
+  <!-- example -->
+  <rect x="45" y="928" width="480" height="122" rx="4" class="note"/>
+  <text x="57" y="946" class="tl" font-weight="600">Example: wf:243952 "Represa de Furnas"</text>
+  <text x="57" y="963" class="tl">IBGE: 12 of 19 polygons have tipoMassaDagua unknown</text>
+  <text x="57" y="979" class="tl">skos:closeMatch → wd:Q18624357 (P31 = reservoir, Q131681)</text>
+  <text x="57" y="995" class="tl">its GeoNames record 8477231: feature code H.RSV (reservoir)</text>
+  <text x="57" y="1011" class="tl">both agree ⇒ ReservoirByGazetteers ⇒ wbo:ReservoirFeature</text>
+  <text x="57" y="1029" class="tl" fill="#4B5563">Disagreements are SHACL findings, e.g. wd:Q22041748 (lake)</text>
+  <text x="57" y="1043" class="tl" fill="#4B5563">vs GeoNames 3462778 (H.RSV). The IBGE value is never changed.</text>
+
+  <!-- ExternalClassification -->
+  <rect x="560" y="928" width="320" height="44" rx="4" class="wbo"/>
+  <text x="720" y="946" class="tb">wbo:ExternalClassification</text>
+  <text x="720" y="963" class="ts">⊑ prov:Entity · one blank node per linked feature</text>
+  <rect x="560" y="972" width="320" height="96" fill="#FFFFFF" stroke="#2B5FB4" stroke-width="1.2"/>
+  <g class="mono">
+    <text x="570" y="987">wikidataItem → wd: item [1]</text>
+    <text x="570" y="1001">wikidataClass → P31 value [1..*]</text>
+    <text x="570" y="1015">geonamesFeature → GeoNames record [1]</text>
+    <text x="570" y="1029">geonamesFeatureCode → gn: code [1]</text>
+    <text x="570" y="1043">prov:wasDerivedFrom → wd revision, gn RDF</text>
+    <text x="570" y="1057">prov:generatedAtTime : xsd:dateTime</text>
+  </g>
+
+  <!-- feature subclasses -> ByGazetteers -->
+  <line x1="1095" y1="840" x2="1095" y2="926" class="edge" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="1230" y1="840" x2="1230" y2="926" class="edge" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="1385" y1="840" x2="1385" y2="926" class="edge" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="1012" y="864" class="lbl">∃ wbo:externalClassification</text>
+
+  <rect x="1030" y="928" width="130" height="40" rx="4" class="wbo"/>
+  <text x="1095" y="953" class="tbs">RiverByGazetteers</text>
+  <rect x="1170" y="928" width="125" height="40" rx="4" class="wbo"/>
+  <text x="1232" y="953" class="tbs">LakeByGazetteers</text>
+  <rect x="1305" y="928" width="160" height="40" rx="4" class="wbo"/>
+  <text x="1385" y="953" class="tbs">ReservoirByGazetteers</text>
+
+  <path d="M1095,968 V984 H1385 V968" class="subl"/>
+  <line x1="1232" y1="968" x2="1232" y2="984" class="subl"/>
+  <path d="M1095,984 H990 V950 H882" class="subl" marker-end="url(#sub)"/>
+
+  <text x="905" y="1004" class="tl">ReservoirByGazetteers: Wikidata P31 = wd:Q131681 AND GeoNames ∈ {H.RSV, H.RSVI}</text>
+  <text x="905" y="1020" class="tl">LakeByGazetteers: wd:Q23397 AND {H.LK, H.LKI, H.LKS}</text>
+  <text x="905" y="1036" class="tl">RiverByGazetteers: wd:Q4022 AND {H.STM, H.STMI}</text>
+  <text x="905" y="1054" class="tl" fill="#4B5563">Class taken only when both sources agree (owl:hasValue + owl:oneOf).</text>
 
   <!-- ============================ ALIGNMENTS ============================ -->
-  <rect x="30" y="916" width="1440" height="162" rx="8" fill="#F7F7F5" stroke="#D6D3C4" stroke-width="1.2"/>
-  <text x="45" y="938" class="h">External alignments</text>
-  <text x="210" y="938" class="tl" fill="#4B5563">SKOS mappings, no owl:imports (≈ closeMatch · ↑ broadMatch · = exactMatch · ⊑ subClassOf; ";" separates groups). Full table: docs/term-mapping.md; choices: docs/decisoes-ontologias.md</text>
+  <rect x="30" y="1084" width="1440" height="162" rx="8" fill="#F7F7F5" stroke="#D6D3C4" stroke-width="1.2"/>
+  <text x="45" y="1106" class="h">External alignments</text>
+  <text x="210" y="1106" class="tl" fill="#4B5563">SKOS mappings, no owl:imports (≈ closeMatch · ↑ broadMatch · = exactMatch · ⊑ subClassOf; ";" separates groups). Full table: docs/term-mapping.md; choices: docs/decisoes-ontologias.md</text>
   <g class="mono">
-    <text x="45" y="962" font-weight="600">WaterBody</text>
-    <text x="170" y="962">≈ topo:SurfaceDEau · hyf:HY_WaterBody · whow:WaterBody · wd:Q15324</text>
-    <text x="45" y="983" font-weight="600">Lake</text>
-    <text x="170" y="983">≈ gn:H.LK · gn:H.PND · wd:Q23397 · hyf:HY_Lake ; ↑ inspire:StandingWater</text>
-    <text x="45" y="1004" font-weight="600">Reservoir</text>
-    <text x="170" y="1004">≈ gn:H.RSV · wd:Q131681 ; ↑ inspire:StandingWater · whow:LakeWaterBody</text>
-    <text x="45" y="1025" font-weight="600">WideRiverStretch</text>
-    <text x="170" y="1025">≈ gn:H.STMX · whow:RiverWaterBody ; ↑ envo:river · wd:Q4022</text>
-    <text x="45" y="1046" font-weight="600">AbandonedMeander</text>
-    <text x="170" y="1046">≈ gn:H.LKO · wd:Q209333</text>
-    <text x="45" y="1067" font-weight="600">(ENVO)</text>
-    <text x="170" y="1067">⊑ envo: lake, reservoir, oxbow lake, lagoon, bay, river</text>
-    <text x="770" y="962" font-weight="600">River</text>
-    <text x="895" y="962">≈ gn:H.STM · wd:Q4022 · inspire:Watercourse ; ⊑ envo:river</text>
-    <text x="770" y="983" font-weight="600">Lagoon</text>
-    <text x="895" y="983">≈ gn:H.LGN · wd:Q187223 ; ↑ inspire:StandingWater</text>
-    <text x="770" y="1004" font-weight="600">Trecho_Drenagem</text>
-    <text x="895" y="1004">≈ inspire:WatercourseLink</text>
-    <text x="770" y="1025" font-weight="600">Barragem</text>
-    <text x="895" y="1025">≈ inspire:DamOrWeir · gn:S.DAM · wd:Q12323</text>
-    <text x="770" y="1046" font-weight="600">regime</text>
-    <text x="895" y="1046">= hp:perennial · ≈ hp:intermittent · = hp:ephemeral</text>
-    <text x="770" y="1067" font-weight="600">artificial</text>
-    <text x="895" y="1067">see INSPIRE OriginValue (natural / manMade) · topo:artif</text>
+    <text x="45" y="1130" font-weight="600">WaterBody</text>
+    <text x="170" y="1130">≈ topo:SurfaceDEau · hyf:HY_WaterBody · whow:WaterBody · wd:Q15324</text>
+    <text x="45" y="1151" font-weight="600">Lake</text>
+    <text x="170" y="1151">≈ gn:H.LK · gn:H.PND · wd:Q23397 · hyf:HY_Lake ; ↑ inspire:StandingWater</text>
+    <text x="45" y="1172" font-weight="600">Reservoir</text>
+    <text x="170" y="1172">≈ gn:H.RSV · wd:Q131681 ; ↑ inspire:StandingWater · whow:LakeWaterBody</text>
+    <text x="45" y="1193" font-weight="600">WideRiverStretch</text>
+    <text x="170" y="1193">≈ gn:H.STMX · whow:RiverWaterBody ; ↑ envo:river · wd:Q4022</text>
+    <text x="45" y="1214" font-weight="600">AbandonedMeander</text>
+    <text x="170" y="1214">≈ gn:H.LKO · wd:Q209333</text>
+    <text x="45" y="1235" font-weight="600">(ENVO)</text>
+    <text x="170" y="1235">⊑ envo: lake, reservoir, oxbow lake, lagoon, bay, river</text>
+    <text x="770" y="1130" font-weight="600">River</text>
+    <text x="895" y="1130">≈ gn:H.STM · wd:Q4022 · inspire:Watercourse ; ⊑ envo:river</text>
+    <text x="770" y="1151" font-weight="600">Lagoon</text>
+    <text x="895" y="1151">≈ gn:H.LGN · wd:Q187223 ; ↑ inspire:StandingWater</text>
+    <text x="770" y="1172" font-weight="600">Trecho_Drenagem</text>
+    <text x="895" y="1172">≈ inspire:WatercourseLink</text>
+    <text x="770" y="1193" font-weight="600">Barragem</text>
+    <text x="895" y="1193">≈ inspire:DamOrWeir · gn:S.DAM · wd:Q12323</text>
+    <text x="770" y="1214" font-weight="600">regime</text>
+    <text x="895" y="1214">= hp:perennial · ≈ hp:intermittent · = hp:ephemeral</text>
+    <text x="770" y="1235" font-weight="600">artificial</text>
+    <text x="895" y="1235">see INSPIRE OriginValue (natural / manMade) · topo:artif</text>
   </g>
 </svg>

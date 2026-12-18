@@ -26,7 +26,7 @@ Group 22: Prajit Vijayyan (s3470458), Felipe Torres Schowantz (s3992004)
 ```
 python scripts/01_fetch_ibge_wfs.py     # WFS -> data/raw/ (water bodies, MG boundary, drainage lines)
 python scripts/02_clip_clean.py         # clip to MG, clean, select crossing drainage -> data/interim/
-python scripts/03_link_wikidata.py      # named features -> Wikidata item + Wikidata/GeoNames type (cached, ~2.5 h first run)
+python scripts/03_link_wikidata.py      # named features -> Wikidata item + Wikidata/GeoNames type, docs/wikidata-links.md (cached, ~2.5 h first run)
 python scripts/04_to_rdf.py             # CSV -> data/processed/*.ttl
 python scripts/05_validate_shacl.py     # pySHACL against shapes/ (+ negative and warning tests)
 python scripts/06_publish_fdp.py        # push metadata to the FDP
@@ -56,6 +56,7 @@ HermiT runs on the Java bundled with Protégé; set `JAVA_EXE` to use another on
 | `docs/term-mapping.md` | ET-EDGV term → our IRI → external vocabularies (generated) |
 | `docs/decisoes-ontologias.md` | Which ontologies were chosen and why (Portuguese) |
 | `docs/sparql-queries.md` | Queries and results (generated) |
+| `docs/wikidata-links.md` | Every Wikidata/GeoNames link with clickable sources, to check by hand (generated) |
 | `docs/shacl/findings.csv` | Data-quality findings from the SHACL warnings |
 | `docs/reasoner-check.txt` | HermiT output |
 
