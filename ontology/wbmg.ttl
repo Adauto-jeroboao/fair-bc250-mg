@@ -20,7 +20,6 @@
 @prefix topo:   <http://data.ign.fr/def/topo#> .
 @prefix inspire: <http://inspire.ec.europa.eu/featureconcept/> .
 @prefix hp:     <http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/> .
-@prefix origin: <http://inspire.ec.europa.eu/codelist/OriginValue/> .
 # OGC HY_Features. Its terms are SKOS concepts, not OWL classes, so we align with skos:closeMatch.
 @prefix hyf:    <https://www.opengis.net/def/schema/hy_features/hyf/> .
 # WHOW Hydrography ontology (EU Water Framework Directive classes)
@@ -45,9 +44,9 @@
 <https://w3id.org/fair-bc250-mg/ontology>
     a owl:Ontology ;
     owl:imports <https://w3id.org/fair-bc250-mg/edgv> ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.3> ;
-    owl:versionInfo "0.5.3 - links for Pluvial, geometriaAproximada, navegavel, larguraMedia and the drainage relations, Enseada also to Wikidata Q31615; 0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
-    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.2> ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.4> ;
+    owl:versionInfo "0.5.4 - review fixes: dataset-specific restrictions (Minas Gerais, IBGE id, source feature) removed from WaterBody, which is equivalent to edgv:Massa_Dagua, and left to the SHACL shapes; Pluvial only relatedMatch to ephemeral flow; GeoNames seeAlso in the https namespace; Inlet definition, labels and annotation declarations; 0.5.3 - links for Pluvial, geometriaAproximada, navegavel, larguraMedia and the drainage relations, Enseada also to Wikidata Q31615; 0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.3> ;
     rdfs:label "Water bodies of Minas Gerais ontology (BC250)"@en ,
                "Ontologia de massas d'água de Minas Gerais (BC250)"@pt ;
     dct:description "Application ontology for the FAIRified water bodies of IBGE's BC250 2025, clipped to Minas Gerais. Built on an OWL/SKOS encoding of ET-EDGV 3.0 hydrography; reuses GeoSPARQL, PROV-O and SKOS; aligned with ENVO, GeoNames, Wikidata, INSPIRE Hydrography, IGN France topo, WHOW Hydrography and OGC HY_Features; follows the water feature analysis of Brodaric, Hahmann and Gruninger (2019)."@en ;
@@ -80,6 +79,8 @@ skos:relatedMatch a owl:AnnotationProperty .
 skos:broadMatch a owl:AnnotationProperty .
 skos:narrowMatch a owl:AnnotationProperty .
 skos:scopeNote  a owl:AnnotationProperty .
+skos:example    a owl:AnnotationProperty .
+skos:changeNote a owl:AnnotationProperty .
 vann:preferredNamespacePrefix a owl:AnnotationProperty .
 vann:preferredNamespaceUri    a owl:AnnotationProperty .
 
@@ -125,16 +126,13 @@ prov:Entity a owl:Class .
 
 :WaterBody a owl:Class ;
     owl:equivalentClass edgv:Massa_Dagua ;
-    rdfs:subClassOf geo:Feature , obo:ENVO_00000063 , prov:Entity ,
-        # exactly one polygon geometry: inherited from edgv:Massa_Dagua
-        # exactly one IBGE feature id
-        [ a owl:Restriction ; owl:onProperty :ibgeFeatureId ;
-          owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
-        # every water body of this dataset lies in Minas Gerais
-        [ a owl:Restriction ; owl:onProperty geo:sfWithin ; owl:hasValue wd:Q39109 ] ,
-        # derived from exactly one IBGE source feature
-        [ a owl:Restriction ; owl:onProperty prov:wasDerivedFrom ;
-          owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    # exactly one polygon geometry: inherited from edgv:Massa_Dagua.
+    # The dataset rules (lies in Minas Gerais, wd:Q39109; exactly one IBGE
+    # feature id; derived from exactly one IBGE source feature) are NOT axioms
+    # here: through the equivalence with edgv:Massa_Dagua they would apply to
+    # every ET-EDGV water body anywhere. They are enforced on the data by
+    # wbs:MassaDaguaShape in shapes/hydrography.shacl.ttl.
+    rdfs:subClassOf geo:Feature , obo:ENVO_00000063 , prov:Entity ;
     rdfs:label "Water body"@en , "Massa d'água"@pt ;
     skos:definition "A BC250 Massa_Dagua: the polygon that represents the surface extent of a body of water (ET-EDGV 3.0, 1.3.12)."@en ;
     skos:scopeNote "Following Brodaric, Hahmann and Gruninger (2019), a water feature is a whole whose essential parts include a water body. A Massa_Dagua is the mapped water body; the whole river or lake it belongs to is a :WaterFeature."@en ;
@@ -203,6 +201,8 @@ prov:Entity a owl:Class .
     owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :WaterBody
         [ a owl:Restriction ; owl:onProperty edgv:tipoMassaDagua ; owl:hasValue tmd:Baia ] ) ] ;
     rdfs:subClassOf obo:ENVO_00000032 ;
+    # "Baía" carries the accent on purpose; the ET-EDGV code value tmd:Baia
+    # keeps the specification's spelling "Baia" verbatim.
     rdfs:label "Bay"@en , "Baía"@pt ;
     skos:definition "A water body whose ET-EDGV type is 'Baia': an indentation of the coast through which the sea enters the land."@en ;
     skos:scopeNote "Marine by the ET-EDGV 3.0 definition (Anexo B 3.113); none occur in Minas Gerais."@en ;
@@ -212,7 +212,7 @@ prov:Entity a owl:Class .
     owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :WaterBody
         [ a owl:Restriction ; owl:onProperty edgv:tipoMassaDagua ; owl:hasValue tmd:Enseada ] ) ] ;
     rdfs:label "Inlet (wide bay)"@en , "Enseada"@pt ;
-    skos:definition "A water body whose ET-EDGV type is 'Enseada': a wide, shallow indentation of the coast."@en ;
+    skos:definition "A water body whose ET-EDGV type is 'Enseada': a wide-open indentation of the coast that reaches only a little way inland."@en ;
     skos:scopeNote "Marine; none occur in Minas Gerais."@en .
 
 :Ocean a owl:Class ;
@@ -234,6 +234,13 @@ prov:Entity a owl:Class .
 [] a owl:AllDisjointClasses ;
     owl:members ( :Lake :Reservoir :WideRiverStretch :AbandonedMeander :Lagoon :Bay :Inlet :Ocean :OtherWaterBody ) .
 
+:StandingWaterBody a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( :Lake :Reservoir :AbandonedMeander :Lagoon ) ] ;
+    rdfs:subClassOf :WaterBody ;
+    rdfs:label "Standing water body"@en , "Massa d'água parada"@pt ;
+    skos:definition "A lake, reservoir, abandoned meander or lagoon: water surrounded by land, without the current of a river."@en ;
+    skos:closeMatch inspire:StandingWater .
+
 # =====================================================================
 #  Water feature = the whole lake, reservoir or river (HyFO)
 # =====================================================================
@@ -250,13 +257,6 @@ prov:Entity a owl:Class .
     skos:definition "A lake, reservoir or river as a whole: the real-world feature that one or more BC250 water body polygons and drainage lines represent."@en ;
     skos:scopeNote "Brodaric, Hahmann and Gruninger (2019) distinguish the water feature (a rigid whole) from its water body and container. ET-EDGV 3.0 has no class for the whole: 2.1.3 had Curso_Dagua for a watercourse, dropped in 3.0. Built by grouping parts that share a name and touch; an unnamed polygon is its own feature. Its geometry is the collection of its parts' geometries, simplified to the 1:250,000 scale."@en ;
     rdfs:seeAlso <https://doi.org/10.3233/AO-190205> .
-
-:StandingWaterBody a owl:Class ;
-    owl:equivalentClass [ a owl:Class ; owl:unionOf ( :Lake :Reservoir :AbandonedMeander :Lagoon ) ] ;
-    rdfs:subClassOf :WaterBody ;
-    rdfs:label "Standing water body"@en , "Massa d'água parada"@pt ;
-    skos:definition "A lake, reservoir, abandoned meander or lagoon: water surrounded by land, without the current of a river."@en ;
-    skos:closeMatch inspire:StandingWater .
 
 :River a owl:Class ;
     owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :WaterFeature
@@ -338,7 +338,7 @@ edgv213:Curso_Dagua dct:isReplacedBy :River .
     rdfs:domain :ExternalClassification ;
     rdfs:label "GeoNames feature code"@en , "código de feição GeoNames"@pt ;
     skos:definition "The feature code of that GeoNames record."@en ;
-    rdfs:seeAlso <http://www.geonames.org/ontology#featureCode> .
+    rdfs:seeAlso gn:featureCode .
 
 :ReservoirByGazetteers a owl:Class ;
     owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :ExternalClassification
@@ -392,7 +392,7 @@ geo:hasGeometry a owl:ObjectProperty ;
 
 geo:sfWithin a owl:ObjectProperty ;
     rdfs:domain geo:SpatialObject ; rdfs:range geo:SpatialObject ;
-    rdfs:label "within"@en ;
+    rdfs:label "within"@en , "dentro de"@pt ;
     rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .
 
 geo:sfIntersects a owl:ObjectProperty ;
@@ -406,7 +406,7 @@ wd:Q39109 a owl:NamedIndividual , geo:Feature ;
 
 prov:wasDerivedFrom a owl:ObjectProperty ;
     rdfs:label "was derived from"@en ;
-    rdfs:comment "Links each water body or drainage line to the IBGE source feature it was converted from."@en .
+    rdfs:comment "Links each water body or drainage line to the IBGE source feature it was converted from, and each external classification to the Wikidata revision and the GeoNames record that were read."@en .
 
 # =====================================================================
 #  Datatype properties
@@ -423,7 +423,7 @@ dct:identifier a owl:DatatypeProperty .
 :ibgeFeatureId a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:subPropertyOf dct:identifier ;
     rdfs:range xsd:string ;
-    rdfs:label "IBGE feature id"@en ;
+    rdfs:label "IBGE feature id"@en , "identificador da feição no IBGE"@pt ;
     skos:definition "The feature id (FID) of the record in the IBGE WFS layer; the basis of the IRI."@en .
 
 # =====================================================================
@@ -479,17 +479,18 @@ edgv:Alteracao_Fisiografica_Antropica skos:closeMatch inspire:AnthropogenicGeomo
 :Ocean skos:exactMatch wd:Q9430 ;
     skos:closeMatch gn:H.OCN , obo:ENVO_00000015 .
 
-# Drainage stretch types. Pluvial (a stretch formed by rainwater) matches the
-# INSPIRE 'ephemeral' persistence ("filled and/or flowing during and immediately
-# after precipitation") and Wikidata 'seasonal river'; runoff is the process.
+# Drainage stretch types. Pluvial (a stretch formed by storm water or rainwater)
+# is related to, not the same as, the INSPIRE 'ephemeral' persistence ("filled
+# and/or flowing during and immediately after precipitation") and Wikidata
+# 'seasonal river' (Q16465938): ET-EDGV types the stretch by the origin of its
+# water, while those describe how long the flow persists. Runoff is the process.
 ttd:CursoDagua skos:closeMatch gn:H.STM ;
     skos:broadMatch wd:Q355304 , inspire:Watercourse .
-ttd:Pluvial skos:closeMatch hp:ephemeral , wd:Q16465938 ;
-    skos:relatedMatch obo:ENVO_06105211 , wd:Q1444790 .
+ttd:Pluvial skos:relatedMatch hp:ephemeral , wd:Q16465938 , obo:ENVO_06105211 , wd:Q1444790 .
 
 # Attributes: SKOS mappings are for concepts, so attributes point to their
 # counterparts with rdfs:seeAlso and say how the values correspond.
-edgv:nome rdfs:seeAlso <http://www.geonames.org/ontology#name> , <https://schema.org/name> ;
+edgv:nome rdfs:seeAlso gn:name , <https://schema.org/name> ;
     skos:scopeNote "The same notion as GeoNames gn:name and schema:name; INSPIRE geographicalName has no IRI (XML schema only). The converter also copies nome into rdfs:label."@en .
 edgv:encoberto rdfs:seeAlso <http://inspire.ec.europa.eu/codelist/VerticalPositionValue/underground> , wd:Q108263503 ;
     skos:scopeNote "true corresponds to INSPIRE Watercourse.level = underground (VerticalPositionValue) and to Wikidata 'buried watercourse'."@en .

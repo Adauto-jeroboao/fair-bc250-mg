@@ -28,9 +28,9 @@
 #   [ADGV3]   ET-ADGV 3.0 (DSG, Portaria 115-DCT, 20 Nov 2018)
 #   [ADGV213] ET-ADGV 2.1.3 (DSG, 2011), acquisition rules for ET-EDGV 2.1
 #
-#  Version 3.0 is normative (BC250 2025 follows it). Version 2.1.3 terms that
-#  were merged, renamed or dropped are kept in the edgv213: namespace as
-#  owl:deprecated, each with its 3.0 replacement and a change note.
+#  Version 3.0 is normative (BC250 2025 follows it). ET-EDGV 2.1.3 terms are
+#  kept in the edgv213: namespace; dropped or merged terms are owl:deprecated,
+#  with dct:isReplacedBy where 3.0 has a replacement, and each has a change note.
 #
 #  Only the selected hydrography classes are encoded. Rules that need a
 #  closed-world check (ET-ADGV 3.0 Tabela 3) are SHACL shapes, not OWL axioms:
@@ -39,14 +39,15 @@
 
 <https://w3id.org/fair-bc250-mg/edgv>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/edgv/0.2.0> ;
-    owl:versionInfo "0.2.0 - geometry primitive of each class stated as an axiom (geo:hasGeometry); English definitions; standard scales of systematic mapping (Decreto-Lei 243/1967)" ;
-    owl:priorVersion <https://w3id.org/fair-bc250-mg/edgv/0.1.0> ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/edgv/0.2.1> ;
+    owl:versionInfo "0.2.1 - review fixes: note on the salinity threshold, 'reservoirs' in the Massa_Dagua definition, scope note on regime, standard scales scheme labelled like the other schemes, header and description made accurate; 0.2.0 - geometry primitive of each class stated as an axiom (geo:hasGeometry); English definitions; standard scales of systematic mapping (Decreto-Lei 243/1967)" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/edgv/0.2.0> ;
     rdfs:label "ET-EDGV 3.0 hydrography (machine-readable subset)"@en ,
                "ET-EDGV 3.0 Hidrografia (subconjunto legível por máquina)"@pt ;
-    dct:description "OWL and SKOS encoding of the ET-EDGV 3.0 hydrography classes Massa_Dagua, Trecho_Drenagem, Barragem, Canal_Vala, Canal, Vala and Ilha, their abstract superclasses and code lists, with the ET-EDGV 2.1.3 terms they replaced."@en ;
+    dct:description "OWL and SKOS encoding of the ET-EDGV 3.0 hydrography classes Massa_Dagua, Trecho_Drenagem, Barragem, Canal_Vala, Canal, Vala and Ilha, their abstract superclasses and code lists, with the ET-EDGV 2.1.3 terms they replaced. It also encodes the standard scales of Brazilian systematic mapping (Decreto-Lei 243/1967, Art. 8)."@en ;
     dct:creator "Felipe Torres Schowantz" ;
     dct:created "2026-12-04"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "ET-EDGV 3.0, 1a Parte, Anexos A and B (CONCAR, 2017)" ,
                "ET-ADGV 3.0 (DSG, 2018)" , "ET-ADGV 2.1.3 (DSG, 2011)" .
@@ -54,7 +55,8 @@
 dct:description a owl:AnnotationProperty .
 dct:creator     a owl:AnnotationProperty .
 dct:created     a owl:AnnotationProperty .
-dct:license     a owl:AnnotationProperty .
+dct:modified    a owl:AnnotationProperty .
+dct:license    a owl:AnnotationProperty .
 dct:source      a owl:AnnotationProperty .
 dct:isReplacedBy a owl:AnnotationProperty .
 skos:definition a owl:AnnotationProperty .
@@ -259,6 +261,7 @@ edgv:regime a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:range edgv:Regime ;
     rdfs:label "regime"@pt , "regime"@en ;
     skos:definition "Indica o regime da ocorrência da água, para a massa dágua."@pt ;
+    skos:scopeNote "Also used on Trecho_Drenagem."@en ;
     skos:editorialNote "[ANEXOS] PDF p.23 and p.27, domain section 3.47" .
 
 edgv:salgada a owl:DatatypeProperty , owl:FunctionalProperty ;
@@ -267,7 +270,8 @@ edgv:salgada a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "salgada"@pt , "saline"@en ;
     skos:definition "Indica se a água possui salinidade igual ou superior a 30%."@pt ;
     skos:scopeNote "ET-EDGV type Auxiliar (section 3.4): Sim = true, Não = false, Desconhecido = not stated."@en ;
-    skos:editorialNote "[ANEXOS] PDF p.23" .
+    skos:editorialNote "[ANEXOS] PDF p.23" ,
+        "The specification prints '30%'; read as 30 per mil (‰), the usual threshold for saline water."@en .
 
 edgv:artificial a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:domain edgv:Massa_Dagua ;
@@ -584,7 +588,7 @@ edgv213:dentroDePoligono a owl:DatatypeProperty ;
 <https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/> skos:definition "Indicates the jurisdiction that applies."@en .
 <https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/Desconhecida> skos:definition "Unknown value."@en .
 <https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao/PropriedadeParticular> skos:definition "Located on private property, under the responsibility of the property owner."@en .
-<https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua> skos:definition "A body of water represented by a polygon, such as oceans, bays, rivers, inlets, abandoned meanders, lakes, ponds, lagoons and reservoirs/weirs."@en .
+<https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua> skos:definition "A body of water represented by a polygon, such as oceans, bays, rivers, inlets, abandoned meanders, lakes, ponds, lagoons and reservoirs (dams and small farm reservoirs)."@en .
 <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/> skos:definition "Indicates the regime of the watercourse."@en .
 <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Desconhecido> skos:definition "Unknown value."@en .
 <https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente> skos:definition "Never dries up, not even in the dry season, although its level may vary."@en .
@@ -683,7 +687,8 @@ scn:Escala_Padrao a owl:Class ;
                     "The scale of one of the series of continuous, homogeneous and joined general maps of Brazil's basic terrestrial systematic mapping."@en ;
     skos:editorialNote "Decreto-Lei nº 243, de 28/02/1967, Art. 8 (https://planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del0243.htm)" .
 
-<https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> a skos:ConceptScheme ;
+<https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> a skos:ConceptScheme , owl:NamedIndividual ;
+    skos:prefLabel "Escalas-padrão"@pt , "Standard scales"@en ;
     rdfs:label "Escalas-padrão (Decreto-Lei 243/1967, Art. 8)"@pt , "Standard scales (Decree-Law 243/1967, Art. 8)"@en ;
     skos:definition "As seis escalas-padrão da Cartografia Sistemática Terrestre Básica."@pt ,
                     "The six standard scales of Brazil's basic terrestrial systematic mapping."@en ;

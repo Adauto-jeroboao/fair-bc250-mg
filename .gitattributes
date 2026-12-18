@@ -1,0 +1,8 @@
+# Keep generated RDF, data and queries with LF line ends on every platform,
+# so file sizes in metadata/catalog.ttl match what git serves.
+*.ttl text eol=lf
+*.owl text eol=lf
+*.xml text eol=lf
+*.csv text eol=lf
+*.rq text eol=lf
+*.json text eol=lf

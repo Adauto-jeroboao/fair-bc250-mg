@@ -299,9 +299,10 @@ def geonames_code(gid, refresh):
         return None
     g = Graph().parse(data=data, format="xml")
     # GeoNames records use http for the predicate and https for the code values
-    codes = {str(o) for ns in ("http://www.geonames.org/ontology#", GN)
+    # Keep only the code (H.LK), whichever namespace the value uses.
+    codes = {str(o).rsplit("#", 1)[-1] for ns in ("http://www.geonames.org/ontology#", GN)
              for o in g.objects(None, URIRef(ns + "featureCode"))}
-    return codes.pop().replace(GN, "") if len(codes) == 1 else None
+    return codes.pop() if len(codes) == 1 else None
 
 
 # --------------------------------------------------------------- main

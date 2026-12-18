@@ -1,8 +1,14 @@
 # FAIR BC250 – Water bodies of Minas Gerais
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25374962.svg)](https://doi.org/10.5281/zenodo.25374962)
+
+Archived on Zenodo: [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962) (all versions, resolves to the latest; v0.5.3 is [10.5281/zenodo.25374963](https://doi.org/10.5281/zenodo.25374963)).
+Catalogue records (DCAT): [`metadata/catalog.ttl`](metadata/catalog.ttl).
+
 FAIRification of the IBGE BC250 (2025) layer `CCAR:BC250_2025_hid_massa_dagua_a`
 (water bodies), clipped to the state of Minas Gerais, with the drainage lines
-(`CCAR:BC250_2025_hid_trecho_drenagem_l`) that cross them, published in a FAIR Data Point.
+(`CCAR:BC250_2025_hid_trecho_drenagem_l`) that cross them, with DCAT catalogue records
+ready for a FAIR Data Point (`scripts/06_publish_fdp.py` loads them; tested on the local FDP in `fdp/`).
 
 Author: Felipe Torres Schowantz (s3992004), with the project coordinator.
 An extension of the FAIR Data course project (University of Twente).

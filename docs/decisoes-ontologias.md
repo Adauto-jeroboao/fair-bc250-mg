@@ -1,9 +1,11 @@
 # Escolha de ontologias e vocabulários: processo de decisão
 
 **Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
-**Autor:** Felipe Torres Schowantz, com o coordenador do projeto
+**Autor:** Felipe Torres Schowantz (orientação: coordenador do projeto)
 **Origem:** extensão do projeto da disciplina FAIR Data, Universidade de Twente
-**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.3 e à camada `edgv` 0.2.0
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.4 e à camada `edgv` 0.2.1
+(correções da revisão). A versão 0.5.3 está arquivada no Zenodo, DOI
+[10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962).
 
 Este documento registra quais ontologias e vocabulários existentes foram avaliados, com que
 critérios, quais foram adotados e por quê. Registra também a decisão sobre as versões da ET-EDGV.
@@ -128,11 +130,11 @@ A soma serve para ordenar; a decisão final considera também o papel de cada vo
 | WHOW Hydrography | 1 | 0 | 1 | 2 | 1 | 2 | **7** | Mantido (alinhamento hidrológico) |
 | OS Hydrology | 2 | 1 | 2 | 0 | 0 | 1 | 6 | Só citado |
 | hydrOntology | 2 | 1 | 2 | 0 | 0 | 1 | 6 | Só citado |
+| USGS | 1 | 1 | 2 | 0 | 2 | 0 | 6 | Só citado |
 | AGROVOC | 1 | 0 | 0 | 2 | 1 | 2 | 6 | Não usado |
 | SWEET | 1 | 0 | 0 | 2 | 2 | 0 | 5 | Rejeitado |
 | OSM / LinkedGeoData | 2 | 1 | 1 | 0 | 1 | 0 | 5 | Rejeitado (citado via Machado 2020) |
 | TOP10NL | 0 | 0 | 2 | 1 | 1 | 1 | 5 | Só citado (precedente) |
-| USGS | 1 | 1 | 2 | 0 | 2 | 0 | 6 | Só citado |
 | schema.org | 1 | 0 | 0 | 2 | 1 | 0 | 4 | Rejeitado |
 | HyFO em OWL | 0 | 0 | 0 | 0 | 1 | 1 | 2 | Rejeitado (o artigo de 2019 é a base conceitual) |
 | GEMET, DGIWG | 0 | 0 | 1 | 0 | 1 | 0 | 2 | Rejeitado |
@@ -189,11 +191,15 @@ Durante a modelagem, três mapeamentos precisaram ser corrigidos, e a correção
 - **Lagoa/laguna:** a ET-EDGV separa "Lago ou lagoa" de "Laguna" (costeira, separada do mar por uma
   restinga). GeoNames e Wikidata fazem a mesma separação (H.LK × H.LGN; Q23397 × Q187223), e o
   mapeamento segue isso, apesar de "lagoa" e "laguna" serem confundidas no uso comum.
+  O rótulo em português de `wbo:Lagoon` é "Lagoa", o nome usado no Brasil para as lagunas costeiras
+  (por exemplo, Lagoa dos Patos); a classe continua definida pelo valor `Laguna` da norma, e "Lago ou
+  lagoa" continua sendo `wbo:Lake`.
 
 ### 6.4 O que ficou de fora e por quê
 
 - **OS Hydrology, hydrOntology, USGS:** feitos por agências de mapeamento e com boa cobertura de tipos,
-  mas os namespaces não resolvem mais e as licenças não são abertas ou não estão declaradas. Ligar a
+  mas os namespaces não resolvem mais (e, no caso do OS e da hydrOntology, a licença não é aberta ou não
+  está declarada). Ligar a
   IRIs mortos contraria o princípio F1/A1. São citados como trabalhos relacionados, com os endereços
   de arquivo.
 - **HyFO em OWL:** existem duas versões (SAWGraph e Geoconnex) com namespaces diferentes, nenhum
@@ -304,11 +310,11 @@ A pedido do coordenador, os conceitos da ET-EDGV foram codificados como estão n
 
 | Verificação | Ferramenta | Resultado |
 |---|---|---|
-| Consistência das duas ontologias com exemplos reais | HermiT (via owlready2, JRE do Protégé) | Consistente, nenhuma classe insatisfatível |
+| Consistência das duas ontologias com exemplos reais | HermiT (via owlready2, JRE do Protégé) | Consistente, nenhuma classe insatisfazível |
 | Classes deduzidas = classes declaradas pelo conversor | HermiT | 12 de 12 instâncias iguais, inclusive uma represa classificada só pela evidência externa (Lagoa dos Ingleses) |
 | Mapeamento 2.1.3 → 3.0 | HermiT | Registro sintético classificado corretamente |
 | Represa com `artificial = falso` | HermiT | Inconsistente, como esperado |
-| Estrutura e listas de códigos dos 197.007 triplos | pySHACL | 0 violações |
+| Estrutura e listas de códigos das 197.007 triplas | pySHACL | 0 violações |
 | Regras da ET-ADGV 3.0, Tabela 3 | pySHACL (`sh:Warning`) | 1 registro viola "Rio ⇒ possuiTrechoDrenagem" |
 | Tipo do IBGE × tipo de Wikidata e GeoNames | pySHACL (`sh:Warning`, `sh:Info`) | 10 feições com tipos diferentes; 11 ligações em que as duas fontes discordam |
 | Consulta "todos os lagos" pelos dois caminhos | SPARQL | 768 = 768 |
@@ -317,7 +323,7 @@ A pedido do coordenador, os conceitos da ET-EDGV foram codificados como estão n
 
 Decisões de modelagem menores, registradas para rastreabilidade:
 
-- **"Desconhecido" não é escrito.** Valor desconhecido = ausência de triplo (mundo aberto). Os valores
+- **"Desconhecido" não é escrito.** Valor desconhecido = ausência de tripla (mundo aberto). Os valores
   `Desconhecido` existem nas listas SKOS, mas não são usados nos dados.
 - **`larguraMedia = 0` é tratado como ausente.** Todos os 319 valores preenchidos em MG são 0, que não é
   uma largura possível; a ET-EDGV define o atributo como 0..1 "a ser preenchido".
@@ -433,6 +439,8 @@ Features (`sf:Point`, `sf:LineString`, `sf:Polygon`):
 
 Todas passam a ser `geo:Feature`. As primitivas conferem com o arquivo da DSG, que as armazena como
 tipos Multi*. A camada de aplicação herda a restrição (`wbo:WaterBody ≡ edgv:Massa_Dagua`).
+Desde a 0.5.4, `wbo:WaterBody` não leva mais as restrições de estar em Minas Gerais, ter código IBGE e
+ter proveniência: elas descrevem este conjunto de dados, não o conceito, e ficaram só no SHACL.
 
 ### 11.3 Escala
 
@@ -464,7 +472,7 @@ definição nas duas línguas, marcada como nossa (`skos:editorialNote`).
 As definições vêm da ET-EDGV e não foram trocadas; as ligações externas servem à interoperabilidade
 (dizer que o nosso termo é o mesmo conceito, ou um conceito próximo, de outro vocabulário). Cada alvo
 foi aberto e sua definição lida em 18/12/2026 (Wikidata API, lista de códigos do GeoNames, ENVO pelo
-EBI OLS, registro INSPIRE). As ligações ficam na camada de aplicação (`wbmg.ttl` 0.5.2), como as
+EBI OLS, registro INSPIRE). As ligações ficam na camada de aplicação (`wbmg.ttl` 0.5.2 a 0.5.4), como as
 anteriores, para a camada ET-EDGV continuar uma codificação fiel da norma.
 
 | Termo | Ligação | Tipo | Motivo |
@@ -490,7 +498,7 @@ anteriores, para a camada ET-EDGV continuar uma codificação fiel da norma.
 | nome | GeoNames name, schema.org name | ver também | atributo: o SKOS liga conceitos, não atributos |
 | encoberto | INSPIRE VerticalPositionValue/underground, Wikidata Q108263503 | ver também | `true` = curso enterrado |
 | salgada | INSPIRE WaterSalinityValue/salineWater, ENVO_00002010, Wikidata Q496805 | ver também | `true` (≥ 30‰) é caso particular de água salina (ENVO começa em 1 a 3‰) |
-| Pluvial (tipo de trecho) | INSPIRE HydrologicalPersistenceValue/ephemeral, Wikidata Q16465938 (rio intermitente) | próximo | INSPIRE: "cheio ou correndo durante e logo após a precipitação"; Wikidata: "totalmente dependente da chuva" |
+| Pluvial (tipo de trecho) | INSPIRE HydrologicalPersistenceValue/ephemeral, Wikidata Q16465938 (rio intermitente) | relacionado | INSPIRE: "cheio ou correndo durante e logo após a precipitação"; Wikidata: "totalmente dependente da chuva". Era próximo (`closeMatch`) até a 0.5.3; na 0.5.4 passou a relacionado (`relatedMatch`) |
 | | ENVO_06105211 (runoff), Wikidata Q1444790 (escorrência superficial) | relacionado | descrevem o processo, não o trecho |
 | geometriaAproximada | DGIWG FACC, atributo ACC "Accuracy Category", valor 2 "Approximate" | nota + fonte | mesma ideia: `true` = ACC Approximate; o NAS/MGCP chama de "Horizontal Accuracy Category" |
 | | GeoSPARQL 1.1 `geo:hasSpatialAccuracy`, IGN `topo:precPlani` | ver também | dão a acurácia como número, na geometria; a ISO 19157 chama de acurácia posicional absoluta |
@@ -540,6 +548,8 @@ Wikidata e do GeoNames (seção 11.1).
 ## 13. Próximos passos
 
 - Definir o esquema de URIs e registrar o redirecionamento w3id.org (adiado por decisão do coordenador).
+- Publicar os registros DCAT (`metadata/catalog.ttl`) num FAIR Data Point público; hoje há só a
+  instalação local (`fdp/`).
 - Comunicar ao Wikidata o erro de Q22041748 (lago × reservatório) e a duplicata de Furnas.
 - Verificar as licenças marcadas como não verificadas.
 - Enviar os achados da seção 12 ao IBGE.

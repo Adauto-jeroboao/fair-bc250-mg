@@ -18,6 +18,7 @@ HermiT needs Java; by default the JRE inside the Protégé folder is used.
 Set the JAVA_EXE environment variable to use another one.
 """
 import os
+import shutil
 import sys
 
 import owlready2 as o
@@ -26,7 +27,11 @@ from rdflib.namespace import RDF
 
 import config
 
-o.JAVA_EXE = os.environ.get("JAVA_EXE", r"C:\Users\felip\Protege\Protege-5.6.9\jre\bin\java.exe")
+# Java for HermiT: $JAVA_EXE, else java on PATH, else the JRE that ships with Protégé on the author's machine.
+o.JAVA_EXE = (os.environ.get("JAVA_EXE") or shutil.which("java")
+              or r"C:\Users\felip\Protege\Protege-5.6.9\jre\bin\java.exe")
+if not os.path.exists(o.JAVA_EXE):
+    sys.exit("Java not found: set JAVA_EXE to a java executable (HermiT needs it).")
 WBO_NS = str(config.WBO)
 EDGV_NS = str(config.EDGV)
 

@@ -39,7 +39,7 @@ Attributes of Massa_Dagua and Trecho_Drenagem. Multiplicity as in the ET-EDGV at
 | `edgv:geometriaAproximada` | geometria aproximada | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 1, 1 | `xsd:boolean` | ANEXOS PDF p.23 and p.27 | see `geo:hasSpatialAccuracy`, see [topo:precPlani](http://data.ign.fr/def/topo#precPlani) |
 | `edgv:larguraMedia` | largura média | `edgv:Trecho_Drenagem` | 0..1 | `xsd:decimal` | ANEXOS PDF p.27 | see [wd:P2049](http://www.wikidata.org/entity/P2049), see `qudt-qk:Width`, see `pato:0000921` |
 | `edgv:navegavel` | navegável | `edgv:Trecho_Drenagem` | 1 | `xsd:boolean` | ANEXOS PDF p.27, domain section 3.4 | see [wd:Q140596704](http://www.wikidata.org/entity/Q140596704) |
-| `edgv:nome` | nome | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 0..1, 0..1 | `xsd:string` | ANEXOS PDF p.23 and p.27 | see `http://www.geonames.org/ontology#name`, see `https://schema.org/name` |
+| `edgv:nome` | nome | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 0..1, 0..1 | `xsd:string` | ANEXOS PDF p.23 and p.27 | see [gn:name](https://www.geonames.org/ontology#name), see `https://schema.org/name` |
 | `edgv:possuiTrechoDrenagem` | possui trecho de drenagem | `edgv:Massa_Dagua` | 1 | `xsd:boolean` | ANEXOS PDF p.23; new in 3.0 |  |
 | `edgv:regime` | regime | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 1, 1 | `edgv:Regime` | ANEXOS PDF p.23 and p.27, domain section 3.47 | see [inspire-codelist:HydrologicalPersistenceValue](http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue), see [topo:regime](http://data.ign.fr/def/topo#regime) |
 | `edgv:salgada` | salgada | `edgv:Massa_Dagua` | 1 | `xsd:boolean` | ANEXOS PDF p.23 | see [inspire-codelist:WaterSalinityValue/salineWater](http://inspire.ec.europa.eu/codelist/WaterSalinityValue/salineWater), see [envo:00002010](http://purl.obolibrary.org/obo/ENVO_00002010), see [wd:Q496805](http://www.wikidata.org/entity/Q496805) |
@@ -80,7 +80,7 @@ Each value defines an application class: `wbo:Lake ≡ wbo:WaterBody ⊓ ∃edgv
 | Jurisdicao 3.29 | `jur:Municipal`<br>Municipal | Municipal | "Municipal" |  |
 | Jurisdicao 3.29 | `jur:PropriedadeParticular`<br>Propriedade particular | Private property | "Propriedade particular" |  |
 | Tipo_Trecho_Drenagem 3.141 | `ttd:CursoDagua`<br>Curso d'água | Watercourse | "Curso d'água", "Curso dágua" | ≈ [gn:H.STM](https://www.geonames.org/ontology#H.STM), ↑ [wd:Q355304](http://www.wikidata.org/entity/Q355304), ↑ [inspire:Watercourse](http://inspire.ec.europa.eu/featureconcept/Watercourse) |
-| Tipo_Trecho_Drenagem 3.141 | `ttd:Pluvial`<br>Pluvial | Pluvial (storm water) | "Pluvial" | ≈ [hp:ephemeral](http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/ephemeral), ≈ [wd:Q16465938](http://www.wikidata.org/entity/Q16465938) |
+| Tipo_Trecho_Drenagem 3.141 | `ttd:Pluvial`<br>Pluvial | Pluvial (storm water) | "Pluvial" |  |
 | Auxiliar 3.4 | `aux:Desconhecido`<br>Desconhecido | Unknown | not written |  |
 | Auxiliar 3.4 | `aux:Nao`<br>Não | No | `false` |  |
 | Auxiliar 3.4 | `aux:Sim`<br>Sim | Yes | `true` |  |
@@ -99,7 +99,7 @@ ET-EDGV 3.0 has no class for a whole river or lake (2.1.3 had Curso_Dagua). Thes
 | `wbo:hasPart` | tem parte | Links a water feature to a polygon or drainage line that represents part of it. | - |  |  |  |  |  |  |  |
 | `wbo:isPartOf` | é parte de |  | - |  |  |  |  |  |  |  |
 | `wbo:impoundedBy` | represada por | Links a reservoir to the dam that holds its water. | - |  |  |  |  |  |  |  |
-| `wbo:ibgeFeatureId` |  | The feature id (FID) of the record in the IBGE WFS layer; the basis of the IRI. | - |  |  |  |  |  |  |  |
+| `wbo:ibgeFeatureId` | identificador da feição no IBGE | The feature id (FID) of the record in the IBGE WFS layer; the basis of the IRI. | - |  |  |  |  |  |  |  |
 
 ### 5.1 Feature type from Wikidata and GeoNames
 

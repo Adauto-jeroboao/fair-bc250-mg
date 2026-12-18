@@ -51,6 +51,9 @@ def pick_features(data, df):
     """The fixed features plus, for each water body type present, the smallest
     water feature that holds a named polygon of that type."""
     chosen = [WF[f] for f in FIXED]
+    missing = [str(c) for c in chosen if data.value(c, GEO.hasGeometry) is None]
+    if missing:  # IBGE ids or the grouping changed after a new download
+        raise SystemExit(f"Fixed example features not in the data: {missing}. Update FIXED in 07 and fig3 in 11.")
     named = df[df.nome.notna() & df.tipomassadagua.notna()]
     for _, group in named.groupby("tipomassadagua", sort=True):
         if any(data.value(config.WB[str(f)], WBO.isPartOf) in chosen for f in group.fid):
@@ -72,6 +75,8 @@ def pick_features(data, df):
 
 
 def copy_resource(data, ex, s, name=None):
+    if s is None:
+        return
     target = name or s
     for _, p, o in data.triples((s, None, None)):
         if p == RDF.type and o in INFERRED:

@@ -11,8 +11,10 @@ Writes the catalogue records (DCAT 3) for this project to metadata/catalog.ttl:
 The records carry the fields the FAIR Data Point default metadata schemas
 require (title, publisher, licence, version, theme, conformsTo, media type,
 download URL), so the same file can be loaded into a FAIR Data Point later.
-Sizes and the bounding box are computed from the files, so rerun after the
-data changes.
+Counts, sizes and the bounding box are computed from the files, so rerun after
+the data changes. Download links point at the git tag of VERSION, so the bytes
+behind a link always match the size stated here; create that release after
+committing.
 
 Usage:
     python 12_catalog.py
@@ -24,17 +26,23 @@ from pathlib import Path
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, PROV, RDF, RDFS, XSD
 
-from config import BASE, WD
+from config import BASE, EDGV, WBO, WD
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "metadata" / "catalog.ttl"
 
+VERSION = "0.5.4"
 REPO = "https://github.com/Adauto-jeroboao/fair-bc250-mg"
-RAW = "https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/"
-VERSION = "0.5.3"
+RAW = f"https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v{VERSION}/"
 ISSUED = date(2026, 12, 18)
 
 VCARD = Namespace("http://www.w3.org/2006/vcard/ns#")
+SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
+EU = "http://publications.europa.eu/resource/authority/"
+PUBLIC = URIRef(EU + "access-right/PUBLIC")
+FILE_TYPE = {"text/turtle": URIRef(EU + "file-type/RDF_TURTLE"), "application/rdf+xml": URIRef(EU + "file-type/RDF_XML"),
+             "application/gml+xml": URIRef(EU + "file-type/GML"), "application/zip": URIRef(EU + "file-type/ZIP")}
+CRS84 = URIRef("http://www.opengis.net/def/crs/OGC/1.3/CRS84")
 ADMS = Namespace("http://www.w3.org/ns/adms#")
 IANA = "http://www.iana.org/assignments/media-types/"
 CC_BY = URIRef("https://creativecommons.org/licenses/by/4.0/")
@@ -48,6 +56,8 @@ ET_EDGV_30 = URIRef("https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf")
 DSG_JSON = URIRef("https://github.com/dsgoficial/modelagens/blob/master/edgv_300/master_file_300.json")
 WFS = "https://geoservicos.ibge.gov.br/geoserver/wfs"
 WKT = URIRef("http://www.opengis.net/ont/geosparql#wktLiteral")
+# Zenodo archive of the repository. The concept DOI always resolves to the latest release.
+DOI_ALL = URIRef("https://doi.org/10.5281/zenodo.25374962")
 
 # Record IRIs, under the project's base (w3id.org redirect still to be registered).
 CAT = URIRef(BASE + "catalog")
@@ -79,7 +89,21 @@ def bbox(ttl: Path) -> str:
                 lon_min, lon_max = min(lon_min, lo), max(lon_max, lo)
     r = lambda v: f"{v:.4f}"
     ring = [(lat_min, lon_min), (lat_max, lon_min), (lat_max, lon_max), (lat_min, lon_max), (lat_min, lon_min)]
-    return f"<{SIRGAS}> POLYGON ((" + ", ".join(f"{r(a)} {r(b)}" for a, b in ring) + "))"
+    sirgas = f"<{SIRGAS}> POLYGON ((" + ", ".join(f"{r(a)} {r(b)}" for a, b in ring) + "))"
+    crs84 = f"<{CRS84}> POLYGON ((" + ", ".join(f"{r(b)} {r(a)}" for a, b in ring) + "))"   # lon lat, for harvesters
+    return sirgas, crs84
+
+
+def counts(ttl: Path):
+    """Number of water bodies, drainage stretches and water features in the data."""
+    g = Graph().parse(ttl)
+    n = lambda cls: len(set(g.subjects(RDF.type, cls)))
+    return n(EDGV.Massa_Dagua), n(EDGV.Trecho_Drenagem), n(WBO.WaterFeature)
+
+
+def lf_size(path: Path) -> int:
+    """Size with LF line ends, as git stores the file (a Windows checkout may have CRLF)."""
+    return len(path.read_bytes().replace(b"\r\n", b"\n"))
 
 
 def add_text(g, s, p, en, pt):
@@ -87,19 +111,34 @@ def add_text(g, s, p, en, pt):
     g.add((s, p, Literal(pt, lang="pt")))
 
 
-def add_dist(g, ds, slug, title, path, media, conforms=None):
+def new_dist(g, ds, slug, title, media):
     d = dist(slug)
     g.add((ds, DCAT.distribution, d))
+    g.add((d, DCTERMS.isPartOf, ds))
     g.add((d, RDF.type, DCAT.Distribution))
     g.add((d, DCTERMS.title, Literal(title, lang="en")))
-    g.add((d, DCAT.downloadURL, URIRef(RAW + path)))
-    g.add((d, DCAT.accessURL, URIRef(f"{REPO}/blob/main/{path}")))
     g.add((d, DCAT.mediaType, URIRef(IANA + media)))
+    if media in FILE_TYPE:
+        g.add((d, DCTERMS.format, FILE_TYPE[media]))
+    return d
+
+
+def add_dist(g, ds, slug, title, path, media, conforms=None):
+    d = new_dist(g, ds, slug, title, media)
+    g.add((d, DCAT.downloadURL, URIRef(RAW + path)))
+    g.add((d, DCAT.accessURL, URIRef(f"{REPO}/blob/v{VERSION}/{path}")))
     g.add((d, DCTERMS.license, CC_BY))
-    g.add((d, DCAT.byteSize, Literal((ROOT / path).stat().st_size, datatype=XSD.nonNegativeInteger)))
+    g.add((d, DCAT.byteSize, Literal(lf_size(ROOT / path), datatype=XSD.nonNegativeInteger)))
     if conforms:
         g.add((d, DCTERMS.conformsTo, conforms))
     return d
+
+
+def zenodo(g, ds, slug):
+    """The Zenodo archive (zip of the whole repository); the concept DOI always gives the latest release."""
+    z = new_dist(g, ds, slug, "Zenodo archive of the latest release (zip, with data and ontologies)", "application/zip")
+    g.add((z, DCAT.accessURL, DOI_ALL))
+    g.add((z, DCTERMS.license, CC_BY))
 
 
 def common(g, s):
@@ -112,14 +151,25 @@ def common(g, s):
     g.add((s, URIRef(str(DCAT) + "version"), Literal(VERSION)))   # DCAT 3 term
     g.add((s, DCAT.landingPage, URIRef(REPO)))
     g.add((s, DCAT.contactPoint, URIRef(BASE + "contact")))
-    g.add((s, DCTERMS.language, URIRef("http://id.loc.gov/vocabulary/iso639-1/en")))
-    g.add((s, DCTERMS.language, URIRef("http://id.loc.gov/vocabulary/iso639-1/pt")))
+    g.add((s, DCTERMS.language, URIRef(EU + "language/ENG")))
+    g.add((s, DCTERMS.language, URIRef(EU + "language/POR")))
+
+
+def rights(g, s, en):
+    r = BNode()
+    g.add((s, DCTERMS.rights, r))
+    g.add((r, RDF.type, DCTERMS.RightsStatement))
+    g.add((r, RDFS.label, Literal(en, lang="en")))
+    g.add((s, DCTERMS.accessRights, PUBLIC))
 
 
 def main():
+    n_wb, n_ds, n_wf = counts(ROOT / "data/processed/waterbodies_mg.ttl")
+    fmt = lambda n: f"{n:,}"                       # 1,607
+    fmt_pt = lambda n: f"{n:,}".replace(",", ".")  # 1.607
     g = Graph()
     for p, ns in {"dcat": DCAT, "dct": DCTERMS, "foaf": FOAF, "prov": PROV, "vcard": VCARD,
-                  "adms": ADMS, "wd": WD, "owl": OWL, "xsd": XSD, "rdfs": RDFS}.items():
+                  "adms": ADMS, "skos": SKOS, "wd": WD, "owl": OWL, "xsd": XSD, "rdfs": RDFS}.items():
         g.bind(p, ns)
     g.bind("fbm", BASE)
 
@@ -142,7 +192,7 @@ def main():
 
     # Standards the records point to
     for iri, en, pt, pub in [
-        (ET_EDGV_30, "ET-EDGV 3.0: Technical Specification for the Structure of Vector Geospatial Data, Defence Force version 3.0",
+        (ET_EDGV_30, "ET-EDGV 3.0: Technical Specification for the Structuring of Vector Geospatial Data, version 3.0",
          "ET-EDGV 3.0: Especificação Técnica para a Estruturação de Dados Geoespaciais Vetoriais, versão 3.0", CONCAR),
         (DSG_JSON, "EDGV 3.0 model in JSON (master_file_300.json), DSG",
          "Modelagem EDGV 3.0 em JSON (master_file_300.json), DSG", DSG),
@@ -163,8 +213,16 @@ def main():
     common(g, CAT)
     g.add((CAT, DCAT.themeTaxonomy, INSPIRE_THEMES))
     g.add((CAT, DCAT.themeTaxonomy, EU_THEMES))
+    g.add((CAT, FOAF.homepage, URIRef(REPO)))
+    doi = BNode()
+    g.add((CAT, ADMS.identifier, doi))
+    g.add((doi, RDF.type, ADMS.Identifier))
+    g.add((doi, SKOS.notation, Literal(str(DOI_ALL).split("doi.org/")[1])))
+    g.add((doi, ADMS.schemaAgency, Literal("DataCite")))
+    g.add((doi, RDFS.comment, Literal("Concept DOI of the Zenodo archive of this repository (all releases).", lang="en")))
     for ds in (DS_WB, DS_ONT, DS_SRC):
         g.add((CAT, DCAT.dataset, ds))
+        g.add((ds, DCTERMS.isPartOf, CAT))
 
     # FAIRified water bodies
     g.add((DS_WB, RDF.type, DCAT.Dataset))
@@ -172,20 +230,19 @@ def main():
              "Water bodies of Minas Gerais from the IBGE BC250 2025, as linked data",
              "Massas d'água de Minas Gerais da BC250 2025 do IBGE, como dados ligados")
     add_text(g, DS_WB, DCTERMS.description,
-             "The 1,607 water body polygons of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) "
-             "inside Minas Gerais, the 6,837 drainage lines that cross them and the 3,173 water features (whole rivers, "
+             f"The {fmt(n_wb)} water body polygons of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) "
+             f"inside Minas Gerais, the {fmt(n_ds)} drainage lines that cross them and the {fmt(n_wf)} water features (whole rivers, "
              "lakes and reservoirs) they form, in RDF. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; "
              "geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O) and, "
              "where known, to Wikidata and GeoNames.",
-             "Os 1.607 polígonos de massa d'água da Base Cartográfica Contínua do IBGE na escala 1:250.000 (BC250, edição 2025) "
-             "dentro de Minas Gerais, os 6.837 trechos de drenagem que os cruzam e as 3.173 feições hídricas (rios, lagos e "
+             f"Os {fmt_pt(n_wb)} polígonos de massa d'água da Base Cartográfica Contínua do IBGE na escala 1:250.000 (BC250, edição 2025) "
+             f"dentro de Minas Gerais, os {fmt_pt(n_ds)} trechos de drenagem que os cruzam e as {fmt_pt(n_wf)} feições hídricas (rios, lagos e "
              "represas inteiros) que eles formam, em RDF. Classes e valores seguem a ET-EDGV 3.0 da DSG e da CONCAR; as "
              "geometrias são WKT GeoSPARQL em SIRGAS 2000; cada registro aponta para o registro de origem no IBGE (PROV-O) "
              "e, quando conhecido, para o Wikidata e o GeoNames.")
     common(g, DS_WB)
-    g.add((DS_WB, DCTERMS.rights, Literal(
-        "Derived from IBGE BC250 2025, open government data (Decree 8.777/2016). Reuse under CC BY 4.0, attributing IBGE and this work.",
-        lang="en")))
+    rights(g, DS_WB, "Derived from IBGE BC250 2025, open government data (Decree 8.777/2016). "
+                     "Reuse under CC BY 4.0, attributing IBGE and this work.")
     for kw_en, kw_pt in [("water body", "massa d'água"), ("hydrography", "hidrografia"), ("lake", "lago"),
                          ("river", "rio"), ("reservoir", "represa"), ("Minas Gerais", "Minas Gerais"),
                          ("BC250", "BC250"), ("ET-EDGV", "ET-EDGV"), ("linked data", "dados ligados")]:
@@ -194,10 +251,11 @@ def main():
     g.add((DS_WB, DCAT.theme, INSPIRE_HY))
     g.add((DS_WB, DCAT.theme, EU_ENVI))
     g.add((DS_WB, DCTERMS.spatial, WD.Q39109))
-    loc = BNode()
-    g.add((DS_WB, DCTERMS.spatial, loc))
-    g.add((loc, RDF.type, DCTERMS.Location))
-    g.add((loc, DCAT.bbox, Literal(bbox(ROOT / "data/processed/waterbodies_mg.ttl"), datatype=WKT)))
+    for box in bbox(ROOT / "data/processed/waterbodies_mg.ttl"):
+        loc = BNode()
+        g.add((DS_WB, DCTERMS.spatial, loc))
+        g.add((loc, RDF.type, DCTERMS.Location))
+        g.add((loc, DCAT.bbox, Literal(box, datatype=WKT)))
     g.add((DS_WB, DCTERMS.conformsTo, ET_EDGV_30))
     g.add((DS_WB, DCTERMS.conformsTo, DSG_JSON))
     g.add((DS_WB, DCTERMS.conformsTo, GEOSPARQL))
@@ -205,11 +263,12 @@ def main():
     g.add((DS_WB, PROV.wasDerivedFrom, DS_SRC))
     g.add((DS_WB, DCTERMS.source, DS_SRC))
     g.add((DS_WB, ADMS.versionNotes, Literal(
-        "Ontology 0.5.3; data built by scripts 01 to 04 of the repository.", lang="en")))
+        f"Release v{VERSION}; data built by scripts 01 to 04 of the repository; map scale 1:250,000.", lang="en")))
     add_dist(g, DS_WB, "waterbodies-mg-ttl", "Water bodies of Minas Gerais, complete (Turtle)",
              "data/processed/waterbodies_mg.ttl", "text/turtle")
     add_dist(g, DS_WB, "waterbodies-mg-sample-ttl", "Water bodies of Minas Gerais, sample (Turtle)",
              "data/processed/waterbodies_mg_sample.ttl", "text/turtle")
+    zenodo(g, DS_WB, "waterbodies-mg-zenodo")
 
     # Ontologies
     g.add((DS_ONT, RDF.type, DCAT.Dataset))
@@ -243,6 +302,8 @@ def main():
         ("wbmg-owl", "Water body application ontology (RDF/XML)", "ontology/wbmg.owl", "application/rdf+xml"),
     ]:
         add_dist(g, DS_ONT, slug, title, path, media, conforms=owl_std)
+    rights(g, DS_ONT, "Reuse under CC BY 4.0. The ontology encodes the ET-EDGV 3.0 of DSG and CONCAR.")
+    zenodo(g, DS_ONT, "ontologies-zenodo")
 
     # IBGE source
     g.add((DS_SRC, RDF.type, DCAT.Dataset))
@@ -255,18 +316,26 @@ def main():
              "Camadas de origem CCAR:BC250_2025_hid_massa_dagua_a e CCAR:BC250_2025_hid_trecho_drenagem_l do WFS do IBGE, "
              "Base Cartográfica Contínua do Brasil na escala 1:250.000, edição 2025.")
     g.add((DS_SRC, DCTERMS.publisher, IBGE))
-    g.add((DS_SRC, DCTERMS.rights, Literal("Open government data (Decree 8.777/2016).", lang="en")))
+    rights(g, DS_SRC, "Open government data (Decree 8.777/2016), reused with attribution to IBGE.")
     g.add((DS_SRC, DCAT.theme, INSPIRE_HY))
     g.add((DS_SRC, DCTERMS.conformsTo, ET_EDGV_30))
     g.add((DS_SRC, DCTERMS.spatial, WD.Q155))                       # Brazil
+    service = URIRef(BASE + "service/ibge-wfs")
+    g.add((service, RDF.type, DCAT.DataService))
+    g.add((service, DCTERMS.title, Literal("IBGE GeoServer WFS", lang="en")))
+    g.add((service, DCAT.endpointURL, URIRef(WFS)))
+    g.add((service, DCAT.endpointDescription, URIRef(f"{WFS}?service=WFS&version=2.0.0&request=GetCapabilities")))
+    g.add((service, DCTERMS.conformsTo, URIRef("http://www.opengis.net/def/serviceType/ogc/wfs")))
+    g.add((service, DCTERMS.publisher, IBGE))
+    g.add((service, DCAT.servesDataset, DS_SRC))
     for layer in ("CCAR:BC250_2025_hid_massa_dagua_a", "CCAR:BC250_2025_hid_trecho_drenagem_l"):
-        d = dist("ibge-wfs-" + layer.split("_", 3)[-1].replace("_", "-"))
-        g.add((DS_SRC, DCAT.distribution, d))
-        g.add((d, RDF.type, DCAT.Distribution))
-        g.add((d, DCTERMS.title, Literal(f"WFS layer {layer}", lang="en")))
-        g.add((d, DCAT.accessURL, URIRef(f"{WFS}?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames={layer}")))
-        g.add((d, DCAT.mediaType, URIRef(IANA + "application/gml+xml")))
-        g.add((d, DCTERMS.conformsTo, URIRef("http://www.opengis.net/def/serviceType/ogc/wfs")))
+        d = new_dist(g, DS_SRC, "ibge-wfs-" + layer.split("_", 3)[-1].replace("_", "-"),
+                     f"WFS layer {layer} (GML)", "application/gml+xml")
+        g.add((d, DCAT.accessURL, URIRef(f"{WFS}?service=WFS&version=2.0.0&request=GetCapabilities")))
+        g.add((d, DCAT.downloadURL, URIRef(f"{WFS}?service=WFS&version=2.0.0&request=GetFeature&typeNames={layer}&count=10")))
+        g.add((d, DCAT.accessService, service))
+        g.add((d, RDFS.comment, Literal("The download link returns the first 10 features; remove count to get the whole layer "
+                                        "(large, paged by the server).", lang="en")))
 
     OUT.parent.mkdir(exist_ok=True)
     g.serialize(OUT, format="turtle")

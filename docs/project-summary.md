@@ -11,7 +11,7 @@ We FAIRified the water bodies layer (`CCAR:BC250_2025_hid_massa_dagua_a`) of IBG
 
 3. **Semantic model in two layers** (diagram in `docs/semantic-model.png`; both files open in Protégé):
    - **ET-EDGV made machine-readable** (`ontology/edgv-hidrografia.ttl`): the ET-EDGV 3.0 classes Massa_Dagua, Trecho_Drenagem, Barragem, Canal_Vala/Canal/Vala and Ilha, with their "is a kind of" hierarchy, attributes with the specified multiplicities, and the code lists as SKOS schemes, all with definitions and page numbers from the specification. The ET-EDGV 2.1.3 terms that changed are kept as deprecated, each with its 3.0 replacement. Each class states its geometry (`geo:hasGeometry`, e.g. exactly one polygon for Massa_Dagua), every term has Portuguese and English labels and definitions, and the six standard scales of Brazilian systematic mapping (Decree-Law 243/1967, Art. 8) are a SKOS list; every geometry states the scale it was acquired for (BC250: 1:250,000).
-   - **Application ontology** (`ontology/wbmg.ttl`, v0.5.3): `wbo:WaterBody ≡ edgv:Massa_Dagua`. Lake, Reservoir, WideRiverStretch, AbandonedMeander, Lagoon and the other types are *defined* classes ("a Massa_Dagua whose tipoMassaDagua is X"), so a reasoner classifies every polygon from its ET-EDGV value. `wbo:WaterFeature` is the whole river or lake (after Brodaric, Hahmann & Gruninger, 2019): it groups the polygons and drainage lines that ET-EDGV keeps in separate classes. Its subclasses are River, LakeFeature and ReservoirFeature.
+   - **Application ontology** (`ontology/wbmg.ttl`, v0.5.4): `wbo:WaterBody ≡ edgv:Massa_Dagua`. Lake, Reservoir, WideRiverStretch, AbandonedMeander, Lagoon and the other types are *defined* classes ("a Massa_Dagua whose tipoMassaDagua is X"), so a reasoner classifies every polygon from its ET-EDGV value. `wbo:WaterFeature` is the whole river or lake (after Brodaric, Hahmann & Gruninger, 2019): it groups the polygons and drainage lines that ET-EDGV keeps in separate classes. Its subclasses are River, LakeFeature and ReservoirFeature.
    - **Feature type from two gazetteers:** where IBGE gives no type (the Furnas and Três Marias reservoirs), each named feature is linked to its Wikidata item (`skos:closeMatch`), and what Wikidata (P31) and GeoNames (feature code) say is stored with the exact Wikidata revision read. A feature class is taken from them only when both agree; the IBGE value is never changed.
    - Unknown values produce no triple (open-world assumption). The term-by-term mapping is generated from the ontologies into `docs/term-mapping.md`.
 
@@ -23,16 +23,16 @@ We FAIRified the water bodies layer (`CCAR:BC250_2025_hid_massa_dagua_a`) of IBG
    - Result: 1,607 water bodies, the 6,837 drainage lines that cross them and 3,173 water features (1,937 rivers, 774 lake features, 405 reservoir features, 67 unclassified), 197,007 triples (`data/processed/waterbodies_mg.ttl`).
 
 5. **Validation.**
-   - **SHACL** (`shapes/hydrography.shacl.ttl`, pySHACL with RDFS inference): structure, code lists, IRI patterns, CRS and axis order, closed shapes. The data has 0 violations. The ET-ADGV 3.0 consistency rules are warnings: 1 river polygon breaks "Rio ⇒ possuiTrechoDrenagem", and 10 features where IBGE and the gazetteers give different types are reported. Deliberately broken records produce 35 violations, and every rule fires on the record written for it.
+   - **SHACL** (`shapes/hydrography.shacl.ttl`, pySHACL with RDFS inference): structure, code lists, IRI patterns, CRS and axis order, closed shapes. The data has 0 violations. The ET-ADGV 3.0 consistency rules are warnings: 1 river polygon breaks "Rio ⇒ possuiTrechoDrenagem", and 10 features where IBGE and the gazetteers give different types are reported. 13 deliberately broken records produce 35 violations, and every rule fires on the record written for it.
    - **Reasoning** (HermiT, `scripts/08_check_reasoner.py`): the ontologies are consistent; the classes HermiT infers for real example records equal the ones the converter asserts, including a reservoir class that comes only from the gazetteers. An ET-EDGV 2.1.3 record is mapped to 3.0, and a reservoir recorded as not artificial is rejected as inconsistent.
    - **SPARQL** (`docs/sparql-queries.md`): "all lakes" returns the same 768 polygons through the ET-EDGV route and through `wbo:Lake`; a river is returned with its polygons and drainage lines.
 
-6. **Publication setup.** We prepared a local FAIR Data Point (version 1.16, Docker Compose, persistent native RDF store) to publish the catalog, dataset and distribution metadata (DCAT).
+6. **Publication.** The repository is public on GitHub and archived on Zenodo (DOI 10.5281/zenodo.25374962). `metadata/catalog.ttl` holds DCAT catalogue records (catalogue, three datasets, distributions with licence, theme, bounding box and download links), and `scripts/06_publish_fdp.py` loads them into a FAIR Data Point; it is tested on a local FDP 1.16 (Docker Compose, `fdp/`). There is no public FDP yet.
 
 ## FAIR principles addressed
-- **F1:** Globally unique, persistent IRIs for every water body.
-- **F2, F4:** Rich metadata (DCAT), to be published and indexed through the FAIR Data Point.
-- **A1:** Data and metadata retrievable over HTTP. Provenance links resolve to the IBGE service.
+- **F1:** Globally unique IRIs for every water body (persistent once the w3id.org redirect is registered) and a DOI for the whole release.
+- **F2, F4:** Rich metadata (DCAT) and a DataCite record through Zenodo; indexing through a public FAIR Data Point is still to do.
+- **A1:** Data and metadata retrievable over HTTPS (GitHub, Zenodo). Provenance links resolve to the IBGE service.
 - **I1, I2:** RDF with shared, FAIR vocabularies (GeoSPARQL, SKOS, PROV-O), ET-EDGV itself in OWL/SKOS, and mappings to INSPIRE, IGN topo, GeoNames, Wikidata, ENVO, WHOW and HY_Features.
 - **I3:** Qualified links to Minas Gerais, to the source features, to Wikidata items and to GeoNames records, with provenance.
 - **R1.1:** Explicit licence (CC BY 4.0, attributing IBGE).
@@ -44,3 +44,4 @@ We FAIRified the water bodies layer (`CCAR:BC250_2025_hid_massa_dagua_a`) of IBG
 - Only 107 of 1,987 named features have a Wikidata item; most small streams have none. Wikidata has errors: 5 bot-created items mark reservoirs as lakes, and the Furnas reservoir has a duplicate item.
 - Data-quality findings in the source: jurisdiction unknown for all records, "artificial" unknown for 1,595 (filled by inference for reservoirs), 43 polygons with no type (including the large Furnas and Três Marias reservoirs, now typed from Wikidata and GeoNames), 134 polygons whose `possuiTrechoDrenagem` contradicts the drainage lines, 319 drainage widths written as 0, and 4 coastal lagoons in a landlocked state.
 - The URI scheme is still to be decided.
+- Publish the DCAT records in a public FAIR Data Point (needs a server).

@@ -146,24 +146,6 @@ Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#Node
 			Severity: sh:Violation
 			Source Shape: wbs:ExternalClassificationShape
 			Focus Node: [ :geonamesFeature <https://sws.geonames.org/123/> ; :geonamesFeatureCode gn:H.LK ; :wikidataClass wd:Q23397 ; :wikidataItem wd:Q123 ; prov:generatedAtTime Literal("2026-12-13T00:00:00+00:00" = 2026-12-13 00:00:00+00:00, datatype=xsd:dateTime) ; prov:wasDerivedFrom <https://sws.geonames.org/123/about.rdf>, <https://www.wikidata.org/w/index.php?title=Q123&oldid=1> ; rdf:type :ExternalClassification, :ReservoirByGazetteers, prov:Entity, rdfs:Resource ]
-			Value Node: :LakeByGazetteers
-			Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-		            SELECT $this ?value WHERE {
-		                ?value owl:equivalentClass/owl:intersectionOf ?list .
-		                ?list rdf:rest*/rdf:first ?r1 .
-		                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
-		                ?list rdf:rest*/rdf:first ?r2 .
-		                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
-		                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
-		                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
-		                BIND (EXISTS { $this a ?value } AS ?asserted)
-		                FILTER (?expected != ?asserted)
-		            }") ]
-			Message: Asserted https://w3id.org/fair-bc250-mg/ontology#LakeByGazetteers does not follow from the Wikidata class and GeoNames code.
-		Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
-			Severity: sh:Violation
-			Source Shape: wbs:ExternalClassificationShape
-			Focus Node: [ :geonamesFeature <https://sws.geonames.org/123/> ; :geonamesFeatureCode gn:H.LK ; :wikidataClass wd:Q23397 ; :wikidataItem wd:Q123 ; prov:generatedAtTime Literal("2026-12-13T00:00:00+00:00" = 2026-12-13 00:00:00+00:00, datatype=xsd:dateTime) ; prov:wasDerivedFrom <https://sws.geonames.org/123/about.rdf>, <https://www.wikidata.org/w/index.php?title=Q123&oldid=1> ; rdf:type :ExternalClassification, :ReservoirByGazetteers, prov:Entity, rdfs:Resource ]
 			Value Node: :ReservoirByGazetteers
 			Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
 		            SELECT $this ?value WHERE {
@@ -178,6 +160,24 @@ Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#Node
 		                FILTER (?expected != ?asserted)
 		            }") ]
 			Message: Asserted https://w3id.org/fair-bc250-mg/ontology#ReservoirByGazetteers does not follow from the Wikidata class and GeoNames code.
+		Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+			Severity: sh:Violation
+			Source Shape: wbs:ExternalClassificationShape
+			Focus Node: [ :geonamesFeature <https://sws.geonames.org/123/> ; :geonamesFeatureCode gn:H.LK ; :wikidataClass wd:Q23397 ; :wikidataItem wd:Q123 ; prov:generatedAtTime Literal("2026-12-13T00:00:00+00:00" = 2026-12-13 00:00:00+00:00, datatype=xsd:dateTime) ; prov:wasDerivedFrom <https://sws.geonames.org/123/about.rdf>, <https://www.wikidata.org/w/index.php?title=Q123&oldid=1> ; rdf:type :ExternalClassification, :ReservoirByGazetteers, prov:Entity, rdfs:Resource ]
+			Value Node: :LakeByGazetteers
+			Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+		            SELECT $this ?value WHERE {
+		                ?value owl:equivalentClass/owl:intersectionOf ?list .
+		                ?list rdf:rest*/rdf:first ?r1 .
+		                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
+		                ?list rdf:rest*/rdf:first ?r2 .
+		                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
+		                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
+		                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
+		                BIND (EXISTS { $this a ?value } AS ?asserted)
+		                FILTER (?expected != ?asserted)
+		            }") ]
+			Message: Asserted https://w3id.org/fair-bc250-mg/ontology#LakeByGazetteers does not follow from the Wikidata class and GeoNames code.
 Constraint Violation in NotConstraintComponent (http://www.w3.org/ns/shacl#NotConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: [ sh:message Literal("Represa/açude with artificial = false contradicts wbo:Reservoir ⊑ artificial true.") ; sh:not [ sh:hasValue Literal("false" = False, datatype=xsd:boolean) ] ; sh:path edgv:artificial ]
