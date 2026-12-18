@@ -39,11 +39,12 @@ código de atributo. E um rio fica dividido entre polígonos e linhas.
 O objetivo é tornar esses dados primeiro mais \textbf{encontráveis (F)} e, a partir daí,
 \textbf{acessíveis, interoperáveis e reutilizáveis (A, I, R)}. A contribuição do trabalho é:
 \begin{itemize}\setlength\itemsep{0pt}
-\item \textbf{F}: cada massa d'água, trecho e feição tem identificador próprio (IRI em w3id.org, ainda sem
-redirecionamento), o conjunto tem DOI e registros de catálogo DCAT, e o tipo vira classe, de modo que se pode
+\item \textbf{F}: cada massa d'água, trecho e feição tem identificador próprio (IRI em w3id.org; as regras de
+redirecionamento estão prontas e testadas, aguardando aprovação no w3id.org), o conjunto tem DOI e registros de catálogo DCAT, e o tipo vira classe, de modo que se pode
 perguntar diretamente por ``lagos'' ou ``rios'';
-\item \textbf{A}: dados, ontologias e metadados podem ser baixados por HTTPS (GitHub) e estão arquivados no
-Zenodo; os registros DCAT já entram num FAIR Data Point local;
+\item \textbf{A}: os dados originais do IBGE, os dados em RDF, as ontologias e os metadados podem ser baixados
+por HTTPS (GitHub) e estão arquivados no Zenodo; os registros DCAT, conferidos por esquemas de metadados
+próprios (SHACL), estão num FAIR Data Point 1.18 local e copiados no repositório;
 \item \textbf{I}: o vocabulário é o da norma brasileira (ET-EDGV), em OWL e SKOS, ligado a GeoSPARQL,
 Wikidata, GeoNames, ENVO e INSPIRE;
 \item \textbf{R}: proveniência (PROV-O) até o registro de origem no WFS, escala prevista de cada geometria,
@@ -116,7 +117,7 @@ e cada regra dispara no registro feito para ela. As regras de consistência da E
 Achados na BC250: dominialidade desconhecida em todos os registros, 43 polígonos sem tipo (incluindo Furnas
 e Três Marias), 1 polígono de rio marcado como sem trecho de drenagem (\texttt{possuiTrechoDrenagem} = Não), 4 lagunas
 (tipo costeiro) num estado sem litoral e 319 larguras de trecho iguais a 0. Próximos passos: um FAIR Data
-Point público (hoje só local), o redirecionamento dos IRIs em w3id.org e as demais camadas da BC250, geradas
-a partir da modelagem da DSG.
+Point público (hoje só local), a aprovação do redirecionamento em w3id.org e as demais camadas da BC250,
+geradas a partir da modelagem da DSG.
 
 \end{document}

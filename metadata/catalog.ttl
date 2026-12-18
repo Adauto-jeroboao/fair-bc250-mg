@@ -22,28 +22,6 @@ wd:Q10266841 a foaf:Organization ;
     foaf:name "National Cartography Commission of Brazil (CONCAR)"@en,
         "Comissão Nacional de Cartografia (CONCAR)"@pt .
 
-<https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-owl> a dcat:Distribution ;
-    dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
-    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_XML> ;
-    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ontologies> ;
-    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:title "ET-EDGV 3.0 hydrography (RDF/XML)"@en ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.4/ontology/edgv-hidrografia.owl> ;
-    dcat:byteSize "105715"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.4/ontology/edgv-hidrografia.owl> ;
-    dcat:mediaType <http://www.iana.org/assignments/media-types/application/rdf+xml> .
-
-<https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-ttl> a dcat:Distribution ;
-    dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
-    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
-    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ontologies> ;
-    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:title "ET-EDGV 3.0 hydrography (Turtle)"@en ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.4/ontology/edgv-hidrografia.ttl> ;
-    dcat:byteSize "57423"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.4/ontology/edgv-hidrografia.ttl> ;
-    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
-
 <https://w3id.org/fair-bc250-mg/distribution/ibge-wfs-massa-dagua-a> a dcat:Distribution ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/GML> ;
     dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> ;
@@ -72,26 +50,6 @@ wd:Q10266841 a foaf:Organization ;
     dcat:accessURL <https://doi.org/10.5281/zenodo.25374962> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/application/zip> .
 
-<https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-sample-ttl> a dcat:Distribution ;
-    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
-    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
-    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:title "Water bodies of Minas Gerais, sample (Turtle)"@en ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.4/data/processed/waterbodies_mg_sample.ttl> ;
-    dcat:byteSize "25146"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.4/data/processed/waterbodies_mg_sample.ttl> ;
-    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
-
-<https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-ttl> a dcat:Distribution ;
-    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
-    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
-    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:title "Water bodies of Minas Gerais, complete (Turtle)"@en ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.4/data/processed/waterbodies_mg.ttl> ;
-    dcat:byteSize "21082733"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.4/data/processed/waterbodies_mg.ttl> ;
-    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
-
 <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-zenodo> a dcat:Distribution ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/ZIP> ;
     dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
@@ -99,28 +57,6 @@ wd:Q10266841 a foaf:Organization ;
     dct:title "Zenodo archive of the latest release (zip, with data and ontologies)"@en ;
     dcat:accessURL <https://doi.org/10.5281/zenodo.25374962> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/application/zip> .
-
-<https://w3id.org/fair-bc250-mg/distribution/wbmg-owl> a dcat:Distribution ;
-    dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
-    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_XML> ;
-    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ontologies> ;
-    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:title "Water body application ontology (RDF/XML)"@en ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.4/ontology/wbmg.owl> ;
-    dcat:byteSize "83313"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.4/ontology/wbmg.owl> ;
-    dcat:mediaType <http://www.iana.org/assignments/media-types/application/rdf+xml> .
-
-<https://w3id.org/fair-bc250-mg/distribution/wbmg-ttl> a dcat:Distribution ;
-    dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
-    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
-    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ontologies> ;
-    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:title "Water body application ontology (Turtle)"@en ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.4/ontology/wbmg.ttl> ;
-    dcat:byteSize "35032"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.4/ontology/wbmg.ttl> ;
-    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
 
 wd:Q268072 a foaf:Organization ;
     foaf:name "Brazilian Institute of Geography and Statistics (IBGE)"@en,
@@ -131,6 +67,94 @@ wd:Q268072 a foaf:Organization ;
     dct:title "EDGV 3.0 model in JSON (master_file_300.json), DSG"@en,
         "Modelagem EDGV 3.0 em JSON (master_file_300.json), DSG"@pt .
 
+<https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-owl> a dcat:Distribution ;
+    dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_XML> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ontologies> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "ET-EDGV 3.0 hydrography (RDF/XML)"@en ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/ontology/edgv-hidrografia.owl> ;
+    dcat:byteSize "105715"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-owl> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/rdf+xml> .
+
+<https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-ttl> a dcat:Distribution ;
+    dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ontologies> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "ET-EDGV 3.0 hydrography (Turtle)"@en ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/ontology/edgv-hidrografia.ttl> ;
+    dcat:byteSize "57423"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-ttl> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://w3id.org/fair-bc250-mg/distribution/original-massa-dagua-gml> a dcat:Distribution ;
+    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.5/data/original/CCAR_BC250_2025_hid_massa_dagua_a.xsd> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/GML> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Original IBGE water bodies, as returned by the WFS for the Minas Gerais bounding box (GML 3.2)"@en ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/data/original/CCAR_BC250_2025_hid_massa_dagua_a.gml> ;
+    dcat:byteSize "21244746"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/original-massa-dagua-gml> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/gml+xml> ;
+    prov:wasDerivedFrom <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> .
+
+<https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-geojson> a dcat:Distribution ;
+    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.5/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l.xsd> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/GEOJSON> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Original IBGE drainage lines that cross the Minas Gerais water bodies, features unchanged (GeoJSON)"@en ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson> ;
+    dcat:byteSize "7414013"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-geojson> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/geo+json> ;
+    prov:wasDerivedFrom <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> .
+
+<https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-sample-ttl> a dcat:Distribution ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Water bodies of Minas Gerais, sample (Turtle)"@en ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/data/processed/waterbodies_mg_sample.ttl> ;
+    dcat:byteSize "25146"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-sample-ttl> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-ttl> a dcat:Distribution ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Water bodies of Minas Gerais, complete (Turtle)"@en ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/data/processed/waterbodies_mg.ttl> ;
+    dcat:byteSize "21082733"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-ttl> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://w3id.org/fair-bc250-mg/distribution/wbmg-owl> a dcat:Distribution ;
+    dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_XML> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ontologies> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Water body application ontology (RDF/XML)"@en ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/ontology/wbmg.owl> ;
+    dcat:byteSize "83313"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/wbmg-owl> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/rdf+xml> .
+
+<https://w3id.org/fair-bc250-mg/distribution/wbmg-ttl> a dcat:Distribution ;
+    dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ontologies> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Water body application ontology (Turtle)"@en ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/ontology/wbmg.ttl> ;
+    dcat:byteSize "35032"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/wbmg-ttl> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
+
 <https://w3id.org/fair-bc250-mg/service/ibge-wfs> a dcat:DataService ;
     dct:conformsTo <http://www.opengis.net/def/serviceType/ogc/wfs> ;
     dct:publisher wd:Q268072 ;
@@ -138,11 +162,6 @@ wd:Q268072 a foaf:Organization ;
     dcat:endpointDescription <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities> ;
     dcat:endpointURL <https://geoservicos.ibge.gov.br/geoserver/wfs> ;
     dcat:servesDataset <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> .
-
-<https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> a dct:Standard ;
-    dct:publisher <https://w3id.org/fair-bc250-mg/agent/concar> ;
-    dct:title "ET-EDGV 3.0: Technical Specification for the Structuring of Vector Geospatial Data, version 3.0"@en,
-        "ET-EDGV 3.0: Especificação Técnica para a Estruturação de Dados Geoespaciais Vetoriais, versão 3.0"@pt .
 
 fbm:catalog a dcat:Catalog ;
     dct:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
@@ -167,12 +186,58 @@ fbm:catalog a dcat:Catalog ;
     dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg> ;
     dcat:themeTaxonomy <http://inspire.ec.europa.eu/theme>,
         <http://publications.europa.eu/resource/authority/data-theme> ;
-    dcat:version "0.5.4" ;
+    dcat:version "0.5.5" ;
     foaf:homepage <https://github.com/Adauto-jeroboao/fair-bc250-mg> .
 
 fbm:contact a vcard:Kind ;
     vcard:fn "Felipe Torres Schowantz" ;
     vcard:hasURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/issues> .
+
+<https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> a dct:Standard ;
+    dct:publisher <https://w3id.org/fair-bc250-mg/agent/concar> ;
+    dct:title "ET-EDGV 3.0: Technical Specification for the Structuring of Vector Geospatial Data, version 3.0"@en,
+        "ET-EDGV 3.0: Especificação Técnica para a Estruturação de Dados Geoespaciais Vetoriais, versão 3.0"@pt .
+
+<https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person ;
+    foaf:name "Felipe Torres Schowantz" .
+
+<https://w3id.org/fair-bc250-mg/dataset/ontologies> a dcat:Dataset ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dct:conformsTo <https://github.com/dsgoficial/modelagens/blob/master/edgv_300/master_file_300.json>,
+        <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> ;
+    dct:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
+    dct:description "Two OWL ontologies. The first encodes the hydrography classes, attributes and code lists of the ET-EDGV 3.0 (DSG, CONCAR) with their definitions in Portuguese and English; terms of ET-EDGV 2.1.3 are kept as deprecated and linked to their 3.0 replacement. The second defines lakes, reservoirs and rivers from the ET-EDGV attributes, groups polygons and drainage lines into whole water features, and maps the terms to Wikidata, GeoNames, ENVO, INSPIRE and GeoSPARQL."@en,
+        "Duas ontologias OWL. A primeira codifica as classes, atributos e listas de códigos de hidrografia da ET-EDGV 3.0 (DSG, CONCAR) com as definições em português e inglês; os termos da ET-EDGV 2.1.3 ficam como obsoletos, ligados ao termo da 3.0 que os substitui. A segunda define lagos, represas e rios a partir dos atributos da ET-EDGV, agrupa polígonos e trechos de drenagem em feições hídricas inteiras e liga os termos ao Wikidata, GeoNames, ENVO, INSPIRE e GeoSPARQL."@pt ;
+    dct:hasPart fbm:edgv,
+        fbm:ontology ;
+    dct:isPartOf fbm:catalog ;
+    dct:issued "2026-12-18"^^xsd:date ;
+    dct:language <http://publications.europa.eu/resource/authority/language/ENG>,
+        <http://publications.europa.eu/resource/authority/language/POR> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-18"^^xsd:date ;
+    dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
+    dct:rights [ a dct:RightsStatement ;
+            rdfs:label "Reuse under CC BY 4.0. The ontology encodes the ET-EDGV 3.0 of DSG and CONCAR."@en ] ;
+    dct:source <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> ;
+    dct:spatial wd:Q155 ;
+    dct:title "Ontologies: ET-EDGV 3.0 hydrography and the water body application ontology"@en,
+        "Ontologias: hidrografia da ET-EDGV 3.0 e ontologia de aplicação das massas d'água"@pt ;
+    dcat:contactPoint fbm:contact ;
+    dcat:distribution <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-owl>,
+        <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-ttl>,
+        <https://w3id.org/fair-bc250-mg/distribution/ontologies-zenodo>,
+        <https://w3id.org/fair-bc250-mg/distribution/wbmg-owl>,
+        <https://w3id.org/fair-bc250-mg/distribution/wbmg-ttl> ;
+    dcat:keyword "ET-EDGV"@en,
+        "OWL"@en,
+        "SKOS"@en,
+        "hydrography"@en,
+        "ontology"@en ;
+    dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg> ;
+    dcat:theme <http://inspire.ec.europa.eu/theme/hy> ;
+    dcat:version "0.5.5" ;
+    prov:wasDerivedFrom <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> .
 
 <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> a dcat:Dataset ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
@@ -194,15 +259,17 @@ fbm:contact a vcard:Kind ;
             rdfs:label "Derived from IBGE BC250 2025, open government data (Decree 8.777/2016). Reuse under CC BY 4.0, attributing IBGE and this work."@en ] ;
     dct:source <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> ;
     dct:spatial [ a dct:Location ;
-            dcat:bbox "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-22.6129 -51.0079, -14.7020 -51.0079, -14.7020 -40.0338, -22.6129 -40.0338, -22.6129 -51.0079))"^^geo:wktLiteral ],
-        [ a dct:Location ;
             dcat:bbox "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-51.0079 -22.6129, -51.0079 -14.7020, -40.0338 -14.7020, -40.0338 -22.6129, -51.0079 -22.6129))"^^geo:wktLiteral ],
+        [ a dct:Location ;
+            dcat:bbox "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-22.6129 -51.0079, -14.7020 -51.0079, -14.7020 -40.0338, -22.6129 -40.0338, -22.6129 -51.0079))"^^geo:wktLiteral ],
         wd:Q39109 ;
     dct:title "Water bodies of Minas Gerais from the IBGE BC250 2025, as linked data"@en,
         "Massas d'água de Minas Gerais da BC250 2025 do IBGE, como dados ligados"@pt ;
-    adms:versionNotes "Release v0.5.4; data built by scripts 01 to 04 of the repository; map scale 1:250,000."@en ;
+    adms:versionNotes "Release v0.5.5; data built by scripts 01 to 04 of the repository; map scale 1:250,000."@en ;
     dcat:contactPoint fbm:contact ;
-    dcat:distribution <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-sample-ttl>,
+    dcat:distribution <https://w3id.org/fair-bc250-mg/distribution/original-massa-dagua-gml>,
+        <https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-geojson>,
+        <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-sample-ttl>,
         <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-ttl>,
         <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-zenodo> ;
     dcat:keyword "BC250"@en,
@@ -226,11 +293,8 @@ fbm:contact a vcard:Kind ;
     dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg> ;
     dcat:theme <http://inspire.ec.europa.eu/theme/hy>,
         <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
-    dcat:version "0.5.4" ;
+    dcat:version "0.5.5" ;
     prov:wasDerivedFrom <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> .
-
-<https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person ;
-    foaf:name "Felipe Torres Schowantz" .
 
 <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> a dcat:Dataset ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
@@ -247,39 +311,4 @@ fbm:contact a vcard:Kind ;
     dcat:distribution <https://w3id.org/fair-bc250-mg/distribution/ibge-wfs-massa-dagua-a>,
         <https://w3id.org/fair-bc250-mg/distribution/ibge-wfs-trecho-drenagem-l> ;
     dcat:theme <http://inspire.ec.europa.eu/theme/hy> .
-
-<https://w3id.org/fair-bc250-mg/dataset/ontologies> a dcat:Dataset ;
-    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
-    dct:conformsTo <https://github.com/dsgoficial/modelagens/blob/master/edgv_300/master_file_300.json>,
-        <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> ;
-    dct:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
-    dct:description "Two OWL ontologies. The first encodes the hydrography classes, attributes and code lists of the ET-EDGV 3.0 (DSG, CONCAR) with their definitions in Portuguese and English; terms of ET-EDGV 2.1.3 are kept as deprecated and linked to their 3.0 replacement. The second defines lakes, reservoirs and rivers from the ET-EDGV attributes, groups polygons and drainage lines into whole water features, and maps the terms to Wikidata, GeoNames, ENVO, INSPIRE and GeoSPARQL."@en,
-        "Duas ontologias OWL. A primeira codifica as classes, atributos e listas de códigos de hidrografia da ET-EDGV 3.0 (DSG, CONCAR) com as definições em português e inglês; os termos da ET-EDGV 2.1.3 ficam como obsoletos, ligados ao termo da 3.0 que os substitui. A segunda define lagos, represas e rios a partir dos atributos da ET-EDGV, agrupa polígonos e trechos de drenagem em feições hídricas inteiras e liga os termos ao Wikidata, GeoNames, ENVO, INSPIRE e GeoSPARQL."@pt ;
-    dct:hasPart fbm:edgv,
-        fbm:ontology ;
-    dct:isPartOf fbm:catalog ;
-    dct:issued "2026-12-18"^^xsd:date ;
-    dct:language <http://publications.europa.eu/resource/authority/language/ENG>,
-        <http://publications.europa.eu/resource/authority/language/POR> ;
-    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-12-18"^^xsd:date ;
-    dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
-    dct:rights [ a dct:RightsStatement ;
-            rdfs:label "Reuse under CC BY 4.0. The ontology encodes the ET-EDGV 3.0 of DSG and CONCAR."@en ] ;
-    dct:title "Ontologies: ET-EDGV 3.0 hydrography and the water body application ontology"@en,
-        "Ontologias: hidrografia da ET-EDGV 3.0 e ontologia de aplicação das massas d'água"@pt ;
-    dcat:contactPoint fbm:contact ;
-    dcat:distribution <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-owl>,
-        <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-ttl>,
-        <https://w3id.org/fair-bc250-mg/distribution/ontologies-zenodo>,
-        <https://w3id.org/fair-bc250-mg/distribution/wbmg-owl>,
-        <https://w3id.org/fair-bc250-mg/distribution/wbmg-ttl> ;
-    dcat:keyword "ET-EDGV"@en,
-        "OWL"@en,
-        "SKOS"@en,
-        "hydrography"@en,
-        "ontology"@en ;
-    dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg> ;
-    dcat:theme <http://inspire.ec.europa.eu/theme/hy> ;
-    dcat:version "0.5.4" .
 

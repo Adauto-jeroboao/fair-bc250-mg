@@ -27,10 +27,10 @@ We FAIRified the water bodies layer (`CCAR:BC250_2025_hid_massa_dagua_a`) of IBG
    - **Reasoning** (HermiT, `scripts/08_check_reasoner.py`): the ontologies are consistent; the classes HermiT infers for real example records equal the ones the converter asserts, including a reservoir class that comes only from the gazetteers. An ET-EDGV 2.1.3 record is mapped to 3.0, and a reservoir recorded as not artificial is rejected as inconsistent.
    - **SPARQL** (`docs/sparql-queries.md`): "all lakes" returns the same 768 polygons through the ET-EDGV route and through `wbo:Lake`; a river is returned with its polygons and drainage lines.
 
-6. **Publication.** The repository is public on GitHub and archived on Zenodo (DOI 10.5281/zenodo.25374962). `metadata/catalog.ttl` holds DCAT catalogue records (catalogue, three datasets, distributions with licence, theme, bounding box and download links), and `scripts/06_publish_fdp.py` loads them into a FAIR Data Point; it is tested on a local FDP 1.16 (Docker Compose, `fdp/`). There is no public FDP yet.
+6. **Publication.** The repository is public on GitHub and archived on Zenodo (DOI 10.5281/zenodo.25374962). `data/original/` keeps the original IBGE data (the water body layer as the WFS returned it, and the drainage lines that cross the MG water bodies, features unchanged). `metadata/catalog.ttl` holds DCAT catalogue records (catalogue, three datasets, distributions of the original and of the FAIRified data, with licence, theme, bounding box and download links). The download URL of each file distribution is its own w3id identifier (`https://w3id.org/fair-bc250-mg/distribution/<name>`), which redirects to the file on GitHub; the rules are in `w3id/fair-bc250-mg/`, tested on a local Apache, and wait to be accepted by w3id.org. `metadata/schemas/` holds our FDP metadata schemas for Dataset and Distribution (SHACL, extending the FDP defaults), and `scripts/06_publish_fdp.py` loads those schemas and the records into a FAIR Data Point and saves each record as the FDP serves it in `metadata/fdp-records/`. It runs on a local FDP 1.18 (Docker Compose, `fdp/`). There is no public FDP yet.
 
 ## FAIR principles addressed
-- **F1:** Globally unique IRIs for every water body (persistent once the w3id.org redirect is registered) and a DOI for the whole release.
+- **F1:** Globally unique IRIs for every water body (persistent once the w3id.org redirect is accepted) and a DOI for the whole release.
 - **F2, F4:** Rich metadata (DCAT) and a DataCite record through Zenodo; indexing through a public FAIR Data Point is still to do.
 - **A1:** Data and metadata retrievable over HTTPS (GitHub, Zenodo). Provenance links resolve to the IBGE service.
 - **I1, I2:** RDF with shared, FAIR vocabularies (GeoSPARQL, SKOS, PROV-O), ET-EDGV itself in OWL/SKOS, and mappings to INSPIRE, IGN topo, GeoNames, Wikidata, ENVO, WHOW and HY_Features.
@@ -40,7 +40,7 @@ We FAIRified the water bodies layer (`CCAR:BC250_2025_hid_massa_dagua_a`) of IBG
 - **R1.3:** Community standards (ET-EDGV, OGC GeoSPARQL, SHACL, DCAT).
 
 ## Limitations and next steps
-- The w3id.org redirect for our IRIs still has to be registered. Until then the IRIs are stable names but do not resolve.
+- The w3id.org redirect rules are written and tested but not yet accepted by w3id.org. Until then the IRIs, including the download URLs, are stable names but do not resolve.
 - Only 107 of 1,987 named features have a Wikidata item; most small streams have none. Wikidata has errors: 5 bot-created items mark reservoirs as lakes, and the Furnas reservoir has a duplicate item.
 - Data-quality findings in the source: jurisdiction unknown for all records, "artificial" unknown for 1,595 (filled by inference for reservoirs), 43 polygons with no type (including the large Furnas and Três Marias reservoirs, now typed from Wikidata and GeoNames), 134 polygons whose `possuiTrechoDrenagem` contradicts the drainage lines, 319 drainage widths written as 0, and 4 coastal lagoons in a landlocked state.
 - The URI scheme is still to be decided.

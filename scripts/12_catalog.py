@@ -12,9 +12,10 @@ The records carry the fields the FAIR Data Point default metadata schemas
 require (title, publisher, licence, version, theme, conformsTo, media type,
 download URL), so the same file can be loaded into a FAIR Data Point later.
 Counts, sizes and the bounding box are computed from the files, so rerun after
-the data changes. Download links point at the git tag of VERSION, so the bytes
-behind a link always match the size stated here; create that release after
-committing.
+the data changes. The download URL of each file distribution is the
+distribution's own w3id identifier, which redirects to the file on GitHub
+(w3id/fair-bc250-mg/.htaccess); the access URL is the file's page at the git tag
+of VERSION, so it keeps pointing at the bytes this record describes.
 
 Usage:
     python 12_catalog.py
@@ -31,7 +32,7 @@ from config import BASE, EDGV, WBO, WD
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "metadata" / "catalog.ttl"
 
-VERSION = "0.5.4"
+VERSION = "0.5.5"
 REPO = "https://github.com/Adauto-jeroboao/fair-bc250-mg"
 RAW = f"https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v{VERSION}/"
 ISSUED = date(2026, 12, 18)
@@ -41,7 +42,8 @@ SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 EU = "http://publications.europa.eu/resource/authority/"
 PUBLIC = URIRef(EU + "access-right/PUBLIC")
 FILE_TYPE = {"text/turtle": URIRef(EU + "file-type/RDF_TURTLE"), "application/rdf+xml": URIRef(EU + "file-type/RDF_XML"),
-             "application/gml+xml": URIRef(EU + "file-type/GML"), "application/zip": URIRef(EU + "file-type/ZIP")}
+             "application/gml+xml": URIRef(EU + "file-type/GML"), "application/zip": URIRef(EU + "file-type/ZIP"),
+             "application/geo+json": URIRef(EU + "file-type/GEOJSON")}
 CRS84 = URIRef("http://www.opengis.net/def/crs/OGC/1.3/CRS84")
 ADMS = Namespace("http://www.w3.org/ns/adms#")
 IANA = "http://www.iana.org/assignments/media-types/"
@@ -125,7 +127,7 @@ def new_dist(g, ds, slug, title, media):
 
 def add_dist(g, ds, slug, title, path, media, conforms=None):
     d = new_dist(g, ds, slug, title, media)
-    g.add((d, DCAT.downloadURL, URIRef(RAW + path)))
+    g.add((d, DCAT.downloadURL, d))                  # w3id identifier, redirects to the file
     g.add((d, DCAT.accessURL, URIRef(f"{REPO}/blob/v{VERSION}/{path}")))
     g.add((d, DCTERMS.license, CC_BY))
     g.add((d, DCAT.byteSize, Literal(lf_size(ROOT / path), datatype=XSD.nonNegativeInteger)))
@@ -268,6 +270,17 @@ def main():
              "data/processed/waterbodies_mg.ttl", "text/turtle")
     add_dist(g, DS_WB, "waterbodies-mg-sample-ttl", "Water bodies of Minas Gerais, sample (Turtle)",
              "data/processed/waterbodies_mg_sample.ttl", "text/turtle")
+    # The original IBGE data, as the WFS returned it (data/original/, see 13_original_data.py).
+    xsd_wb = URIRef(RAW + "data/original/CCAR_BC250_2025_hid_massa_dagua_a.xsd")
+    xsd_ds = URIRef(RAW + "data/original/CCAR_BC250_2025_hid_trecho_drenagem_l.xsd")
+    d = add_dist(g, DS_WB, "original-massa-dagua-gml",
+                 "Original IBGE water bodies, as returned by the WFS for the Minas Gerais bounding box (GML 3.2)",
+                 "data/original/CCAR_BC250_2025_hid_massa_dagua_a.gml", "application/gml+xml", conforms=xsd_wb)
+    g.add((d, PROV.wasDerivedFrom, DS_SRC))
+    d = add_dist(g, DS_WB, "original-trecho-drenagem-geojson",
+                 "Original IBGE drainage lines that cross the Minas Gerais water bodies, features unchanged (GeoJSON)",
+                 "data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson", "application/geo+json", conforms=xsd_ds)
+    g.add((d, PROV.wasDerivedFrom, DS_SRC))
     zenodo(g, DS_WB, "waterbodies-mg-zenodo")
 
     # Ontologies
@@ -292,6 +305,9 @@ def main():
     g.add((DS_ONT, DCAT.theme, INSPIRE_HY))
     g.add((DS_ONT, DCTERMS.conformsTo, ET_EDGV_30))
     g.add((DS_ONT, DCTERMS.conformsTo, DSG_JSON))
+    g.add((DS_ONT, DCTERMS.spatial, WD.Q155))                       # the ET-EDGV is a Brazilian specification
+    g.add((DS_ONT, DCTERMS.source, ET_EDGV_30))
+    g.add((DS_ONT, PROV.wasDerivedFrom, ET_EDGV_30))
     g.add((DS_ONT, DCTERMS.hasPart, URIRef("https://w3id.org/fair-bc250-mg/edgv")))
     g.add((DS_ONT, DCTERMS.hasPart, URIRef("https://w3id.org/fair-bc250-mg/ontology")))
     owl_std = URIRef("http://www.w3.org/TR/owl2-overview/")

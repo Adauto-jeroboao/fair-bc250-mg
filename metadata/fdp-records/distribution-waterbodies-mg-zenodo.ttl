@@ -1,0 +1,49 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person;
+  foaf:name "Felipe Torres Schowantz" .
+
+<http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d> a dcat:Resource,
+    dcat:Distribution;
+  dcterms:title "Zenodo archive of the latest release (zip, with data and ontologies)"@en;
+  <http://www.w3.org/2000/01/rdf-schema#label> "Zenodo archive of the latest release (zip, with data and ontologies)";
+  dcat:version "0.5.5";
+  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-18T10:49:20.873058252Z"^^xsd:dateTime;
+  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-18T10:49:20.873058252Z"^^xsd:dateTime;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
+  dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en>;
+  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d#identifier>;
+  dcterms:identifier "https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-zenodo";
+  dcterms:accessRights <http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d#accessRights>;
+  dcterms:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
+  dcterms:hasVersion "0.5.5";
+  dcterms:isPartOf <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090>;
+  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d/metrics/445c0a70d1e214e545b261559e2842f4>,
+    <http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
+  dcterms:format <http://publications.europa.eu/resource/authority/file-type/ZIP>;
+  dcat:accessURL <https://doi.org/10.5281/zenodo.25374962>;
+  dcat:mediaType "application/zip";
+  dcterms:conformsTo <http://localhost:8080/profile/02c649de-c579-43bb-b470-306abdc808c7> .
+
+<http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d#identifier>
+  a <http://purl.org/spar/datacite/Identifier>;
+  dcterms:identifier "http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d" .
+
+<http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d#accessRights>
+  a dcterms:RightsStatement;
+  dcterms:description "This resource has no access restriction" .
+
+<http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d/metrics/445c0a70d1e214e545b261559e2842f4>
+  <http://semanticscience.org/resource/SIO_000628> <https://www.ietf.org/rfc/rfc3986.txt>;
+  <http://semanticscience.org/resource/SIO_000332> <https://www.ietf.org/rfc/rfc3986.txt> .
+
+<http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d/metrics/5d27e854a9e78eb3f663331cd47cdc13>
+  <http://semanticscience.org/resource/SIO_000628> <https://www.wikidata.org/wiki/Q8777>;
+  <http://semanticscience.org/resource/SIO_000332> <https://www.wikidata.org/wiki/Q8777> .
+
+<http://localhost:8080/profile/02c649de-c579-43bb-b470-306abdc808c7> <http://www.w3.org/2000/01/rdf-schema#label>
+    "Distribution Profile" .

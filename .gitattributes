@@ -6,3 +6,6 @@
 *.csv text eol=lf
 *.rq text eol=lf
 *.json text eol=lf
+*.gml text eol=lf
+*.geojson text eol=lf
+*.xsd text eol=lf

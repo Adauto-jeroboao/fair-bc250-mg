@@ -1,8 +1,12 @@
 ﻿"""
 06_publish_fdp.py
 
-Loads the catalogue records of metadata/catalog.ttl (written by 12_catalog.py)
-into a FAIR Data Point through its REST API and publishes them:
+Loads our metadata schemas (metadata/schemas/*.shacl.ttl) and the catalogue
+records of metadata/catalog.ttl (written by 12_catalog.py) into a FAIR Data
+Point through its REST API, publishes them, and saves each record as the FDP
+serves it (Turtle) in metadata/fdp-records/:
+
+    PUT  /metadata-schemas/{uuid}/draft, POST .../versions  (our Dataset and Distribution schemas)
 
     POST /tokens                       -> bearer token
     POST /catalog, /dataset, /distribution (Turtle), parent in dct:isPartOf
@@ -35,6 +39,9 @@ from rdflib.namespace import DCAT, DCTERMS, FOAF, RDF, XSD
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_TTL = ROOT / "metadata" / "catalog.ttl"
+SCHEMAS = {"Dataset": ROOT / "metadata" / "schemas" / "dataset.shacl.ttl",
+           "Distribution": ROOT / "metadata" / "schemas" / "distribution.shacl.ttl"}
+RECORDS = ROOT / "metadata" / "fdp-records"
 
 FDP = os.environ.get("FDP_URL", "http://localhost:8080").rstrip("/")
 LOCAL = FDP.startswith(("http://localhost", "http://127.0.0.1"))
@@ -80,12 +87,11 @@ def record(src: Graph, node, parent, skip=()):
     copy_cbd(src, g, node, PLACEHOLDER, set(skip) | {DCTERMS.isPartOf})
     g.add((PLACEHOLDER, DCTERMS.isPartOf, URIRef(parent)))
     g.add((PLACEHOLDER, DCTERMS.identifier, Literal(str(node))))
-    version = src.value(node, DCAT_VERSION)
-    if version is not None:                       # the FDP schema asks for dct:hasVersion
-        g.add((PLACEHOLDER, DCTERMS.hasVersion, version))
-    elif src.value(node, DCTERMS.hasVersion) is None:
-        parent_version = next(src.objects(None, DCAT_VERSION), Literal("1.0"))
-        g.add((PLACEHOLDER, DCTERMS.hasVersion, parent_version))
+    # FDP 1.16 asks for dct:hasVersion, FDP 1.18 for dcat:version: give both. Distributions
+    # have no version of their own in catalog.ttl and take the release version.
+    version = src.value(node, DCAT_VERSION) or next(src.objects(None, DCAT_VERSION), Literal("1.0"))
+    g.set((PLACEHOLDER, DCAT_VERSION, version))
+    g.set((PLACEHOLDER, DCTERMS.hasVersion, version))
     if src.value(node, DCTERMS.publisher) is None:  # third-party distributions: inherit the publisher
         owner = next(src.subjects(DCAT.distribution, node))
         g.add((PLACEHOLDER, DCTERMS.publisher, src.value(owner, DCTERMS.publisher)))
@@ -97,7 +103,7 @@ def record(src: Graph, node, parent, skip=()):
 
 
 def fdp_profile(g: Graph):
-    """Fits the record to the FDP 1.16 default SHACL schemas, which are stricter than DCAT:
+    """Fits the record to the FDP (1.16-1.18) default SHACL schemas, which are stricter than DCAT:
     one title, description, language and agent name (the English one is kept), dct:rights
     only as an IRI, dates as xsd:dateTime and dcat:mediaType as a literal."""
     one = (DCTERMS.title, DCTERMS.description, FOAF.name)
@@ -152,6 +158,42 @@ def delete_old_catalogue(title, token):
             print("deleted old", cat)
 
 
+def load_schemas(token):
+    """Replaces the FDP's Dataset and Distribution schemas with ours, as a new published version."""
+    _, _, listing = call("GET", "/metadata-schemas", token)
+    by_name = {sch["name"]: sch for sch in json.loads(listing)}
+    for name, path in SCHEMAS.items():
+        definition = path.read_text(encoding="utf-8")
+        _, _, full = call("GET", "/metadata-schemas/" + by_name[name]["uuid"], token)
+        sch = json.loads(full)
+        latest = sch["latest"]
+        if latest["definition"].strip() == definition.strip():
+            print(f"schema {name}: already ours ({latest['version']})")
+            continue
+        change = {"name": name, "description": f"{name} schema of the fair-bc250-mg project ({path.name})",
+                  "abstractSchema": latest["abstractSchema"], "definition": definition,
+                  "extendsSchemaUuids": latest["extendsSchemaUuids"],
+                  "suggestedResourceName": latest["suggestedResourceName"],
+                  "suggestedUrlPrefix": latest["suggestedUrlPrefix"]}
+        call("PUT", f"/metadata-schemas/{sch['uuid']}/draft", token, json.dumps(change), "application/json")
+        major, minor, patch = (int(x) for x in latest["version"].split("."))
+        version = f"{major}.{minor + 1}.0"
+        release = {"version": version, "description": f"fair-bc250-mg {path.name}", "published": False}  # "published" = shared with other FDPs
+        call("POST", f"/metadata-schemas/{sch['uuid']}/versions", token, json.dumps(release), "application/json")
+        print(f"schema {name}: {latest['version']} -> {version} ({path.name})")
+
+
+def save_record(iri, name):
+    """Saves a record as the FDP serves it (what the client's ttl button shows)."""
+    _, _, ttl = call("GET", iri, accept="text/turtle")
+    RECORDS.mkdir(parents=True, exist_ok=True)
+    (RECORDS / f"{name}.ttl").write_text(ttl, encoding="utf-8", newline="\n")
+
+
+def slug(iri):
+    return str(iri).rstrip("/").rsplit("/", 1)[-1]
+
+
 def main():
     if not (EMAIL and PASSWORD):
         sys.exit("Set FDP_EMAIL and FDP_PASSWORD for a non-local FAIR Data Point.")
@@ -159,19 +201,30 @@ def main():
     _, _, tok = call("POST", "/tokens", body=json.dumps({"email": EMAIL, "password": PASSWORD}), ctype="application/json")
     token = json.loads(tok)["token"]
 
+    load_schemas(token)
     catalog = next(src.subjects(RDF.type, DCAT.Catalog))
-    title = str(src.value(catalog, DCTERMS.title))
+    title = next(str(t) for t in src.objects(catalog, DCTERMS.title) if t.language == "en")
     delete_old_catalogue(title, token)
 
     cat_iri = create("catalog", record(src, catalog, FDP, skip={DCAT.dataset}), token)
     print("catalog", cat_iri)
+    for old in RECORDS.glob("*.ttl") if RECORDS.exists() else []:
+        old.unlink()
+    save_record(cat_iri, "catalog")
+    ours = src.value(catalog, DCTERMS.publisher)
     for ds in sorted(src.objects(catalog, DCAT.dataset)):
+        if src.value(ds, DCTERMS.publisher) != ours:   # the IBGE source is described in catalog.ttl only
+            print("  skipped (not ours):", ds)
+            continue
         ds_iri = create("dataset", record(src, ds, cat_iri, skip={DCAT.distribution}), token)
         print("  dataset", ds_iri, "<-", ds)
         for dist in sorted(src.objects(ds, DCAT.distribution)):
-            body = record(src, dist, ds_iri)
-            print("    distribution", create("distribution", body, token), "<-", dist)
-    print(f"Published in {FDP}")
+            dist_iri = create("distribution", record(src, dist, ds_iri), token)
+            print("    distribution", dist_iri, "<-", dist)
+            save_record(dist_iri, "distribution-" + slug(dist))
+        save_record(ds_iri, "dataset-" + slug(ds))      # after its distributions, so it lists them
+    save_record(cat_iri, "catalog")                 # again, now that it lists its datasets
+    print(f"Published in {FDP}; records saved in {RECORDS.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

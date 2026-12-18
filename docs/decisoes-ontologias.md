@@ -547,9 +547,10 @@ Wikidata e do GeoNames (seção 11.1).
 
 ## 13. Próximos passos
 
-- Definir o esquema de URIs e registrar o redirecionamento w3id.org (adiado por decisão do coordenador).
+- Registrar o redirecionamento w3id.org: as regras estão em `w3id/fair-bc250-mg/`, testadas num Apache
+  local, e falta o pull request no repositório perma-id/w3id.org.
 - Publicar os registros DCAT (`metadata/catalog.ttl`) num FAIR Data Point público; hoje há só a
-  instalação local (`fdp/`).
+  instalação local (`fdp/`, FDP 1.18, com os nossos esquemas de metadados de `metadata/schemas/`).
 - Comunicar ao Wikidata o erro de Q22041748 (lago × reservatório) e a duplicata de Furnas.
 - Verificar as licenças marcadas como não verificadas.
 - Enviar os achados da seção 12 ao IBGE.

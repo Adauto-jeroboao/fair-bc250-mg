@@ -1,0 +1,147 @@
+@prefix :         <https://w3id.org/fair-bc250-mg/shapes/fdp#> .
+@prefix dash:     <http://datashapes.org/dash#> .
+@prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix geo:      <http://www.opengis.net/ont/geosparql#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# FAIR Data Point metadata schema for dcat:Dataset, FAIR BC250 hydrography of Minas Gerais.
+#
+# Replaces the definition of the FDP default "Dataset" schema. Like the default, it EXTENDS
+# the FDP "Resource" schema, which already checks dct:title (1), dct:hasVersion (1),
+# dct:publisher (1, with foaf:name), dct:description, dct:language, dct:rights (0..1 each)
+# and dct:license (0..1). This file holds only the Dataset-specific part.
+#
+# Kept from the FDP default Dataset schema (same constraints and editors):
+#   dct:issued, dct:modified, dcat:theme, dcat:contactPoint, dcat:keyword, dcat:landingPage.
+# Added or tightened by this project (DCAT 3, DCAT-AP 3, GeoDCAT-AP):
+#   dct:license 1..1, dcat:keyword 1..*, dct:spatial 1..*, dct:conformsTo 1..*,
+#   dct:accessRights 0..1, prov:wasDerivedFrom / dct:source (recommended: warning if both absent).
+# See README.md in this folder.
+
+:DatasetShape a sh:NodeShape ;
+  sh:targetClass dcat:Dataset ;
+  sh:property [
+    sh:path dct:issued ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:order 10 ;
+    dash:editor dash:DatePickerEditor ;
+    dash:viewer dash:LiteralViewer ;
+  ], [
+    sh:path dct:modified ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:order 11 ;
+    dash:editor dash:DatePickerEditor ;
+    dash:viewer dash:LiteralViewer ;
+  ], [
+    sh:path dct:license ;
+    sh:name "license" ;
+    sh:description "Licence of the dataset, as an IRI (e.g. https://creativecommons.org/licenses/by/4.0/)." ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:order 12 ;
+    dash:editor dash:URIEditor ;
+    dash:viewer dash:LabelViewer ;
+  ], [
+    sh:path dct:accessRights ;
+    sh:name "access rights" ;
+    sh:description "EU access-right authority IRI (e.g. http://publications.europa.eu/resource/authority/access-right/PUBLIC)." ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:order 13 ;
+    dash:editor dash:URIEditor ;
+    dash:viewer dash:LabelViewer ;
+  ], [
+    sh:path dcat:theme ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:order 20 ;
+    dash:editor dash:URIEditor ;
+    dash:viewer dash:LabelViewer ;
+  ], [
+    sh:path dcat:keyword ;
+    sh:nodeKind sh:Literal ;
+    sh:minCount 1 ;
+    sh:order 21 ;
+    dash:editor dash:TextFieldEditor ;
+    dash:viewer dash:LiteralViewer ;
+  ], [
+    sh:path dct:spatial ;
+    sh:name "spatial coverage" ;
+    sh:description "Place covered by the dataset: an IRI (e.g. Wikidata, GeoNames) or a dct:Location with a dcat:bbox as geo:wktLiteral (GeoDCAT-AP)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:minCount 1 ;
+    sh:or (
+      [ sh:nodeKind sh:IRI ]
+      [ sh:node :LocationShape ]
+    ) ;
+    sh:order 22 ;
+    dash:editor dash:URIEditor ;
+    dash:viewer dash:LabelViewer ;
+  ], [
+    sh:path dct:conformsTo ;
+    sh:name "conforms to" ;
+    sh:description "Standard or model the data follow, as an IRI (e.g. the ET-EDGV 3.0 specification, GeoSPARQL 1.1)." ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:order 23 ;
+    dash:editor dash:URIEditor ;
+    dash:viewer dash:LabelViewer ;
+  ], [
+    sh:path prov:wasDerivedFrom ;
+    sh:name "derived from" ;
+    sh:description "Source dataset this dataset was derived from, as an IRI (PROV-O)." ;
+    sh:nodeKind sh:IRI ;
+    sh:order 24 ;
+    dash:editor dash:URIEditor ;
+    dash:viewer dash:LabelViewer ;
+  ], [
+    sh:path dct:source ;
+    sh:name "source" ;
+    sh:description "Related resource from which the dataset is derived, as an IRI." ;
+    sh:nodeKind sh:IRI ;
+    sh:order 25 ;
+    dash:editor dash:URIEditor ;
+    dash:viewer dash:LabelViewer ;
+  ], [
+    sh:path dcat:landingPage ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:order 30 ;
+    dash:editor dash:URIEditor ;
+    dash:viewer dash:LabelViewer ;
+  ], [
+    sh:path dcat:contactPoint ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:order 31 ;
+    dash:editor dash:URIEditor ;
+    dash:viewer dash:LabelViewer ;
+  ] .
+
+# A blank-node value of dct:spatial must be a dct:Location with a WKT bounding box (GeoDCAT-AP).
+:LocationShape a sh:NodeShape ;
+  sh:class dct:Location ;
+  sh:property [
+    sh:path dcat:bbox ;
+    sh:datatype geo:wktLiteral ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] .
+
+# Provenance is recommended, not required: a record with neither prov:wasDerivedFrom nor
+# dct:source gets a warning. Kept out of :DatasetShape so that the FDP form does not mark
+# either field as mandatory and so that the warning severity does not apply to other checks.
+:DatasetProvenanceShape a sh:NodeShape ;
+  sh:targetClass dcat:Dataset ;
+  sh:severity sh:Warning ;
+  sh:message "Recommended: state the source of the dataset with prov:wasDerivedFrom or dct:source." ;
+  sh:or (
+    [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ]
+    [ sh:path dct:source ; sh:minCount 1 ]
+  ) .

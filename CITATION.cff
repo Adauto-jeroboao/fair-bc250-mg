@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these data or ontologies, please cite them as below, and cite IBGE as the source of the data."
 type: dataset
 title: "Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology"
-version: "0.5.4"
+version: "0.5.5"
 doi: "10.5281/zenodo.25374962"
 date-released: "2026-12-18"
 license: CC-BY-4.0

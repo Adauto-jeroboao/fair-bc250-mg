@@ -17,14 +17,16 @@ An extension of the FAIR Data course project (University of Twente).
 
 | Folder | Contents |
 |---|---|
-| `data/raw/` | Untouched downloads from the IBGE WFS (GML 3.2 + XSD). Never edited. |
+| `data/raw/` | Untouched downloads from the IBGE WFS (GML 3.2 + XSD). Never edited. Not in git (too large). |
+| `data/original/` | The original IBGE data published with the repository: the water body layer as returned by the WFS, the drainage lines that cross the MG water bodies (features unchanged), and their XSD. |
 | `data/interim/` | Clipped and cleaned tables (CSV with WKT geometry). |
 | `data/processed/` | Final RDF (Turtle): water bodies, drainage lines, water features. |
 | `scripts/` | Pipeline, run in numeric order. |
 | `ontology/` | `edgv-hidrografia.ttl` (ET-EDGV 3.0 in OWL/SKOS), `wbmg.ttl` (application ontology), Protégé files. |
 | `shapes/` | SHACL shapes (`hydrography.shacl.ttl`) and test records (`tests/`). |
 | `queries/` | SPARQL queries for the motivating question "where do I find a lake or a river?". |
-| `metadata/` | `catalog.ttl`: DCAT 3 catalogue records (catalogue, datasets, distributions, IBGE source), ready for a FAIR Data Point. |
+| `metadata/` | `catalog.ttl`: DCAT 3 catalogue records (catalogue, datasets, distributions with the original and the FAIRified data, IBGE source). `schemas/`: our FDP metadata schemas for Dataset and Distribution (SHACL). `fdp-records/`: the records as the FAIR Data Point serves them (Turtle). |
+| `w3id/` | Redirect rules for `https://w3id.org/fair-bc250-mg/` (copy of the folder submitted to perma-id/w3id.org). |
 | `fdp/` | Local FAIR Data Point (Docker Compose). |
 | `docs/` | Diagram, term mapping, ontology decision report (pt), query results, validation reports. |
 
@@ -36,13 +38,14 @@ python scripts/02_clip_clean.py         # clip to MG, clean, select crossing dra
 python scripts/03_link_wikidata.py      # named features -> Wikidata item + Wikidata/GeoNames type, docs/wikidata-links.md (cached, ~2.5 h first run)
 python scripts/04_to_rdf.py             # CSV -> data/processed/*.ttl
 python scripts/05_validate_shacl.py     # pySHACL against shapes/ (+ negative and warning tests)
-python scripts/06_publish_fdp.py        # push metadata to the FDP (to do: load metadata/catalog.ttl)
+python scripts/06_publish_fdp.py        # our schemas + catalog.ttl -> FAIR Data Point; records -> metadata/fdp-records/
 python scripts/07_protege_files.py      # .owl files + example individuals for Protégé
 python scripts/08_check_reasoner.py     # HermiT: consistency and classification (needs Java)
 python scripts/09_run_queries.py        # queries/*.rq -> docs/sparql-queries.md
 python scripts/10_term_mapping.py       # ontologies -> docs/term-mapping.md
 python scripts/11_report_figures.py     # ontology figures for the report (Graphviz)
 python scripts/12_catalog.py            # DCAT catalogue records -> metadata/catalog.ttl
+python scripts/13_original_data.py      # original IBGE files -> data/original/
 ```
 
 ## Setup

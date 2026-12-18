@@ -1,0 +1,74 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person;
+  foaf:name "Felipe Torres Schowantz" .
+
+<http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090> a dcat:Resource,
+    dcat:Dataset;
+  dcterms:title "Water bodies of Minas Gerais from the IBGE BC250 2025, as linked data"@en;
+  <http://www.w3.org/2000/01/rdf-schema#label> "Water bodies of Minas Gerais from the IBGE BC250 2025, as linked data";
+  dcat:version "0.5.5";
+  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-18T10:49:19.211806626Z"^^xsd:dateTime;
+  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-18T10:49:20.956507341Z"^^xsd:dateTime;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
+  dcterms:description "The 1,607 water body polygons of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) inside Minas Gerais, the 6,837 drainage lines that cross them and the 3,173 water features (whole rivers, lakes and reservoirs) they form, in RDF. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O) and, where known, to Wikidata and GeoNames."@en;
+  dcterms:conformsTo <https://github.com/dsgoficial/modelagens/blob/master/edgv_300/master_file_300.json>,
+    <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf>, <https://w3id.org/fair-bc250-mg/ontology>,
+    <http://www.opengis.net/doc/IS/geosparql/1.1>, <http://localhost:8080/profile/2f08228e-1789-40f8-84cd-28e3288c3604>;
+  dcterms:language <http://publications.europa.eu/resource/authority/language/ENG>;
+  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090#identifier>;
+  dcterms:identifier "https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg";
+  dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
+  dcterms:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
+  dcterms:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
+  dcterms:hasVersion "0.5.5";
+  dcterms:isPartOf <http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed>;
+  dcat:contactPoint <https://w3id.org/fair-bc250-mg/contact>;
+  dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg>;
+  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090/metrics/445c0a70d1e214e545b261559e2842f4>,
+    <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
+  dcterms:issued "2026-12-18T00:00:00+00:00"^^xsd:dateTime;
+  dcterms:modified "2026-12-18T00:00:00+00:00"^^xsd:dateTime;
+  dcterms:source <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia>;
+  dcterms:spatial [ a dcterms:Location;
+      dcat:bbox "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-51.0079 -22.6129, -51.0079 -14.7020, -40.0338 -14.7020, -40.0338 -22.6129, -51.0079 -22.6129))"^^<http://www.opengis.net/ont/geosparql#wktLiteral>
+    ], [ a dcterms:Location;
+      dcat:bbox "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-22.6129 -51.0079, -14.7020 -51.0079, -14.7020 -40.0338, -22.6129 -40.0338, -22.6129 -51.0079))"^^<http://www.opengis.net/ont/geosparql#wktLiteral>
+    ], <http://www.wikidata.org/entity/Q39109>;
+  dcat:keyword "ET-EDGV"@en, "hydrography"@en, "BC250"@en, "Minas Gerais"@en, "lake"@en,
+    "linked data"@en, "reservoir"@en, "river"@en, "water body"@en, "BC250"@pt, "ET-EDGV"@pt,
+    "Minas Gerais"@pt, "dados ligados"@pt, "hidrografia"@pt, "lago"@pt, "massa d'água"@pt,
+    "represa"@pt, "rio"@pt;
+  dcat:theme <http://inspire.ec.europa.eu/theme/hy>, <http://publications.europa.eu/resource/authority/data-theme/ENVI>;
+  <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia>;
+  dcat:distribution <http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a>,
+    <http://localhost:8080/distribution/afd95f08-fed6-4de0-8103-1d224ee43a3e>, <http://localhost:8080/distribution/5ab30307-d767-4243-9909-6188c02743fd>,
+    <http://localhost:8080/distribution/108daae3-aa35-44d4-b95b-33a8c488589d>, <http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d>;
+  <http://www.w3.org/ns/adms#versionNotes> "Release v0.5.5; data built by scripts 01 to 04 of the repository; map scale 1:250,000."@en .
+
+<http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090#identifier> a
+    <http://purl.org/spar/datacite/Identifier>;
+  dcterms:identifier "http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090" .
+
+<http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090/metrics/445c0a70d1e214e545b261559e2842f4>
+  <http://semanticscience.org/resource/SIO_000628> <https://www.ietf.org/rfc/rfc3986.txt>;
+  <http://semanticscience.org/resource/SIO_000332> <https://www.ietf.org/rfc/rfc3986.txt> .
+
+<http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090/metrics/5d27e854a9e78eb3f663331cd47cdc13>
+  <http://semanticscience.org/resource/SIO_000628> <https://www.wikidata.org/wiki/Q8777>;
+  <http://semanticscience.org/resource/SIO_000332> <https://www.wikidata.org/wiki/Q8777> .
+
+<http://localhost:8080/distribution/> a ldp:DirectContainer;
+  dcterms:title "Distributions";
+  ldp:membershipResource <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090>;
+  ldp:hasMemberRelation dcat:distribution;
+  ldp:contains <http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a>,
+    <http://localhost:8080/distribution/afd95f08-fed6-4de0-8103-1d224ee43a3e>, <http://localhost:8080/distribution/5ab30307-d767-4243-9909-6188c02743fd>,
+    <http://localhost:8080/distribution/108daae3-aa35-44d4-b95b-33a8c488589d>, <http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d> .
+
+<http://localhost:8080/profile/2f08228e-1789-40f8-84cd-28e3288c3604> <http://www.w3.org/2000/01/rdf-schema#label>
+    "Dataset Profile" .

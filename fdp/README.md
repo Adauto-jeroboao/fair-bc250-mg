@@ -7,7 +7,14 @@ cd fdp
 docker compose up -d
 ```
 
-Open http://localhost:8080 (first start takes a minute or two).
+Open http://localhost:8080 (first start takes a minute or two). Images: FAIR Data Point 1.18 with MongoDB 7.0
+(FDP 1.18 does not work with MongoDB older than 4.2).
+
+Load our metadata schemas and the catalogue records, and save the records in `metadata/fdp-records/`:
+
+```
+python scripts/06_publish_fdp.py
+```
 
 Default accounts from the FDP docs (local use only, change before any public deployment):
 

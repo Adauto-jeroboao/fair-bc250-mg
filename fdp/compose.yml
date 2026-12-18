@@ -3,7 +3,8 @@
 services:
 
   fdp:
-    image: fairdata/fairdatapoint:1.16
+    image: fairdata/fairdatapoint:1.18
+    restart: unless-stopped        # retries until MongoDB accepts connections on a fresh start
     volumes:
       - ./application.yml:/fdp/application.yml:ro
       - ./fdp-store:/fdp-store
@@ -11,7 +12,7 @@ services:
       - mongo
 
   fdp-client:
-    image: fairdata/fairdatapoint-client:1.16
+    image: fairdata/fairdatapoint-client:1.18
     ports:
       - 8080:80
     environment:
@@ -20,6 +21,6 @@ services:
       - fdp
 
   mongo:
-    image: mongo:4.0.12
+    image: mongo:7.0                # FDP 1.18 needs MongoDB 4.2 or newer
     volumes:
       - ./mongo/data:/data/db

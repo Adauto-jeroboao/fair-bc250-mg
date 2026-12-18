@@ -1,0 +1,14 @@
+# Original data (IBGE)
+
+The source data of this project, as IBGE serves it. Written by `scripts/13_original_data.py`
+from the downloads in `data/raw/` (not in the repository; `scripts/01_fetch_ibge_wfs.py` makes them).
+
+| File | What it is |
+|---|---|
+| `CCAR_BC250_2025_hid_massa_dagua_a.gml` | WFS layer `CCAR:BC250_2025_hid_massa_dagua_a` (water bodies), GML 3.2, exactly as returned for the bounding box of Minas Gerais. The FAIRified data keeps the 1,607 polygons inside the state. |
+| `CCAR_BC250_2025_hid_massa_dagua_a.xsd` | Its schema (WFS DescribeFeatureType). |
+| `CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson` | WFS layer `CCAR:BC250_2025_hid_trecho_drenagem_l` (drainage stretches): only the 6,837 lines that cross a Minas Gerais water body, each feature copied unchanged from the WFS answer. The whole layer for the bounding box (251 MB) is larger than GitHub accepts. |
+| `CCAR_BC250_2025_hid_trecho_drenagem_l.xsd` | Its schema. |
+
+Source: IBGE, Base Cartográfica Contínua do Brasil 1:250.000 (BC250), 2025 edition,
+<https://geoservicos.ibge.gov.br/geoserver/wfs>. Open government data (Decree 8.777/2016), reused with attribution to IBGE.

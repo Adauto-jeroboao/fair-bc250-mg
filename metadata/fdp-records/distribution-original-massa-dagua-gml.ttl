@@ -1,0 +1,53 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person;
+  foaf:name "Felipe Torres Schowantz" .
+
+<http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a> a dcat:Resource,
+    dcat:Distribution;
+  dcterms:title "Original IBGE water bodies, as returned by the WFS for the Minas Gerais bounding box (GML 3.2)"@en;
+  <http://www.w3.org/2000/01/rdf-schema#label> "Original IBGE water bodies, as returned by the WFS for the Minas Gerais bounding box (GML 3.2)";
+  dcat:version "0.5.5";
+  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-18T10:49:19.533332611Z"^^xsd:dateTime;
+  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-18T10:49:19.533332611Z"^^xsd:dateTime;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
+  dcterms:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.5/data/original/CCAR_BC250_2025_hid_massa_dagua_a.xsd>,
+    <http://localhost:8080/profile/02c649de-c579-43bb-b470-306abdc808c7>;
+  dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en>;
+  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a#identifier>;
+  dcterms:identifier "https://w3id.org/fair-bc250-mg/distribution/original-massa-dagua-gml";
+  dcterms:accessRights <http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a#accessRights>;
+  dcterms:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
+  dcterms:hasVersion "0.5.5";
+  dcterms:isPartOf <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090>;
+  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a/metrics/445c0a70d1e214e545b261559e2842f4>,
+    <http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
+  <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia>;
+  dcterms:format <http://publications.europa.eu/resource/authority/file-type/GML>;
+  dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/data/original/CCAR_BC250_2025_hid_massa_dagua_a.gml>;
+  dcat:byteSize "21244746"^^xsd:nonNegativeInteger;
+  dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/original-massa-dagua-gml>;
+  dcat:mediaType "application/gml+xml" .
+
+<http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a#identifier>
+  a <http://purl.org/spar/datacite/Identifier>;
+  dcterms:identifier "http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a" .
+
+<http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a#accessRights>
+  a dcterms:RightsStatement;
+  dcterms:description "This resource has no access restriction" .
+
+<http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a/metrics/445c0a70d1e214e545b261559e2842f4>
+  <http://semanticscience.org/resource/SIO_000628> <https://www.ietf.org/rfc/rfc3986.txt>;
+  <http://semanticscience.org/resource/SIO_000332> <https://www.ietf.org/rfc/rfc3986.txt> .
+
+<http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a/metrics/5d27e854a9e78eb3f663331cd47cdc13>
+  <http://semanticscience.org/resource/SIO_000628> <https://www.wikidata.org/wiki/Q8777>;
+  <http://semanticscience.org/resource/SIO_000332> <https://www.wikidata.org/wiki/Q8777> .
+
+<http://localhost:8080/profile/02c649de-c579-43bb-b470-306abdc808c7> <http://www.w3.org/2000/01/rdf-schema#label>
+    "Distribution Profile" .
