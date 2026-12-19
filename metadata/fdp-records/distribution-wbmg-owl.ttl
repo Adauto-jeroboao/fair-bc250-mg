@@ -7,43 +7,43 @@
 <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person;
   foaf:name "Felipe Torres Schowantz" .
 
-<http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d> a dcat:Resource,
+<http://localhost:8080/distribution/73472911-edfc-417e-b22b-e80d17d1fdb3> a dcat:Resource,
     dcat:Distribution;
   dcterms:title "Water body application ontology (RDF/XML)"@en;
   <http://www.w3.org/2000/01/rdf-schema#label> "Water body application ontology (RDF/XML)";
-  dcat:version "0.5.5";
-  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-18T10:49:18.601749189Z"^^xsd:dateTime;
-  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-18T10:49:18.601749189Z"^^xsd:dateTime;
+  dcat:version "0.5.6";
+  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-19T01:25:20.469595969Z"^^xsd:dateTime;
+  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-19T01:25:20.469595969Z"^^xsd:dateTime;
   dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
   dcterms:conformsTo <http://www.w3.org/TR/owl2-overview/>, <http://localhost:8080/profile/02c649de-c579-43bb-b470-306abdc808c7>;
   dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en>;
-  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d#identifier>;
+  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/distribution/73472911-edfc-417e-b22b-e80d17d1fdb3#identifier>;
   dcterms:identifier "https://w3id.org/fair-bc250-mg/distribution/wbmg-owl";
-  dcterms:accessRights <http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d#accessRights>;
+  dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
   dcterms:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
-  dcterms:hasVersion "0.5.5";
-  dcterms:isPartOf <http://localhost:8080/dataset/9b96bd96-38ba-4db2-aecb-713e8b9e45ea>;
-  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d/metrics/445c0a70d1e214e545b261559e2842f4>,
-    <http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
+  dcterms:hasVersion "0.5.6";
+  dcterms:isPartOf <http://localhost:8080/dataset/70207061-b4b9-4994-9e22-6eb8dac9d626>;
+  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/distribution/73472911-edfc-417e-b22b-e80d17d1fdb3/metrics/445c0a70d1e214e545b261559e2842f4>,
+    <http://localhost:8080/distribution/73472911-edfc-417e-b22b-e80d17d1fdb3/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
   dcterms:format <http://publications.europa.eu/resource/authority/file-type/RDF_XML>;
-  dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/ontology/wbmg.owl>;
-  dcat:byteSize "83313"^^xsd:nonNegativeInteger;
+  dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.6/ontology/wbmg.owl>;
+  dcat:byteSize "84277"^^xsd:nonNegativeInteger;
   dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/wbmg-owl>;
-  dcat:mediaType "application/rdf+xml" .
+  dcat:mediaType "application/rdf+xml";
+  <http://spdx.org/rdf/terms#checksum> [ a <http://spdx.org/rdf/terms#Checksum>;
+      <http://spdx.org/rdf/terms#algorithm> <http://spdx.org/rdf/terms#checksumAlgorithm_sha256>;
+      <http://spdx.org/rdf/terms#checksumValue> "bedf7ae573524d1073f40dfeacba41c229b20453d7f6264e720ee5892486262a"^^xsd:hexBinary
+    ] .
 
-<http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d#identifier>
+<http://localhost:8080/distribution/73472911-edfc-417e-b22b-e80d17d1fdb3#identifier>
   a <http://purl.org/spar/datacite/Identifier>;
-  dcterms:identifier "http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d" .
+  dcterms:identifier "http://localhost:8080/distribution/73472911-edfc-417e-b22b-e80d17d1fdb3" .
 
-<http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d#accessRights>
-  a dcterms:RightsStatement;
-  dcterms:description "This resource has no access restriction" .
-
-<http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d/metrics/445c0a70d1e214e545b261559e2842f4>
+<http://localhost:8080/distribution/73472911-edfc-417e-b22b-e80d17d1fdb3/metrics/445c0a70d1e214e545b261559e2842f4>
   <http://semanticscience.org/resource/SIO_000628> <https://www.ietf.org/rfc/rfc3986.txt>;
   <http://semanticscience.org/resource/SIO_000332> <https://www.ietf.org/rfc/rfc3986.txt> .
 
-<http://localhost:8080/distribution/d2a27832-62b0-434a-b5dc-a0aff751be4d/metrics/5d27e854a9e78eb3f663331cd47cdc13>
+<http://localhost:8080/distribution/73472911-edfc-417e-b22b-e80d17d1fdb3/metrics/5d27e854a9e78eb3f663331cd47cdc13>
   <http://semanticscience.org/resource/SIO_000628> <https://www.wikidata.org/wiki/Q8777>;
   <http://semanticscience.org/resource/SIO_000332> <https://www.wikidata.org/wiki/Q8777> .
 

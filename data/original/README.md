@@ -5,7 +5,7 @@ from the downloads in `data/raw/` (not in the repository; `scripts/01_fetch_ibge
 
 | File | What it is |
 |---|---|
-| `CCAR_BC250_2025_hid_massa_dagua_a.gml` | WFS layer `CCAR:BC250_2025_hid_massa_dagua_a` (water bodies), GML 3.2, exactly as returned for the bounding box of Minas Gerais. The FAIRified data keeps the 1,607 polygons inside the state. |
+| `CCAR_BC250_2025_hid_massa_dagua_a.gml` | WFS layer `CCAR:BC250_2025_hid_massa_dagua_a` (water bodies), GML 3.2, exactly as returned for the bounding box of Minas Gerais. The FAIRified data keeps the 1,607 polygons whose representative point lies in the state, whole (18 of them cross the border). |
 | `CCAR_BC250_2025_hid_massa_dagua_a.xsd` | Its schema (WFS DescribeFeatureType). |
 | `CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson` | WFS layer `CCAR:BC250_2025_hid_trecho_drenagem_l` (drainage stretches): only the 6,837 lines that cross a Minas Gerais water body, each feature copied unchanged from the WFS answer. The whole layer for the bounding box (251 MB) is larger than GitHub accepts. |
 | `CCAR_BC250_2025_hid_trecho_drenagem_l.xsd` | Its schema. |

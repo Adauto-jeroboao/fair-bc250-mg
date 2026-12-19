@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use these data or ontologies, please cite them as below, and cite IBGE as the source of the data."
+message: "If you use these data or ontologies, please cite them as below, and credit IBGE as the source of the data: Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025."
 type: dataset
 title: "Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology"
-version: "0.5.5"
+version: "0.5.6"
 doi: "10.5281/zenodo.25374962"
-date-released: "2026-12-18"
+date-released: "2026-12-19"
 license: CC-BY-4.0
 repository-code: "https://github.com/Adauto-jeroboao/fair-bc250-mg"
 authors:
@@ -13,17 +13,40 @@ authors:
     affiliation: "University of Twente"
 keywords:
   - hydrography
+  - water body
   - linked data
   - ontology
   - ET-EDGV
   - BC250
+  - IBGE
   - Minas Gerais
+  - GeoSPARQL
+  - FAIR
+  - lake
+  - river
+  - reservoir
+  - Brazil
+  - hidrografia
+  - "massa d'água"
+  - dados ligados
+  - ontologia
 references:
   - type: data
-    title: "Base Cartográfica Contínua do Brasil, escala 1:250.000 (BC250), edição 2025"
+    title: "Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025"
     authors:
-      - name: "Instituto Brasileiro de Geografia e Estatística (IBGE)"
+      - name: "Instituto Brasileiro de Geografia e Estatística (IBGE), Diretoria de Geociências (DGC)"
+    publisher:
+      name: "Instituto Brasileiro de Geografia e Estatística (IBGE)"
+      city: "Rio de Janeiro"
+      country: "BR"
+    year: 2025
+    version: "2025"
     url: "https://geoservicos.ibge.gov.br/geoserver/wfs"
+    repository: "https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/versao2025/"
+    keywords:
+      - "CCAR:BC250_2025_hid_massa_dagua_a"
+      - "CCAR:BC250_2025_hid_trecho_drenagem_l"
+    notes: "Credit required by IBGE: Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025. Reused as open government data (Decree 8.777/2016); see NOTICE."
   - type: standard
     title: "ET-EDGV 3.0: Especificação Técnica para a Estruturação de Dados Geoespaciais Vetoriais"
     authors:

@@ -7,43 +7,43 @@
 <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person;
   foaf:name "Felipe Torres Schowantz" .
 
-<http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec> a dcat:Resource,
+<http://localhost:8080/distribution/b0de7a83-ff72-4bac-b337-8f30353b2fa3> a dcat:Resource,
     dcat:Distribution;
   dcterms:title "ET-EDGV 3.0 hydrography (RDF/XML)"@en;
   <http://www.w3.org/2000/01/rdf-schema#label> "ET-EDGV 3.0 hydrography (RDF/XML)";
-  dcat:version "0.5.5";
-  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-18T10:49:17.677605864Z"^^xsd:dateTime;
-  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-18T10:49:17.677605864Z"^^xsd:dateTime;
+  dcat:version "0.5.6";
+  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-19T01:25:19.525450301Z"^^xsd:dateTime;
+  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-19T01:25:19.525450301Z"^^xsd:dateTime;
   dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
   dcterms:conformsTo <http://www.w3.org/TR/owl2-overview/>, <http://localhost:8080/profile/02c649de-c579-43bb-b470-306abdc808c7>;
   dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en>;
-  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec#identifier>;
+  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/distribution/b0de7a83-ff72-4bac-b337-8f30353b2fa3#identifier>;
   dcterms:identifier "https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-owl";
-  dcterms:accessRights <http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec#accessRights>;
+  dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
   dcterms:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
-  dcterms:hasVersion "0.5.5";
-  dcterms:isPartOf <http://localhost:8080/dataset/9b96bd96-38ba-4db2-aecb-713e8b9e45ea>;
-  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec/metrics/445c0a70d1e214e545b261559e2842f4>,
-    <http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
+  dcterms:hasVersion "0.5.6";
+  dcterms:isPartOf <http://localhost:8080/dataset/70207061-b4b9-4994-9e22-6eb8dac9d626>;
+  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/distribution/b0de7a83-ff72-4bac-b337-8f30353b2fa3/metrics/445c0a70d1e214e545b261559e2842f4>,
+    <http://localhost:8080/distribution/b0de7a83-ff72-4bac-b337-8f30353b2fa3/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
   dcterms:format <http://publications.europa.eu/resource/authority/file-type/RDF_XML>;
-  dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.5/ontology/edgv-hidrografia.owl>;
+  dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.6/ontology/edgv-hidrografia.owl>;
   dcat:byteSize "105715"^^xsd:nonNegativeInteger;
   dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-owl>;
-  dcat:mediaType "application/rdf+xml" .
+  dcat:mediaType "application/rdf+xml";
+  <http://spdx.org/rdf/terms#checksum> [ a <http://spdx.org/rdf/terms#Checksum>;
+      <http://spdx.org/rdf/terms#algorithm> <http://spdx.org/rdf/terms#checksumAlgorithm_sha256>;
+      <http://spdx.org/rdf/terms#checksumValue> "32ea840b1c5a7831700bfac0b5c3954098bef77525dd046897412fdb9a6f36ec"^^xsd:hexBinary
+    ] .
 
-<http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec#identifier>
+<http://localhost:8080/distribution/b0de7a83-ff72-4bac-b337-8f30353b2fa3#identifier>
   a <http://purl.org/spar/datacite/Identifier>;
-  dcterms:identifier "http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec" .
+  dcterms:identifier "http://localhost:8080/distribution/b0de7a83-ff72-4bac-b337-8f30353b2fa3" .
 
-<http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec#accessRights>
-  a dcterms:RightsStatement;
-  dcterms:description "This resource has no access restriction" .
-
-<http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec/metrics/445c0a70d1e214e545b261559e2842f4>
+<http://localhost:8080/distribution/b0de7a83-ff72-4bac-b337-8f30353b2fa3/metrics/445c0a70d1e214e545b261559e2842f4>
   <http://semanticscience.org/resource/SIO_000628> <https://www.ietf.org/rfc/rfc3986.txt>;
   <http://semanticscience.org/resource/SIO_000332> <https://www.ietf.org/rfc/rfc3986.txt> .
 
-<http://localhost:8080/distribution/2ecc168b-8f8c-405a-ba15-2e66da5793ec/metrics/5d27e854a9e78eb3f663331cd47cdc13>
+<http://localhost:8080/distribution/b0de7a83-ff72-4bac-b337-8f30353b2fa3/metrics/5d27e854a9e78eb3f663331cd47cdc13>
   <http://semanticscience.org/resource/SIO_000628> <https://www.wikidata.org/wiki/Q8777>;
   <http://semanticscience.org/resource/SIO_000332> <https://www.wikidata.org/wiki/Q8777> .
 

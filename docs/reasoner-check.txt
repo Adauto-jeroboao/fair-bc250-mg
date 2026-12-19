@@ -1,4 +1,4 @@
-loaded: 54 classes, 33 individuals
+loaded: 65 classes, 34 individuals
 [PASS] consistent
 [PASS] unsatisfiable classes: none
 
@@ -8,7 +8,7 @@ classification (inferred by HermiT vs asserted by 04_to_rdf.py):
   [ok] feature/173290   Represa do Rio Todos Os Santos   ReservoirFeature
   [ok] feature/173986   Rio Matipó                       River
   [ok] feature/191187   Lagoa do Cedro                   -
-  [ok] feature/204034   Lagoa dos Ingleses               -
+  [ok] feature/204034   Lagoa dos Ingleses               ReservoirFeature
   [ok] waterbody/150925   Lagoa da Água Limpa              OtherWaterBody, WaterBody
   [ok] waterbody/154709   Lagoa Preta                      Lake, StandingWaterBody, WaterBody
   [ok] waterbody/173290   Represa do Rio Todos Os Santos   Reservoir, StandingWaterBody, WaterBody  (artificial = true entailed, see check 5)

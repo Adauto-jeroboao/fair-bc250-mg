@@ -3,6 +3,7 @@
 In:  data/interim/waterbodies_mg.csv
      data/interim/drainage_mg.csv
      data/interim/wikidata_links.csv   (optional, from 03_link_wikidata.py)
+     data/raw/CCAR_BC250_2025_lml_unidade_federacao_a.gml   (IBGE boundary of Minas Gerais)
 Out: data/processed/waterbodies_mg.ttl
      data/processed/waterbodies_mg_sample.ttl   (a few records, for the report)
 
@@ -17,6 +18,19 @@ Three kinds of resources:
 Geometry: WKT with the SIRGAS 2000 CRS IRI. GeoSPARQL follows the axis order of
 the CRS, and EPSG:4674 is latitude/longitude, so coordinates are written lat lon.
 Missing values (IBGE "Desconhecido") produce no triple.
+
+Location: the relation to Minas Gerais (wd:Q39109) is computed per resource from
+its geometry and the IBGE state boundary (GeoSPARQL Simple Features, DE-9IM):
+geo:sfWithin when the geometry lies entirely in the state, geo:sfIntersects when
+it intersects (crosses or touches) the border without lying entirely in the state,
+no triple when it lies outside (a drainage line wholly outside the state that
+crosses a border water body, or a water feature made only of such lines).
+geo:sfIntersects is stated only for resources that are not within: GeoSPARQL's
+sfWithin implies sfIntersects, but that implication is not materialised, so
+"touches Minas Gerais" is geo:sfWithin|geo:sfIntersects. A water feature is within
+when every part is covered by the state and at least one part is within it (the
+DE-9IM rule for the union of its parts). The boundary is not published, so the
+relation is materialised here, not computed at query time.
 """
 import urllib.parse
 
@@ -90,6 +104,44 @@ def add_bool(g, s, prop, value):
         g.add((s, prop, Literal(BOOLS[value], datatype=XSD.boolean)))
 
 
+# Relation of a geometry to the Minas Gerais boundary -> GeoSPARQL property
+WITHIN, INTERSECTS, OUTSIDE = "within", "intersects", "outside"
+MG_PROPERTY = {WITHIN: GEO.sfWithin, INTERSECTS: GEO.sfIntersects}
+
+
+def mg_relations(geoms, state):
+    """Per geometry: (relation, covered).
+
+    relation is within / intersects (crosses or touches the border, not within) /
+    outside; covered is shapely covered_by, needed to combine parts (a part lying
+    exactly on the border is covered but not within). Both sides are lon/lat as
+    geopandas reads them; the lat/lon swap happens only when the WKT literal is
+    written."""
+    shapely.prepare(state)
+    within = shapely.within(geoms, state)
+    covered = shapely.covered_by(geoms, state)
+    touches = shapely.intersects(geoms, state)
+    relations = [WITHIN if w else INTERSECTS if t else OUTSIDE for w, t in zip(within, touches)]
+    return relations, list(covered)
+
+
+def combined_relation(parts):
+    """Relation of a whole made of parts, from (relation, covered) per part.
+
+    DE-9IM for the union: within iff every part is covered by the state and the
+    interior of at least one part meets the interior of the state (that part is
+    within); outside if no part intersects; otherwise intersects. Tested per part
+    because predicates on a GeometryCollection are unreliable in GEOS."""
+    if all(covered for _, covered in parts) and any(r == WITHIN for r, _ in parts):
+        return WITHIN
+    return INTERSECTS if any(r != OUTSIDE for r, _ in parts) else OUTSIDE
+
+
+def add_location(g, s, relation):
+    if relation in MG_PROPERTY:
+        g.add((s, MG_PROPERTY[relation], config.MINAS_GERAIS))
+
+
 def add_common(g, s, row, layer):
     if pd.notna(row.nome):
         g.add((s, RDFS.label, Literal(row.nome, lang="pt")))
@@ -98,7 +150,7 @@ def add_common(g, s, row, layer):
     add_bool(g, s, EDGV.geometriaAproximada, row.geometriaaproximada)
     if pd.notna(row.regime):
         g.add((s, EDGV.regime, REGIMES[row.regime]))
-    g.add((s, GEO.sfWithin, config.MINAS_GERAIS))
+    add_location(g, s, row.mg_relation)
     g.add((s, PROV.wasDerivedFrom, source_iri(layer, row.gml_id)))
 
 
@@ -261,11 +313,12 @@ def add_feature(g, iri, polys, lines, water_by_fid, drainage_by_fid, link=None):
     geom = WFGEOM[iri.rsplit("/", 1)[-1]]
     g.add((iri, RDF.type, WBO.WaterFeature))
     g.add((iri, RDF.type, GEO.Feature))
-    parts_geom, kinds, names = [], set(), set()
+    parts_geom, kinds, names, relations = [], set(), set(), []
     for f in polys:
         row = water_by_fid[f]
         g.add((iri, WBO.hasPart, WB[str(f)]))
         parts_geom.append(row.geometry)
+        relations.append((row.mg_relation, row.mg_covered))
         if pd.notna(row.tipomassadagua):
             kinds.add(TYPES[row.tipomassadagua][1])
         if pd.notna(row.nome):
@@ -274,6 +327,7 @@ def add_feature(g, iri, polys, lines, water_by_fid, drainage_by_fid, link=None):
         row = drainage_by_fid[f]
         g.add((iri, WBO.hasPart, DS[str(f)]))
         parts_geom.append(row.geometry)
+        relations.append((row.mg_relation, row.mg_covered))
         if pd.notna(row.nome):
             names.add(row.nome)
 
@@ -296,7 +350,8 @@ def add_feature(g, iri, polys, lines, water_by_fid, drainage_by_fid, link=None):
         g.add((iri, RDF.type, c))
     for name in sorted(names):
         g.add((iri, RDFS.label, Literal(name, lang="pt")))
-    g.add((iri, GEO.sfWithin, config.MINAS_GERAIS))
+    # from the parts as IBGE draws them, not from the simplified collection below
+    add_location(g, iri, combined_relation(relations))
 
     collection = shapely.GeometryCollection(
         [p.simplify(FEATURE_TOLERANCE, preserve_topology=True) for p in parts_geom])
@@ -317,10 +372,19 @@ def load_links():
     return {r.feature: r for r in pd.read_csv(LINKS_CSV, dtype=str).itertuples(index=False)}
 
 
-def load(path):
+def load(path, state):
     df = pd.read_csv(path, dtype={"fid": int})
     df = df.astype({c: "object" for c in df.columns if df[c].dtype == "string"})
-    return gpd.GeoDataFrame(df, geometry=gpd.GeoSeries.from_wkt(df.pop("wkt")), crs=config.CRS)
+    gdf = gpd.GeoDataFrame(df, geometry=gpd.GeoSeries.from_wkt(df.pop("wkt")), crs=config.CRS)
+    gdf["mg_relation"], gdf["mg_covered"] = mg_relations(gdf.geometry.values, state)
+    return gdf
+
+
+def load_state():
+    """The IBGE boundary of Minas Gerais, read as in 02_clip_clean.py."""
+    state = gpd.read_file(config.STATE_GML)
+    assert len(state) == 1 and state.sigla.iloc[0] == "MG", "expected the MG boundary only"
+    return state.geometry.iloc[0]
 
 
 def new_graph():
@@ -352,8 +416,9 @@ def build(water, drainage, links, feature_of, features, only_features=None):
 
 
 def main():
-    water = load(IN_CSV)
-    drainage = load(DRAINAGE_CSV)
+    state = load_state()
+    water = load(IN_CSV, state)
+    drainage = load(DRAINAGE_CSV, state)
     links = load_links()
     feature_of, features = group_features(water, drainage)
 
@@ -363,6 +428,13 @@ def main():
     rivers = sum(1 for _ in g.subjects(RDF.type, WBO.River))
     print(f"{len(water)} water bodies, {len(drainage)} drainage lines, {len(features)} water features "
           f"({rivers} rivers), {len(g)} triples -> {OUT}")
+    for name, cls in (("water bodies", EDGV.Massa_Dagua), ("drainage lines", EDGV.Trecho_Drenagem),
+                      ("water features", WBO.WaterFeature)):
+        subjects = set(g.subjects(RDF.type, cls))
+        within = sum(1 for s in subjects if (s, GEO.sfWithin, config.MINAS_GERAIS) in g)
+        crossing = sum(1 for s in subjects if (s, GEO.sfIntersects, config.MINAS_GERAIS) in g)
+        print(f"  {name}: {within} sfWithin, {crossing} sfIntersects (cross or touch the border), "
+              f"{len(subjects) - within - crossing} outside Minas Gerais")
 
     # Sample for the report: a small named river feature and a small named lake feature
     sizes = {iri: (polys, lines) for iri, polys, lines in features}

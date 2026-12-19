@@ -3,9 +3,10 @@
 **Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
 **Autor:** Felipe Torres Schowantz (orientação: coordenador do projeto)
 **Origem:** extensão do projeto da disciplina FAIR Data, Universidade de Twente
-**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.4 e à camada `edgv` 0.2.1
-(correções da revisão). A versão 0.5.3 está arquivada no Zenodo, DOI
-[10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962).
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.6 e à camada `edgv` 0.2.1
+(correções da revisão; localização em Minas Gerais calculada por feição, seção 11.6). As versões publicadas estão arquivadas no Zenodo, DOI
+[10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962) (todas as versões; a última publicada
+é a 0.5.5, [10.5281/zenodo.25380824](https://doi.org/10.5281/zenodo.25380824)).
 
 Este documento registra quais ontologias e vocabulários existentes foram avaliados, com que
 critérios, quais foram adotados e por quê. Registra também a decisão sobre as versões da ET-EDGV.
@@ -314,7 +315,7 @@ A pedido do coordenador, os conceitos da ET-EDGV foram codificados como estão n
 | Classes deduzidas = classes declaradas pelo conversor | HermiT | 12 de 12 instâncias iguais, inclusive uma represa classificada só pela evidência externa (Lagoa dos Ingleses) |
 | Mapeamento 2.1.3 → 3.0 | HermiT | Registro sintético classificado corretamente |
 | Represa com `artificial = falso` | HermiT | Inconsistente, como esperado |
-| Estrutura e listas de códigos das 197.007 triplas | pySHACL | 0 violações |
+| Estrutura e listas de códigos das 196.652 triplas | pySHACL | 0 violações |
 | Regras da ET-ADGV 3.0, Tabela 3 | pySHACL (`sh:Warning`) | 1 registro viola "Rio ⇒ possuiTrechoDrenagem" |
 | Tipo do IBGE × tipo de Wikidata e GeoNames | pySHACL (`sh:Warning`, `sh:Info`) | 10 feições com tipos diferentes; 11 ligações em que as duas fontes discordam |
 | Consulta "todos os lagos" pelos dois caminhos | SPARQL | 768 = 768 |
@@ -528,6 +529,94 @@ Rejeitados, e por quê:
 - **Atributos do INSPIRE** (`width`, `level`, `geographicalName`, `fictitious`, `delineationKnown`): só
   existem no esquema XML, sem IRI; foram citados na nota do atributo quando úteis, mas não ligados.
 
+### 11.6 Localização em Minas Gerais: `geo:sfWithin` ou `geo:sfIntersects` (versão 0.5.6)
+
+**Problema.** Até a versão 0.5.5 (ontologia 0.5.4) o conversor (`scripts/04_to_rdf.py`) escrevia a mesma tripla
+`geo:sfWithin wd:Q39109` em todo polígono, linha e feição, sem nenhum teste espacial. `sfWithin` é a
+relação "dentro" das Simple Features do GeoSPARQL (matriz DE-9IM): a geometria inteira tem de estar
+no estado. A seleção feita em `scripts/02_clip_clean.py` não garante isso: uma massa d'água entra
+quando o seu ponto representativo está em Minas Gerais, e o polígono que atravessa a divisa é mantido
+inteiro; as linhas de drenagem entram porque cruzam uma dessas massas d'água, não porque cruzam o
+estado. A tripla era falsa para as feições de divisa (Rio Grande, Rio Paraíba do Sul, Represa de Volta
+Grande, Represa de Igarapava, Represa São Simão...).
+
+**Decisão.** A relação passa a ser calculada para cada recurso, a partir da sua geometria e do limite
+estadual do IBGE (camada `lml_unidade_federacao_a` da BC250, a mesma usada no recorte, lida com
+geopandas/shapely, na mesma ordem de eixos lon/lat das geometrias intermediárias):
+
+| Situação da geometria | Tripla |
+|---|---|
+| inteiramente em Minas Gerais | `geo:sfWithin wd:Q39109` |
+| intersecta a divisa (atravessa ou toca a divisa), sem estar inteiramente no estado | `geo:sfIntersects wd:Q39109` |
+| inteiramente fora (não toca o estado) | nenhuma |
+
+Para a feição hídrica vale a união das partes, como o IBGE as desenha (não a coleção simplificada
+publicada), aplicando a DE-9IM a cada parte: `sfWithin` se todas as partes estão cobertas pelo estado
+(`covered_by`) e pelo menos uma está dentro dele; nenhuma relação se nenhuma parte toca o estado;
+`sfIntersects` nos demais casos. O teste é feito parte a parte porque os predicados do GEOS sobre uma
+`GeometryCollection` não são confiáveis. Assim, uma parte que esteja exatamente sobre a divisa (coberta
+pelo estado, mas sem interior em comum com ele, e portanto `sfIntersects` sozinha) não impede que a
+feição seja `sfWithin` quando as outras partes estão dentro; nos dados atuais isso não ocorre, e o
+resultado é idêntico ao da regra anterior ("todas as partes dentro").
+
+Escolheu-se `sfIntersects`, e não `sfOverlaps` ou `sfCrosses`, porque na DE-9IM `sfOverlaps` só se
+aplica a geometrias da mesma dimensão (polígono com polígono) e `sfCrosses` a linha com polígono; uma
+feição mistura polígonos e linhas. `sfIntersects` vale para qualquer dimensão. Nestes dados
+`sfIntersects` só é declarado quando o recurso não está inteiramente no estado: no GeoSPARQL `sfWithin`
+implica `sfIntersects`, mas essa implicação não é materializada; assim, "toca Minas Gerais" se consulta
+com `geo:sfWithin|geo:sfIntersects`, e "atravessa ou toca a divisa" só com `geo:sfIntersects`.
+
+**Resultado:**
+
+| Recurso | `sfWithin` | `sfIntersects` | nenhuma | total |
+|---|---|---|---|---|
+| Massa_Dagua | 1.589 | 18 | 0 | 1.607 |
+| Trecho_Drenagem | 6.197 | 365 | 275 | 6.837 |
+| Feição hídrica | 2.990 | 103 | 80 | 3.173 |
+
+As 841 triplas `sfWithin` falsas saíram e entraram 486 `sfIntersects`: o grafo passou de 197.007 para
+196.652 triplas. As 275 linhas sem relação estão fora do estado, mas cruzam uma massa d'água de Minas
+Gerais que atravessa a divisa; as 80 feições sem relação são formadas só por linhas desse tipo.
+
+`sfIntersects` não quer dizer só "atravessa". Pela matriz DE-9IM de cada geometria com o limite estadual:
+
+| Recurso com `sfIntersects` | atravessa a divisa (parte dentro, parte fora) | toca a divisa por fora (interiores disjuntos) | está sobre a divisa |
+|---|---|---|---|
+| Massa_Dagua (18) | 18 | 0 | 0 |
+| Trecho_Drenagem (365) | 313 | 51 (45 só em pontos, 6 com um trecho em comum com a divisa) | 1 (ds:11459564, Rio Paranaíba) |
+| Feição hídrica (103, união das partes) | 77 | 26 | 0 |
+
+As 26 feições que só tocam a divisa por fora não têm nenhuma parte com interior dentro do estado: são
+formadas por linhas que tocam a divisa e, eventualmente, linhas inteiramente fora. A linha que está sobre a
+divisa (ds:11459564) faz parte de uma feição (wf:d9118997, 71 linhas) que tem partes dentro do estado e partes que
+saem dele, e por isso atravessa a divisa.
+
+**SHACL.** A massa d'água precisa ter `sfWithin` ou `sfIntersects` com `wd:Q39109` (violação; por
+construção sempre tem). Para linhas e feições, a ausência é registrada como `sh:Info`. Declarar as duas
+relações com `wd:Q39109` no mesmo recurso é violação (`wbs:WithinOrIntersects`, em massas d'água e linhas;
+o teste olha só `wd:Q39109`, porque com inferência RDFS as massas d'água e as linhas também recebem
+`sfIntersects` entre si, por `contemTrechoDrenagem` e `dentroDeMassaDagua`). Uma regra da feição confere
+que a relação declarada decorre das partes (e com isso também recusa as duas relações juntas); ela
+continua exigindo que todas as partes sejam `sfWithin` para a feição ser `sfWithin`, pois pelas triplas
+não se distingue uma parte sobre a divisa de uma que a atravessa (caso que não ocorre nos dados). Três
+registros de teste em `shapes/tests/invalid_examples.ttl` (e um em `warning_examples.ttl`) mostram que
+essas regras são aplicadas.
+
+**A relação é materializada, não calculada na consulta.** A geometria do limite estadual vem do IBGE
+(`lml_unidade_federacao_a`) e não é publicada no RDF; `wd:Q39109` é o item do Wikidata, sem
+geometria nos nossos dados. Por isso um motor GeoSPARQL não pode recalcular `sfWithin` ou
+`sfIntersects` a partir dos dados publicados: as triplas são o resultado do teste feito no conversor,
+registrado como dado.
+
+**Precisão nas linhas que seguem a divisa.** O teste usa as geometrias publicadas, arredondadas a 7 casas
+decimais (cerca de 1 cm), e não as do IBGE, que têm 8. Para os polígonos isso não muda nada: o mesmo
+teste feito com as coordenadas originais dá o mesmo resultado nos 1.607. Para 97 das 6.837 linhas
+(1,4%) o resultado muda. São rios que correm exatamente sobre a divisa estadual, a menos de 1e-6 grau
+(cerca de 0,1 m) do limite; um exemplo é o Rio Verde Pequeno, na divisa com a Bahia. Nesses casos
+"dentro", "intersecta" ou "fora" depende de centímetros. Manteve-se o cálculo sobre a geometria publicada,
+porque assim quem refizer o teste com os nossos dados e o limite do IBGE obtém as mesmas triplas. A
+conferência com o WFS ao vivo está em `docs/source-check.md`.
+
 ## 12. Achados de qualidade nos dados de origem
 
 Encontrados ao aplicar o modelo e as regras da norma:
@@ -548,7 +637,8 @@ Wikidata e do GeoNames (seção 11.1).
 ## 13. Próximos passos
 
 - Registrar o redirecionamento w3id.org: as regras estão em `w3id/fair-bc250-mg/`, testadas num Apache
-  local, e falta o pull request no repositório perma-id/w3id.org.
+  local, e o pull request <https://github.com/perma-id/w3id.org/pull/7593> aguarda aceite; até lá os
+  IRIs `https://w3id.org/fair-bc250-mg/...` não resolvem.
 - Publicar os registros DCAT (`metadata/catalog.ttl`) num FAIR Data Point público; hoje há só a
   instalação local (`fdp/`, FDP 1.18, com os nossos esquemas de metadados de `metadata/schemas/`).
 - Comunicar ao Wikidata o erro de Q22041748 (lago × reservatório) e a duplicata de Furnas.

@@ -4,9 +4,12 @@
 Loads our metadata schemas (metadata/schemas/*.shacl.ttl) and the catalogue
 records of metadata/catalog.ttl (written by 12_catalog.py) into a FAIR Data
 Point through its REST API, publishes them, and saves each record as the FDP
-serves it (Turtle) in metadata/fdp-records/:
+serves it (Turtle) in metadata/fdp-records/ (the root record as fdp.ttl). It also
+replaces the FDP's default root record ("My FAIR Data Point") with a description
+of this FAIR Data Point taken from the catalogue:
 
     PUT  /metadata-schemas/{uuid}/draft, POST .../versions  (our Dataset and Distribution schemas)
+    PUT  / (Turtle)                    root record: title, description, publisher, license, language
 
     POST /tokens                       -> bearer token
     POST /catalog, /dataset, /distribution (Turtle), parent in dct:isPartOf
@@ -35,7 +38,7 @@ import urllib.request
 from pathlib import Path
 
 from rdflib import BNode, Graph, Literal, URIRef
-from rdflib.namespace import DCAT, DCTERMS, FOAF, RDF, XSD
+from rdflib.namespace import DCAT, DCTERMS, FOAF, RDF, RDFS, XSD
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_TTL = ROOT / "metadata" / "catalog.ttl"
@@ -158,6 +161,69 @@ def delete_old_catalogue(title, token):
             print("deleted old", cat)
 
 
+FDPO = "https://w3id.org/fdp/fdp-o#"
+ADMS_IDENTIFIER = URIRef("http://www.w3.org/ns/adms#identifier")
+SKOS_NOTATION = URIRef("http://www.w3.org/2004/02/skos/core#notation")
+ENGLISH = URIRef("http://id.loc.gov/vocabulary/iso639-1/en")
+# Root properties the FDP adds itself on every read or write; they are not sent back (an
+# endpointURL sent back is stored and then served twice). fdp-o:metadataCatalog, the links to
+# the catalogues, is stored in the root record and must be sent back.
+FDP_MANAGED = {URIRef(FDPO + "metadataIssued"), URIRef(FDPO + "metadataModified"),
+               URIRef(FDPO + "fdpSoftwareVersion"), DCTERMS.conformsTo, DCAT.endpointURL,
+               URIRef("http://semanticscience.org/resource/SIO_000628")}       # FAIR metrics
+
+
+def update_root(src: Graph, catalog, token):
+    """Replaces the FDP's default root record ("My FAIR Data Point", lorem ipsum, "Default
+    Publisher") with a description of this FAIR Data Point taken from the catalogue: PUT / with
+    Turtle. The other root properties (identifier, access rights, version, uiLanguage, startDate...)
+    are sent back unchanged, except those the FDP adds itself (FDP_MANAGED). Skips the PUT when
+    the root already matches, so reruns change nothing."""
+    _, _, ttl = call("GET", FDP, accept="text/turtle")
+    cur = Graph().parse(data=ttl, format="turtle")
+    root = next(cur.subjects(RDF.type, URIRef(FDPO + "FAIRDataPoint")))
+
+    en = lambda p: next(str(v) for v in src.objects(catalog, p) if v.language == "en")
+    doi = next((str(src.value(i, SKOS_NOTATION)) for i in src.objects(catalog, ADMS_IDENTIFIER)), None)
+    page = src.value(catalog, DCAT.landingPage)
+    agent = src.value(catalog, DCTERMS.publisher)
+    title = en(DCTERMS.title) + " — FAIR Data Point"
+    description = (
+        "Local FAIR Data Point of the fair-bc250-mg project. It publishes the water bodies of the "
+        "state of Minas Gerais, Brazil, from the IBGE BC250 continuous cartographic base (2025 "
+        "edition) as linked data, described with an OWL hydrography ontology that encodes the "
+        "ET-EDGV 3.0 (DSG, CONCAR), together with the ontologies themselves. "
+        f"Source code: {page}" + (f"; archive: https://doi.org/{doi} (DOI {doi})." if doi else "."))
+    want = {DCTERMS.title: Literal(title), RDFS.label: Literal(title),
+            DCTERMS.description: Literal(description), DCTERMS.publisher: agent,
+            DCTERMS.language: ENGLISH, DCTERMS.license: src.value(catalog, DCTERMS.license)}
+
+    if (all(set(cur.objects(root, p)) == {v} for p, v in want.items())
+            and cur.value(agent, FOAF.name) == src.value(agent, FOAF.name)):
+        print("root record: already ours")
+        return
+
+    g = Graph()
+    for prefix, ns in cur.namespaces():
+        g.bind(prefix, ns)
+    old_agents = set(cur.objects(root, DCTERMS.publisher))
+    for p, o in cur.predicate_objects(root):
+        if p in want or p in FDP_MANAGED:
+            continue
+        g.add((root, p, o))
+        # Hash IRIs (#identifier, #accessRights) and blank nodes are part of the root record.
+        if isinstance(o, BNode) or str(o).startswith(str(root) + "#"):
+            copy_cbd(cur, g, o)
+    for p, v in want.items():
+        g.add((root, p, v))
+    copy_cbd(src, g, agent)
+    g.add((agent, RDF.type, FOAF.Agent))    # the FDP's AgentShape targets foaf:Agent
+    fdp_profile(g)
+    call("PUT", "/", token, g.serialize(format="turtle"), "text/turtle", accept="text/turtle")
+    print("root record:", title, "| publisher", src.value(agent, FOAF.name),
+          "(was", ", ".join(str(cur.value(a, FOAF.name)) for a in old_agents) + ")")
+
+
 def load_schemas(token):
     """Replaces the FDP's Dataset and Distribution schemas with ours, as a new published version."""
     _, _, listing = call("GET", "/metadata-schemas", token)
@@ -204,6 +270,7 @@ def main():
     load_schemas(token)
     catalog = next(src.subjects(RDF.type, DCAT.Catalog))
     title = next(str(t) for t in src.objects(catalog, DCTERMS.title) if t.language == "en")
+    update_root(src, catalog, token)
     delete_old_catalogue(title, token)
 
     cat_iri = create("catalog", record(src, catalog, FDP, skip={DCAT.dataset}), token)
@@ -224,6 +291,7 @@ def main():
             save_record(dist_iri, "distribution-" + slug(dist))
         save_record(ds_iri, "dataset-" + slug(ds))      # after its distributions, so it lists them
     save_record(cat_iri, "catalog")                 # again, now that it lists its datasets
+    save_record(FDP, "fdp")                         # the root record, listing the new catalogue
     print(f"Published in {FDP}; records saved in {RECORDS.relative_to(ROOT)}")
 
 

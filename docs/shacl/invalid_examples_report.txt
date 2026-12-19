@@ -1,6 +1,6 @@
 Validation Report
 Conforms: False
-Results (32):
+Results (35):
 Constraint Violation in ClosedConstraintComponent (http://www.w3.org/ns/shacl#ClosedConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: wbs:MassaDaguaShape
@@ -37,10 +37,10 @@ Constraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#
 	Message: edgv:Massa_Dagua and wbo:WaterBody are equivalent; both types must be asserted.
 Constraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Violation
-	Source Shape: wbs:sfWithin
+	Source Shape: wbs:inMinasGerais
 	Focus Node: wb:900002
-	Result Path: geo:sfWithin
-	Message: Every feature must be linked to Minas Gerais (wd:Q39109).
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Must lie in Minas Gerais (geo:sfWithin wd:Q39109) or intersect (cross or touch) its border (geo:sfIntersects wd:Q39109).
 Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: [ sh:in ( escala:1-1000000 escala:1-500000 escala:1-250000 escala:1-100000 escala:1-50000 escala:1-25000 ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("Every geometry states the one standard scale it was acquired for (Decreto-Lei 243/1967, Art. 8).") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path scn:escalaPrevista ]
@@ -100,12 +100,6 @@ Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#
 	Focus Node: wb:900002
 	Result Path: wbo:isPartOf
 	Message: Every polygon and line belongs to exactly one water feature.
-Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
-	Severity: sh:Violation
-	Source Shape: wbs:sfWithin
-	Focus Node: wb:900002
-	Result Path: geo:sfWithin
-	Message: Every feature must be linked to Minas Gerais (wd:Q39109).
 Constraint Violation in MinExclusiveConstraintComponent (http://www.w3.org/ns/shacl#MinExclusiveConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: [ sh:datatype xsd:decimal ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path edgv:larguraMedia ]
@@ -147,17 +141,17 @@ Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#Node
 			Source Shape: wbs:ExternalClassificationShape
 			Focus Node: [ :geonamesFeature <https://sws.geonames.org/123/> ; :geonamesFeatureCode gn:H.LK ; :wikidataClass wd:Q23397 ; :wikidataItem wd:Q123 ; prov:generatedAtTime Literal("2026-12-13T00:00:00+00:00" = 2026-12-13 00:00:00+00:00, datatype=xsd:dateTime) ; prov:wasDerivedFrom <https://sws.geonames.org/123/about.rdf>, <https://www.wikidata.org/w/index.php?title=Q123&oldid=1> ; rdf:type :ExternalClassification, :ReservoirByGazetteers, prov:Entity, rdfs:Resource ]
 			Value Node: :ReservoirByGazetteers
-			Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-		            SELECT $this ?value WHERE {
-		                ?value owl:equivalentClass/owl:intersectionOf ?list .
-		                ?list rdf:rest*/rdf:first ?r1 .
-		                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
-		                ?list rdf:rest*/rdf:first ?r2 .
-		                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
-		                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
-		                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
-		                BIND (EXISTS { $this a ?value } AS ?asserted)
-		                FILTER (?expected != ?asserted)
+			Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+		            SELECT $this ?value WHERE {
+		                ?value owl:equivalentClass/owl:intersectionOf ?list .
+		                ?list rdf:rest*/rdf:first ?r1 .
+		                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
+		                ?list rdf:rest*/rdf:first ?r2 .
+		                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
+		                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
+		                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
+		                BIND (EXISTS { $this a ?value } AS ?asserted)
+		                FILTER (?expected != ?asserted)
 		            }") ]
 			Message: Asserted https://w3id.org/fair-bc250-mg/ontology#ReservoirByGazetteers does not follow from the Wikidata class and GeoNames code.
 		Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -165,17 +159,17 @@ Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#Node
 			Source Shape: wbs:ExternalClassificationShape
 			Focus Node: [ :geonamesFeature <https://sws.geonames.org/123/> ; :geonamesFeatureCode gn:H.LK ; :wikidataClass wd:Q23397 ; :wikidataItem wd:Q123 ; prov:generatedAtTime Literal("2026-12-13T00:00:00+00:00" = 2026-12-13 00:00:00+00:00, datatype=xsd:dateTime) ; prov:wasDerivedFrom <https://sws.geonames.org/123/about.rdf>, <https://www.wikidata.org/w/index.php?title=Q123&oldid=1> ; rdf:type :ExternalClassification, :ReservoirByGazetteers, prov:Entity, rdfs:Resource ]
 			Value Node: :LakeByGazetteers
-			Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-		            SELECT $this ?value WHERE {
-		                ?value owl:equivalentClass/owl:intersectionOf ?list .
-		                ?list rdf:rest*/rdf:first ?r1 .
-		                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
-		                ?list rdf:rest*/rdf:first ?r2 .
-		                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
-		                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
-		                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
-		                BIND (EXISTS { $this a ?value } AS ?asserted)
-		                FILTER (?expected != ?asserted)
+			Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+		            SELECT $this ?value WHERE {
+		                ?value owl:equivalentClass/owl:intersectionOf ?list .
+		                ?list rdf:rest*/rdf:first ?r1 .
+		                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
+		                ?list rdf:rest*/rdf:first ?r2 .
+		                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
+		                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
+		                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
+		                BIND (EXISTS { $this a ?value } AS ?asserted)
+		                FILTER (?expected != ?asserted)
 		            }") ]
 			Message: Asserted https://w3id.org/fair-bc250-mg/ontology#LakeByGazetteers does not follow from the Wikidata class and GeoNames code.
 Constraint Violation in NotConstraintComponent (http://www.w3.org/ns/shacl#NotConstraintComponent):
@@ -203,17 +197,17 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: wbs:ExternalClassificationShape
 	Focus Node: [ :geonamesFeature <https://sws.geonames.org/123/> ; :geonamesFeatureCode gn:H.LK ; :wikidataClass wd:Q23397 ; :wikidataItem wd:Q123 ; prov:generatedAtTime Literal("2026-12-13T00:00:00+00:00" = 2026-12-13 00:00:00+00:00, datatype=xsd:dateTime) ; prov:wasDerivedFrom <https://sws.geonames.org/123/about.rdf>, <https://www.wikidata.org/w/index.php?title=Q123&oldid=1> ; rdf:type :ExternalClassification, :ReservoirByGazetteers, prov:Entity, rdfs:Resource ]
 	Value Node: :LakeByGazetteers
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                ?value owl:equivalentClass/owl:intersectionOf ?list .
-                ?list rdf:rest*/rdf:first ?r1 .
-                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
-                ?list rdf:rest*/rdf:first ?r2 .
-                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
-                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
-                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
-                BIND (EXISTS { $this a ?value } AS ?asserted)
-                FILTER (?expected != ?asserted)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                ?value owl:equivalentClass/owl:intersectionOf ?list .
+                ?list rdf:rest*/rdf:first ?r1 .
+                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
+                ?list rdf:rest*/rdf:first ?r2 .
+                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
+                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
+                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
+                BIND (EXISTS { $this a ?value } AS ?asserted)
+                FILTER (?expected != ?asserted)
             }") ]
 	Message: Asserted https://w3id.org/fair-bc250-mg/ontology#LakeByGazetteers does not follow from the Wikidata class and GeoNames code.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -221,17 +215,17 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: wbs:ExternalClassificationShape
 	Focus Node: [ :geonamesFeature <https://sws.geonames.org/123/> ; :geonamesFeatureCode gn:H.LK ; :wikidataClass wd:Q23397 ; :wikidataItem wd:Q123 ; prov:generatedAtTime Literal("2026-12-13T00:00:00+00:00" = 2026-12-13 00:00:00+00:00, datatype=xsd:dateTime) ; prov:wasDerivedFrom <https://sws.geonames.org/123/about.rdf>, <https://www.wikidata.org/w/index.php?title=Q123&oldid=1> ; rdf:type :ExternalClassification, :ReservoirByGazetteers, prov:Entity, rdfs:Resource ]
 	Value Node: :ReservoirByGazetteers
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                ?value owl:equivalentClass/owl:intersectionOf ?list .
-                ?list rdf:rest*/rdf:first ?r1 .
-                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
-                ?list rdf:rest*/rdf:first ?r2 .
-                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
-                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
-                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
-                BIND (EXISTS { $this a ?value } AS ?asserted)
-                FILTER (?expected != ?asserted)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted {?value} does not follow from the Wikidata class and GeoNames code.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                ?value owl:equivalentClass/owl:intersectionOf ?list .
+                ?list rdf:rest*/rdf:first ?r1 .
+                ?r1 owl:onProperty wbo:wikidataClass ; owl:hasValue ?wdClass .
+                ?list rdf:rest*/rdf:first ?r2 .
+                ?r2 owl:onProperty wbo:geonamesFeatureCode ; owl:someValuesFrom/owl:oneOf ?codes .
+                BIND (EXISTS { $this wbo:wikidataClass ?wdClass ; wbo:geonamesFeatureCode ?c .
+                               ?codes rdf:rest*/rdf:first ?c } AS ?expected)
+                BIND (EXISTS { $this a ?value } AS ?asserted)
+                FILTER (?expected != ?asserted)
             }") ]
 	Message: Asserted https://w3id.org/fair-bc250-mg/ontology#ReservoirByGazetteers does not follow from the Wikidata class and GeoNames code.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -239,13 +233,13 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: wbs:MassaDaguaShape
 	Focus Node: wb:900001
 	Value Node: :Lake
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted class {?value} does not match tipoMassaDagua.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                ?value owl:equivalentClass/owl:intersectionOf/rdf:rest*/rdf:first ?r .
-                ?r owl:onProperty edgv:tipoMassaDagua ; owl:hasValue ?code .
-                { $this edgv:tipoMassaDagua ?code . FILTER NOT EXISTS { $this a ?value } }
-                UNION
-                { $this a ?value . FILTER NOT EXISTS { $this edgv:tipoMassaDagua ?code } }
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted class {?value} does not match tipoMassaDagua.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                ?value owl:equivalentClass/owl:intersectionOf/rdf:rest*/rdf:first ?r .
+                ?r owl:onProperty edgv:tipoMassaDagua ; owl:hasValue ?code .
+                { $this edgv:tipoMassaDagua ?code . FILTER NOT EXISTS { $this a ?value } }
+                UNION
+                { $this a ?value . FILTER NOT EXISTS { $this edgv:tipoMassaDagua ?code } }
             }") ]
 	Message: Asserted class https://w3id.org/fair-bc250-mg/ontology#Lake does not match tipoMassaDagua.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -253,38 +247,45 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: wbs:MassaDaguaShape
 	Focus Node: wb:900001
 	Value Node: :Reservoir
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted class {?value} does not match tipoMassaDagua.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                ?value owl:equivalentClass/owl:intersectionOf/rdf:rest*/rdf:first ?r .
-                ?r owl:onProperty edgv:tipoMassaDagua ; owl:hasValue ?code .
-                { $this edgv:tipoMassaDagua ?code . FILTER NOT EXISTS { $this a ?value } }
-                UNION
-                { $this a ?value . FILTER NOT EXISTS { $this edgv:tipoMassaDagua ?code } }
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Asserted class {?value} does not match tipoMassaDagua.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                ?value owl:equivalentClass/owl:intersectionOf/rdf:rest*/rdf:first ?r .
+                ?r owl:onProperty edgv:tipoMassaDagua ; owl:hasValue ?code .
+                { $this edgv:tipoMassaDagua ?code . FILTER NOT EXISTS { $this a ?value } }
+                UNION
+                { $this a ?value . FILTER NOT EXISTS { $this edgv:tipoMassaDagua ?code } }
             }") ]
 	Message: Asserted class https://w3id.org/fair-bc250-mg/ontology#Reservoir does not match tipoMassaDagua.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: wbs:MassaDaguaShape
+	Focus Node: wb:900013
+	Value Node: wb:900013
+	Source Constraint: wbs:WithinOrIntersects
+	Message: States both geo:sfWithin and geo:sfIntersects wd:Q39109: sfIntersects is stated only when the resource is not within the state.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: wbs:WaterFeatureShape
 	Focus Node: wf:900000
 	Value Node: :ReservoirFeature
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Feature class {?value} does not follow from its parts.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                BIND (EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } AS ?wide)
-                BIND (EXISTS { $this wbo:hasPart/a edgv:Trecho_Drenagem } AS ?lines)
-                BIND (EXISTS { $this wbo:hasPart ?p . ?p a edgv:Massa_Dagua .
-                               FILTER NOT EXISTS { ?p a wbo:WideRiverStretch } } AS ?otherPolygon)
-                BIND (EXISTS { $this wbo:hasPart/a wbo:Lake } AS ?lake)
-                BIND (EXISTS { $this wbo:hasPart/a wbo:Reservoir } AS ?reservoir)
-                BIND (EXISTS { $this wbo:externalClassification/a wbo:RiverByGazetteers } AS ?gRiver)
-                BIND (EXISTS { $this wbo:externalClassification/a wbo:LakeByGazetteers } AS ?gLake)
-                BIND (EXISTS { $this wbo:externalClassification/a wbo:ReservoirByGazetteers } AS ?gReservoir)
-                { BIND (wbo:River AS ?value) }
-                UNION { BIND (wbo:LakeFeature AS ?value) }
-                UNION { BIND (wbo:ReservoirFeature AS ?value) }
-                BIND (IF(?value = wbo:River, ?wide || (?lines && !?otherPolygon) || ?gRiver,
-                      IF(?value = wbo:LakeFeature, ?lake || ?gLake, ?reservoir || ?gReservoir)) AS ?expected)
-                BIND (EXISTS { $this a ?value } AS ?asserted)
-                FILTER (?expected != ?asserted)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Feature class {?value} does not follow from its parts.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                BIND (EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } AS ?wide)
+                BIND (EXISTS { $this wbo:hasPart/a edgv:Trecho_Drenagem } AS ?lines)
+                BIND (EXISTS { $this wbo:hasPart ?p . ?p a edgv:Massa_Dagua .
+                               FILTER NOT EXISTS { ?p a wbo:WideRiverStretch } } AS ?otherPolygon)
+                BIND (EXISTS { $this wbo:hasPart/a wbo:Lake } AS ?lake)
+                BIND (EXISTS { $this wbo:hasPart/a wbo:Reservoir } AS ?reservoir)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:RiverByGazetteers } AS ?gRiver)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:LakeByGazetteers } AS ?gLake)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:ReservoirByGazetteers } AS ?gReservoir)
+                { BIND (wbo:River AS ?value) }
+                UNION { BIND (wbo:LakeFeature AS ?value) }
+                UNION { BIND (wbo:ReservoirFeature AS ?value) }
+                BIND (IF(?value = wbo:River, ?wide || (?lines && !?otherPolygon) || ?gRiver,
+                      IF(?value = wbo:LakeFeature, ?lake || ?gLake, ?reservoir || ?gReservoir)) AS ?expected)
+                BIND (EXISTS { $this a ?value } AS ?asserted)
+                FILTER (?expected != ?asserted)
             }") ]
 	Message: Feature class https://w3id.org/fair-bc250-mg/ontology#ReservoirFeature does not follow from its parts.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -292,24 +293,24 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: wbs:WaterFeatureShape
 	Focus Node: wf:900006
 	Value Node: :LakeFeature
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Feature class {?value} does not follow from its parts.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                BIND (EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } AS ?wide)
-                BIND (EXISTS { $this wbo:hasPart/a edgv:Trecho_Drenagem } AS ?lines)
-                BIND (EXISTS { $this wbo:hasPart ?p . ?p a edgv:Massa_Dagua .
-                               FILTER NOT EXISTS { ?p a wbo:WideRiverStretch } } AS ?otherPolygon)
-                BIND (EXISTS { $this wbo:hasPart/a wbo:Lake } AS ?lake)
-                BIND (EXISTS { $this wbo:hasPart/a wbo:Reservoir } AS ?reservoir)
-                BIND (EXISTS { $this wbo:externalClassification/a wbo:RiverByGazetteers } AS ?gRiver)
-                BIND (EXISTS { $this wbo:externalClassification/a wbo:LakeByGazetteers } AS ?gLake)
-                BIND (EXISTS { $this wbo:externalClassification/a wbo:ReservoirByGazetteers } AS ?gReservoir)
-                { BIND (wbo:River AS ?value) }
-                UNION { BIND (wbo:LakeFeature AS ?value) }
-                UNION { BIND (wbo:ReservoirFeature AS ?value) }
-                BIND (IF(?value = wbo:River, ?wide || (?lines && !?otherPolygon) || ?gRiver,
-                      IF(?value = wbo:LakeFeature, ?lake || ?gLake, ?reservoir || ?gReservoir)) AS ?expected)
-                BIND (EXISTS { $this a ?value } AS ?asserted)
-                FILTER (?expected != ?asserted)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Feature class {?value} does not follow from its parts.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                BIND (EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } AS ?wide)
+                BIND (EXISTS { $this wbo:hasPart/a edgv:Trecho_Drenagem } AS ?lines)
+                BIND (EXISTS { $this wbo:hasPart ?p . ?p a edgv:Massa_Dagua .
+                               FILTER NOT EXISTS { ?p a wbo:WideRiverStretch } } AS ?otherPolygon)
+                BIND (EXISTS { $this wbo:hasPart/a wbo:Lake } AS ?lake)
+                BIND (EXISTS { $this wbo:hasPart/a wbo:Reservoir } AS ?reservoir)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:RiverByGazetteers } AS ?gRiver)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:LakeByGazetteers } AS ?gLake)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:ReservoirByGazetteers } AS ?gReservoir)
+                { BIND (wbo:River AS ?value) }
+                UNION { BIND (wbo:LakeFeature AS ?value) }
+                UNION { BIND (wbo:ReservoirFeature AS ?value) }
+                BIND (IF(?value = wbo:River, ?wide || (?lines && !?otherPolygon) || ?gRiver,
+                      IF(?value = wbo:LakeFeature, ?lake || ?gLake, ?reservoir || ?gReservoir)) AS ?expected)
+                BIND (EXISTS { $this a ?value } AS ?asserted)
+                FILTER (?expected != ?asserted)
             }") ]
 	Message: Feature class https://w3id.org/fair-bc250-mg/ontology#LakeFeature does not follow from its parts.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -317,24 +318,24 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: wbs:WaterFeatureShape
 	Focus Node: wf:900006
 	Value Node: :River
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Feature class {?value} does not follow from its parts.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                BIND (EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } AS ?wide)
-                BIND (EXISTS { $this wbo:hasPart/a edgv:Trecho_Drenagem } AS ?lines)
-                BIND (EXISTS { $this wbo:hasPart ?p . ?p a edgv:Massa_Dagua .
-                               FILTER NOT EXISTS { ?p a wbo:WideRiverStretch } } AS ?otherPolygon)
-                BIND (EXISTS { $this wbo:hasPart/a wbo:Lake } AS ?lake)
-                BIND (EXISTS { $this wbo:hasPart/a wbo:Reservoir } AS ?reservoir)
-                BIND (EXISTS { $this wbo:externalClassification/a wbo:RiverByGazetteers } AS ?gRiver)
-                BIND (EXISTS { $this wbo:externalClassification/a wbo:LakeByGazetteers } AS ?gLake)
-                BIND (EXISTS { $this wbo:externalClassification/a wbo:ReservoirByGazetteers } AS ?gReservoir)
-                { BIND (wbo:River AS ?value) }
-                UNION { BIND (wbo:LakeFeature AS ?value) }
-                UNION { BIND (wbo:ReservoirFeature AS ?value) }
-                BIND (IF(?value = wbo:River, ?wide || (?lines && !?otherPolygon) || ?gRiver,
-                      IF(?value = wbo:LakeFeature, ?lake || ?gLake, ?reservoir || ?gReservoir)) AS ?expected)
-                BIND (EXISTS { $this a ?value } AS ?asserted)
-                FILTER (?expected != ?asserted)
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Feature class {?value} does not follow from its parts.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                BIND (EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } AS ?wide)
+                BIND (EXISTS { $this wbo:hasPart/a edgv:Trecho_Drenagem } AS ?lines)
+                BIND (EXISTS { $this wbo:hasPart ?p . ?p a edgv:Massa_Dagua .
+                               FILTER NOT EXISTS { ?p a wbo:WideRiverStretch } } AS ?otherPolygon)
+                BIND (EXISTS { $this wbo:hasPart/a wbo:Lake } AS ?lake)
+                BIND (EXISTS { $this wbo:hasPart/a wbo:Reservoir } AS ?reservoir)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:RiverByGazetteers } AS ?gRiver)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:LakeByGazetteers } AS ?gLake)
+                BIND (EXISTS { $this wbo:externalClassification/a wbo:ReservoirByGazetteers } AS ?gReservoir)
+                { BIND (wbo:River AS ?value) }
+                UNION { BIND (wbo:LakeFeature AS ?value) }
+                UNION { BIND (wbo:ReservoirFeature AS ?value) }
+                BIND (IF(?value = wbo:River, ?wide || (?lines && !?otherPolygon) || ?gRiver,
+                      IF(?value = wbo:LakeFeature, ?lake || ?gLake, ?reservoir || ?gReservoir)) AS ?expected)
+                BIND (EXISTS { $this a ?value } AS ?asserted)
+                FILTER (?expected != ?asserted)
             }") ]
 	Message: Feature class https://w3id.org/fair-bc250-mg/ontology#River does not follow from its parts.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -342,10 +343,10 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: wbs:WaterFeatureShape
 	Focus Node: wf:900006
 	Value Node: wb:900003
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("hasPart {?value} has no matching isPartOf.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                $this wbo:hasPart ?value .
-                FILTER NOT EXISTS { ?value wbo:isPartOf $this }
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("hasPart {?value} has no matching isPartOf.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:hasPart ?value .
+                FILTER NOT EXISTS { ?value wbo:isPartOf $this }
             }") ]
 	Message: hasPart https://w3id.org/fair-bc250-mg/waterbody/900003 has no matching isPartOf.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
@@ -353,31 +354,77 @@ Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SP
 	Source Shape: wbs:WaterFeatureShape
 	Focus Node: wf:900007
 	Value Node: wd:Q123
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("A Wikidata link needs a name (rdfs:label) to justify the match, and must be the item of its external classification.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                $this skos:closeMatch ?value .
-                FILTER (NOT EXISTS { $this rdfs:label ?name }
-                        || NOT EXISTS { $this wbo:externalClassification/wbo:wikidataItem ?value })
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("A Wikidata link needs a name (rdfs:label) to justify the match, and must be the item of its external classification.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this skos:closeMatch ?value .
+                FILTER (NOT EXISTS { $this rdfs:label ?name }
+                        || NOT EXISTS { $this wbo:externalClassification/wbo:wikidataItem ?value })
             }") ]
 	Message: A Wikidata link needs a name (rdfs:label) to justify the match, and must be the item of its external classification.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: wbs:WaterFeatureShape
+	Focus Node: wf:900009
+	Value Node: Literal("sfWithin, but a part is not within")
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("The relation to Minas Gerais does not follow from the parts: {?value}.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                BIND (EXISTS { $this geo:sfWithin wd:Q39109 } AS ?within)
+                BIND (EXISTS { $this geo:sfIntersects wd:Q39109 } AS ?intersects)
+                BIND (EXISTS { $this wbo:hasPart ?p .
+                               FILTER NOT EXISTS { ?p geo:sfWithin wd:Q39109 } } AS ?partNotWithin)
+                BIND (EXISTS { $this wbo:hasPart/(geo:sfWithin|geo:sfIntersects) wd:Q39109 } AS ?partInState)
+                BIND (IF(?within && ?partNotWithin, "sfWithin, but a part is not within",
+                      IF(?intersects && !?partNotWithin, "sfIntersects, but every part is within (use sfWithin)",
+                      IF(?intersects && !?partInState, "sfIntersects, but no part lies in or intersects the state",
+                      IF(!?within && !?intersects && ?partInState, "no relation, but a part lies in or intersects the state",
+                      "")))) AS ?value)
+                FILTER (?value != "")
+            }") ]
+	Message: The relation to Minas Gerais does not follow from the parts: sfWithin, but a part is not within.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: wbs:WaterFeatureShape
+	Focus Node: wf:900011
+	Value Node: Literal("no relation, but a part lies in or intersects the state")
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("The relation to Minas Gerais does not follow from the parts: {?value}.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                BIND (EXISTS { $this geo:sfWithin wd:Q39109 } AS ?within)
+                BIND (EXISTS { $this geo:sfIntersects wd:Q39109 } AS ?intersects)
+                BIND (EXISTS { $this wbo:hasPart ?p .
+                               FILTER NOT EXISTS { ?p geo:sfWithin wd:Q39109 } } AS ?partNotWithin)
+                BIND (EXISTS { $this wbo:hasPart/(geo:sfWithin|geo:sfIntersects) wd:Q39109 } AS ?partInState)
+                BIND (IF(?within && ?partNotWithin, "sfWithin, but a part is not within",
+                      IF(?intersects && !?partNotWithin, "sfIntersects, but every part is within (use sfWithin)",
+                      IF(?intersects && !?partInState, "sfIntersects, but no part lies in or intersects the state",
+                      IF(!?within && !?intersects && ?partInState, "no relation, but a part lies in or intersects the state",
+                      "")))) AS ?value)
+                FILTER (?value != "")
+            }") ]
+	Message: The relation to Minas Gerais does not follow from the parts: no relation, but a part lies in or intersects the state.
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:900011
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data only because it crosses a Minas Gerais water body (or is made of such lines).
 Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
 	Severity: sh:Warning
 	Source Shape: wbs:GazetteerVersusIbgeRule
 	Focus Node: wf:900007
 	Value Node: :ReservoirFeature
-	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
-            SELECT $this ?value WHERE {
-                $this wbo:externalClassification ?ec .
-                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
-                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
-                UNION
-                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
-                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
-                UNION
-                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
-                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
-                # ... and the IBGE types point elsewhere
-                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
-                                FILTER (?code NOT IN (tmd:Outros)) }
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Wikidata and GeoNames say {?value}; the IBGE types of its polygons say otherwise.") ; sh:prefixes wbs:prefixes ; sh:select Literal("
+            SELECT $this ?value WHERE {
+                $this wbo:externalClassification ?ec .
+                { ?ec a wbo:RiverByGazetteers . BIND (wbo:River AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:WideRiverStretch } }
+                UNION
+                { ?ec a wbo:LakeByGazetteers . BIND (wbo:LakeFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Lake } }
+                UNION
+                { ?ec a wbo:ReservoirByGazetteers . BIND (wbo:ReservoirFeature AS ?value)
+                  FILTER NOT EXISTS { $this wbo:hasPart/a wbo:Reservoir } }
+                # ... and the IBGE types point elsewhere
+                FILTER EXISTS { $this wbo:hasPart/edgv:tipoMassaDagua ?code
+                                FILTER (?code NOT IN (tmd:Outros)) }
             }") ]
 	Message: Wikidata and GeoNames say https://w3id.org/fair-bc250-mg/ontology#ReservoirFeature; the IBGE types of its polygons say otherwise.

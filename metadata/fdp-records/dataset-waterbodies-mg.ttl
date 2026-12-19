@@ -7,68 +7,95 @@
 <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person;
   foaf:name "Felipe Torres Schowantz" .
 
-<http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090> a dcat:Resource,
+<http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc> a dcat:Resource,
     dcat:Dataset;
   dcterms:title "Water bodies of Minas Gerais from the IBGE BC250 2025, as linked data"@en;
   <http://www.w3.org/2000/01/rdf-schema#label> "Water bodies of Minas Gerais from the IBGE BC250 2025, as linked data";
-  dcat:version "0.5.5";
-  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-18T10:49:19.211806626Z"^^xsd:dateTime;
-  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-18T10:49:20.956507341Z"^^xsd:dateTime;
+  dcat:version "0.5.6";
+  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-19T01:25:20.968034054Z"^^xsd:dateTime;
+  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-19T01:25:22.427399691Z"^^xsd:dateTime;
   dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
-  dcterms:description "The 1,607 water body polygons of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) inside Minas Gerais, the 6,837 drainage lines that cross them and the 3,173 water features (whole rivers, lakes and reservoirs) they form, in RDF. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O) and, where known, to Wikidata and GeoNames."@en;
+  dcterms:description "The 1,607 water body polygons of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) of Minas Gerais (selected by their representative point and kept whole, so a few cross the state border), the 6,837 drainage lines that cross them and the 3,173 water features (whole rivers, lakes and reservoirs) they form, in RDF. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O) and, where known, to Wikidata and GeoNames."@en;
   dcterms:conformsTo <https://github.com/dsgoficial/modelagens/blob/master/edgv_300/master_file_300.json>,
     <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf>, <https://w3id.org/fair-bc250-mg/ontology>,
     <http://www.opengis.net/doc/IS/geosparql/1.1>, <http://localhost:8080/profile/2f08228e-1789-40f8-84cd-28e3288c3604>;
   dcterms:language <http://publications.europa.eu/resource/authority/language/ENG>;
-  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090#identifier>;
+  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc#identifier>;
   dcterms:identifier "https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg";
   dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
   dcterms:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
   dcterms:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
-  dcterms:hasVersion "0.5.5";
-  dcterms:isPartOf <http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed>;
+  dcterms:hasVersion "0.5.6";
+  dcterms:isPartOf <http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210>;
   dcat:contactPoint <https://w3id.org/fair-bc250-mg/contact>;
   dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg>;
-  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090/metrics/445c0a70d1e214e545b261559e2842f4>,
-    <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
-  dcterms:issued "2026-12-18T00:00:00+00:00"^^xsd:dateTime;
-  dcterms:modified "2026-12-18T00:00:00+00:00"^^xsd:dateTime;
+  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc/metrics/445c0a70d1e214e545b261559e2842f4>,
+    <http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
+  dcterms:issued "2026-12-19T00:00:00+00:00"^^xsd:dateTime;
+  dcterms:modified "2026-12-19T00:00:00+00:00"^^xsd:dateTime;
   dcterms:source <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia>;
-  dcterms:spatial [ a dcterms:Location;
-      dcat:bbox "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-51.0079 -22.6129, -51.0079 -14.7020, -40.0338 -14.7020, -40.0338 -22.6129, -51.0079 -22.6129))"^^<http://www.opengis.net/ont/geosparql#wktLiteral>
+  dcterms:spatial <http://www.wikidata.org/entity/Q39109>, [ a dcterms:Location;
+      dcat:bbox "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-51.0494 -22.9228, -51.0494 -14.2321, -39.8567 -14.2321, -39.8567 -22.9228, -51.0494 -22.9228))"^^<http://www.opengis.net/ont/geosparql#wktLiteral>;
+      <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://www.wikidata.org/entity/Q39109>;
+      <http://www.w3.org/2004/02/skos/core#prefLabel> "Minas Gerais, Brazil (bounding box of the IBGE BC250 2025 state boundary)"@en,
+        "Minas Gerais, Brasil (retângulo envolvente do limite estadual da BC250 2025 do IBGE)"@pt
     ], [ a dcterms:Location;
-      dcat:bbox "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-22.6129 -51.0079, -14.7020 -51.0079, -14.7020 -40.0338, -22.6129 -40.0338, -22.6129 -51.0079))"^^<http://www.opengis.net/ont/geosparql#wktLiteral>
-    ], <http://www.wikidata.org/entity/Q39109>;
+      dcat:bbox "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-22.6129 -51.0079, -14.7020 -51.0079, -14.7020 -40.0338, -22.6129 -40.0338, -22.6129 -51.0079))"^^<http://www.opengis.net/ont/geosparql#wktLiteral>;
+      <http://www.w3.org/2004/02/skos/core#prefLabel> "Extent of the water body geometries"@en,
+        "Extensão das geometrias das massas d'água"@pt
+    ], [ a dcterms:Location;
+      dcat:bbox "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-51.0079 -22.6129, -51.0079 -14.7020, -40.0338 -14.7020, -40.0338 -22.6129, -51.0079 -22.6129))"^^<http://www.opengis.net/ont/geosparql#wktLiteral>;
+      <http://www.w3.org/2004/02/skos/core#prefLabel> "Extent of the water body geometries"@en,
+        "Extensão das geometrias das massas d'água"@pt
+    ];
   dcat:keyword "ET-EDGV"@en, "hydrography"@en, "BC250"@en, "Minas Gerais"@en, "lake"@en,
     "linked data"@en, "reservoir"@en, "river"@en, "water body"@en, "BC250"@pt, "ET-EDGV"@pt,
     "Minas Gerais"@pt, "dados ligados"@pt, "hidrografia"@pt, "lago"@pt, "massa d'água"@pt,
-    "represa"@pt, "rio"@pt;
+    "represa"@pt, "rio"@pt, "Brazil"@en, "IBGE"@en, "drainage"@en, "Brasil"@pt, "IBGE"@pt,
+    "drenagem"@pt;
   dcat:theme <http://inspire.ec.europa.eu/theme/hy>, <http://publications.europa.eu/resource/authority/data-theme/ENVI>;
   <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia>;
-  dcat:distribution <http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a>,
-    <http://localhost:8080/distribution/afd95f08-fed6-4de0-8103-1d224ee43a3e>, <http://localhost:8080/distribution/5ab30307-d767-4243-9909-6188c02743fd>,
-    <http://localhost:8080/distribution/108daae3-aa35-44d4-b95b-33a8c488589d>, <http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d>;
-  <http://www.w3.org/ns/adms#versionNotes> "Release v0.5.5; data built by scripts 01 to 04 of the repository; map scale 1:250,000."@en .
+  dcat:distribution <http://localhost:8080/distribution/6ac4ea3a-66df-43b1-9801-72d2449bdac5>,
+    <http://localhost:8080/distribution/7d42e30a-1da9-4e6e-85a0-2f38fef62187>, <http://localhost:8080/distribution/36ab725a-2e96-4a4e-8f23-ef1cc431977e>,
+    <http://localhost:8080/distribution/88d04b73-f44e-441c-8893-56973e1cf245>, <http://localhost:8080/distribution/996787ea-0d0b-4fed-bf4d-14faed2ca7a2>;
+  <http://www.w3.org/ns/adms#versionNotes> "Release v0.5.6; data built by scripts 01 to 04 of the repository; map scale 1:250,000."@en,
+    "Versão v0.5.6; dados gerados pelos scripts 01 a 04 do repositório; escala 1:250.000."@pt;
+  dcterms:bibliographicCitation "Torres Schowantz, F. (2026). Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology (Version 0.5.6) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25374962";
+  <http://www.w3.org/ns/prov#wasGeneratedBy> [ a <http://www.w3.org/ns/prov#Activity>;
+      <http://www.w3.org/2000/01/rdf-schema#label> "FAIRification of the IBGE BC250 2025 water bodies of Minas Gerais (pipeline scripts 01 to 04, release v0.5.6)"@en,
+        "FAIRificação das massas d'água de Minas Gerais da BC250 2025 do IBGE (scripts 01 a 04, versão v0.5.6)"@pt;
+      <http://www.w3.org/2000/01/rdf-schema#comment> "Times from the files of the run: start = first IBGE WFS download (oldest modification time in data/raw/), end = last write of data/processed/waterbodies_mg.ttl; Wikidata and GeoNames lookups retrieved 2026-12-13T09:21:11+00:00 (data/raw/external/retrieved.json)."@en;
+      <http://www.w3.org/ns/prov#endedAtTime> "2026-12-18T15:37:43+00:00"^^xsd:dateTime;
+      <http://www.w3.org/ns/prov#qualifiedAssociation> [ a <http://www.w3.org/ns/prov#Association>;
+          <http://www.w3.org/ns/prov#agent> <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
+          <http://www.w3.org/ns/prov#hadPlan> <https://github.com/Adauto-jeroboao/fair-bc250-mg/tree/v0.5.6>
+        ];
+      <http://www.w3.org/ns/prov#startedAtTime> "2026-10-29T11:22:15+00:00"^^xsd:dateTime;
+      <http://www.w3.org/ns/prov#used> <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia>,
+        <https://github.com/Adauto-jeroboao/fair-bc250-mg/tree/v0.5.6>, <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=CCAR:BC250_2025_lml_unidade_federacao_a>,
+        <https://www.geonames.org/>, <https://www.wikidata.org/>;
+      <http://www.w3.org/ns/prov#wasAssociatedWith> <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>
+    ] .
 
-<http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090#identifier> a
+<http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc#identifier> a
     <http://purl.org/spar/datacite/Identifier>;
-  dcterms:identifier "http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090" .
+  dcterms:identifier "http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc" .
 
-<http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090/metrics/445c0a70d1e214e545b261559e2842f4>
+<http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc/metrics/445c0a70d1e214e545b261559e2842f4>
   <http://semanticscience.org/resource/SIO_000628> <https://www.ietf.org/rfc/rfc3986.txt>;
   <http://semanticscience.org/resource/SIO_000332> <https://www.ietf.org/rfc/rfc3986.txt> .
 
-<http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090/metrics/5d27e854a9e78eb3f663331cd47cdc13>
+<http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc/metrics/5d27e854a9e78eb3f663331cd47cdc13>
   <http://semanticscience.org/resource/SIO_000628> <https://www.wikidata.org/wiki/Q8777>;
   <http://semanticscience.org/resource/SIO_000332> <https://www.wikidata.org/wiki/Q8777> .
 
 <http://localhost:8080/distribution/> a ldp:DirectContainer;
   dcterms:title "Distributions";
-  ldp:membershipResource <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090>;
+  ldp:membershipResource <http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc>;
   ldp:hasMemberRelation dcat:distribution;
-  ldp:contains <http://localhost:8080/distribution/226c7309-db3f-4994-ae82-7b6f788f1c4a>,
-    <http://localhost:8080/distribution/afd95f08-fed6-4de0-8103-1d224ee43a3e>, <http://localhost:8080/distribution/5ab30307-d767-4243-9909-6188c02743fd>,
-    <http://localhost:8080/distribution/108daae3-aa35-44d4-b95b-33a8c488589d>, <http://localhost:8080/distribution/134d4aa7-7f33-4eaf-9f9a-35a99366655d> .
+  ldp:contains <http://localhost:8080/distribution/6ac4ea3a-66df-43b1-9801-72d2449bdac5>,
+    <http://localhost:8080/distribution/7d42e30a-1da9-4e6e-85a0-2f38fef62187>, <http://localhost:8080/distribution/36ab725a-2e96-4a4e-8f23-ef1cc431977e>,
+    <http://localhost:8080/distribution/88d04b73-f44e-441c-8893-56973e1cf245>, <http://localhost:8080/distribution/996787ea-0d0b-4fed-bf4d-14faed2ca7a2> .
 
 <http://localhost:8080/profile/2f08228e-1789-40f8-84cd-28e3288c3604> <http://www.w3.org/2000/01/rdf-schema#label>
     "Dataset Profile" .

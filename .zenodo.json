@@ -1,7 +1,8 @@
 {
   "upload_type": "dataset",
   "title": "Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology",
-  "description": "<p>FAIRified version of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) water bodies inside Minas Gerais, Brazil: 1,607 water body polygons, the 6,837 drainage lines that cross them and the 3,173 water features (whole rivers, lakes and reservoirs) they form, in RDF (Turtle).</p><p>Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR, encoded as an OWL/SKOS ontology with definitions in Portuguese and English. An application ontology defines lakes, reservoirs and rivers from the ET-EDGV attributes and maps the terms to Wikidata, GeoNames, ENVO, INSPIRE and GeoSPARQL. Geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O).</p><p>Includes the pipeline (Python), SHACL shapes, SPARQL queries, DCAT catalogue records (metadata/catalog.ttl) and the decision report. Extension of the FAIR Data course project, University of Twente.</p><p>Source data: IBGE, BC250 2025, open government data (Decree 8.777/2016), reused with attribution.</p>",
+  "description": "<p>FAIRified version of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) water bodies of Minas Gerais, Brazil: 1,607 water body polygons (18 of them cross the state border), the 6,837 drainage lines that cross them and the 3,173 water features (whole rivers, lakes and reservoirs) they form, in RDF (Turtle).</p><p>Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR, encoded as an OWL/SKOS ontology with definitions in Portuguese and English. An application ontology defines lakes, reservoirs and rivers from the ET-EDGV attributes and maps the terms to Wikidata, GeoNames, ENVO, INSPIRE and GeoSPARQL. Geometries are GeoSPARQL WKT in SIRGAS 2000; every record states whether it lies within Minas Gerais or crosses its border (GeoSPARQL, computed from the IBGE state boundary) and links to its IBGE source record (PROV-O).</p><p>Includes the pipeline (Python), SHACL shapes, SPARQL queries, a SPARQL query page that runs in the browser (docs/query/), DCAT catalogue records (metadata/catalog.ttl) and the decision report. Extension of the FAIR Data course project, University of Twente.</p><p>Source data: IBGE, BC250 2025, open government data (Decree 8.777/2016), reused with attribution. Any reuse of the data must credit IBGE: <em>Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025.</em> See NOTICE in the repository.</p><p><strong>Resumo em português:</strong> versão FAIR das massas d'água de Minas Gerais da Base Cartográfica Contínua do Brasil na escala 1:250.000 do IBGE (BC250, versão 2025): 1.607 polígonos de massa d'água (18 cruzam a divisa do estado), os 6.837 trechos de drenagem que os cruzam e as 3.173 feições hídricas (rios, lagos e represas inteiros) que eles formam, como dados ligados em RDF (Turtle). Classes e valores seguem a ET-EDGV 3.0 da DSG e da CONCAR, codificada como ontologia OWL/SKOS com definições em português e inglês; uma ontologia de aplicação define lagos, represas e rios a partir dos atributos da ET-EDGV e liga os termos ao Wikidata, GeoNames, ENVO, INSPIRE e GeoSPARQL. Geometrias em WKT GeoSPARQL, SIRGAS 2000; cada registro aponta para o registro de origem no WFS do IBGE (PROV-O). Inclui o código (Python), as formas SHACL, consultas SPARQL, uma página de consulta SPARQL que roda no navegador e o catálogo DCAT. Área: estado de Minas Gerais, Brasil (retângulo envolvente da divisa estadual: longitude -51,05 a -39,86, latitude -22,92 a -14,23, SIRGAS 2000).</p>",
+  "notes": "Source and credit: Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025. Reused as open government data (Decree 8.777/2016). Whether IBGE's terms allow redistribution of a derived version under CC BY 4.0 has not been confirmed with IBGE (see NOTICE and docs/fair-assessment.md). Spatial coverage: the state of Minas Gerais, Brazil, bounding box of the IBGE state boundary W -51.05, S -22.92, E -39.86, N -14.23 (SIRGAS 2000, EPSG:4674).",
   "creators": [
     {
       "name": "Torres Schowantz, Felipe",
@@ -10,7 +11,7 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "language": "eng",
   "keywords": [
     "hydrography",
@@ -22,7 +23,28 @@
     "IBGE",
     "Minas Gerais",
     "GeoSPARQL",
-    "FAIR"
+    "FAIR",
+    "lake",
+    "river",
+    "reservoir",
+    "Brazil",
+    "hidrografia",
+    "massa d'água",
+    "lago",
+    "rio",
+    "represa",
+    "dados ligados",
+    "ontologia",
+    "Brasil",
+    "BC250 2025"
+  ],
+  "locations": [
+    {
+      "place": "Minas Gerais, Brazil",
+      "lat": -18.5,
+      "lon": -44.6,
+      "description": "Approximate centroid of the state of Minas Gerais. The data cover the state: bounding box of the IBGE state boundary W -51.05, S -22.92, E -39.86, N -14.23 (SIRGAS 2000, EPSG:4674); Wikidata Q39109."
+    }
   ],
   "related_identifiers": [
     {

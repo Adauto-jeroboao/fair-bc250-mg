@@ -54,9 +54,12 @@ wbs:MassaDaguaShape
     # Only the properties below are allowed: catches typos and ET-EDGV 2.1.3 names
     # (e.g. salinidade). dct:identifier is inferred from wbo:ibgeFeatureId.
     sh:closed true ;
-    # geo:sfIntersects is inferred from contemTrechoDrenagem / dentroDeMassaDagua
-    # (subproperties in wbmg 0.5.3), so it is allowed too.
+    # geo:sfIntersects is stated for Minas Gerais when the geometry intersects
+    # (crosses or touches) the border without lying entirely in the state, and
+    # inferred from contemTrechoDrenagem / dentroDeMassaDagua (subproperties in
+    # wbmg 0.5.3), so it is allowed too (see wbs:inMinasGerais).
     sh:ignoredProperties ( rdf:type dct:identifier geo:sfIntersects ) ;
+    sh:sparql wbs:WithinOrIntersects ;
 
     sh:property [
         sh:path rdf:type ;
@@ -108,8 +111,11 @@ wbs:MassaDaguaShape
         sh:class edgv:Trecho_Drenagem ;
     ] ;
 
-    # Water feature it belongs to, geometry, location, provenance
-    sh:property wbs:isPartOf , wbs:sfWithin ;
+    # Water feature it belongs to, geometry, location, provenance.
+    # Kept because its representative point is in Minas Gerais, so it always lies
+    # in the state (sfWithin) or intersects (crosses or touches) its border
+    # (sfIntersects).
+    sh:property wbs:isPartOf , wbs:sfWithin , wbs:inMinasGerais ;
     sh:property [
         sh:path geo:hasGeometry ;
         sh:minCount 1 ; sh:maxCount 1 ;
@@ -195,9 +201,12 @@ wbs:TrechoDrenagemShape
     sh:nodeKind sh:IRI ;
     sh:pattern "^https://w3id\\.org/fair-bc250-mg/drainage/[0-9]+$" ;
     sh:closed true ;
-    # geo:sfIntersects is inferred from contemTrechoDrenagem / dentroDeMassaDagua
-    # (subproperties in wbmg 0.5.3), so it is allowed too.
+    # geo:sfIntersects is stated for Minas Gerais when the geometry intersects
+    # (crosses or touches) the border without lying entirely in the state, and
+    # inferred from contemTrechoDrenagem / dentroDeMassaDagua (subproperties in
+    # wbmg 0.5.3), so it is allowed too (see wbs:inMinasGerais).
     sh:ignoredProperties ( rdf:type dct:identifier geo:sfIntersects ) ;
+    sh:sparql wbs:WithinOrIntersects ;
 
     sh:property [
         sh:path rdf:type ;
@@ -230,7 +239,9 @@ wbs:TrechoDrenagemShape
         sh:message "Only drainage lines that cross a water body are in scope." ;
     ] ;
 
-    sh:property wbs:isPartOf , wbs:sfWithin ;
+    # Kept because it crosses a Minas Gerais water body, which may itself cross or
+    # touch the border: a line wholly outside the state has no relation to it (sh:Info).
+    sh:property wbs:isPartOf , wbs:sfWithin , wbs:inMinasGeraisInfo ;
     sh:property [
         sh:path geo:hasGeometry ;
         sh:minCount 1 ; sh:maxCount 1 ;
@@ -284,7 +295,8 @@ wbs:WaterFeatureShape
         sh:or ( [ sh:class edgv:Massa_Dagua ] [ sh:class edgv:Trecho_Drenagem ] ) ;
         sh:message "A water feature is made of Massa_Dagua polygons and Trecho_Drenagem lines." ;
     ] ;
-    sh:property wbs:sfWithin ;
+    # A feature made only of drainage lines outside the state has no relation to it.
+    sh:property wbs:sfWithin , wbs:sfIntersects , wbs:inMinasGeraisInfo ;
     sh:property [
         sh:path geo:hasGeometry ;
         sh:minCount 1 ; sh:maxCount 1 ;
@@ -312,6 +324,34 @@ wbs:WaterFeatureShape
                 $this skos:closeMatch ?value .
                 FILTER (NOT EXISTS { $this rdfs:label ?name }
                         || NOT EXISTS { $this wbo:externalClassification/wbo:wikidataItem ?value })
+            }""" ;
+    ] ;
+    # The relation to Minas Gerais must follow from the parts (04_to_rdf.py):
+    # sfWithin when every part is within, none when no part is within or
+    # intersects the border, sfIntersects otherwise. A feature stating both
+    # sfWithin and sfIntersects is caught here too (one of the first two cases).
+    # 04_to_rdf.py also counts as within a feature that has a part lying exactly
+    # on the border (covered by the state but not within, so the part itself is
+    # sfIntersects) when the other parts are within. The triples cannot tell such
+    # a part from one that crosses the border, so this rule stays stricter and
+    # would report that feature; no feature in the data has such a part.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The relation to Minas Gerais does not follow from the parts: {?value}." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                BIND (EXISTS { $this geo:sfWithin wd:Q39109 } AS ?within)
+                BIND (EXISTS { $this geo:sfIntersects wd:Q39109 } AS ?intersects)
+                BIND (EXISTS { $this wbo:hasPart ?p .
+                               FILTER NOT EXISTS { ?p geo:sfWithin wd:Q39109 } } AS ?partNotWithin)
+                BIND (EXISTS { $this wbo:hasPart/(geo:sfWithin|geo:sfIntersects) wd:Q39109 } AS ?partInState)
+                BIND (IF(?within && ?partNotWithin, "sfWithin, but a part is not within",
+                      IF(?intersects && !?partNotWithin, "sfIntersects, but every part is within (use sfWithin)",
+                      IF(?intersects && !?partInState, "sfIntersects, but no part lies in or intersects the state",
+                      IF(!?within && !?intersects && ?partInState, "no relation, but a part lies in or intersects the state",
+                      "")))) AS ?value)
+                FILTER (?value != "")
             }""" ;
     ] ;
     sh:sparql [
@@ -625,11 +665,52 @@ wbs:isPartOf
     sh:class wbo:WaterFeature ;
     sh:message "Every polygon and line belongs to exactly one water feature." .
 
+# Location in Minas Gerais (wd:Q39109), computed by 04_to_rdf.py from each geometry
+# and the IBGE state boundary: geo:sfWithin when it lies entirely in the state,
+# geo:sfIntersects when it intersects (crosses or touches) the border without
+# lying entirely in the state, nothing when it lies outside. sfIntersects is
+# stated only when the resource is not within: GeoSPARQL's sfWithin implies
+# sfIntersects, but that implication is not materialised, so a resource that
+# touches Minas Gerais is found with geo:sfWithin|geo:sfIntersects.
 wbs:sfWithin
     sh:path geo:sfWithin ;
-    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ( wd:Q39109 ) ;
+    sh:message "geo:sfWithin is only stated for Minas Gerais (wd:Q39109)." .
+
+# Water bodies and drainage lines also get geo:sfIntersects by inference from
+# contemTrechoDrenagem / dentroDeMassaDagua, so this one is used on features only.
+wbs:sfIntersects
+    sh:path geo:sfIntersects ;
+    sh:maxCount 1 ;
+    sh:in ( wd:Q39109 ) ;
+    sh:message "geo:sfIntersects is only stated for Minas Gerais (wd:Q39109)." .
+
+wbs:inMinasGerais
+    sh:path [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ] ;
     sh:hasValue wd:Q39109 ;
-    sh:message "Every feature must be linked to Minas Gerais (wd:Q39109)." .
+    sh:message "Must lie in Minas Gerais (geo:sfWithin wd:Q39109) or intersect (cross or touch) its border (geo:sfIntersects wd:Q39109)." .
+
+# sfWithin and sfIntersects to Minas Gerais exclude each other in the data. Only
+# wd:Q39109 is tested: water bodies and drainage lines also get geo:sfIntersects
+# to each other by inference (contemTrechoDrenagem / dentroDeMassaDagua).
+# Used by MassaDaguaShape and TrechoDrenagemShape; WaterFeatureShape catches the
+# same case with its own rule on the relation to Minas Gerais.
+wbs:WithinOrIntersects
+    a sh:SPARQLConstraint ;
+    sh:message "States both geo:sfWithin and geo:sfIntersects wd:Q39109: sfIntersects is stated only when the resource is not within the state." ;
+    sh:prefixes wbs:prefixes ;
+    sh:select """
+        SELECT $this WHERE {
+            $this geo:sfWithin wd:Q39109 ;
+                  geo:sfIntersects wd:Q39109 .
+        }""" .
+
+wbs:inMinasGeraisInfo
+    sh:path [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ] ;
+    sh:hasValue wd:Q39109 ;
+    sh:severity sh:Info ;
+    sh:message "Lies outside Minas Gerais: in the data only because it crosses a Minas Gerais water body (or is made of such lines)." .
 
 # Prefixes used by the SPARQL constraints above
 wbs:prefixes
@@ -640,4 +721,6 @@ wbs:prefixes
                [ sh:prefix "tmd" ;  sh:namespace "https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/"^^xsd:anyURI ] ,
                [ sh:prefix "reg" ;  sh:namespace "https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"^^xsd:anyURI ] ,
                [ sh:prefix "wbo" ;  sh:namespace "https://w3id.org/fair-bc250-mg/ontology#"^^xsd:anyURI ] ,
-               [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .
+               [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+               [ sh:prefix "geo" ;  sh:namespace "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ] ,
+               [ sh:prefix "wd" ;   sh:namespace "http://www.wikidata.org/entity/"^^xsd:anyURI ] .

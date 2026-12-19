@@ -20,7 +20,8 @@ The default Dataset and Distribution schemas of the FDP (1.16 to 1.18) extend th
 hold only the Dataset- or Distribution-specific shape, keep every property and editor of the
 FDP default, and add our requirements. To use them, paste each file over the definition of
 the matching default schema in the FDP (Metadata schemas, Dataset / Distribution, edit,
-publish a new version), keeping "Resource" as the parent.
+publish a new version), keeping "Resource" as the parent. `scripts/06_publish_fdp.py` does the
+same through the FDP REST API.
 
 ## What they require
 

@@ -1,0 +1,58 @@
+FAIR BC250 - Water bodies of Minas Gerais
+https://github.com/Adauto-jeroboao/fair-bc250-mg
+
+Copyright (c) 2026 Felipe Torres Schowantz
+
+The data, ontologies, code and documents in this repository are licensed under
+the Creative Commons Attribution 4.0 International licence (CC BY 4.0); the full
+legal code is in the file LICENSE and at
+https://creativecommons.org/licenses/by/4.0/legalcode. You may share and adapt
+them for any purpose, provided you give appropriate credit, link to the licence
+and indicate if changes were made.
+
+
+Source data and required credit
+-------------------------------
+
+The water body and drainage data (data/original/, data/processed/) are derived
+from the Continuous Cartographic Base of Brazil at 1:250,000 (BC250), 2025
+edition, of the Brazilian Institute of Geography and Statistics (IBGE),
+retrieved from the IBGE WFS (https://geoservicos.ibge.gov.br/geoserver/wfs),
+layers CCAR:BC250_2025_hid_massa_dagua_a and
+CCAR:BC250_2025_hid_trecho_drenagem_l. Any reuse must also credit IBGE as the
+source, with IBGE's credit text:
+
+    Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 –
+    BC250: versão 2025. Rio de Janeiro, 2025.
+
+The wording is the one IBGE asks for in the BC250 terms of use ("Os trabalhos
+produzidos a partir desta base cartográfica devem conceder os créditos ao
+IBGE"), with the 2025 edition in place of 2019:
+https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/versao2019/informacoes_tecnicas/BC250_termo_uso_2019.pdf
+No terms of use were found for the 2025 edition; its technical documentation is
+https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/versao2025/informacoes_tecnicas/documentacao_tecnica__bc250_2025_12_04.pdf
+
+The BC250 is reused here as open government data (Decree 8.777/2016; IBGE,
+Plano de Dados Abertos 2024-2025). Whether IBGE's terms allow redistributing a
+derived version under CC BY 4.0 has not been confirmed with IBGE; see
+docs/fair-assessment.md (R1.1). The CC BY 4.0 licence above applies to the
+contributions of this project; it does not change the terms under which IBGE
+publishes the BC250.
+
+
+Data model
+----------
+
+The ontology (ontology/edgv-hidrografia.*) encodes the hydrography category of
+the ET-EDGV 3.0 (Especificação Técnica para a Estruturação de Dados Geoespaciais
+Vetoriais, version 3.0) of the Diretoria de Serviço Geográfico (DSG) and the
+Comissão Nacional de Cartografia (CONCAR). The specification itself belongs to
+its authors: https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf
+
+
+Other sources
+-------------
+
+Links to Wikidata (CC0) and GeoNames (CC BY 4.0, https://www.geonames.org/) are
+included where a named water feature was found there; see
+docs/wikidata-links.md.

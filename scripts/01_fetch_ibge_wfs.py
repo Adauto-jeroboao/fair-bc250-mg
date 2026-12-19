@@ -1,17 +1,21 @@
 """
-fetch_ibge_wfs.py
------------------
-Downloads IBGE WFS layers for the FAIRification project.
+01_fetch_ibge_wfs.py
+--------------------
+Downloads IBGE WFS layers for the FAIRification project into data/raw/
+(not in git; 13_original_data.py copies the original data into data/original/).
 
-For each layer it writes three things into data/raw :
+For the water bodies and the Minas Gerais state boundary it writes:
     <layer>.xsd    the schema  (DescribeFeatureType)
-    <layer>.gml    the raw data, GML 3.2  -> this is your "original data" deliverable
-    <layer>.csv    the same data, flat, geometry as WKT -> this is what OpenRefine eats
+    <layer>.gml    the raw data, GML 3.2 (the original data)
+    <layer>.csv    the same data, flat, geometry as WKT
+The drainage lines (~185,000 in the bounding box) are fetched as GeoJSON only.
 
 Standard library only. No pip install, no GDAL.
 
-Run in PowerShell:
-    python fetch_ibge_wfs.py
+Usage:
+    python 01_fetch_ibge_wfs.py               all layers
+    python 01_fetch_ibge_wfs.py --drainage    only the drainage lines
+    python 01_fetch_ibge_wfs.py --list [text] list the layers of the WFS
 """
 
 import json
@@ -298,13 +302,13 @@ def fetch_geojson(layer):
 def main():
     os.makedirs(OUTDIR, exist_ok=True)
 
-    # python fetch_ibge_wfs.py --list          -> every layer
-    # python fetch_ibge_wfs.py --list agua     -> only layers matching "agua"
+    # python 01_fetch_ibge_wfs.py --list          -> every layer
+    # python 01_fetch_ibge_wfs.py --list agua     -> only layers matching "agua"
     if len(sys.argv) > 1 and sys.argv[1] == "--list":
         list_layers(sys.argv[2] if len(sys.argv) > 2 else "")
         return
 
-    # python fetch_ibge_wfs.py --drainage      -> only the drainage lines
+    # python 01_fetch_ibge_wfs.py --drainage      -> only the drainage lines
     if len(sys.argv) > 1 and sys.argv[1] == "--drainage":
         print(DRAINAGE_LAYER)
         fetch_schema(DRAINAGE_LAYER)

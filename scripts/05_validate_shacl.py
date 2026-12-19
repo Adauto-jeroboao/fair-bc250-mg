@@ -42,6 +42,9 @@ CHECKS = [
         (config.DSGEOM["900005"], WBS.GeometryShape, SH.Violation),   # non-standard scale
         (WF["900006"], None, SH.Violation),
         (WF["900007"], WBS.WaterFeatureShape, SH.Violation),
+        (WF["900009"], WBS.WaterFeatureShape, SH.Violation),   # sfWithin, part crosses the border
+        (WF["900011"], WBS.WaterFeatureShape, SH.Violation),   # no relation, part within
+        (WB["900013"], WBS.MassaDaguaShape, SH.Violation),   # both sfWithin and sfIntersects
         (None, WBS.ExternalClassificationShape, SH.Violation),   # focus is a blank node
     }),
     (TESTS / "warning_examples.ttl", True, {
@@ -50,6 +53,7 @@ CHECKS = [
         (WB["910003"], WBS.DrainageFlagMatchesGeometryRule, SH.Info),
         (WF["910005"], WBS.GazetteerVersusIbgeRule, SH.Warning),
         (None, WBS.GazetteersDisagreeRule, SH.Info),
+        (DS["910008"], WBS.inMinasGeraisInfo, SH.Info),   # drainage line outside Minas Gerais
     }),
 ]
 

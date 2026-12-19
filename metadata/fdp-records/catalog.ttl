@@ -7,62 +7,59 @@
 <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person;
   foaf:name "Felipe Torres Schowantz" .
 
-<http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed> a dcat:Resource,
+<http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210> a dcat:Resource,
     dcat:Catalog;
   dcterms:title "FAIR BC250 hydrography of Minas Gerais"@en;
   <http://www.w3.org/2000/01/rdf-schema#label> "FAIR BC250 hydrography of Minas Gerais";
-  dcat:version "0.5.5";
-  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-18T10:49:17.214855585Z"^^xsd:dateTime;
-  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-18T10:49:20.980970354Z"^^xsd:dateTime;
+  dcat:version "0.5.6";
+  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-19T01:25:19.020327459Z"^^xsd:dateTime;
+  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-19T01:25:22.45653282Z"^^xsd:dateTime;
   dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
   dcterms:description "Catalogue of the FAIRified water bodies of the IBGE BC250 2025 for Minas Gerais, the ontologies that describe them and their IBGE source."@en;
   dcterms:language <http://publications.europa.eu/resource/authority/language/ENG>;
-  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed#identifier>;
+  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210#identifier>;
   dcterms:identifier "https://w3id.org/fair-bc250-mg/catalog";
-  dcterms:accessRights <http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed#accessRights>;
+  dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
   dcterms:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
   dcterms:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
-  dcterms:hasVersion "0.5.5";
+  dcterms:hasVersion "0.5.6";
   dcterms:isPartOf <http://localhost:8080>;
   <http://www.w3.org/ns/adms#identifier> [ a <http://www.w3.org/ns/adms#Identifier>;
-      <http://www.w3.org/2000/01/rdf-schema#comment> "Concept DOI of the Zenodo archive of this repository (all releases)."@en;
+      <http://www.w3.org/2000/01/rdf-schema#comment> "Concept DOI of the Zenodo archive of this repository (all releases)."@en,
+        "DOI conceito do arquivo deste repositório no Zenodo (todas as versões)."@pt;
       <http://www.w3.org/2004/02/skos/core#notation> "10.5281/zenodo.25374962";
       <http://www.w3.org/ns/adms#schemaAgency> "DataCite"
     ];
   dcat:contactPoint <https://w3id.org/fair-bc250-mg/contact>;
   dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg>;
   foaf:homepage <https://github.com/Adauto-jeroboao/fair-bc250-mg>;
-  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed/metrics/445c0a70d1e214e545b261559e2842f4>,
-    <http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
-  dcterms:issued "2026-12-18T10:49:17.214855585Z"^^xsd:dateTime;
-  dcterms:modified "2026-12-18T10:49:17.214855585Z"^^xsd:dateTime;
-  dcat:dataset <http://localhost:8080/dataset/9b96bd96-38ba-4db2-aecb-713e8b9e45ea>,
-    <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090>;
+  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210/metrics/445c0a70d1e214e545b261559e2842f4>,
+    <http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
+  dcterms:issued "2026-12-19T01:25:19.020327459Z"^^xsd:dateTime;
+  dcterms:modified "2026-12-19T01:25:19.020327459Z"^^xsd:dateTime;
+  dcat:dataset <http://localhost:8080/dataset/70207061-b4b9-4994-9e22-6eb8dac9d626>,
+    <http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc>;
   dcat:themeTaxonomy <http://inspire.ec.europa.eu/theme/hy>, <http://publications.europa.eu/resource/authority/data-theme/ENVI>;
   dcterms:conformsTo <http://localhost:8080/profile/a0949e72-4466-4d53-8900-9436d1049a4b> .
 
-<http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed#identifier> a
+<http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210#identifier> a
     <http://purl.org/spar/datacite/Identifier>;
-  dcterms:identifier "http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed" .
+  dcterms:identifier "http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210" .
 
-<http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed#accessRights>
-  a dcterms:RightsStatement;
-  dcterms:description "This resource has no access restriction" .
-
-<http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed/metrics/445c0a70d1e214e545b261559e2842f4>
+<http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210/metrics/445c0a70d1e214e545b261559e2842f4>
   <http://semanticscience.org/resource/SIO_000628> <https://www.ietf.org/rfc/rfc3986.txt>;
   <http://semanticscience.org/resource/SIO_000332> <https://www.ietf.org/rfc/rfc3986.txt> .
 
-<http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed/metrics/5d27e854a9e78eb3f663331cd47cdc13>
+<http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210/metrics/5d27e854a9e78eb3f663331cd47cdc13>
   <http://semanticscience.org/resource/SIO_000628> <https://www.wikidata.org/wiki/Q8777>;
   <http://semanticscience.org/resource/SIO_000332> <https://www.wikidata.org/wiki/Q8777> .
 
 <http://localhost:8080/dataset/> a ldp:DirectContainer;
   dcterms:title "Datasets";
-  ldp:membershipResource <http://localhost:8080/catalog/28e22d22-e928-4d9d-8cba-229910f9f3ed>;
+  ldp:membershipResource <http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210>;
   ldp:hasMemberRelation dcat:dataset;
-  ldp:contains <http://localhost:8080/dataset/9b96bd96-38ba-4db2-aecb-713e8b9e45ea>,
-    <http://localhost:8080/dataset/efcb0ed5-d8ef-4001-b339-322d8ea59090> .
+  ldp:contains <http://localhost:8080/dataset/70207061-b4b9-4994-9e22-6eb8dac9d626>,
+    <http://localhost:8080/dataset/109d19c3-89d6-48e6-a7e8-26a0905f59bc> .
 
 <http://localhost:8080/profile/a0949e72-4466-4d53-8900-9436d1049a4b> <http://www.w3.org/2000/01/rdf-schema#label>
     "Catalog Profile" .

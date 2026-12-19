@@ -1,3 +1,6 @@
+# Tested with Python 3.12.10 and: geopandas 1.2.0, pyogrio 0.13.0 (GDAL 3.12.4),
+# shapely 2.2.0 (GEOS 3.14.1), pyproj 3.8.0, pandas 3.1.0, rdflib 7.6.0,
+# pyshacl 0.40.2, owlready2 0.51 (HermiT needs Java; 08 uses the Protégé JRE).
 requests>=2.32
 pandas>=2.2
 geopandas>=1.0
@@ -7,3 +10,4 @@ lxml>=5.2
 rdflib>=7.0
 pyshacl>=0.26
 SPARQLWrapper>=2.0
+owlready2>=0.46

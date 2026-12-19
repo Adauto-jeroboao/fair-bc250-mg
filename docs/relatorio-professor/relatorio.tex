@@ -9,6 +9,7 @@
 \usepackage{enumitem}
 \usepackage[compact]{titlesec}
 \usepackage{xcolor}
+\usepackage{tabularx,booktabs}
 \usepackage[hidelinks]{hyperref}
 
 \titleformat*{\section}{\normalsize\bfseries}
@@ -94,8 +95,8 @@ Massa d'água.}
 
 \section{Dados em RDF}
 Os dados foram baixados do WFS do IBGE (camada de massas d'água, no retângulo envolvente de Minas Gerais) e
-recortados pelo limite do estado, da própria BC250 (\texttt{lml\_unidade\_federacao\_a}): ficaram \textbf{1.607
-polígonos}. Da camada de trechos de drenagem foram mantidos os \textbf{6.837 trechos} que cruzam algum desses
+selecionados pelo limite do estado, da própria BC250 (\texttt{lml\_unidade\_federacao\_a}): ficaram os \textbf{1.607
+polígonos} cujo ponto representativo está no estado, mantidos inteiros. Da camada de trechos de drenagem foram mantidos os \textbf{6.837 trechos} que cruzam algum desses
 polígonos (891 polígonos têm ao menos um trecho). Os arquivos originais, como o WFS os entrega, estão no
 repositório junto com o resultado.
 
@@ -109,18 +110,24 @@ possui trecho de drenagem) e, nas listas de códigos (tipo, regime), um link par
 vez de um texto. Valores ``Desconhecido'' não são gravados: a dominialidade é desconhecida em todos os
 registros, e \texttt{artificial} só é conhecido em 12;
 \item a geometria GeoSPARQL em WKT, no SIRGAS 2000 (EPSG:4674), com a escala prevista (1:250.000);
-\item a localização (\texttt{geo:sfWithin} Minas Gerais, item do Wikidata) e a proveniência
+\item a localização em relação a Minas Gerais (item \texttt{wd:Q39109} do Wikidata) e a proveniência
 (\texttt{prov:wasDerivedFrom} o WFS do IBGE).
 \end{itemize}
 Por tipo, os polígonos são 768 lagos ou lagoas, 419 represas/açudes, 328 rios, 32 meandros abandonados,
 4 lagunas, 13 ``outros'' e 43 sem tipo.
+
+A localização é calculada para cada recurso, a partir da sua geometria e do limite estadual do IBGE:
+\texttt{geo:sfWithin} se está inteiramente no estado, \texttt{geo:sfIntersects} se atravessa ou toca a divisa e nenhuma
+relação se fica fora. São 1.589 + 18 polígonos; 6.197 + 365 trechos, e 275 fora (entram porque cruzam um polígono
+de divisa); 2.990 + 103 feições, e 80 fora. Como o limite não é publicado no RDF, a relação é gravada como dado,
+e não calculada na consulta.
 
 As partes foram agrupadas em \textbf{3.173 feições hídricas} (o rio ou lago inteiro): partes com o mesmo nome
 que se tocam formam uma feição, seguindo a regra da ET-ADGV 2.1.3 de que o nome do trecho é o nome do curso
 d'água, e cada parte sem nome forma uma feição. São 1.937 rios, 774 lagos, 405 represas e 67 sem classe; 10
 feições recebem duas classes, porque o tipo do IBGE e o dos gazetteers divergem. Onde o IBGE não deu tipo, como
 nas represas de Furnas e Três Marias, o tipo vem do Wikidata quando o GeoNames concorda: 107 feições foram
-ligadas ao Wikidata, e as duas fontes concordam em 96. O resultado tem \textbf{197.007 triplas}.
+ligadas ao Wikidata, e as duas fontes concordam em 96. O resultado tem \textbf{196.652 triplas}.
 
 A Fig.~\ref{fig:rdf} mostra um registro real. A Lagoa dos Ingleses está no IBGE com tipo \emph{Laguna}
 (laguna costeira, num estado sem litoral) e \texttt{possuiTrechoDrenagem} = Não, embora um trecho de drenagem
@@ -131,35 +138,67 @@ represa. O caso mostra para que servem as ligações externas e as regras de ver
 \centering
 \includegraphics[width=0.9\textwidth]{figuras/fig3-exemplo-rdf.pdf}
 \caption{Triplas RDF de um exemplo real, a Lagoa dos Ingleses: a feição, sua massa d'água (em destaque) com
-os atributos, as geometrias e as ligações externas.}
+os atributos, as geometrias e as ligações externas. O polígono está inteiramente em Minas Gerais; por isso a
+relação calculada é \texttt{geo:sfWithin}.}
 \label{fig:rdf}
 \end{figure}
 
 \section{Publicação e metadados}\label{sec:pub}
 \begin{itemize}
-\item \textbf{Zenodo}: cada versão do repositório é arquivada com DOI (atual: v0.5.5); o DOI
-\textbf{10.5281/zenodo.25374962} aponta sempre para a última. Licença CC BY 4.0, com crédito ao IBGE.
-\item \textbf{Catálogo DCAT}: 1 catálogo, 2 conjuntos (dados e ontologias) e 10 distribuições, entre elas os
-dados \emph{originais} do IBGE (GML e GeoJSON, como o WFS entrega) e os dados \emph{triplificados} (Turtle).
+\item \textbf{Zenodo}: cada versão do repositório é arquivada com DOI próprio; o DOI de conceito
+\textbf{10.5281/zenodo.25374962} resolve sempre para a versão mais recente. Licença CC BY 4.0, com crédito ao IBGE.
+\item \textbf{Catálogo DCAT}: 1 catálogo e 3 conjuntos (dados, ontologias e a fonte no WFS do IBGE), com 12
+distribuições, entre elas os dados \emph{originais} do IBGE (GML e GeoJSON, como o WFS entrega) e os dados
+\emph{triplificados} (Turtle).
 \item \textbf{FAIR Data Point 1.18} (local, Docker): com esquemas de metadados próprios (SHACL) para conjunto e
-distribuição, que exigem licença, palavras-chave, cobertura espacial e norma de referência; o RDF de cada
-registro publicado foi copiado para o repositório.
+distribuição, que exigem licença, palavras-chave, cobertura espacial e norma de referência; o registro raiz traz
+título, descrição, publicador e licença do projeto, e o RDF de cada registro foi copiado para o repositório.
 \item \textbf{w3id}: o link de download de cada distribuição é o seu identificador w3id, que redireciona para o
 arquivo no GitHub; as regras foram testadas num Apache local e aguardam aprovação do w3id.org.
 \end{itemize}
 
+\section{Como encontrar e consultar os dados}
+Uma busca por ``BC250'' no Zenodo devolve 10 registros, entre eles este; no DataCite, o índice de DOIs que
+alimenta catálogos como o OpenAIRE, ele aparece no topo da lista. A página do registro no Zenodo traz os
+metadados em schema.org (\emph{Dataset}), o formato lido pelo Google Dataset Search. Para consultar, nada
+precisa ser instalado: a página \url{https://adauto-jeroboao.github.io/fair-bc250-mg/query/}, publicada pelo
+GitHub Pages, carrega os dados no navegador e executa SPARQL com o Oxigraph, com o resultado em tabela e no
+mapa e consultas de exemplo prontas. O script \texttt{14\_demo\_queries.py} faz as mesmas consultas em Python e
+exporta CSV que o QGIS abre como camada. A Tab.~\ref{tab:consultas} resume o que se obtém.
+
+\begin{table}[h]
+\centering\small
+\caption{Perguntas respondidas pelos dados publicados.}\label{tab:consultas}
+\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}X@{}}
+\toprule
+Pergunta & Resposta \\
+\midrule
+Todos os lagos de Minas Gerais & 768 polígonos, os mesmos pela rota da norma (tipo = Lago ou lagoa) e pela
+classe \cls{Lago ou lagoa}; 149 têm nome \\
+O Rio das Velhas inteiro & uma consulta devolve 2 polígonos e 99 trechos de drenagem; no WFS do IBGE é preciso
+juntar duas camadas \\
+Lagoa Santa: ligações e origem & Wikidata Q22074126, GeoNames 9883624 e o registro exato no WFS do IBGE \\
+Classe não declarada & o HermiT classifica a Lagoa Preta como lago e o Rio Matipó como rio, sem essas classes
+declaradas (\texttt{wbmg-examples.owl}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Verificação}
 \begin{itemize}
-\item \textbf{HermiT} (via owlready2): ontologia consistente, sem classes insatisfazíveis; classifica os exemplos pelo tipo.
-\item \textbf{SHACL}: os dados não têm violações; 13 registros escritos com erros de propósito geram 35 violações,
-e cada regra dispara no registro feito para ela. As regras de consistência da ET-ADGV 3.0 entram como avisos.
-\item \textbf{SPARQL}: ``todos os lagos'' devolve os mesmos 768 polígonos pela rota da norma e pela classe \cls{Lago ou lagoa}.
+\item \textbf{HermiT} (via owlready2): ontologia consistente, sem classes insatisfazíveis; as classes deduzidas
+coincidem com as declaradas pelo conversor nos 12 exemplos.
+\item \textbf{SHACL}: os dados não têm violações (11 avisos e 500 informações, entre elas as 355 linhas e feições
+fora do estado); 14 registros escritos com erros de propósito geram 37 violações, e cada regra dispara no registro
+feito para ela. As regras de consistência da ET-ADGV 3.0 entram como avisos.
 \end{itemize}
 
 \section{Achados nos dados e próximos passos}
 Achados na BC250: dominialidade desconhecida em todos os registros, 43 polígonos sem tipo (incluindo Furnas
 e Três Marias), 1 polígono de rio marcado como sem trecho de drenagem (\texttt{possuiTrechoDrenagem} = Não), 4 lagunas
 (tipo costeiro) num estado sem litoral e 319 larguras de trecho iguais a 0. Próximos passos: um FAIR Data
-Point público, a aprovação no w3id.org e as demais camadas da BC250, a partir da modelagem da DSG.
+Point público (hoje só local), a aprovação no w3id.org, a publicação do limite estadual em RDF (para que a
+relação com Minas Gerais possa ser recalculada por GeoSPARQL) e as demais camadas da BC250, a partir da
+modelagem da DSG.
 
 \end{document}

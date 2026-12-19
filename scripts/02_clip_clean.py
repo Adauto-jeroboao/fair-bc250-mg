@@ -21,7 +21,7 @@ from shapely import wkt
 import config
 
 WATER_GML = config.RAW / "CCAR_BC250_2025_hid_massa_dagua_a.gml"
-STATE_GML = config.RAW / "CCAR_BC250_2025_lml_unidade_federacao_a.gml"
+STATE_GML = config.STATE_GML
 DRAINAGE_JSON = config.RAW / "CCAR_BC250_2025_hid_trecho_drenagem_l.geojson"
 OUT = config.INTERIM / "waterbodies_mg.csv"
 DRAINAGE_OUT = config.INTERIM / "drainage_mg.csv"

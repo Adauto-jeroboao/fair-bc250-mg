@@ -16,6 +16,9 @@ METADATA = ROOT / "metadata"
 WFS_URL = "https://geoservicos.ibge.gov.br/geoserver/wfs"
 WATER_LAYER = "CCAR:BC250_2025_hid_massa_dagua_a"
 DRAINAGE_LAYER = "CCAR:BC250_2025_hid_trecho_drenagem_l"
+# IBGE boundary of Minas Gerais (one feature, lon/lat as read by geopandas): used to
+# select the water bodies (02) and to compute their relation to the state (04).
+STATE_GML = RAW / "CCAR_BC250_2025_lml_unidade_federacao_a.gml"
 CRS = "EPSG:4674"  # SIRGAS 2000
 CRS_IRI = "http://www.opengis.net/def/crs/EPSG/0/4674"
 

@@ -44,9 +44,9 @@
 <https://w3id.org/fair-bc250-mg/ontology>
     a owl:Ontology ;
     owl:imports <https://w3id.org/fair-bc250-mg/edgv> ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.4> ;
-    owl:versionInfo "0.5.4 - review fixes: dataset-specific restrictions (Minas Gerais, IBGE id, source feature) removed from WaterBody, which is equivalent to edgv:Massa_Dagua, and left to the SHACL shapes; Pluvial only relatedMatch to ephemeral flow; GeoNames seeAlso in the https namespace; Inlet definition, labels and annotation declarations; 0.5.3 - links for Pluvial, geometriaAproximada, navegavel, larguraMedia and the drainage relations, Enseada also to Wikidata Q31615; 0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
-    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.3> ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.5.6> ;
+    owl:versionInfo "0.5.6 - location computed per feature from the IBGE state boundary: geo:sfWithin wd:Q39109 only when the geometry lies entirely in Minas Gerais, geo:sfIntersects wd:Q39109 when it intersects (crosses or touches) the border without lying entirely in the state, none when it lies outside; 0.5.4 - review fixes: dataset-specific restrictions (Minas Gerais, IBGE id, source feature) removed from WaterBody, which is equivalent to edgv:Massa_Dagua, and left to the SHACL shapes; Pluvial only relatedMatch to ephemeral flow; GeoNames seeAlso in the https namespace; Inlet definition, labels and annotation declarations; 0.5.3 - links for Pluvial, geometriaAproximada, navegavel, larguraMedia and the drainage relations, Enseada also to Wikidata Q31615; 0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.4> ;
     rdfs:label "Water bodies of Minas Gerais ontology (BC250)"@en ,
                "Ontologia de massas d'água de Minas Gerais (BC250)"@pt ;
     dct:description "Application ontology for the FAIRified water bodies of IBGE's BC250 2025, clipped to Minas Gerais. Built on an OWL/SKOS encoding of ET-EDGV 3.0 hydrography; reuses GeoSPARQL, PROV-O and SKOS; aligned with ENVO, GeoNames, Wikidata, INSPIRE Hydrography, IGN France topo, WHOW Hydrography and OGC HY_Features; follows the water feature analysis of Brodaric, Hahmann and Gruninger (2019)."@en ;
@@ -127,8 +127,9 @@ prov:Entity a owl:Class .
 :WaterBody a owl:Class ;
     owl:equivalentClass edgv:Massa_Dagua ;
     # exactly one polygon geometry: inherited from edgv:Massa_Dagua.
-    # The dataset rules (lies in Minas Gerais, wd:Q39109; exactly one IBGE
-    # feature id; derived from exactly one IBGE source feature) are NOT axioms
+    # The dataset rules (lies in or intersects Minas Gerais, wd:Q39109, by
+    # geo:sfWithin or geo:sfIntersects; exactly one IBGE feature id; derived
+    # from exactly one IBGE source feature) are NOT axioms
     # here: through the equivalence with edgv:Massa_Dagua they would apply to
     # every ET-EDGV water body anywhere. They are enforced on the data by
     # wbs:MassaDaguaShape in shapes/hydrography.shacl.ttl.
@@ -390,6 +391,14 @@ geo:hasGeometry a owl:ObjectProperty ;
     rdfs:label "has geometry"@en , "tem geometria"@pt ;
     rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .
 
+# Location in Minas Gerais. 04_to_rdf.py tests each geometry against the IBGE
+# state boundary (Simple Features, DE-9IM) and states sfWithin when it lies
+# entirely in the state, sfIntersects when it intersects (crosses or touches) the
+# border without lying entirely in the state, nothing when it lies outside. In
+# these data sfIntersects is stated only when the resource is not entirely within:
+# GeoSPARQL's sfWithin implies sfIntersects, but the implication is not
+# materialised, so "touches Minas Gerais" is geo:sfWithin|geo:sfIntersects.
+# The boundary is not in the RDF, so the relation is materialised.
 geo:sfWithin a owl:ObjectProperty ;
     rdfs:domain geo:SpatialObject ; rdfs:range geo:SpatialObject ;
     rdfs:label "within"@en , "dentro de"@pt ;
@@ -402,7 +411,7 @@ geo:sfIntersects a owl:ObjectProperty ;
 
 wd:Q39109 a owl:NamedIndividual , geo:Feature ;
     rdfs:label "Minas Gerais"@pt , "Minas Gerais"@en ;
-    rdfs:comment "State of Brazil. Wikidata item used as the spatial container of every water body."@en .
+    rdfs:comment "State of Brazil (Wikidata item). Water bodies, drainage lines and water features are linked to it by geo:sfWithin when their geometry lies entirely in the state and by geo:sfIntersects when it intersects (crosses or touches) the border without lying entirely in the state, as computed from the IBGE state boundary (BC250 lml_unidade_federacao_a). geo:sfIntersects is stated only for resources that are not within: GeoSPARQL's sfWithin implies sfIntersects, but the implication is not materialised, so a resource that touches Minas Gerais is found with geo:sfWithin|geo:sfIntersects. Drainage lines wholly outside the state (kept because they cross a Minas Gerais water body that crosses the border), and water features made only of such lines, have no link."@en .
 
 prov:wasDerivedFrom a owl:ObjectProperty ;
     rdfs:label "was derived from"@en ;

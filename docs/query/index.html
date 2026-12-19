@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query the water bodies of Minas Gerais (FAIR BC250 MG)</title>
+<meta name="description" content="Run SPARQL in your browser over the IBGE BC250 2025 water bodies of Minas Gerais, published as FAIR linked data. No install, no server.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#editor">Skip to the query editor</a>
+<header>
+  <h1>Query the water bodies of Minas Gerais</h1>
+  <p class="lede">Ask the data a question in SPARQL, right here in your browser. Nothing to install, no account, no server.</p>
+</header>
+
+<main>
+  <section aria-labelledby="about-title" class="about">
+    <h2 id="about-title" class="sr-only">About the data</h2>
+    <p>
+      The lakes, reservoirs, rivers and drainage lines of Minas Gerais, Brazil, from the IBGE
+      continuous topographic base at 1:250,000 (<abbr title="Base Cartográfica Contínua">BC250</abbr>, 2025 edition),
+      converted to linked data that follow the Brazilian vector data standard ET-EDGV 3.0, with an application
+      ontology that turns "a Massa_Dagua whose tipoMassaDagua is Lago ou lagoa" into simply a <code>wbo:Lake</code>
+      and groups the polygons and lines of one river or lake into a single water feature. Features are linked to
+      Wikidata and GeoNames, and every record points back to the IBGE web service it came from.
+      Code and data: <a href="https://github.com/Adauto-jeroboao/fair-bc250-mg">github.com/Adauto-jeroboao/fair-bc250-mg</a>.
+      Dataset DOI: <a href="https://doi.org/10.5281/zenodo.25374962">10.5281/zenodo.25374962</a>.
+      License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (source data © IBGE).
+    </p>
+    <details>
+      <summary>How this page works</summary>
+      <p>
+        When the page opens, your browser downloads the dataset and its two ontologies as Turtle files
+        from the project's GitHub repository (about 20 MB, then cached) and loads them into
+        <a href="https://github.com/oxigraph/oxigraph">Oxigraph</a>, a SPARQL 1.1 engine compiled to WebAssembly.
+        Every query runs on your own computer; nothing is sent anywhere. Geometries are GeoSPARQL WKT literals in
+        SIRGAS 2000 (EPSG:4674, latitude–longitude order), drawn with <a href="https://leafletjs.com/">Leaflet</a>
+        on an OpenStreetMap background. Any result column holding <code>geo:wktLiteral</code> values appears on the map.
+      </p>
+      <p>
+        Location: a resource is linked to Minas Gerais (<code>wd:Q39109</code>) by <code>geo:sfWithin</code> when it lies
+        entirely in the state, and by <code>geo:sfIntersects</code> only when it is <em>not</em> entirely within it (it crosses
+        the border). To find everything in or touching Minas Gerais, use the path
+        <code>geo:sfWithin|geo:sfIntersects</code>.
+      </p>
+      <p>
+        Tips: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs the query. Common prefixes (<code>wbo:</code>, <code>edgv:</code>,
+        <code>geo:</code>, <code>rdfs:</code>, …) are added automatically if you leave them out. Click an identifier
+        such as <code>wb:192868</code> to see everything the data say about it. "Copy link to this query" gives a URL
+        that opens this page with your query. The same files can be loaded into any triple store (GraphDB, Jena Fuseki,
+        rdflib); the <a href="https://github.com/Adauto-jeroboao/fair-bc250-mg/tree/main/queries">queries folder</a>
+        has these examples as <code>.rq</code> files.
+      </p>
+    </details>
+  </section>
+
+  <section class="status" aria-label="Data loading status">
+    <p><span id="status-text" role="status" aria-live="polite">Starting…</span>
+       <span class="source">Source: <span id="data-source"></span></span></p>
+    <progress id="progress" max="1" aria-label="Download and load progress"></progress>
+  </section>
+
+  <section class="query" aria-labelledby="query-title">
+    <h2 id="query-title">Query</h2>
+    <div class="field">
+      <label for="example">Example query</label>
+      <select id="example"></select>
+    </div>
+    <p id="example-desc" class="desc"></p>
+    <div id="param-row" class="field param" hidden>
+      <label id="param-label" for="param">Name</label>
+      <input id="param" type="text" autocomplete="off" spellcheck="false">
+      <span class="hint">Press Enter to run with this name.</span>
+      <datalist id="list-rivers"></datalist>
+      <datalist id="list-linked"></datalist>
+    </div>
+    <label for="editor" class="sr-only">SPARQL query</label>
+    <textarea id="editor" rows="16" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"
+              aria-describedby="example-desc"></textarea>
+    <div class="buttons">
+      <button id="run" type="button" class="primary" disabled>Run query</button>
+      <button id="stop" type="button" hidden>Stop (reloads the data)</button>
+      <button id="copy-link" type="button">Copy link to this query</button>
+      <span class="hint">or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
+    </div>
+  </section>
+
+  <section class="results" aria-labelledby="results-title">
+    <div class="results-head">
+      <h2 id="results-title">Results</h2>
+      <p id="result-summary" aria-live="polite"></p>
+      <button id="download-csv" type="button" disabled>Download CSV</button>
+    </div>
+    <div id="map" role="region" aria-label="Map of the geometries in the results" tabindex="0"></div>
+    <p id="map-note" class="hint"></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Results table">
+      <table id="results-table"></table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Data: IBGE, BC250 2025, through the IBGE WFS service; conversion: FAIR BC250 MG project,
+    <a href="https://doi.org/10.5281/zenodo.25374962">doi:10.5281/zenodo.25374962</a>, CC BY 4.0.
+    SPARQL engine: Oxigraph 0.5.14. Map: Leaflet 1.9.4, tiles © OpenStreetMap contributors.
+    This page sets no cookies and uses no analytics.
+  </p>
+</footer>
+</body>
+</html>

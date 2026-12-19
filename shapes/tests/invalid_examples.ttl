@@ -22,8 +22,9 @@
 @prefix dsgeom: <https://w3id.org/fair-bc250-mg/drainage-geometry/> .
 @prefix wfgeom: <https://w3id.org/fair-bc250-mg/feature-geometry/> .
 
-# Deliberately broken records. Each one must produce at least one sh:Violation;
-# the comment says which rules it breaks. 05_validate_shacl.py checks that every
+# Deliberately broken records (14), plus the valid parts and geometries some of them
+# refer to (4). Each broken record must produce at least one sh:Violation; the
+# comment says which rules it breaks. 05_validate_shacl.py checks that every
 # focus node listed in EXPECTED_INVALID is reported.
 
 # A valid feature for the broken parts to point at
@@ -127,3 +128,41 @@ wb:900008 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Lake , wbo:Stan
     geo:hasGeometry geom:900001 ;
     geo:sfWithin wd:Q39109 ;
     prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900008> .
+
+# 8. Relation to Minas Gerais that does not follow from the parts: a feature said
+#    to lie within the state whose only polygon crosses the border, and a feature
+#    with no relation to the state whose only polygon lies in it
+#    -> WaterFeatureShape (SPARQL constraint on the location)
+wf:900009 a wbo:WaterFeature , geo:Feature , wbo:LakeFeature ;
+    wbo:hasPart wb:900010 ;
+    geo:sfWithin wd:Q39109 ;
+    geo:hasGeometry wfgeom:900000 .
+wb:900010 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Lake , wbo:StandingWaterBody ;
+    wbo:ibgeFeatureId "900010" ;
+    edgv:tipoMassaDagua tmd:LagoOuLagoa ;
+    wbo:isPartOf wf:900009 ;
+    geo:hasGeometry geom:900001 ;
+    geo:sfIntersects wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900010> .
+wf:900011 a wbo:WaterFeature , geo:Feature , wbo:LakeFeature ;
+    wbo:hasPart wb:900012 ;
+    geo:hasGeometry wfgeom:900000 .
+wb:900012 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Lake , wbo:StandingWaterBody ;
+    wbo:ibgeFeatureId "900012" ;
+    edgv:tipoMassaDagua tmd:LagoOuLagoa ;
+    wbo:isPartOf wf:900011 ;
+    geo:hasGeometry geom:900001 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900012> .
+
+# 9. A water body that states both geo:sfWithin and geo:sfIntersects wd:Q39109
+#    (sfIntersects is stated only when the resource is not within), otherwise valid
+#    -> MassaDaguaShape (wbs:WithinOrIntersects)
+wb:900013 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Lake , wbo:StandingWaterBody ;
+    wbo:ibgeFeatureId "900013" ;
+    edgv:tipoMassaDagua tmd:LagoOuLagoa ;
+    wbo:isPartOf wf:900000 ;
+    geo:hasGeometry geom:900001 ;
+    geo:sfWithin wd:Q39109 ;
+    geo:sfIntersects wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900013> .

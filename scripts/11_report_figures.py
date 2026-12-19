@@ -58,10 +58,10 @@ def ind(nid, label, note=None, key=False, pos=""):
     return f'  {nid} [label=<{text}>{style}{pos}];\n'
 
 
-def prop(a, b, label, color, dir_=True, constraint=True):
+def prop(a, b, label, color, dir_=True, constraint=True, extra=""):
     """A property arc: dashed, coloured, label on a white background so it never sits on a line."""
     arrow = "normal" if dir_ else "none"
-    c = "" if constraint else ", constraint=false"
+    c = ("" if constraint else ", constraint=false") + extra
     lab = (f'<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" BGCOLOR="white"><TR><TD>'
            f'<FONT COLOR="{color}">{label}</FONT></TD></TR></TABLE>>')
     return f'  {a} -> {b} [label={lab}, style=dashed, color="{color}", arrowhead={arrow}{c}];\n'
@@ -149,7 +149,7 @@ def fig3():
     s += ind("ds", "ds:14220221", note="Trecho de drenagem", pos=at(9.4, 3.8))
     s += ind("g1", "geom:204034", note="Polígono · escala prevista 1:250.000", pos=at(9.4, 3.05))
     s += cls("mg", "wd:Q39109", note="Minas Gerais", pos=at(9.4, 2.3))
-    s += cls("ibge", "WFS do IBGE", note="registro de origem", pos=at(9.4, 1.55))
+    s += cls("ibge", "WFS do IBGE", note="registro de origem", pos=at(9.4, 1.05))
     attrs = [("nome", "Lagoa dos Ingleses"), ("ibgeFeatureId", "204034"), ("tipoMassaDagua", "Laguna"),
              ("regime", "Permanente"), ("salgada", "Não"), ("geometriaAproximada", "Não"),
              ("possuiTrechoDrenagem", "Não")]
@@ -167,8 +167,10 @@ def fig3():
     s += prop("wf", "wd", "skos:closeMatch", LINK)
     s += prop("wb", "ds", "contém trecho de drenagem", PART)
     s += prop("wb", "g1", "tem geometria", GEOM)
-    s += prop("wb", "mg", "geo:sfWithin", LINK)
-    s += prop("wb", "ibge", "prov:wasDerivedFrom", TYPE)
+    # computed from the geometry and the IBGE state boundary: sfWithin for this polygon
+    # (sfIntersects when a geometry intersects (crosses or touches) the border, none when it lies outside)
+    s += prop("wb", "mg", "geo:sfWithin (calculado)", LINK)
+    s += prop("wb", "ibge", "prov:wasDerivedFrom", TYPE, extra=", tailport=s")   # leaves from below, clear of sfWithin
     return s + "}\n"
 
 

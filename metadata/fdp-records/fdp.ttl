@@ -1,0 +1,52 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8080> a dcat:Resource, dcat:DataService, <https://w3id.org/fdp/fdp-o#MetadataService>,
+    <https://w3id.org/fdp/fdp-o#FAIRDataPoint>;
+  dcterms:title "FAIR BC250 hydrography of Minas Gerais — FAIR Data Point";
+  <http://www.w3.org/2000/01/rdf-schema#label> "FAIR BC250 hydrography of Minas Gerais — FAIR Data Point";
+  dcat:version "1.0"^^xsd:float;
+  <https://w3id.org/fdp/fdp-o#metadataIssued> "2026-12-18T10:48:43.314489809Z"^^xsd:dateTime;
+  <https://w3id.org/fdp/fdp-o#metadataModified> "2026-12-19T01:25:22.492926757Z"^^xsd:dateTime;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
+  dcterms:description "Local FAIR Data Point of the fair-bc250-mg project. It publishes the water bodies of the state of Minas Gerais, Brazil, from the IBGE BC250 continuous cartographic base (2025 edition) as linked data, described with an OWL hydrography ontology that encodes the ET-EDGV 3.0 (DSG, CONCAR), together with the ontologies themselves. Source code: https://github.com/Adauto-jeroboao/fair-bc250-mg; archive: https://doi.org/10.5281/zenodo.25374962 (DOI 10.5281/zenodo.25374962).";
+  dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en>;
+  <https://w3id.org/fdp/fdp-o#metadataIdentifier> <http://localhost:8080#identifier>;
+  <http://www.re3data.org/schema/3-0#repositoryIdentifier> <http://localhost:8080#identifier>;
+  dcterms:accessRights <http://localhost:8080#accessRights>;
+  dcterms:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz>;
+  <http://semanticscience.org/resource/SIO_000628> <http://localhost:8080/metrics/445c0a70d1e214e545b261559e2842f4>,
+    <http://localhost:8080/metrics/5d27e854a9e78eb3f663331cd47cdc13>;
+  <https://w3id.org/fdp/fdp-o#metadataCatalog> <http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210>;
+  dcterms:conformsTo <http://localhost:8080/profile/77aaad6a-0136-4c6e-88b9-07ffccd0ee4c>;
+  <https://w3id.org/fdp/fdp-o#fdpSoftwareVersion> "FDP:v1.18.2~0cba71a";
+  dcat:endpointURL <http://localhost:8080> .
+
+<http://localhost:8080#identifier> a <http://purl.org/spar/datacite/Identifier>;
+  dcterms:identifier "http://localhost:8080" .
+
+<http://localhost:8080#accessRights> a dcterms:RightsStatement;
+  dcterms:description "This resource has no access restriction" .
+
+<https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Agent, foaf:Person;
+  foaf:name "Felipe Torres Schowantz" .
+
+<http://localhost:8080/metrics/445c0a70d1e214e545b261559e2842f4> <http://semanticscience.org/resource/SIO_000628>
+    <https://www.ietf.org/rfc/rfc3986.txt>;
+  <http://semanticscience.org/resource/SIO_000332> <https://www.ietf.org/rfc/rfc3986.txt> .
+
+<http://localhost:8080/metrics/5d27e854a9e78eb3f663331cd47cdc13> <http://semanticscience.org/resource/SIO_000628>
+    <https://www.wikidata.org/wiki/Q8777>;
+  <http://semanticscience.org/resource/SIO_000332> <https://www.wikidata.org/wiki/Q8777> .
+
+<http://localhost:8080/catalog/> a ldp:DirectContainer;
+  dcterms:title "Catalogs";
+  ldp:membershipResource <http://localhost:8080>;
+  ldp:hasMemberRelation <https://w3id.org/fdp/fdp-o#metadataCatalog>;
+  ldp:contains <http://localhost:8080/catalog/b6b84f62-75f6-4af1-95d3-b37e3d6ae210> .
+
+<http://localhost:8080/profile/77aaad6a-0136-4c6e-88b9-07ffccd0ee4c> <http://www.w3.org/2000/01/rdf-schema#label>
+    "FAIR Data Point Profile" .

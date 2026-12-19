@@ -132,6 +132,29 @@ wf:910006 a wbo:WaterFeature , geo:Feature ;
     geo:sfWithin wd:Q39109 ;
     geo:hasGeometry wfgeom:910000 .
 
+# 6. A reservoir that crosses the state border (sfIntersects) and a drainage line
+#    that crosses it wholly outside Minas Gerais (no relation to the state)
+#    -> wbs:inMinasGeraisInfo (sh:Info) on the line; the feature crosses the border
+wb:910007 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Reservoir , wbo:StandingWaterBody ;
+    wbo:ibgeFeatureId "910007" ;
+    edgv:tipoMassaDagua tmd:RepresaAcude ;
+    edgv:artificial true ;
+    edgv:contemTrechoDrenagem ds:910008 ;
+    wbo:isPartOf wf:910007 ;
+    geo:hasGeometry geom:910001 ;
+    geo:sfIntersects wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.910007> .
+ds:910008 a edgv:Trecho_Drenagem , geo:Feature ;
+    wbo:ibgeFeatureId "910008" ;
+    edgv:dentroDeMassaDagua wb:910007 ;
+    wbo:isPartOf wf:910007 ;
+    geo:hasGeometry dsgeom:910004 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.910008> .
+wf:910007 a wbo:WaterFeature , geo:Feature , wbo:ReservoirFeature ;
+    wbo:hasPart wb:910007 , ds:910008 ;
+    geo:sfIntersects wd:Q39109 ;
+    geo:hasGeometry wfgeom:910000 .
+
 # Shared geometries
 geom:910001 a geo:Geometry , sf:Polygon ;
     scn:escalaPrevista escala:1-250000 ;

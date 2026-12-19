@@ -16,7 +16,7 @@ class, the attribute and the code value, and join polygons with lines.
 - `wbo:WaterFeature` groups the polygons and lines of one river or lake, which can
   then be queried as `wbo:River`, `wbo:LakeFeature` or `wbo:ReservoirFeature`.
 
-The data graph has 197,007 triples (1,607 water bodies, 6,837 drainage lines, 3,173 water features); the queries run over it together
+The data graph has 196,652 triples (1,607 water bodies, 6,837 drainage lines, 3,173 water features); the queries run over it together
 with `ontology/edgv-hidrografia.ttl` and `ontology/wbmg.ttl`. The query files are in
 `queries/`.
 
