@@ -4,6 +4,38 @@ Releases of this repository (data, ontologies, pipeline and metadata). The ontol
 also recorded in `owl:versionInfo` of `ontology/wbmg.ttl`. Releases are archived on Zenodo under
 the concept DOI [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962).
 
+## 0.5.7 (2026-12-27)
+
+Application ontology `wbmg` 0.5.7 (notes only), ET-EDGV layer `edgv` 0.2.1.
+
+- **Rivers are complete within Minas Gerais.** Up to 0.5.6 only the drainage lines that cross a water body
+  polygon were in the data, although the documents spoke of whole rivers: the Rio das Velhas had 193 of its
+  817 km (24%), and half of the 134 named rivers had 12% or less. `scripts/02_clip_clean.py` now also keeps
+  the rest of every watercourse that crosses a polygon, and every river whose name starts with "Rio".
+  25,004 drainage lines (was 6,837), 3,639 water features (was 3,173): 2,404 rivers, 774 lake features, 405
+  reservoir features, 67 unclassified. The water bodies, and so the lakes and reservoirs, did not change.
+- **Rivers cut by a wrong name are joined.** Where IBGE gives a stretch of up to 500 m in the middle of a
+  river another name, the two sides now form one feature; the 34 stretches are listed in
+  `docs/name-gaps.csv`. The stretch keeps its IBGE name and is not added to the river.
+- **Rivers cut by a drawing error are joined.** Lines of one name within 1e-5 degrees (about 1 m) count as
+  connected: two lines of the Rio Grande miss each other by 24 cm. Longer gaps are left open, so some rivers
+  are still more than one feature (28 pairs of same-name "Rio" courses less than 5 km apart).
+- **Rivers on the state border** (Rio Grande, Rio Paranaíba...) are selected with a tolerance of 1e-6 degrees
+  (about 0.1 m), because some of their lines miss the boundary polygon by about 1e-9 degrees.
+- **Retired feature IRIs.** 47 water features merged into a larger one. Their IRIs stay in the data with
+  `owl:deprecated true` and `dct:isReplacedBy` the new feature (`data/retired_features.csv`). All other
+  feature IRIs are unchanged, and no feature was split.
+- **Location:** drainage lines 23,326 within / 1,366 intersecting / 312 outside (275 cross a border water body, 37
+  run along the border); water features 3,369 / 184 / 86.
+- **SHACL.** A drainage line must cross a water body or have a name; new rule and test record for retired IRIs.
+  The data has 0 violations (11 warnings, 543 infos, 398 of them the lines and features outside the state); the 15 broken
+  test records give 38 violations.
+- **Wikidata links searched again** for all 2,453 named features: 206 linked (was 107); Wikidata and GeoNames
+  agree on 195 (177 rivers, 14 lakes, 4 reservoirs).
+- `scripts/03_link_wikidata.py` runs again (broken in 0.5.6 by a changed function) and records when each
+  Wikidata item was read.
+- The data file grew from 21 to 54 MB; the query page loads it in 3 to 7 s (was 1.6 s).
+
 ## 0.5.6 (2026-12-19)
 
 Application ontology `wbmg` 0.5.6, ET-EDGV layer `edgv` 0.2.1.

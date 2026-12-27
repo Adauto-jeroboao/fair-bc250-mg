@@ -7,8 +7,8 @@ GitHub allows):
 
 - the water body layer, exactly as the WFS returned it (GML 3.2, Minas Gerais
   bounding box) with its XSD;
-- the drainage lines that cross the Minas Gerais water bodies (the ones the
-  FAIRified dataset uses), as GeoJSON features copied unchanged from the WFS
+- the drainage lines the FAIRified dataset uses (selected by 02_clip_clean.py),
+  as GeoJSON features copied unchanged from the WFS
   answer, with the layer's XSD.
 
 Usage:

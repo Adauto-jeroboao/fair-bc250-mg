@@ -3,10 +3,10 @@
 **Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
 **Autor:** Felipe Torres Schowantz (orientação: coordenador do projeto)
 **Origem:** extensão do projeto da disciplina FAIR Data, Universidade de Twente
-**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.6 e à camada `edgv` 0.2.1
-(correções da revisão; localização em Minas Gerais calculada por feição, seção 11.6). As versões publicadas estão arquivadas no Zenodo, DOI
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.7 e à camada `edgv` 0.2.1
+(localização em Minas Gerais calculada por feição, seção 11.6; rios completos no estado, seção 11.7). As versões publicadas estão arquivadas no Zenodo, DOI
 [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962) (todas as versões; a última publicada
-é a 0.5.5, [10.5281/zenodo.25380824](https://doi.org/10.5281/zenodo.25380824)).
+é a 0.5.6, [10.5281/zenodo.25403055](https://doi.org/10.5281/zenodo.25403055)).
 
 Este documento registra quais ontologias e vocabulários existentes foram avaliados, com que
 critérios, quais foram adotados e por quê. Registra também a decisão sobre as versões da ET-EDGV.
@@ -315,7 +315,7 @@ A pedido do coordenador, os conceitos da ET-EDGV foram codificados como estão n
 | Classes deduzidas = classes declaradas pelo conversor | HermiT | 12 de 12 instâncias iguais, inclusive uma represa classificada só pela evidência externa (Lagoa dos Ingleses) |
 | Mapeamento 2.1.3 → 3.0 | HermiT | Registro sintético classificado corretamente |
 | Represa com `artificial = falso` | HermiT | Inconsistente, como esperado |
-| Estrutura e listas de códigos das 196.652 triplas | pySHACL | 0 violações |
+| Estrutura e listas de códigos das 530.903 triplas | pySHACL | 0 violações |
 | Regras da ET-ADGV 3.0, Tabela 3 | pySHACL (`sh:Warning`) | 1 registro viola "Rio ⇒ possuiTrechoDrenagem" |
 | Tipo do IBGE × tipo de Wikidata e GeoNames | pySHACL (`sh:Warning`, `sh:Info`) | 10 feições com tipos diferentes; 11 ligações em que as duas fontes discordam |
 | Consulta "todos os lagos" pelos dois caminhos | SPARQL | 768 = 768 |
@@ -326,7 +326,7 @@ Decisões de modelagem menores, registradas para rastreabilidade:
 
 - **"Desconhecido" não é escrito.** Valor desconhecido = ausência de tripla (mundo aberto). Os valores
   `Desconhecido` existem nas listas SKOS, mas não são usados nos dados.
-- **`larguraMedia = 0` é tratado como ausente.** Todos os 319 valores preenchidos em MG são 0, que não é
+- **`larguraMedia = 0` é tratado como ausente.** Todos os 1.066 valores preenchidos em MG são 0, que não é
   uma largura possível; a ET-EDGV define o atributo como 0..1 "a ser preenchido".
 - **Represa é artificial.** Pela definição da ET-EDGV ("acúmulo das águas represadas"), a ontologia
   declara `wbo:Reservoir ⊑ artificial = verdadeiro`. Isso preenche por inferência os 419 casos em que o
@@ -394,13 +394,13 @@ rio. Isso confirma a regra de rio revista: a linha de drenagem dentro da represa
   E um item descreve uma só feição: o alias "Represa da Codorna" de Q10315820 (Lagoa dos Ingleses)
   ligava também uma represa a 6,4 km; fica só a feição mais próxima.
 
-**Resultado** (Wikidata e GeoNames lidos em 13/12/2026):
+**Resultado** (v0.5.7; Wikidata e GeoNames lidos em 19/12/2026):
 
 | | Feições |
 |---|---|
-| Feições com nome | 1.987 |
-| Ligadas a um item do Wikidata (hidrográfico no GeoNames) | 107 |
-| As duas fontes concordam: rio / lago / represa | 78 / 14 / 4 |
+| Feições com nome | 2.453 |
+| Ligadas a um item do Wikidata (hidrográfico no GeoNames) | 206 |
+| As duas fontes concordam: rio / lago / represa | 177 / 14 / 4 |
 | As duas fontes discordam ou o tipo não está nas três classes | 11 |
 
 - Furnas (wf:243952 → Q18624357) e Três Marias (wf:241330 → Q22033747) passam a `wbo:ReservoirFeature`
@@ -409,9 +409,10 @@ rio. Isso confirma a regra de rio revista: a linha de drenagem dentro da represa
   GeoNames, marcados como lago (Q23397) quando o GeoNames diz reservatório (H.RSV). Nos outros 6, o
   Wikidata usa outra classe que não rio (riacho Q47521, curso d'água Q355304, corpo d'água Q15324,
   Q63565252) ou o GeoNames usa o código de lagoa pequena (H.PND, H.PNDI).
-- 10 feições ficam com duas classes, e o SHACL as aponta como aviso: 6 "Lagoa ..." com polígono do
-  tipo Rio no IBGE, 3 rios (Araguari, Quebra-Anzol, Uberaba) com um polígono de represa com o nome
-  do rio, e o Córrego Piraquara, que no IBGE já mistura os dois tipos.
+- 11 feições ficam com duas classes: 6 "Lagoa ..." com polígono do tipo Rio no IBGE, 3 rios (Araguari,
+  Quebra-Anzol, Uberaba) com um polígono de represa com o nome do rio, e o Córrego Piraquara e o Rio
+  Jequitinhonha, que no IBGE já misturam os dois tipos. O SHACL avisa das 9 primeiras e da Lagoa dos
+  Ingleses (10 avisos).
 - Feições sem classe: de 70 para 67. Rio Paraíba do Sul continua sem classe: não há item hidrográfico
   com coordenada a até 10 km.
 
@@ -617,6 +618,56 @@ teste feito com as coordenadas originais dá o mesmo resultado nos 1.607. Para 9
 porque assim quem refizer o teste com os nossos dados e o limite do IBGE obtém as mesmas triplas. A
 conferência com o WFS ao vivo está em `docs/source-check.md`.
 
+### 11.7 Quais trechos de drenagem entram: rios completos no estado (versão 0.5.7)
+
+**Problema.** Até a versão 0.5.6 só entravam os trechos que cruzam um polígono de massa d'água. Uma
+`wbo:River` era, então, só uma parte do rio: do Rio das Velhas havia 193 dos 817 km (24%), e metade dos 134
+rios com nome tinha 12% ou menos da sua extensão. Isso não responde à pergunta de partida ("onde encontro
+um rio?").
+
+**Decisão.** Um trecho entra quando cumpre uma destas condições:
+
+| Regra | Trechos |
+|---|---|
+| 1. cruza uma massa d'água de Minas Gerais (a regra anterior) | 6.837 |
+| 2. continua, em Minas Gerais, um curso d'água da regra 1 (mesmo nome e conectado) | 9.725 |
+| 3. está em Minas Gerais e o nome começa por "Rio" | 8.442 |
+| Total | 25.004 |
+
+Ficam de fora os córregos e ribeirões que não cruzam nenhum polígono e os trechos sem nome. Incluir tudo
+daria 102 mil trechos, demais para a página de consulta, que carrega os dados no navegador. Os rios estão
+completos dentro do estado, não além da divisa.
+
+**Rios que são a divisa.** Alguns trechos do Rio Grande e do Rio Paranaíba ficam a cerca de 1e-9 grau do limite
+estadual, e o teste exato os descartava, cortando o rio. Aceita-se uma distância de até 1e-6 grau (cerca de
+0,1 m); com 1e-5 a seleção é a mesma. Por isso 37 trechos não têm relação com Minas Gerais, embora façam
+parte de um rio da divisa.
+
+**Rios interrompidos por um nome errado.** Às vezes o IBGE dá outro nome a um trecho curto no meio de um rio:
+"Rio Urupucã" no Rio Urupuca, "Córrego do Rocha" no Rio das Velhas. Dois cursos de mesmo nome são unidos
+quando os separa um único trecho de até 500 m (2 mm na escala 1:250.000) que pertença a um curso menor que
+eles. A segunda condição evita unir dois córregos homônimos que chegam a margens opostas de um rio maior. O
+trecho do meio mantém o nome do IBGE e não é acrescentado ao rio. São 34 casos, listados em
+`docs/name-gaps.csv`.
+
+**Rios interrompidos por uma falha de desenho.** Dois trechos do Rio Grande passam a 24 cm um do outro sem se
+tocar, e o rio ficava em duas feições. Trechos de mesmo nome a até 1e-5 grau (cerca de 1 m) contam como
+conectados. Isso uniu o Rio Grande e completou o Ribeirão do Pinheirinho e o Ribeirão Capitão da Mata.
+
+**O que continua separado.** Um rio ainda pode estar em mais de uma feição quando a interrupção não cumpre essas
+regras, por exemplo quando tem mais de 500 m. Há 28 pares de cursos "Rio ..." de mesmo nome a menos de
+5 km um do outro, com 21 nomes, por exemplo o Rio Caratinga (168, 35 e 21 km). Alguns podem ser rios homônimos,
+e só o nome não permite decidir; por isso não foram unidos.
+
+**Identificadores.** 47 feições se fundiram em outras. Como o IRI delas já estava publicado, ele continua nos
+dados, com `owl:deprecated` e `dct:isReplacedBy` para a feição que as contém. Nenhuma feição foi dividida.
+
+| Recurso | `sfWithin` | `sfIntersects` | nenhuma | total |
+|---|---|---|---|---|
+| Massa_Dagua | 1.589 | 18 | 0 | 1.607 |
+| Trecho_Drenagem | 23.326 | 1.366 | 312 | 25.004 |
+| Feição hídrica | 3.369 | 184 | 86 | 3.639 |
+
 ## 12. Achados de qualidade nos dados de origem
 
 Encontrados ao aplicar o modelo e as regras da norma:
@@ -625,7 +676,8 @@ Encontrados ao aplicar o modelo e as regras da norma:
 |---|---|---|
 | Polígono tipo Rio com `possuiTrechoDrenagem = Não` (wb:204063) | 1 | ET-ADGV 3.0, Tabela 3 |
 | `possuiTrechoDrenagem` em desacordo com as linhas que cruzam o polígono | 134 (133 "Não" com linha; 1 "Sim" sem linha) | Comparação atributo × geometria |
-| `larguraMedia` preenchida com 0 | 319 linhas | Definição do atributo |
+| `larguraMedia` preenchida com 0 | 1.066 linhas | Definição do atributo |
+| Trecho curto com outro nome no meio de um rio (`docs/name-gaps.csv`) | 34 linhas | ET-ADGV 2.1.3: o nome do trecho é o do curso d'água |
 | Polígonos sem tipo (`tipoMassaDagua` desconhecido), incluindo 12 dos 19 da Represa de Furnas e os 12 da Represa de Três Marias | 43 | - |
 | Lagunas (tipo costeiro) em um estado sem litoral, incluindo a Lagoa dos Ingleses | 4 | Definição de Laguna, Anexo B 3.113 |
 | `artificial` desconhecido em todas as represas | 419 | - |
@@ -647,7 +699,7 @@ Wikidata e do GeoNames (seção 11.1).
 - Gerar a estrutura das demais camadas da BC250 (71 no WFS do IBGE, 15 de hidrografia) a partir do
   arquivo da DSG, completando definições, páginas e hierarquia com a norma.
 
-## 14. Fontes (consultadas em 29/10/2026, 30/11/2026, 04/12/2026, 13/12/2026 e 18/12/2026)
+## 14. Fontes (consultadas em 29/10/2026, 30/11/2026, 04/12/2026, 13/12/2026, 18/12/2026 e 19/12/2026)
 
 **Normas**
 - CONCAR/DSG. ET-EDGV 3.0, 1ª Parte, Anexos. 2017. <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf>

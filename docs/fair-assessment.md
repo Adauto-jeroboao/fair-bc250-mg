@@ -457,6 +457,12 @@ Gaps:
 
 Items 1, 3 and 13 involve an external party (w3id maintainers, IBGE, Software Heritage) and are for the project author to decide and do.
 
+**Release, after this assessment (items 2, 4, 7; 2026-12-19).** Tag `v0.5.6` is pushed and the release is
+on Zenodo, DOI [10.5281/zenodo.25403055](https://doi.org/10.5281/zenodo.25403055); the eight files in the catalogue
+match their SHA-256 checksums at that tag. GitHub Pages is on, so the query page is live (HTML pages for the
+ontologies are still missing). The w3id rules in pull request 7593 now send version IRIs to the release tags.
+GitHub reports the licence as `CC-BY-4.0`.
+
 **Licence compatibility, after this assessment (items 3, 6, 10, 11, 12).**
 
 - `LICENSE` is now the official CC BY 4.0 legal code (`creativecommons.org/licenses/by/4.0/legalcode.txt`). The copyright line, the IBGE source and the ET-EDGV note moved to `NOTICE`.

@@ -52,8 +52,8 @@ Wikidata, GeoNames, ENVO e INSPIRE;
 \item \textbf{R}: proveniência (PROV-O) até o registro de origem no WFS, escala prevista de cada geometria,
 definições da norma e licença CC BY 4.0.
 \end{itemize}
-O recorte é Minas Gerais: \textbf{1.607 polígonos de massa d'água} e os \textbf{6.837 trechos de
-drenagem} que os cruzam.
+O recorte é Minas Gerais: \textbf{1.607 polígonos de massa d'água} e \textbf{25.004 trechos de
+drenagem}, que formam os rios do estado.
 
 \section{Escolha da base: ET-EDGV 3.0}
 Foi escolhida como base a \textbf{ET-EDGV 3.0}, porque é a especificação que a BC250 2025 segue: os atributos do WFS
@@ -96,8 +96,8 @@ Massa d'água.}
 \section{Dados em RDF}
 Os dados foram baixados do WFS do IBGE (camada de massas d'água, no retângulo envolvente de Minas Gerais) e
 selecionados pelo limite do estado, da própria BC250 (\texttt{lml\_unidade\_federacao\_a}): ficaram os \textbf{1.607
-polígonos} cujo ponto representativo está no estado, mantidos inteiros. Da camada de trechos de drenagem foram mantidos os \textbf{6.837 trechos} que cruzam algum desses
-polígonos (891 polígonos têm ao menos um trecho). Os arquivos originais, como o WFS os entrega, estão no
+polígonos} cujo ponto representativo está no estado, mantidos inteiros. Da camada de trechos de drenagem foram mantidos \textbf{25.004 trechos}: os que cruzam algum
+desses polígonos, o restante dos mesmos cursos d'água no estado e todos os rios com nome ``Rio''. Os arquivos originais, como o WFS os entrega, estão no
 repositório junto com o resultado.
 
 Cada registro do IBGE virou um recurso RDF com IRI próprio, formado pelo código do IBGE (por exemplo,
@@ -118,16 +118,19 @@ Por tipo, os polígonos são 768 lagos ou lagoas, 419 represas/açudes, 328 rios
 
 A localização é calculada para cada recurso, a partir da sua geometria e do limite estadual do IBGE:
 \texttt{geo:sfWithin} se está inteiramente no estado, \texttt{geo:sfIntersects} se atravessa ou toca a divisa e nenhuma
-relação se fica fora. São 1.589 + 18 polígonos; 6.197 + 365 trechos, e 275 fora (entram porque cruzam um polígono
-de divisa); 2.990 + 103 feições, e 80 fora. Como o limite não é publicado no RDF, a relação é gravada como dado,
+relação se fica fora. São 1.589 + 18 polígonos; 23.326 + 1.366 trechos, e 312 fora (cruzam um polígono
+de divisa ou seguem a divisa); 3.369 + 184 feições, e 86 fora. Como o limite não é publicado no RDF, a relação é gravada como dado,
 e não calculada na consulta.
 
-As partes foram agrupadas em \textbf{3.173 feições hídricas} (o rio ou lago inteiro): partes com o mesmo nome
+As partes foram agrupadas em \textbf{3.639 feições hídricas} (o rio ou lago como um todo): partes com o mesmo nome
 que se tocam formam uma feição, seguindo a regra da ET-ADGV 2.1.3 de que o nome do trecho é o nome do curso
-d'água, e cada parte sem nome forma uma feição. São 1.937 rios, 774 lagos, 405 represas e 67 sem classe; 10
-feições recebem duas classes, porque o tipo do IBGE e o dos gazetteers divergem. Onde o IBGE não deu tipo, como
-nas represas de Furnas e Três Marias, o tipo vem do Wikidata quando o GeoNames concorda: 107 feições foram
-ligadas ao Wikidata, e as duas fontes concordam em 96. O resultado tem \textbf{196.652 triplas}.
+d'água, e cada parte sem nome forma uma feição. São 2.404 rios, 774 lagos, 405 represas e 67 sem classe; 11
+feições recebem duas classes: em 9 o tipo do IBGE e o dos gazetteers divergem, e em 2 o IBGE já mistura os tipos. Onde o IBGE não deu tipo, como
+nas represas de Furnas e Três Marias, o tipo vem do Wikidata quando o GeoNames concorda: 206 feições foram
+ligadas ao Wikidata, e as duas fontes concordam em 195. Os rios
+estão completos dentro do estado (o Rio das Velhas tem os seus 817~km), mas alguns ocupam mais de uma feição onde o IBGE
+interrompe o nome (o Rio Caratinga, por exemplo, três); ficam de fora os córregos e ribeirões que não
+cruzam nenhum polígono. O resultado tem \textbf{530.903 triplas}.
 
 A Fig.~\ref{fig:rdf} mostra um registro real. A Lagoa dos Ingleses está no IBGE com tipo \emph{Laguna}
 (laguna costeira, num estado sem litoral) e \texttt{possuiTrechoDrenagem} = Não, embora um trecho de drenagem
@@ -175,8 +178,7 @@ Pergunta & Resposta \\
 \midrule
 Todos os lagos de Minas Gerais & 768 polígonos, os mesmos pela rota da norma (tipo = Lago ou lagoa) e pela
 classe \cls{Lago ou lagoa}; 149 têm nome \\
-O Rio das Velhas inteiro & uma consulta devolve 2 polígonos e 99 trechos de drenagem; no WFS do IBGE é preciso
-juntar duas camadas \\
+O Rio das Velhas inteiro & uma consulta devolve 2 polígonos e 272 trechos de drenagem; no WFS do IBGE é preciso juntar duas camadas \\
 Lagoa Santa: ligações e origem & Wikidata Q22074126, GeoNames 9883624 e o registro exato no WFS do IBGE \\
 Classe não declarada & o HermiT classifica a Lagoa Preta como lago e o Rio Matipó como rio, sem essas classes
 declaradas (\texttt{wbmg-examples.owl}) \\
@@ -188,16 +190,16 @@ declaradas (\texttt{wbmg-examples.owl}) \\
 \begin{itemize}
 \item \textbf{HermiT} (via owlready2): ontologia consistente, sem classes insatisfazíveis; as classes deduzidas
 coincidem com as declaradas pelo conversor nos 12 exemplos.
-\item \textbf{SHACL}: os dados não têm violações (11 avisos e 500 informações, entre elas as 355 linhas e feições
-fora do estado); 14 registros escritos com erros de propósito geram 37 violações, e cada regra dispara no registro
+\item \textbf{SHACL}: os dados não têm violações (11 avisos e 543 informações, entre elas as 398 linhas e feições
+fora do estado); 15 registros escritos com erros de propósito geram 38 violações, e cada regra dispara no registro
 feito para ela. As regras de consistência da ET-ADGV 3.0 entram como avisos.
 \end{itemize}
 
 \section{Achados nos dados e próximos passos}
 Achados na BC250: dominialidade desconhecida em todos os registros, 43 polígonos sem tipo (incluindo Furnas
 e Três Marias), 1 polígono de rio marcado como sem trecho de drenagem (\texttt{possuiTrechoDrenagem} = Não), 4 lagunas
-(tipo costeiro) num estado sem litoral e 319 larguras de trecho iguais a 0. Próximos passos: um FAIR Data
-Point público (hoje só local), a aprovação no w3id.org, a publicação do limite estadual em RDF (para que a
+(tipo costeiro) num estado sem litoral, 1.066 larguras de trecho iguais a 0 e 34 trechos curtos com outro nome no meio de um rio (``Rio Urupucã''
+no Rio Urupuca). Próximos passos: um FAIR Data Point público (hoje só local), a aprovação no w3id.org, a publicação do limite estadual em RDF (para que a
 relação com Minas Gerais possa ser recalculada por GeoSPARQL) e as demais camadas da BC250, a partir da
 modelagem da DSG.
 

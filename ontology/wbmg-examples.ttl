@@ -34,7 +34,187 @@ ex:Legacy213RiverStretch a owl:NamedIndividual,
     rdfs:comment "Not from the BC250 data: a test individual for the 2.1.3 -> 3.0 mapping."@en ;
     edgv:tipoMassaDagua tmd:Rio .
 
+dsgeom:10094954 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10097986 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10115360 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
 dsgeom:10131152 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10166300 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10660068 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10721368 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10762235 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10792824 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10793340 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10809177 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10835516 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10912785 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10934562 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:10943652 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11011389 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11065932 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11254044 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11287232 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11357694 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11395320 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11395867 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11677730 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11792632 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11793553 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11826208 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:11869021 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12086320 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12115448 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12116642 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12116690 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12116806 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12143554 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12275716 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12276266 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12288020 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:12351308 a geo:Geometry,
         sf:LineString,
         owl:NamedIndividual ;
     scn:escalaPrevista escala:1-250000 .
@@ -53,6 +233,709 @@ dsgeom:15889708 a geo:Geometry,
         sf:LineString,
         owl:NamedIndividual ;
     scn:escalaPrevista escala:1-250000 .
+
+dsgeom:9337770 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:9349075 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:9530489 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:9740129 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:9800505 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:9860998 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:9976425 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+dsgeom:9984525 a geo:Geometry,
+        sf:LineString,
+        owl:NamedIndividual ;
+    scn:escalaPrevista escala:1-250000 .
+
+ds:10094954 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10094954 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10094954> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10094954" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10097986 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10097986 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10097986> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10097986" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10115360 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10115360 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10115360> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10115360" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10166300 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10166300 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10166300> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10166300" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10660068 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10660068 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10660068> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10660068" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10721368 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10721368 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10721368> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10721368" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10762235 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10762235 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10762235> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10762235" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10792824 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10792824 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10792824> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10792824" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10793340 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10793340 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10793340> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10793340" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10809177 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10809177 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10809177> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10809177" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10835516 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10835516 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10835516> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10835516" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10912785 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10912785 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10912785> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10912785" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10934562 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10934562 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10934562> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10934562" ;
+    wbo:isPartOf wf:173986 .
+
+ds:10943652 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:10943652 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.10943652> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "10943652" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11011389 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11011389 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11011389> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11011389" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11065932 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11065932 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11065932> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11065932" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11254044 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11254044 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11254044> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11254044" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11287232 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11287232 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11287232> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11287232" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11357694 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11357694 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11357694> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11357694" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11395320 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11395320 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11395320> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11395320" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11395867 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11395867 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11395867> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11395867" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11677730 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11677730 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11677730> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11677730" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11792632 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11792632 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11792632> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11792632" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11793553 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11793553 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11793553> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11793553" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11826208 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11826208 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11826208> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11826208" ;
+    wbo:isPartOf wf:173986 .
+
+ds:11869021 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:11869021 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.11869021> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "11869021" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12086320 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12086320 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12086320> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12086320" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12115448 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12115448 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12115448> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12115448" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12116642 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12116642 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12116642> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12116642" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12116690 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12116690 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12116690> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12116690" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12116806 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12116806 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12116806> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12116806" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12143554 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12143554 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12143554> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12143554" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12275716 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12275716 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12275716> ;
+    edgv:dentroDeMassaDagua wb:204663 ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12275716" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12276266 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12276266 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12276266> ;
+    edgv:dentroDeMassaDagua wb:222667 ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12276266" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12288020 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12288020 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12288020> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12288020" ;
+    wbo:isPartOf wf:173986 .
+
+ds:12351308 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:12351308 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.12351308> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "12351308" ;
+    wbo:isPartOf wf:173986 .
+
+ds:9337770 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:9337770 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.9337770> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "9337770" ;
+    wbo:isPartOf wf:173986 .
+
+ds:9349075 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:9349075 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.9349075> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "9349075" ;
+    wbo:isPartOf wf:173986 .
+
+ds:9530489 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:9530489 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.9530489> ;
+    edgv:dentroDeMassaDagua wb:222667 ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "9530489" ;
+    wbo:isPartOf wf:173986 .
+
+ds:9740129 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:9740129 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.9740129> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "9740129" ;
+    wbo:isPartOf wf:173986 .
+
+ds:9800505 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:9800505 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.9800505> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "9800505" ;
+    wbo:isPartOf wf:173986 .
+
+ds:9860998 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:9860998 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.9860998> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "9860998" ;
+    wbo:isPartOf wf:173986 .
+
+ds:9976425 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:9976425 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.9976425> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "9976425" ;
+    wbo:isPartOf wf:173986 .
+
+ds:9984525 a geo:Feature,
+        owl:NamedIndividual,
+        edgv:Trecho_Drenagem ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry dsgeom:9984525 ;
+    geo:sfWithin wd:Q39109 ;
+    prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&featureID=BC250_2025_hid_trecho_drenagem_l.9984525> ;
+    edgv:encoberto false ;
+    edgv:geometriaAproximada false ;
+    edgv:nome "Rio Matipó" ;
+    edgv:regime reg:Permanente ;
+    edgv:tipoTrechoDrenagem ttd:CursoDagua ;
+    wbo:ibgeFeatureId "9984525" ;
+    wbo:isPartOf wf:173986 .
 
 wfgeom:150925 a geo:Geometry,
         sf:GeometryCollection,
@@ -148,9 +1031,19 @@ geom:204034 a geo:Geometry,
         owl:NamedIndividual ;
     scn:escalaPrevista escala:1-250000 .
 
+ex:classification-173986 a owl:NamedIndividual,
+        wbo:ExternalClassification ;
+    prov:generatedAtTime "2026-12-19T07:11:35+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <https://sws.geonames.org/3457453/about.rdf>,
+        <https://www.wikidata.org/w/index.php?title=Q6787590&oldid=2539547156> ;
+    wbo:geonamesFeature <https://sws.geonames.org/3457453/> ;
+    wbo:geonamesFeatureCode gn:H.STM ;
+    wbo:wikidataClass wd:Q4022 ;
+    wbo:wikidataItem wd:Q6787590 .
+
 ex:classification-204034 a owl:NamedIndividual,
         wbo:ExternalClassification ;
-    prov:generatedAtTime "2026-12-13T09:21:11+00:00"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-12-19T07:22:01+00:00"^^xsd:dateTime ;
     prov:wasDerivedFrom <https://sws.geonames.org/7571577/about.rdf>,
         <https://www.wikidata.org/w/index.php?title=Q10315820&oldid=2119910239> ;
     wbo:geonamesFeature <https://sws.geonames.org/7571577/> ;
@@ -312,17 +1205,6 @@ wb:154709 a geo:Feature,
     wbo:ibgeFeatureId "154709" ;
     wbo:isPartOf wf:154709 .
 
-wf:173986 a geo:Feature,
-        owl:NamedIndividual,
-        wbo:WaterFeature ;
-    rdfs:label "Rio Matipó"@pt ;
-    geo:hasGeometry wfgeom:173986 ;
-    geo:sfWithin wd:Q39109 ;
-    wbo:hasPart ds:15859953,
-        ds:15889707,
-        ds:15889708,
-        wb:173986 .
-
 wb:173986 a geo:Feature,
         owl:NamedIndividual,
         edgv:Massa_Dagua ;
@@ -343,4 +1225,61 @@ wb:173986 a geo:Feature,
     edgv:tipoMassaDagua tmd:Rio ;
     wbo:ibgeFeatureId "173986" ;
     wbo:isPartOf wf:173986 .
+
+wf:173986 a geo:Feature,
+        owl:NamedIndividual,
+        wbo:WaterFeature ;
+    rdfs:label "Rio Matipó"@pt ;
+    geo:hasGeometry wfgeom:173986 ;
+    geo:sfWithin wd:Q39109 ;
+    skos:closeMatch wd:Q6787590 ;
+    wbo:externalClassification ex:classification-173986 ;
+    wbo:hasPart ds:10094954,
+        ds:10097986,
+        ds:10115360,
+        ds:10166300,
+        ds:10660068,
+        ds:10721368,
+        ds:10762235,
+        ds:10792824,
+        ds:10793340,
+        ds:10809177,
+        ds:10835516,
+        ds:10912785,
+        ds:10934562,
+        ds:10943652,
+        ds:11011389,
+        ds:11065932,
+        ds:11254044,
+        ds:11287232,
+        ds:11357694,
+        ds:11395320,
+        ds:11395867,
+        ds:11677730,
+        ds:11792632,
+        ds:11793553,
+        ds:11826208,
+        ds:11869021,
+        ds:12086320,
+        ds:12115448,
+        ds:12116642,
+        ds:12116690,
+        ds:12116806,
+        ds:12143554,
+        ds:12275716,
+        ds:12276266,
+        ds:12288020,
+        ds:12351308,
+        ds:15859953,
+        ds:15889707,
+        ds:15889708,
+        ds:9337770,
+        ds:9349075,
+        ds:9530489,
+        ds:9740129,
+        ds:9800505,
+        ds:9860998,
+        ds:9976425,
+        ds:9984525,
+        wb:173986 .
 

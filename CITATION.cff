@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use these data or ontologies, please cite them as below, and credit IBGE as the source of the data: Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025."
 type: dataset
 title: "Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology"
-version: "0.5.6"
+version: "0.5.7"
 doi: "10.5281/zenodo.25374962"
-date-released: "2026-12-19"
+date-released: "2026-12-27"
 license: CC-BY-4.0
 repository-code: "https://github.com/Adauto-jeroboao/fair-bc250-mg"
 authors:

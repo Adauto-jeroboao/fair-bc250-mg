@@ -42,10 +42,10 @@ from config import BASE, EDGV, WBO, WD
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "metadata" / "catalog.ttl"
 
-VERSION = "0.5.6"
+VERSION = "0.5.7"
 REPO = "https://github.com/Adauto-jeroboao/fair-bc250-mg"
 RAW = f"https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v{VERSION}/"
-ISSUED = date(2026, 12, 19)
+ISSUED = date(2026, 12, 27)
 
 VCARD = Namespace("http://www.w3.org/2006/vcard/ns#")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
@@ -172,9 +172,13 @@ def activity_times():
 
 
 def lookups_retrieved():
-    """When the Wikidata and GeoNames lookups were made (data/raw/external/retrieved.json), or None."""
-    f = ROOT / "data/raw/external/retrieved.json"
-    return json.loads(f.read_text(encoding="utf-8")).get("retrieved") if f.exists() else None
+    """When the linked Wikidata items were read ("first day to last day"), or None."""
+    f = ROOT / "data/interim/wikidata_links.csv"
+    if not f.exists():
+        return None
+    with f.open(encoding="utf-8") as fh:
+        days = sorted({row["retrieved"][:10] for row in csv.DictReader(fh)})
+    return " to ".join(dict.fromkeys((days[0], days[-1])))
 
 
 def add_text(g, s, p, en, pt):
@@ -314,13 +318,13 @@ def main():
              "Massas d'água de Minas Gerais da BC250 2025 do IBGE, como dados ligados")
     add_text(g, DS_WB, DCTERMS.description,
              f"The {fmt(n_wb)} water body polygons of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) "
-             f"of Minas Gerais (selected by their representative point and kept whole, so a few cross the state border), the {fmt(n_ds)} drainage lines that cross them and the {fmt(n_wf)} water features (whole rivers, "
-             "lakes and reservoirs) they form, in RDF. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; "
+             f"of Minas Gerais (selected by their representative point and kept whole, so a few cross the state border), {fmt(n_ds)} drainage lines (those that cross these water bodies, the rest of the same watercourses in the state, and every river named Rio) "
+             f"and the {fmt(n_wf)} water features (rivers, lakes and reservoirs) they form, in RDF. Rivers are complete within the state, not beyond its border. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; "
              "geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O) and, "
              "where known, to Wikidata and GeoNames.",
              f"Os {fmt_pt(n_wb)} polígonos de massa d'água da Base Cartográfica Contínua do IBGE na escala 1:250.000 (BC250, edição 2025) "
-             f"dentro de Minas Gerais, os {fmt_pt(n_ds)} trechos de drenagem que os cruzam e as {fmt_pt(n_wf)} feições hídricas (rios, lagos e "
-             "represas inteiros) que eles formam, em RDF. Classes e valores seguem a ET-EDGV 3.0 da DSG e da CONCAR; as "
+             f"dentro de Minas Gerais, {fmt_pt(n_ds)} trechos de drenagem (os que cruzam essas massas d'água, o restante dos mesmos cursos d'água no estado e todos os rios com nome Rio) "
+             f"e as {fmt_pt(n_wf)} feições hídricas (rios, lagos e represas) que eles formam, em RDF. Os rios estão completos dentro do estado, não além da divisa. Classes e valores seguem a ET-EDGV 3.0 da DSG e da CONCAR; as "
              "geometrias são WKT GeoSPARQL em SIRGAS 2000; cada registro aponta para o registro de origem no IBGE (PROV-O) "
              "e, quando conhecido, para o Wikidata e o GeoNames.")
     common(g, DS_WB)
@@ -382,7 +386,7 @@ def main():
                                          "used to select and locate the records in Minas Gerais", lang="en")))
     wikidata, geonames = URIRef("https://www.wikidata.org/"), URIRef("https://www.geonames.org/")
     g.add((wikidata, RDF.type, PROV.Entity))
-    g.add((wikidata, RDFS.label, Literal("Wikidata (SPARQL endpoint and entity data), for links and types of named features", lang="en")))
+    g.add((wikidata, RDFS.label, Literal("Wikidata (search and entity API), for links and types of named features", lang="en")))
     g.add((geonames, RDF.type, PROV.Entity))
     g.add((geonames, RDFS.label, Literal("GeoNames (ontology feature codes), for the types of named features", lang="en")))
     for used in (DS_SRC, boundary, wikidata, geonames, software):
@@ -401,7 +405,7 @@ def main():
         g.add((act, RDFS.comment, Literal(
             "Times from the files of the run: start = first IBGE WFS download (oldest modification time in data/raw/), "
             "end = last write of data/processed/waterbodies_mg.ttl"
-            + (f"; Wikidata and GeoNames lookups retrieved {lookups} (data/raw/external/retrieved.json)." if lookups else "."),
+            + (f"; linked Wikidata items read {lookups}." if lookups else "."),
             lang="en")))
     for slug, en, pt, path in [
             ("waterbodies-mg-ttl", "Water bodies of Minas Gerais, complete (Turtle)",

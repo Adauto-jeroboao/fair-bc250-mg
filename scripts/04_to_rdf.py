@@ -3,6 +3,7 @@
 In:  data/interim/waterbodies_mg.csv
      data/interim/drainage_mg.csv
      data/interim/wikidata_links.csv   (optional, from 03_link_wikidata.py)
+     data/retired_features.csv         (feature IRIs published before and no longer used)
      data/raw/CCAR_BC250_2025_lml_unidade_federacao_a.gml   (IBGE boundary of Minas Gerais)
 Out: data/processed/waterbodies_mg.ttl
      data/processed/waterbodies_mg_sample.ttl   (a few records, for the report)
@@ -11,7 +12,9 @@ Three kinds of resources:
  - water bodies (edgv:Massa_Dagua = wbo:WaterBody), typed also with the wbo
    class that their tipoMassaDagua defines (wbo:Lake, ...), so SPARQL finds
    them without a reasoner;
- - drainage lines (edgv:Trecho_Drenagem) that cross those water bodies;
+ - drainage lines (edgv:Trecho_Drenagem): those that cross the water bodies, the
+   rest of the same watercourses in Minas Gerais, and all named rivers of the
+   state (selection in 02_clip_clean.py);
  - water features (wbo:WaterFeature): a whole river or lake, grouping the
    polygons and lines that represent it.
 
@@ -39,7 +42,7 @@ import pandas as pd
 import shapely
 from shapely import wkt
 from rdflib import BNode, Graph, Literal, URIRef
-from rdflib.namespace import PROV, RDF, RDFS, SKOS, XSD
+from rdflib.namespace import DCTERMS, OWL, PROV, RDF, RDFS, SKOS, XSD
 
 import config
 from config import DS, DSGEOM, EDGV, GEO, GEOM, GN, JUR, REG, SCN, SF, TMD, TTD, WB, WBO, WD, WF, WFGEOM
@@ -47,6 +50,7 @@ from config import DS, DSGEOM, EDGV, GEO, GEOM, GN, JUR, REG, SCN, SF, TMD, TTD,
 IN_CSV = config.INTERIM / "waterbodies_mg.csv"
 DRAINAGE_CSV = config.INTERIM / "drainage_mg.csv"
 LINKS_CSV = config.INTERIM / "wikidata_links.csv"
+RETIRED_CSV = config.ROOT / "data" / "retired_features.csv"   # feature IRIs of past releases
 OUT = config.PROCESSED / "waterbodies_mg.ttl"
 SAMPLE = config.PROCESSED / "waterbodies_mg_sample.ttl"
 
@@ -183,6 +187,11 @@ def add_water_body(g, row, feature_of, lines_in):
     g.add((geom, GEO.asWKT, wkt_literal(row.geometry)))
 
 
+def crossed_by(line):
+    """FIDs of the water bodies a drainage line crosses (none for most of a river)."""
+    return [int(f) for f in str(line.water_fids).split(";")] if pd.notna(line.water_fids) else []
+
+
 def add_drainage(g, row, feature_of):
     ds = DS[str(row.fid)]
     geom = DSGEOM[str(row.fid)]
@@ -193,12 +202,12 @@ def add_drainage(g, row, feature_of):
         g.add((ds, EDGV.tipoTrechoDrenagem, DRAINAGE_TYPES[row.tipotrechodrenagem]))
     add_bool(g, ds, EDGV.navegavel, row.navegavel)
     add_bool(g, ds, EDGV.encoberto, row.encoberto)
-    # IBGE fills larguraMedia with 0 when it was not measured (all 319 filled values
+    # IBGE fills larguraMedia with 0 when it was not measured (all 1,066 filled values
     # in MG are 0); a width of 0 m is not a value, so it is treated as missing.
     if pd.notna(row.larguramedia) and row.larguramedia > 0:
         g.add((ds, EDGV.larguraMedia, Literal(f"{row.larguramedia:g}", datatype=XSD.decimal)))
-    for water_fid in str(row.water_fids).split(";"):
-        g.add((ds, EDGV.dentroDeMassaDagua, WB[water_fid]))
+    for water_fid in crossed_by(row):
+        g.add((ds, EDGV.dentroDeMassaDagua, WB[str(water_fid)]))
     g.add((ds, WBO.isPartOf, feature_of[("l", row.fid)]))
 
     g.add((ds, GEO.hasGeometry, geom))
@@ -238,19 +247,28 @@ def group_features(water, drainage):
     """Assign every polygon and line to a water feature.
 
     Parts join one feature when they share a name and touch (polygon-polygon,
-    line-line, line-polygon). An unnamed line joins the feature of the polygon
-    that holds the longest part of it. An unnamed polygon is its own feature.
+    line-line, line-polygon). Which lines make one course is decided in
+    02_clip_clean.py, where the whole IBGE layer is available to bridge short
+    name gaps. An unnamed line joins the feature of the polygon that holds the
+    longest part of it. An unnamed polygon is its own feature.
+
+    A feature is named after its first polygon or, without polygons, after its
+    first line that crosses a water body (the only lines up to v0.5.6, so those
+    IRIs do not change), else its first line.
     """
     uf = UnionFind([("p", f) for f in water.fid] + [("l", f) for f in drainage.fid])
-    for a, b in same_name_touching(water, "p") + same_name_touching(drainage, "l"):
+    for a, b in same_name_touching(water, "p"):
         uf.union(a, b)
+    for _, fids in drainage[drainage.course.notna()].groupby("course").fid:
+        first, *others = fids
+        for f in others:
+            uf.union(("l", first), ("l", f))
     water_name = dict(zip(water.fid, water.nome))
     for row in drainage.itertuples(index=False):
-        crossed = [int(f) for f in str(row.water_fids).split(";")]
         if pd.isna(row.nome):
-            uf.union(("l", row.fid), ("p", row.main_water_fid))
+            uf.union(("l", row.fid), ("p", int(row.main_water_fid)))
         else:
-            for f in crossed:
+            for f in crossed_by(row):
                 if water_name.get(f) == row.nome:
                     uf.union(("l", row.fid), ("p", f))
 
@@ -258,11 +276,12 @@ def group_features(water, drainage):
     for part in uf.parent:
         members.setdefault(uf.find(part), []).append(part)
 
+    crossing = set(drainage.fid[drainage.water_fids.notna()])
     feature_of, features = {}, []
     for root, parts in members.items():
         polys = sorted(f for k, f in parts if k == "p")
         lines = sorted(f for k, f in parts if k == "l")
-        iri = WF[str(polys[0])] if polys else WF["d" + str(lines[0])]
+        iri = WF[str(polys[0])] if polys else WF["d" + str(next((f for f in lines if f in crossing), lines[0]))]
         for p in parts:
             feature_of[p] = iri
         features.append((iri, polys, lines))
@@ -387,6 +406,22 @@ def load_state():
     return state.geometry.iloc[0]
 
 
+def add_retired(g, feature_of):
+    """Published feature IRIs that merged into another feature: deprecated, with the successor.
+
+    The local name of a feature is the FID of one of its parts ("d" + FID for a
+    line), so the successor is the feature that holds that part now."""
+    current = set(feature_of.values())
+    retired = pd.read_csv(RETIRED_CSV, dtype=str).feature
+    for name in retired:
+        old = WF[name]
+        new = feature_of[("l", int(name[1:])) if name.startswith("d") else ("p", int(name))]
+        assert old not in current, f"{name} is listed as retired but is in use"
+        g.add((old, OWL.deprecated, Literal(True)))
+        g.add((old, DCTERMS.isReplacedBy, new))
+    return len(retired)
+
+
 def new_graph():
     g = Graph()
     for prefix, ns in config.PREFIXES.items():
@@ -397,8 +432,8 @@ def new_graph():
 def build(water, drainage, links, feature_of, features, only_features=None):
     lines_in = {}
     for row in drainage.itertuples(index=False):
-        for f in str(row.water_fids).split(";"):
-            lines_in.setdefault(int(f), []).append(row.fid)
+        for f in crossed_by(row):
+            lines_in.setdefault(f, []).append(row.fid)
     water_by_fid = {r.fid: r for r in water.itertuples(index=False)}
     drainage_by_fid = {r.fid: r for r in drainage.itertuples(index=False)}
 
@@ -423,6 +458,7 @@ def main():
     feature_of, features = group_features(water, drainage)
 
     g = build(water, drainage, links, feature_of, features)
+    print(add_retired(g, feature_of), "retired feature IRIs point to their successor")
     config.PROCESSED.mkdir(parents=True, exist_ok=True)
     g.serialize(OUT, format="turtle", encoding="utf-8")
     rivers = sum(1 for _ in g.subjects(RDF.type, WBO.River))

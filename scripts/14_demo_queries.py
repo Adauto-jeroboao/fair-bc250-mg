@@ -9,7 +9,7 @@ prints the answers and writes CSV files that QGIS opens as map layers.
   1. lakes counted by the ET-EDGV route (Massa_Dagua with tipoMassaDagua =
      LagoOuLagoa) and by the application class wbo:Lake: the counts must match;
   2. every lake with its name and geometry          -> lakes_mg.csv
-  3. one river, whole, by its name: its water body polygons and drainage lines
+  3. one river by its name: all its water body polygons and drainage lines
                                                     -> river_polygons.csv, river_lines.csv
   4. one lake with its Wikidata and GeoNames links and its source record in the IBGE WFS.
 

@@ -50,10 +50,10 @@ GROUP BY ?route`,
     },
     {
         id: "river",
-        title: "A whole river by its name (polygons + drainage lines)",
+        title: "A river by its name (polygons + drainage lines)",
         description:
             "In ET-EDGV a river is split between Massa_Dagua polygons (where it is wide) and Trecho_Drenagem lines. " +
-            "The water feature (wbo:River) groups all its parts, so one name finds the whole river.",
+            "The water feature (wbo:River) groups its parts, so one name finds the whole river within Minas Gerais.",
         param: { label: "River name", default: "Rio das Velhas", list: "rivers" },
         query: prefixes("edgv", "wbo", "geo", "rdfs") +
 `SELECT ?river ?riverName ?part ?etEdgvClass ?wkt WHERE {

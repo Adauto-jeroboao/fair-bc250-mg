@@ -231,16 +231,20 @@ wbs:TrechoDrenagemShape
         sh:minExclusive 0 ;
     ] ;
 
-    # Scope: we only keep lines that cross a Minas Gerais water body
     sh:property [
         sh:path edgv:dentroDeMassaDagua ;
-        sh:minCount 1 ;
         sh:class edgv:Massa_Dagua ;
-        sh:message "Only drainage lines that cross a water body are in scope." ;
     ] ;
+    # Scope (02_clip_clean.py): lines that cross a Minas Gerais water body, and the
+    # lines of named watercourses. An unnamed line that crosses nothing is not kept.
+    sh:or (
+        [ sh:path edgv:dentroDeMassaDagua ; sh:minCount 1 ]
+        [ sh:path edgv:nome ; sh:minCount 1 ]
+    ) ;
 
-    # Kept because it crosses a Minas Gerais water body, which may itself cross or
-    # touch the border: a line wholly outside the state has no relation to it (sh:Info).
+    # A line wholly outside the state has no relation to it (sh:Info). It is kept
+    # because it crosses a Minas Gerais water body, which may itself cross or touch
+    # the border, or because it runs along the border (a river that is the border).
     sh:property wbs:isPartOf , wbs:sfWithin , wbs:inMinasGeraisInfo ;
     sh:property [
         sh:path geo:hasGeometry ;
@@ -710,7 +714,27 @@ wbs:inMinasGeraisInfo
     sh:path [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ] ;
     sh:hasValue wd:Q39109 ;
     sh:severity sh:Info ;
-    sh:message "Lies outside Minas Gerais: in the data only because it crosses a Minas Gerais water body (or is made of such lines)." .
+    sh:message "Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines)." .
+
+# Feature IRIs published in an earlier release that merged into another feature
+# (data/retired_features.csv): they keep resolving, and point to their successor.
+# The target also selects retired ontology terms, which the query leaves out.
+wbs:RetiredFeatureShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf owl:deprecated ;
+    rdfs:label "Retired water feature IRI"@en ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A retired feature IRI must have exactly one dct:isReplacedBy, to a water feature in use, and no other use." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER (STRSTARTS(STR($this), "https://w3id.org/fair-bc250-mg/feature/"))
+                FILTER (NOT EXISTS { $this dct:isReplacedBy ?new . ?new a wbo:WaterFeature }
+                        || EXISTS { $this dct:isReplacedBy ?a , ?b . FILTER (?a != ?b) }
+                        || EXISTS { $this a wbo:WaterFeature })
+            }""" ;
+    ] .
 
 # Prefixes used by the SPARQL constraints above
 wbs:prefixes
@@ -722,5 +746,6 @@ wbs:prefixes
                [ sh:prefix "reg" ;  sh:namespace "https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/"^^xsd:anyURI ] ,
                [ sh:prefix "wbo" ;  sh:namespace "https://w3id.org/fair-bc250-mg/ontology#"^^xsd:anyURI ] ,
                [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+               [ sh:prefix "dct" ;  sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
                [ sh:prefix "geo" ;  sh:namespace "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ] ,
                [ sh:prefix "wd" ;   sh:namespace "http://www.wikidata.org/entity/"^^xsd:anyURI ] .

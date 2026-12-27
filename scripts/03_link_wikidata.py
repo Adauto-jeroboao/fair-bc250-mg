@@ -50,7 +50,7 @@ to_rdf = importlib.import_module("04_to_rdf")
 
 EXTERNAL = config.RAW / "external"
 OUT = config.INTERIM / "wikidata_links.csv"
-USER_AGENT = "fair-bc250-mg/0.5 (University of Twente FAIR data course project)"
+USER_AGENT = "fair-bc250-mg/0.1"
 API = "https://www.wikidata.org/w/api.php"
 
 MAX_DISTANCE_M = 10_000
@@ -138,8 +138,9 @@ def compatible(a, b):
 
 
 def feature_table():
-    water = to_rdf.load(to_rdf.IN_CSV)
-    drainage = to_rdf.load(to_rdf.DRAINAGE_CSV)
+    state = to_rdf.load_state()
+    water = to_rdf.load(to_rdf.IN_CSV, state)
+    drainage = to_rdf.load(to_rdf.DRAINAGE_CSV, state)
     _, features = to_rdf.group_features(water, drainage)
     wb = {r.fid: r for r in water.itertuples(index=False)}
     ds = {r.fid: r for r in drainage.itertuples(index=False)}
@@ -223,6 +224,7 @@ def fetch_entities(qids, refresh):
             "action": "wbgetentities", "ids": "|".join(batch),
             "props": "info|claims|labels|aliases", "languages": "|".join(LANGS), "format": "json"})
         data = json.loads(cached(path, lambda: http_get(url), refresh))
+        retrieved = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).replace(microsecond=0).isoformat()
         for qid, e in data["entities"].items():
             claims = e.get("claims", {})
 
@@ -231,7 +233,7 @@ def fetch_entities(qids, refresh):
                         if c["mainsnak"].get("datavalue")]
             labels = {v["value"] for v in e.get("labels", {}).values()}
             labels |= {a["value"] for vs in e.get("aliases", {}).values() for a in vs}
-            info[qid] = {"revision": e.get("lastrevid"),
+            info[qid] = {"revision": e.get("lastrevid"), "retrieved": retrieved,
                          "label": (e.get("labels", {}).get("pt") or e.get("labels", {}).get("en") or {}).get("value"),
                          "names": labels,
                          "coords": [(v["longitude"], v["latitude"]) for v in values("P625")],
@@ -325,7 +327,7 @@ def main():
     links["p31"] = links.qid.map(lambda q: info[q]["p31"])
     links["geonames_id"] = links.qid.map(lambda q: info[q]["geonames_id"].split(";")[0] or None)
     links["geonames_code"] = links.qid.map(code_of)
-    links["retrieved"] = retrieved
+    links["retrieved"] = links.qid.map(lambda q: info[q]["retrieved"])
     links.sort_values("feature").to_csv(OUT, index=False)
     print(f"{len(links)} links, {links.geonames_code.notna().sum()} with a GeoNames code -> {OUT}")
     write_review(links, features)

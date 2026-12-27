@@ -6,6 +6,7 @@
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 @prefix gn:     <https://www.geonames.org/ontology#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix geo:    <http://www.opengis.net/ont/geosparql#> .
 @prefix sf:     <http://www.opengis.net/ont/sf#> .
@@ -82,7 +83,7 @@ wb:900004 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Reservoir , wbo
     geo:sfWithin wd:Q39109 ;
     prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900004> .
 
-# 5. Drainage line outside every water body, negative width, code from the wrong
+# 5. Drainage line without a name that crosses no water body, negative width, code from the wrong
 #    code list (a Tipo_Massa_Dagua value as tipoTrechoDrenagem)
 ds:900005 a edgv:Trecho_Drenagem , geo:Feature ;
     wbo:ibgeFeatureId "900005" ;
@@ -166,3 +167,8 @@ wb:900013 a edgv:Massa_Dagua , wbo:WaterBody , geo:Feature , wbo:Lake , wbo:Stan
     geo:sfWithin wd:Q39109 ;
     geo:sfIntersects wd:Q39109 ;
     prov:wasDerivedFrom <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&featureID=BC250_2025_hid_massa_dagua_a.900013> .
+
+# 10. A retired feature IRI whose successor is not a water feature in use
+#     -> RetiredFeatureShape
+wf:900014 owl:deprecated true ;
+    dct:isReplacedBy wf:999999 .

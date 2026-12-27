@@ -69,3 +69,15 @@ The RDF repeats what IBGE says, also where it looks doubtful. Lagoa dos Ingleses
 `Laguna` by IBGE, although Wikidata and GeoNames say it is a reservoir; a SHACL warning reports this.
 Lagoa da Tiririca (227789) is typed `Rio`; no SHACL rule reports it, because it has no Wikidata or
 GeoNames link to compare with.
+
+## Release 0.5.7: every drainage line against the IBGE download
+
+The check above was made for release 0.5.6. Release 0.5.7 adds drainage lines (6,837 to 25,004), so all of
+them were compared, on 2026-12-19, with the WFS answer in `data/raw/` (downloaded 2026-12-04, not the live
+service), by a script that shares no code with the pipeline:
+
+| Check | Result |
+|---|---|
+| Same vertices in the same order, within rounding to 7 decimals | 25,004/25,004 |
+| Name equal to the IBGE `nome` | 24,957/25,004; the other 47 are " Rio Mogi Guaçu", written without the leading space |
+| Each line belongs to exactly one water feature | 25,004/25,004 |

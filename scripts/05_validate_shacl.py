@@ -45,6 +45,7 @@ CHECKS = [
         (WF["900009"], WBS.WaterFeatureShape, SH.Violation),   # sfWithin, part crosses the border
         (WF["900011"], WBS.WaterFeatureShape, SH.Violation),   # no relation, part within
         (WB["900013"], WBS.MassaDaguaShape, SH.Violation),   # both sfWithin and sfIntersects
+        (WF["900014"], WBS.RetiredFeatureShape, SH.Violation),
         (None, WBS.ExternalClassificationShape, SH.Violation),   # focus is a blank node
     }),
     (TESTS / "warning_examples.ttl", True, {

@@ -2,7 +2,7 @@
 
 `docs/query/` is a static web page that lets anyone query the FAIR BC250 MG data
 with SPARQL and see the answer as a table and on a map, with one click and nothing
-to install. Once GitHub Pages is on, it is at
+to install. It is at
 
 **https://adauto-jeroboao.github.io/fair-bc250-mg/query/**
 
@@ -11,13 +11,13 @@ to install. Once GitHub Pages is on, it is at
 - Downloads the dataset and its two ontologies as Turtle from the repository
   (raw.githubusercontent.com, branch `main`):
   `data/processed/waterbodies_mg.ttl`, `ontology/wbmg.ttl`,
-  `ontology/edgv-hidrografia.ttl` (about 20 MB, ~198,000 triples).
+  `ontology/edgv-hidrografia.ttl` (about 52 MB, sent compressed; ~531,000 triples).
 - Loads them into [Oxigraph](https://github.com/oxigraph/oxigraph), a SPARQL 1.1
   engine compiled to WebAssembly, inside a Web Worker. The page stays responsive
   and every query runs on the visitor's computer. There is no server, no account,
   no cookies and no analytics.
 - Offers ready-made queries (lakes by the ET-EDGV route and by `wbo:Lake`; all
-  lakes on the map; a whole river by name; reservoirs; a feature's Wikidata and
+  lakes on the map; a river by name; reservoirs; a feature's Wikidata and
   GeoNames links and IBGE provenance; IBGE vs gazetteer disagreements; polygons
   per type; rivers with the most parts; water bodies on the state border;
   instances per class) and a free editor.
@@ -63,11 +63,11 @@ longitude. `wkt.js` drops the CRS IRI and swaps the axes for EPSG geographic CRS
 
 No build step: the files are served as they are.
 
-## Turning on GitHub Pages
+## How it is published
 
-In the repository on GitHub: **Settings → Pages → Build and deployment →
-Source: Deploy from a branch → Branch: `main`, folder `/docs` → Save**. After a
-minute the page is at the URL above. The rest of `docs/` is published too (it is
+With GitHub Pages, set in the repository on GitHub: **Settings → Pages → Build and deployment →
+Source: Deploy from a branch → Branch: `main`, folder `/docs` → Save**. A push
+to `main` updates the page after a minute or two. The rest of `docs/` is published too (it is
 documentation already public in the repository).
 
 ## Options in the URL
@@ -75,7 +75,7 @@ documentation already public in the repository).
 | URL | Effect |
 |---|---|
 | `.../query/` | Data from branch `main` (default) |
-| `.../query/?ref=v0.5.5` | Data from a tag or branch, e.g. the release cited in a paper |
+| `.../query/?ref=v0.5.6` | Data from a tag or branch, e.g. the release cited in a paper |
 | `.../query/?data=local` | Data from the same server, `../../data/processed/` and `../../ontology/` (local testing) |
 | `.../query/#query=...` | Opens with this query in the editor (made by "Copy link to this query") |
 
@@ -93,26 +93,28 @@ does not work, because browsers do not start module workers from `file://` URLs.
 
 ## Measured (Chrome-based desktop browser)
 
-- Download from raw.githubusercontent.com: about 2 s; loading into Oxigraph: about
-  1.6 s (196,652 data triples, plus 705 in `wbmg.ttl` and 923 in
-  `edgv-hidrografia.ttl`: 198,280 loaded). The example queries
+- Loading into Oxigraph: 3 to 7 s in two runs (530,903 data triples, plus 705 in `wbmg.ttl` and 923
+  in `edgv-hidrografia.ttl`: 532,531 loaded), measured from a local server. The download
+  from raw.githubusercontent.com comes on top; it took about 2 s for the 20 MB of release 0.5.6. The example queries
   take from 1 ms to under 0.2 s.
 - Results checked against `scripts/14_demo_queries.py` and `docs/sparql-queries.md`:
-  768 lakes by both routes (149 named); Rio das Velhas = 2 `wbo:River` features with
-  2 polygons and 99 drainage lines; Rio Matipó = 7 parts; Lagoa Santa = `wf:192868`,
+  768 lakes by both routes (149 named); Rio das Velhas = 1 `wbo:River` feature with
+  2 polygons and 272 drainage lines; Lagoa Santa = `wf:192868`,
   `wd:Q22074126`, GeoNames 9883624; 10 features where Wikidata and GeoNames contradict
   the IBGE type (Lagoa dos Ingleses among them).
   18 water bodies (`edgv:Massa_Dagua`) cross or touch the state border.
 
 ## Limits
 
-- The whole dataset is downloaded to the visitor's browser (about 20 MB, cached by
+- Streams (córregos, ribeirões) that cross no water body polygon are not in the data, and rivers
+  are complete only within Minas Gerais (see "Which rivers are in the data" in the main README).
+- The whole dataset is downloaded to the visitor's browser (about 52 MB, about 11 MB compressed, cached by
   the browser for a few minutes) and kept in its memory. This is fine on
   desktops and recent phones; a much larger dataset would need a SPARQL
   server instead.
 - No OWL reasoning in the browser: the classes (`wbo:Lake`, ...) are queried as
   the converter asserted them in the data.
 - Oxigraph cannot interrupt a running query. "Stop" restarts the engine and
-  reloads the data already downloaded (about 3 s).
+  reloads the data already downloaded (about 7 s).
 - GeoSPARQL functions (`geof:sfIntersects`, `geof:distance`, ...) are not
   available in Oxigraph; the map is drawn in the page from the WKT text.

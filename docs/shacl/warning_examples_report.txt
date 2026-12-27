@@ -6,7 +6,7 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:910008
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data only because it crosses a Minas Gerais water body (or is made of such lines).
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:DrainageFlagMatchesGeometryRule
