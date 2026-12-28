@@ -6,7 +6,7 @@
 **Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.7 e à camada `edgv` 0.2.1
 (localização em Minas Gerais calculada por feição, seção 11.6; rios completos no estado, seção 11.7). As versões publicadas estão arquivadas no Zenodo, DOI
 [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962) (todas as versões; a última publicada
-é a 0.5.7, [10.5281/zenodo.25722634](https://doi.org/10.5281/zenodo.25722634)).
+é a 0.5.8, [10.5281/zenodo.25727434](https://doi.org/10.5281/zenodo.25727434)).
 
 Este documento registra quais ontologias e vocabulários existentes foram avaliados, com que
 critérios, quais foram adotados e por quê. Registra também a decisão sobre as versões da ET-EDGV.
