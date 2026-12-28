@@ -186,6 +186,69 @@ declaradas (\texttt{wbmg-examples.owl}) \\
 \end{tabularx}
 \end{table}
 
+\section{Respostas às três perguntas da reunião}\label{sec:perguntas}
+\textbf{1. Como abrir os dados, consultar e receber a resposta de volta?} Há quatro caminhos, todos
+testados em 28/12/2026:
+\begin{itemize}
+\item \textbf{página web}: a consulta ``um rio pelo nome'' com \emph{Rio das Velhas} devolve as 274 partes no mapa, na
+tabela e em CSV (Fig.~\ref{fig:consulta}); ``todos os lagos'' devolve 768;
+\item \textbf{QGIS}: o CSV da consulta é aberto como camada de texto delimitado, com a geometria no campo
+\texttt{wkt} e o SRC EPSG:4674 (Fig.~\ref{fig:qgis});
+\item \textbf{Protégé}: com o arquivo \texttt{wbmg-examples.owl} e o HermiT ligado, a consulta \texttt{'Lake or pond'} devolve a
+Lagoa Preta e \texttt{River} devolve o Rio Matipó, classes que não estão declaradas no arquivo (Fig.~\ref{fig:protege});
+\item \textbf{Python}: \texttt{14\_demo\_queries.py} executa as mesmas consultas com a rdflib e grava os CSV.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.45\textwidth}\centering
+\includegraphics[height=4.5cm]{figuras/fig4-consulta-velhas.png}
+\caption{Página de consulta: o Rio das Velhas inteiro, com 2 polígonos e 272 trechos. Mapa de fundo: OpenStreetMap.}\label{fig:consulta}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}\centering
+\includegraphics[height=4.5cm]{figuras/fig5-qgis.png}
+\caption{QGIS: os CSV da consulta como camadas; lagos em vermelho, Rio das Velhas em preto, sobre o limite estadual do IBGE.}\label{fig:qgis}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.66\textwidth]{figuras/fig6-protege-lagoa-preta.png}
+\caption{Protégé: a Lagoa Preta (registro 154709). Em amarelo, o que o HermiT deduziu, entre eles a classe
+\emph{Lake or pond} (Lago ou lagoa); em branco, o que está no arquivo: o tipo do IBGE, a relação \emph{within} com
+Minas Gerais e a origem no WFS.}\label{fig:protege}
+\end{figure}
+
+\textbf{2. De onde surgiu o \texttt{geo:sfWithin}?} Foi calculado neste trabalho; não vem do IBGE nem de um sistema
+pronto. O nome e o significado da relação são do padrão GeoSPARQL, e as geometrias e o limite estadual são do IBGE. O teste é
+feito pelo script \texttt{04\_to\_rdf.py}, com as funções \texttt{within} e \texttt{intersects} da biblioteca shapely (GEOS), e o
+resultado é gravado como tripla. Até a versão 0.5.5 a relação era gravada em todos os registros, sem teste, e 841 triplas eram
+falsas; desde a 0.5.6 ela é calculada para cada recurso, e o SHACL confere a coerência entre a feição e as suas partes.
+
+\textbf{3. Qual é a cadeia, do WFS até a tripla?} São quatro scripts em Python 3.12, e cada um grava um arquivo que pode ser
+conferido (Tab.~\ref{tab:cadeia}). Como exemplo, no registro 154709 o atributo \texttt{tipomassadagua} = ``Lago/Lagoa''
+vira \texttt{edgv:tipoMassaDagua tmd:LagoOuLagoa} e a classe \texttt{wbo:Lake}; \texttt{salgada} = ``Não'' vira
+\texttt{false}; \texttt{artificial} = ``Desconhecido'' não gera tripla; e o endereço do pedido ao WFS é guardado em
+\texttt{prov:wasDerivedFrom}.
+
+\begin{table}[h]
+\centering\small
+\caption{Cadeia de transformação, do WFS do IBGE até as triplas.}\label{tab:cadeia}
+\begin{tabularx}{\textwidth}{@{}p{0.215\textwidth}Xp{0.17\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Script & O que faz & Bibliotecas & Resultado \\
+\midrule
+\texttt{01\_fetch\_ibge\_wfs.py} & baixa as três camadas do WFS 2.0 & urllib, xml.etree & GML e GeoJSON: 4.248 polígonos e 185.056 trechos \\
+\texttt{02\_clip\_clean.py} & seleciona pelo limite do estado e limpa os atributos & geopandas, shapely, pandas & CSV: 1.607 polígonos e 25.004 trechos \\
+\texttt{03\_link\_wikidata.py} & procura o mesmo nome perto da mesma posição & urllib, rdflib, geopandas & CSV: 206 ligações \\
+\texttt{04\_to\_rdf.py} & converte cada linha em triplas e calcula a localização & rdflib, shapely & Turtle: 530.903 triplas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Depois da conversão, \texttt{05} aplica as regras SHACL (pyshacl), \texttt{07} e \texttt{08} preparam os arquivos do Protégé e executam o HermiT
+(owlready2), \texttt{09} e \texttt{14} fazem as consultas e \texttt{12} gera o catálogo DCAT.
+
 \section{Verificação}
 \begin{itemize}
 \item \textbf{HermiT} (via owlready2): ontologia consistente, sem classes insatisfazíveis; as classes deduzidas

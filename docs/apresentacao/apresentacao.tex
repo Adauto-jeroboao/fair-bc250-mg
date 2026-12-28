@@ -1,0 +1,464 @@
+% Apresentação: slides 16:9 em LaTeX, sem beamer. Compilar duas vezes com xelatex (fontes Arial e Consolas).
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setmonofont[Scale=.95]{Consolas}
+\usepackage[brazilian]{babel}
+\usepackage[paperwidth=33.867cm,paperheight=19.05cm,left=1.4cm,right=1.4cm,top=3.35cm,bottom=1.7cm]{geometry}
+\usepackage{graphicx,array,booktabs,tabularx,enumitem,listings,colortbl}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Massas d'água de Minas Gerais: da BC250 a dados que se consultam},pdfauthor={Felipe Torres Schowantz}}
+
+% Paleta
+\definecolor{bred}{HTML}{CC0000}
+\definecolor{ink}{HTML}{191919}
+\definecolor{g4}{HTML}{333333}
+\definecolor{g3}{HTML}{777777}
+\definecolor{g2}{HTML}{A3A3A3}
+\definecolor{g1}{HTML}{CCCCCC}
+\definecolor{glight}{HTML}{F5F5F5}
+
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\setlength\topskip{0pt}
+\newcommand\fs[1]{\fontsize{#1}{\dimexpr #1pt*122/100\relax}\selectfont\spaceskip=0pt\xspaceskip=0pt}
+\makeatletter % alinhado à esquerda e sem hifenização em todas as caixas
+\g@addto@macro\@parboxrestore{\rightskip=0pt plus 1fil\relax}
+\makeatother
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 1fil
+\newcommand\corpo{\fs{17}\color{ink}}
+\newcommand\med{\fs{15}\color{g4}}
+\newcommand\peq{\fs{12.5}\color{g4}}
+\newcommand\R[1]{\textcolor{bred}{\textbf{#1}}}
+\newcommand\cod[1]{\texttt{#1}}
+\setlist[itemize]{before=\raggedright,leftmargin=1.1em,itemsep=.42em,topsep=.3em,parsep=0pt,label=\textcolor{bred}{\rule[.25ex]{.38em}{.38em}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand\cab[2]{{\fs{19}\bfseries\color{#1}#2\par}\vspace{-.12cm}\textcolor{#1}{\rule{14.7cm}{2pt}}\par}
+\arrayrulecolor{g1}
+\lstset{basicstyle=\ttfamily\fs{14}\color{ink},columns=fullflexible,keepspaces=true,showstringspaces=false,
+  commentstyle=\color{g3},backgroundcolor=\color{glight},frame=leftline,framerule=3pt,rulecolor=\color{bred},
+  framesep=10pt,xleftmargin=14pt,aboveskip=4pt,belowskip=4pt}
+
+% \begin{slide}{título}{fonte}
+\newcounter{sl}
+\newenvironment{slide}[2]{\clearpage\stepcounter{sl}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=west,text width=31cm,align=flush left,inner sep=0] at ([xshift=1.4cm,yshift=-1.6cm]current page.north west)
+      {\fs{25}\bfseries\color{bred}#1\par};
+    \draw[g1,line width=.8pt] ([xshift=1.4cm,yshift=-2.85cm]current page.north west) -- ([xshift=-1.4cm,yshift=-2.85cm]current page.north east);
+    \node[anchor=west,inner sep=0,text width=28cm] at ([xshift=1.4cm,yshift=.8cm]current page.south west) {\fs{10.5}\color{g3}#2};
+    \node[anchor=east,inner sep=0] at ([xshift=-1.4cm,yshift=.8cm]current page.south east) {\fs{10.5}\color{g3}\arabic{sl}};
+  \end{tikzpicture}\par\vspace{-\baselineskip}\corpo}{}
+
+% caixa de destaque: \caixa{largura}{texto}
+\newcommand\caixa[2]{\begin{tikzpicture}\node[fill=glight,text width=#1,inner xsep=.45cm,inner ysep=.35cm,align=flush left] (c) {#2};
+  \fill[bred] (c.north west) rectangle ([xshift=.13cm]c.south west);\end{tikzpicture}}
+% print com moldura e realces (coordenadas de 0 a 1): \print{arquivo}{largura}{desenhos}
+\newcommand\print[3]{\begin{tikzpicture}
+  \node[inner sep=0,draw=g1,line width=.8pt,anchor=south west] (im) at (0,0) {\includegraphics[width=#2]{figuras/#1}};
+  \begin{scope}[x={(im.south east)},y={(im.north west)}]#3\end{scope}\end{tikzpicture}}
+\newcommand\marca[3]{\draw[bred,line width=2.2pt] (#1) rectangle (#2);
+  \if\relax\detokenize{#3}\relax\else\node[overlay,circle,fill=bred,text=white,inner sep=2.2pt,font=\bfseries\fs{13}] at ([xshift=-.3cm]#1) {#3};\fi}
+\newcommand\num[1]{\tikz[baseline=(n.base)]\node[circle,fill=bred,text=white,inner sep=2pt,font=\bfseries\fs{13}] (n) {#1};\ }
+\newcommand\pergunta[1]{\textcolor{g3}{\fs{13}\bfseries PERGUNTA #1}\par\vspace{.25cm}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1 capa
+\stepcounter{sl}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[bred] (current page.north west) rectangle ([xshift=1.1cm]current page.south west);
+  \node[anchor=north west,text width=27cm,align=flush left,inner sep=0] at ([xshift=3cm,yshift=-4.2cm]current page.north west)
+    {\fs{40}\bfseries\color{bred}Massas d'água de Minas Gerais:\\ da BC250 a dados que se consultam\par};
+  \node[anchor=north west,text width=27cm,align=flush left,inner sep=0] at ([xshift=3cm,yshift=-8.9cm]current page.north west)
+    {\fs{21}\color{g4}Ontologia e dados RDF com base na ET-EDGV 3.0};
+  \draw[g1,line width=1pt] ([xshift=3cm,yshift=-10.6cm]current page.north west) -- ++(27cm,0);
+  \node[anchor=north west,text width=27cm,align=flush left,inner sep=0] at ([xshift=3cm,yshift=-11.2cm]current page.north west)
+    {\fs{18}\color{ink}Felipe Torres Schowantz\\[.2cm]\fs{15}\color{g4}Dezembro de 2026 · versão 0.5.7 · DOI 10.5281/zenodo.25374962};
+  \node[anchor=south west,inner sep=0] at ([xshift=3cm,yshift=1.2cm]current page.south west)
+    {\fs{11}\color{g3}Dados de origem: IBGE, Base Cartográfica Contínua do Brasil, 1:250.000, BC250, versão 2025};
+\end{tikzpicture}
+
+% ---------------------------------------------------------------- 2 perguntas
+\begin{slide}{As três perguntas da reunião e a resposta curta de cada uma}{Fonte: repositório fair-bc250-mg, versão 0.5.7}
+\vspace{.5cm}
+\renewcommand\arraystretch{1.25}
+\begin{tabular}{@{}>{\centering\arraybackslash}m{1.6cm}M{12.6cm}@{\hspace{.9cm}}M{15.4cm}@{}}
+\tikz\node[circle,fill=bred,text=white,font=\bfseries\fs{24},minimum size=1.35cm,inner sep=0]{1}; &
+Com as ferramentas disponíveis, como abrir os dados, consultar e receber a resposta de volta? &
+\textbf{Numa página da internet, no QGIS, no Protégé ou em Python.} Uma pergunta (``todos os lagos'') devolve 768 lagos no mapa. \\[1.9cm]
+\arrayrulecolor{g1}\midrule\\[.1cm]
+\tikz\node[circle,fill=bred,text=white,font=\bfseries\fs{24},minimum size=1.35cm,inner sep=0]{2}; &
+De onde surgiu o \cod{geo:sfWithin}? Foi feito aqui ou veio de um sistema? &
+\textbf{Foi calculado aqui.} O script compara cada geometria com o limite estadual do IBGE. O nome da relação é do padrão GeoSPARQL. \\[1.9cm]
+\midrule\\[.1cm]
+\tikz\node[circle,fill=bred,text=white,font=\bfseries\fs{24},minimum size=1.35cm,inner sep=0]{3}; &
+Qual é a cadeia do WFS até a tripla, com scripts e bibliotecas? &
+\textbf{Quatro scripts Python em sequência:} baixar, recortar, ligar ao Wikidata e converter para RDF. \\
+\end{tabular}
+\end{slide}
+
+% ---------------------------------------------------------------- 3 problema
+\begin{slide}{O problema: os dados do IBGE são abertos, mas achar um lago ou um rio exige saber onde procurar}{Fonte: IBGE, WFS da BC250 2025; dados da versão 0.5.7}
+\begin{minipage}[t]{14.7cm}\vspace{.3cm}
+\cab{g4}{No serviço do IBGE}
+\begin{itemize}
+\item É preciso conhecer o nome da camada:\\ {\fs{14}\cod{CCAR:BC250\_2025\_hid\_massa\_dagua\_a}}
+\item ``Lago'' não é uma camada: é um valor do atributo \cod{tipomassadagua}
+\item Um rio fica dividido: polígonos numa camada, linhas em outra
+\item As definições da norma estão num PDF, separadas dos dados
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{14.7cm}\vspace{.3cm}
+\cab{bred}{Com este trabalho}
+\begin{itemize}
+\item Pergunta-se pela classe: \cod{?x a wbo:Lake}
+\item O rio inteiro é um só recurso, com todas as suas partes
+\item Cada registro tem um endereço permanente na web
+\item A definição da norma acompanha o dado, em português e inglês
+\end{itemize}
+\end{minipage}
+\vfill
+\caixa{30cm}{\corpo\textbf{Exemplo:} o Rio das Velhas são 2 polígonos numa camada do IBGE e 272 linhas em outra. Aqui, uma consulta pelo nome devolve as 274 partes.}
+\vspace{.2cm}
+\end{slide}
+
+% ---------------------------------------------------------------- 4 resultado
+\begin{slide}{O resultado: 1.607 massas d'água e 25.004 trechos de drenagem descritos em 530.903 triplas}{Fonte: IBGE, BC250 2025 (tipos dos polígonos); contagens da versão 0.5.7}
+\vspace{.4cm}
+\begin{minipage}[t]{11.5cm}\vspace{0pt}
+\newcommand\kpi[2]{{\fs{36}\bfseries\color{bred}#1}\par\vspace{.1cm}{\med #2}\par\vspace{.6cm}}
+\kpi{1.607}{polígonos de massa d'água}
+\kpi{25.004}{trechos de drenagem (linhas)}
+\kpi{3.639}{feições hídricas: rios, lagos e represas inteiros}
+\kpi{206}{feições ligadas ao Wikidata}
+\end{minipage}\hfill
+\begin{minipage}[t]{18.6cm}\vspace{0pt}
+{\fs{17}\bfseries\color{ink}Polígonos por tipo da ET-EDGV}\par\vspace{.5cm}
+\begin{tikzpicture}[x=.0148cm,y=1.48cm]
+\foreach \n/\v/\c [count=\i] in {Lago ou lagoa/768/bred,{Represa/açude}/419/g2,Rio/328/g2,Sem tipo no IBGE/43/g2,Meandro abandonado/32/g2,Outros/13/g2,Laguna/4/g2}{
+  \node[anchor=east,font=\fs{15},text=g4] at (-14,-\i) {\n};
+  \fill[\c] (0,-\i-.29) rectangle (\v,-\i+.29);
+  \node[anchor=west,font=\fs{15}\bfseries,text=ink] at (\v+10,-\i) {\v};}
+\draw[g1,line width=1pt] (0,-.5) -- (0,-7.5);
+\end{tikzpicture}
+\end{minipage}
+\end{slide}
+
+% ---------------------------------------------------------------- 5 camada 1
+\begin{slide}{Camada 1: a norma ET-EDGV 3.0 foi escrita em OWL, um formato que o computador lê}{Fonte: ET-EDGV 3.0 (DSG/CONCAR); ontology/edgv-hidrografia.ttl. Os números são os das classes na norma.}
+\vspace{.15cm}
+\centerline{\includegraphics[width=28.6cm]{figuras/fig1-camada-edgv.pdf}}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=south east,inner sep=0] at ([xshift=-1.4cm,yshift=1.75cm]current page.south east) {\caixa{14.6cm}{\med
+\textbf{Por que a 3.0:} é a versão que a BC250 2025 segue.\par\vspace{.18cm}
+\textbf{Linha vermelha:} ``é um tipo de''. \textbf{Tracejado:} propriedade.\par\vspace{.18cm}
+\textbf{Os tipos} (lago, represa, rio) são uma lista de códigos em SKOS.}};
+\end{tikzpicture}
+\end{slide}
+
+% ---------------------------------------------------------------- 6 camada 2
+\begin{slide}{Camada 2: lago, represa e rio viram classes, deduzidas do tipo que a norma já registra}{Fonte: ontology/wbmg.ttl, versão 0.5.7. Feição hídrica: Brodaric, Hahmann e Gruninger (2019).}
+\vspace{.2cm}
+\centerline{\includegraphics[width=30.5cm]{figuras/fig2-camada-aplicacao.pdf}}
+\vfill
+\begin{minipage}[t]{15cm}\caixa{13.9cm}{\med\textbf{Massa d'água} é cada polígono do IBGE. Lago ou lagoa = massa d'água cujo tipo é ``Lago ou lagoa''.}\end{minipage}\hfill
+\begin{minipage}[t]{15cm}\caixa{13.9cm}{\med\textbf{Feição hídrica} é o rio ou lago inteiro. Ela junta os polígonos e as linhas de mesmo nome que se tocam.}\end{minipage}
+\vspace{.1cm}
+\end{slide}
+
+% ---------------------------------------------------------------- 7 P1 ferramentas
+\begin{slide}{Os dados abrem em quatro ferramentas, da que não exige instalação à mais técnica}{Fonte: docs/query, ontology/wbmg-examples.owl e scripts/14\_demo\_queries.py}
+\vspace{.2cm}\pergunta{1}
+\renewcommand\arraystretch{1.75}
+\begin{tabularx}{31cm}{@{}>{\bfseries}P{4.7cm}P{10.2cm}P{8.2cm}Y@{}}
+\arrayrulecolor{bred}\specialrule{2pt}{0pt}{4pt}
+\textcolor{bred}{Ferramenta} & \textcolor{bred}{\textbf{Como abrir}} & \textcolor{bred}{\textbf{O que se pergunta}} & \textcolor{bred}{\textbf{O que volta}} \\
+\arrayrulecolor{g1}\midrule
+Página web & Abrir o endereço; os dados carregam em cerca de 10 segundos & SPARQL, com 10 exemplos prontos & Mapa, tabela e CSV \\ \midrule
+QGIS & Camada de texto delimitado, com o CSV da consulta & Filtros e estilos do próprio QGIS & Camadas no mapa \\ \midrule
+Protégé & Abrir \cod{wbmg-examples.owl} e ligar o HermiT & ``Quais são os lagos?'' (DL Query) & Classes deduzidas \\ \midrule
+Python & \cod{python 14\_demo\_queries.py} & As mesmas consultas SPARQL & Respostas na tela e CSV \\
+\arrayrulecolor{g1}\bottomrule
+\end{tabularx}
+\vfill
+\caixa{30cm}{\corpo A página, o QGIS e o Python usam os dados completos. O Protégé abre 6 feições reais, porque serve para mostrar o raciocínio, não o volume.}
+\vspace{.2cm}
+\end{slide}
+
+% ---------------------------------------------------------------- 8 lagos
+\begin{slide}{Página web: ``todos os lagos de Minas Gerais'' devolve 768 lagos no mapa e na tabela}{Fonte: adauto-jeroboao.github.io/fair-bc250-mg/query, consulta em 28/12/2026. Mapa de fundo: OpenStreetMap.}
+\vspace{.15cm}
+\begin{minipage}[c]{21cm}\print{consulta-lagos.png}{20.4cm}{\marca{.004,.99}{.20,.935}{1}\marca{.004,.925}{.985,.375}{2}\marca{.004,.32}{.985,.01}{3}}\end{minipage}\hfill
+\begin{minipage}[c]{9.4cm}
+\pergunta{1}
+\num{1}768 resultados, em milissegundos\par\vspace{.5cm}
+\num{2}Cada lago é desenhado a partir da própria geometria\par\vspace{.5cm}
+\num{3}Cada linha traz o endereço, o nome e as coordenadas\par\vspace{.8cm}
+\caixa{8.2cm}{\med\textbf{Como funciona:} o navegador baixa o arquivo de triplas e faz a consulta ali mesmo. Não há servidor.}
+\end{minipage}
+\end{slide}
+
+% ---------------------------------------------------------------- 9 rio
+\begin{slide}{Página web: uma consulta pelo nome junta as 274 partes do Rio das Velhas}{Fonte: adauto-jeroboao.github.io/fair-bc250-mg/query, consulta em 28/12/2026. Mapa de fundo: OpenStreetMap.}
+\vspace{.15cm}
+\begin{minipage}[t]{15.2cm}\vspace{0pt}
+{\fs{16}\bfseries A pergunta, em SPARQL}\par\vspace{.3cm}
+\print{consulta-velhas-sparql.png}{15cm}{\marca{.008,.70}{.57,.60}{1}\marca{.008,.345}{.95,.055}{2}}
+\end{minipage}\hfill
+\begin{minipage}[t]{15.2cm}\vspace{0pt}
+{\fs{16}\bfseries A resposta}\par\vspace{.3cm}
+\print{consulta-velhas-mapa.png}{15cm}{\marca{.005,.29}{.98,.02}{3}}
+\end{minipage}
+\vfill
+{\med\num{1}Só o nome é digitado\qquad \num{2}``Um rio com este nome, suas partes e suas geometrias''\qquad \num{3}2 polígonos e 272 linhas, 817 km}
+\vspace{.2cm}
+\end{slide}
+
+% ---------------------------------------------------------------- 10 QGIS
+\begin{slide}{QGIS: o resultado da consulta volta para o mapa como uma camada comum}{Fonte: CSV de scripts/14\_demo\_queries.py, aberto no QGIS 3.44; limite estadual: IBGE, BC250 2025}
+\vspace*{\fill}
+\begin{minipage}[c]{21.4cm}\print{qgis.png}{21cm}{\marca{.003,.36}{.19,.255}{1}\marca{.345,.77}{.85,.05}{2}}\end{minipage}\hfill
+\begin{minipage}[c]{9cm}
+\pergunta{1}
+\num{1}As camadas são os arquivos CSV que a consulta gerou\par\vspace{.5cm}
+\num{2}Lagos em vermelho, Rio das Velhas em preto\par\vspace{.7cm}
+\caixa{7.8cm}{\med\textbf{Como abrir}\par\vspace{.15cm}Camada $>$ Adicionar camada $>$ Texto delimitado\par\vspace{.15cm}Geometria: WKT, campo \cod{wkt}\par\vspace{.15cm}SRC: EPSG:4674}
+\end{minipage}
+\vspace*{\fill}\null
+\end{slide}
+
+% ---------------------------------------------------------------- 11 Protege classe
+\begin{slide}{Protégé: ``Lago ou lagoa'' é uma definição, não uma etiqueta posta à mão}{Fonte: Protégé 5.6.9 com ontology/wbmg-examples.owl. Os rótulos aparecem em inglês; os em português estão nas anotações.}
+\vspace*{\fill}
+\begin{minipage}[c]{24.6cm}\print{protege-arvore.png}{8.9cm}{\marca{.255,.41}{.88,-.0}{1}}\hspace{.75cm}\print{protege-classe.png}{14.85cm}{\marca{.03,.87}{.985,.52}{2}\marca{.03,.32}{.52,.22}{3}}\end{minipage}\hfill
+\begin{minipage}[c]{5.9cm}
+\pergunta{1}
+{\med\num{1}Os tipos de massa d'água\par\vspace{.5cm}
+\num{2}Nome e definição\par\vspace{.5cm}
+\num{3}A regra: massa d'água \textbf{e} tipo ``Lago ou lagoa''\par}\vspace{.7cm}
+\caixa{4.8cm}{\med Quem cumpre a regra entra na classe. Quem verifica isso é o raciocinador.}
+\end{minipage}
+\vspace*{\fill}\null
+\end{slide}
+
+% ---------------------------------------------------------------- 12 Protege DL query
+\begin{slide}{Protégé: o HermiT encontra o lago e o rio, sem que essas classes estejam escritas no arquivo}{Fonte: Protégé 5.6.9, HermiT 1.4.3.456, ontology/wbmg-examples.owl. Os números são os códigos do IBGE.}
+\vspace{.1cm}
+\begin{minipage}[c]{18cm}
+\print{protege-dl-lago.png}{17.3cm}{\marca{.012,.80}{.15,.66}{1}\marca{.045,.14}{.18,.01}{2}}\par\vspace{.25cm}
+\print{protege-dl-rio.png}{17.3cm}{\marca{.012,.80}{.15,.66}{3}\marca{.045,.14}{.18,.01}{4}}
+\end{minipage}\hfill
+\begin{minipage}[c]{12cm}
+\pergunta{1}
+\num{1}Pergunta: \cod{'Lake or pond'}\par\vspace{.25cm}
+\num{2}Resposta: 154709, a \textbf{Lagoa Preta}\par\vspace{.7cm}
+\num{3}Pergunta: \cod{River}\par\vspace{.25cm}
+\num{4}Resposta: 173986, o \textbf{Rio Matipó}\par\vspace{.8cm}
+\caixa{10.8cm}{\med\textbf{Para repetir}\par\vspace{.15cm}1. Reasoner $>$ HermiT $>$ Start reasoner\par\vspace{.1cm}2. Aba DL Query, marcar ``Instances''\par\vspace{.1cm}3. Digitar a classe e clicar em Execute}
+\end{minipage}
+\end{slide}
+
+% ---------------------------------------------------------------- 13 Protege explicacao
+\begin{slide}{Protégé: o programa mostra por que a Lagoa Preta é um lago}{Fonte: Protégé 5.6.9, botão ``?'' ao lado do resultado da DL Query}
+\vspace{.2cm}
+\vspace{.3cm}\hspace*{.5cm}\print{protege-explicacao.png}{29.8cm}{\marca{.065,.68}{.75,.56}{1}\marca{.065,.265}{.75,.13}{2}}
+\vfill
+\begin{minipage}[t]{14.9cm}\num{1}\textbf{O fato, vindo do IBGE:}\\ a 154709 tem tipo ``Lago ou lagoa''\end{minipage}\hfill
+\begin{minipage}[t]{14.9cm}\num{2}\textbf{A regra, vinda da ontologia:}\\ lago é a massa d'água com esse tipo\end{minipage}
+\vfill
+\caixa{30cm}{\corpo\textbf{Conclusão do raciocinador:} a Lagoa Preta é um lago. É uma dedução: no arquivo de exemplos essa classe não está escrita.}
+\vspace{.2cm}
+\end{slide}
+
+% ---------------------------------------------------------------- 14 P2
+\begin{slide}{O \cod{\bfseries sfWithin} foi calculado neste trabalho, comparando cada geometria com o limite do IBGE}{Fonte: scripts/04\_to\_rdf.py, função mg\_relations (trecho simplificado); GeoSPARQL 1.1 (OGC)}
+\vspace{.15cm}\pergunta{2}
+\begin{tikzpicture}[every node/.style={align=center,font=\fs{15},text=ink},cx/.style={fill=glight,draw=g1,line width=1pt,minimum height=2.5cm,text width=6.6cm},ar/.style={-{Stealth[length=4mm]},g3,line width=2pt}]
+\node[cx] (a) at (0,0) {\textbf{Geometria}\\ polígono ou linha da BC250};
+\node[cx] (b) at (0,-3) {\textbf{Limite de MG}\\ camada de unidades da federação, IBGE};
+\node[cx,draw=bred,line width=2pt,text width=7cm] (c) at (10.6,-1.5) {\R{Teste espacial}\\ biblioteca shapely (GEOS), no script \cod{04\_to\_rdf.py}};
+\node[cx,text width=10cm,minimum height=1.55cm,font=\fs{14}] (d) at (22,.3) {inteira dentro: \cod{\textbf{geo:sfWithin}}};
+\node[cx,text width=10cm,minimum height=1.55cm,font=\fs{14}] (e) at (22,-1.5) {cruza ou toca a divisa: \cod{\textbf{geo:sfIntersects}}};
+\node[cx,text width=10cm,minimum height=1.55cm,font=\fs{14}] (f) at (22,-3.3) {fora: nenhuma tripla};
+\draw[ar] (a.east) -| ([xshift=-1.2cm]c.west) -- (c.west);
+\draw[ar] (b.east) -| ([xshift=-1.2cm]c.west) -- (c.west);
+\foreach \x in {d,e,f} \draw[ar] (c.east) -- ++(.8,0) |- (\x.west);
+\end{tikzpicture}
+\vfill
+{\fs{16}\bfseries No código}\par\vspace{.2cm}
+\begin{minipage}[c]{17.6cm}
+\begin{lstlisting}[language=Python]
+within  = shapely.within(geoms, state)
+touches = shapely.intersects(geoms, state)
+relation = WITHIN if w else INTERSECTS if t else OUTSIDE
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[c]{12.4cm}
+\caixa{11.2cm}{\med\textbf{Do padrão:} o nome e o significado da relação.\par\vspace{.15cm}\textbf{Do IBGE:} as geometrias e o limite.\par\vspace{.15cm}\textbf{Deste trabalho:} o cálculo e a gravação da tripla.}
+\end{minipage}
+\vspace{.1cm}
+\end{slide}
+
+% ---------------------------------------------------------------- 15 P2 divisa
+\begin{slide}{O cálculo separa o que está dentro do que cruza a divisa: 18 massas d'água são de fronteira}{Fonte: página de consulta, exemplo ``Water bodies that cross or touch the state border'', 28/12/2026. Mapa de fundo: OpenStreetMap.}
+\vspace{.15cm}
+\begin{minipage}[c]{18.4cm}\print{consulta-divisa.png}{18.1cm}{\marca{.29,.72}{.47,.505}{}}\end{minipage}\hfill
+\begin{minipage}[c]{11.9cm}
+\pergunta{2}
+{\med\renewcommand\arraystretch{1.45}
+\begin{tabular}{@{}P{4cm}>{\raggedleft\arraybackslash}p{2cm}>{\raggedleft\arraybackslash}p{2.5cm}>{\raggedleft\arraybackslash}p{1.7cm}@{}}
+\arrayrulecolor{bred}\specialrule{2pt}{0pt}{3pt}
+& \textbf{Dentro} & \textbf{Na divisa} & \textbf{Fora} \\ \arrayrulecolor{g1}\midrule
+Massas d'água & 1.589 & \R{18} & 0 \\ \midrule
+Trechos & 23.326 & 1.366 & 312 \\ \midrule
+Feições & 3.369 & 184 & 86 \\ \bottomrule
+\end{tabular}}\par\vspace{.7cm}
+\caixa{10.7cm}{\med\textbf{A pergunta corrigiu o trabalho.} Até a versão 0.5.5 a relação era gravada em todos os registros, sem teste, e 841 triplas eram falsas. Desde a 0.5.6 ela é calculada.}\par\vspace{.4cm}
+{\med Está gravada como dado porque o limite estadual não existe em RDF para ser testado na consulta.}
+\end{minipage}
+\end{slide}
+
+% ---------------------------------------------------------------- 16 P3 cadeia
+\begin{slide}{Do WFS à tripla são quatro scripts em Python, e cada um grava um arquivo que se pode conferir}{Fonte: pasta scripts/. Python 3.12; geopandas 1.2.0, shapely 2.2.0, rdflib 7.6.0, pyshacl 0.40.2, owlready2 0.51.}
+\vspace{.15cm}\pergunta{3}
+\begin{tikzpicture}[every node/.style={text=ink}]
+\def\W{5.35}
+\foreach \i/\t/\s/\d/\q/\l/\o in {
+ 0/IBGE/{WFS 2.0}/{Serviço público de feições do IBGE}/Padrão/{OGC WFS 2.0}/{3 camadas da BC250 2025},
+ 1/Baixar/{01\_fetch\_ibge\_wfs.py}/{Pede as camadas no retângulo de Minas Gerais}/Bibliotecas/{urllib, xml.etree}/{GML e GeoJSON: 4.248 polígonos, 185.056 linhas},
+ 2/Recortar/{02\_clip\_clean.py}/{Seleciona pelo limite do estado e limpa os atributos}/Bibliotecas/{geopandas, shapely}/{CSV: 1.607 polígonos, 25.004 linhas},
+ 3/Ligar/{03\_link\_wikidata.py}/{Procura o mesmo nome perto da mesma posição}/Fontes/{Wikidata (API) e GeoNames}/{CSV: 206 ligações},
+ 4/Converter/{04\_to\_rdf.py}/{Transforma cada linha em triplas e calcula o sfWithin}/Bibliotecas/{rdflib, shapely}/{Turtle: 530.903 triplas}}{
+  \begin{scope}[xshift=\i*6.25cm]
+  \ifnum\i=0 \def\cc{g3}\else\def\cc{bred}\fi
+  \fill[\cc] (0,0) -- (\W,0) -- (\W+.55,-.8) -- (\W,-1.6) -- (0,-1.6) -- cycle;
+  \node[font=\bfseries\fs{18},text=white,anchor=west,text height=1.5ex,text depth=.4ex] at (.25,-.8) {\t};
+  \draw[g1,line width=1pt] (0,-1.85) rectangle (\W,-9.1);
+  \node[anchor=north west,text width=5cm,align=flush left,font=\fs{12.5}] at (.12,-2) {\ttfamily\bfseries\s};
+  \node[anchor=north west,text width=5cm,align=flush left,font=\fs{15}] at (.12,-3) {\d};
+  \node[anchor=north west,text width=5cm,align=flush left,font=\fs{13},text=g4] at (.12,-5.3) {{\color{g3}\q}\\ \l};
+  \fill[glight] (.03,-7.25) rectangle (\W-.03,-9.07);
+  \node[anchor=north west,text width=5cm,align=flush left,font=\bfseries\fs{13}] at (.12,-7.35) {\o};
+  \end{scope}}
+\end{tikzpicture}
+\vfill
+{\med\textbf{Depois:}\ \ 05 regras SHACL (pyshacl)\ \ \textcolor{bred}{\textbullet}\ \ 08 HermiT (owlready2)\ \ \textcolor{bred}{\textbullet}\ \ 09 e 14 consultas SPARQL\ \ \textcolor{bred}{\textbullet}\ \ 12 catálogo DCAT}
+\vspace{.25cm}
+\end{slide}
+
+% ---------------------------------------------------------------- 17 P3 registro
+\begin{slide}{Um registro do começo ao fim: como a Lagoa Preta (154709) vira triplas}{Fonte: WFS do IBGE, registro BC250\_2025\_hid\_massa\_dagua\_a.154709, e data/processed/waterbodies\_mg.ttl}
+\vspace{.15cm}\pergunta{3}
+{\fs{14.5}\renewcommand\arraystretch{1.42}
+\begin{tabular}{@{}P{9.4cm}P{8.4cm}P{12.2cm}@{}}
+\arrayrulecolor{bred}\specialrule{2pt}{0pt}{4pt}
+\textcolor{bred}{\textbf{No IBGE (GML)}} & \textcolor{bred}{\textbf{Regra do script}} & \textcolor{bred}{\textbf{Tripla em RDF (Turtle)}} \\ \arrayrulecolor{g1}\midrule
+\cod{gml:id} terminado em \cod{154709} & o código vira o endereço & \cod{w3id.org/fair-bc250-mg/waterbody/154709} \\ \midrule
+\cod{nome}: Lagoa Preta & texto & \cod{edgv:nome "Lagoa Preta"} \\ \midrule
+\cod{tipomassadagua}: Lago/Lagoa & código da norma, e também a classe & \cod{edgv:tipoMassaDagua tmd:LagoOuLagoa}\newline \cod{a wbo:Lake} \\ \midrule
+\cod{salgada}: Não & Sim/Não vira verdadeiro/falso & \cod{edgv:salgada false} \\ \midrule
+\cod{artificial}: Desconhecido & desconhecido não é gravado & \leavevmode{\color{g3}nenhuma tripla} \\ \midrule
+\cod{gml:Polygon} (EPSG:4674) & coordenadas em texto WKT & \cod{geo:asWKT "POLYGON((-16.42 -41.74 ..."} \\ \midrule
+\leavevmode{\color{g3}não existe no registro} & teste com o limite do estado & \cod{\textbf{geo:sfWithin wd:Q39109}} (Minas Gerais) \\ \midrule
+endereço do pedido ao WFS & guarda a origem & \cod{prov:wasDerivedFrom <...massa\_dagua\_a.154709>} \\
+\bottomrule
+\end{tabular}}
+\vfill
+{\med O caminho de volta também existe: o último campo abre o registro original no serviço do IBGE.}
+\vspace{.2cm}
+\end{slide}
+
+% ---------------------------------------------------------------- 18 Wikidata
+\begin{slide}{Wikidata e GeoNames completam o tipo que falta no IBGE}{Fonte: wikidata.org/wiki/Q22074126, 28/12/2026; docs/wikidata-links.md}
+\vspace{.2cm}
+\begin{minipage}[c]{17.2cm}\print{wikidata.png}{16.9cm}{\marca{.008,.99}{.31,.93}{1}\marca{.012,.13}{.34,.055}{2}}\end{minipage}\hfill
+\begin{minipage}[c]{13.1cm}
+\num{1}A Lagoa Santa do IBGE corresponde ao item Q22074126\par\vspace{.45cm}
+\num{2}O Wikidata também diz o que ela é: ``lake''\par\vspace{.75cm}
+{\med\renewcommand\arraystretch{1.4}
+\begin{tabular}{@{}P{9.3cm}>{\raggedleft\arraybackslash}p{2.6cm}@{}}
+\arrayrulecolor{bred}\specialrule{2pt}{0pt}{3pt}
+Feições ligadas ao Wikidata & \textbf{206} \\ \arrayrulecolor{g1}\midrule
+Wikidata e GeoNames concordam no tipo & \R{195} \\ \midrule
+Discordam: nenhum tipo é usado & \textbf{11} \\ \bottomrule
+\end{tabular}}\par\vspace{.7cm}
+\caixa{11.9cm}{\med\textbf{Exemplo:} Furnas e Três Marias estão sem tipo no IBGE. O tipo ``represa'' vem de fora, só porque as duas fontes concordam.}
+\end{minipage}
+\end{slide}
+
+% ---------------------------------------------------------------- 19 verificacao
+\begin{slide}{A verificação é automática: nenhuma violação nos dados, e os erros de teste são todos detectados}{Fonte: docs/shacl e docs/reasoner-check.txt, versão 0.5.7}
+\vspace{.4cm}
+\begin{minipage}[t]{14.7cm}\vspace{0pt}
+\cab{bred}{SHACL: os dados seguem as regras?}
+\begin{itemize}
+\item \textbf{0 violações} nos dados completos
+\item 11 avisos e 543 informações, guardados para consulta
+\item 15 registros errados de propósito geram 38 violações: a regra funciona
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{14.7cm}\vspace{0pt}
+\cab{bred}{HermiT: a ontologia faz sentido?}
+\begin{itemize}
+\item Ontologia \textbf{consistente}, sem classe impossível
+\item Nos 12 exemplos, o que ele deduz é igual ao que o script gravou
+\item Uma represa marcada como ``não artificial'' é recusada, como deve ser
+\end{itemize}
+\end{minipage}
+\vspace{.7cm}
+
+{\fs{17}\bfseries Problemas encontrados na própria BC250}\par\vspace{.25cm}
+{\med\renewcommand\arraystretch{1.3}
+\begin{tabular}{@{}>{\raggedleft\arraybackslash\bfseries\leavevmode\color{bred}}p{1.7cm}@{\hspace{.5cm}}P{12.2cm}@{\hspace{.9cm}}>{\raggedleft\arraybackslash\bfseries\leavevmode\color{bred}}p{1.7cm}@{\hspace{.5cm}}P{12.4cm}@{}}
+43 & polígonos sem tipo, entre eles Furnas e Três Marias & 1.066 & trechos com largura igual a zero \\
+4 & lagunas (tipo costeiro) num estado sem litoral & 34 & trechos curtos com outro nome no meio de um rio \\
+\end{tabular}}
+\end{slide}
+
+% ---------------------------------------------------------------- 20 publicacao
+\begin{slide}{Tudo está publicado, com endereço permanente e DOI para citar}{Fonte: zenodo.org/records/25722634 e github.com/Adauto-jeroboao/fair-bc250-mg, 28/12/2026}
+\vspace{.2cm}
+\begin{minipage}[t]{15.2cm}\vspace{0pt}{\fs{16}\bfseries Zenodo: arquivo com DOI}\par\vspace{.25cm}\print{zenodo.png}{15cm}{\marca{.695,.475}{.985,.39}{}}\end{minipage}\hfill
+\begin{minipage}[t]{15.2cm}\vspace{0pt}{\fs{16}\bfseries GitHub: código, dados e documentos}\par\vspace{.25cm}\print{github.png}{15cm}{}\end{minipage}
+\vfill
+{\med\renewcommand\arraystretch{1.3}
+\begin{tabular}{@{}P{7.35cm}@{\hspace{.4cm}}P{7.35cm}@{\hspace{.4cm}}P{7.35cm}@{\hspace{.4cm}}P{7.35cm}@{}}
+\R{F}\ \ \textbf{Encontrável} & \R{A}\ \ \textbf{Acessível} & \R{I}\ \ \textbf{Interoperável} & \R{R}\ \ \textbf{Reutilizável} \\
+\leavevmode{\peq DOI, catálogo DCAT e endereços w3id.org} & \leavevmode{\peq download livre por HTTPS e página de consulta} & \leavevmode{\peq OWL, SKOS, GeoSPARQL e a norma brasileira} & \leavevmode{\peq licença CC BY 4.0, crédito ao IBGE e origem de cada registro}
+\end{tabular}}
+\vspace{.15cm}
+\end{slide}
+
+% ---------------------------------------------------------------- 21 limites
+\begin{slide}{O propósito foi atingido para Minas Gerais; os próximos passos ampliam o alcance}{Fonte: docs/fair-assessment.md e docs/decisoes-ontologias.md}
+\vspace{.4cm}
+\begin{minipage}[t]{14.7cm}\vspace{0pt}
+\cab{g4}{O que ainda não faz}
+\begin{itemize}
+\item Cobre só Minas Gerais e só duas camadas da BC250
+\item Córregos e ribeirões que não cruzam um polígono ficam de fora
+\item Alguns rios ocupam mais de uma feição, onde o IBGE interrompe o nome (Rio Caratinga: três)
+\item O FAIR Data Point funciona só no computador local
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{14.7cm}\vspace{0pt}
+\cab{bred}{Próximos passos}
+\begin{itemize}
+\item Hospedar um FAIR Data Point público
+\item Publicar o limite estadual em RDF, para recalcular o \cod{sfWithin} na própria consulta
+\item Levar o mesmo método a outras camadas da BC250
+\end{itemize}
+\end{minipage}
+\vfill
+\caixa{30cm}{\corpo\textbf{Para testar agora:} \href{https://adauto-jeroboao.github.io/fair-bc250-mg/query/}{\color{bred}adauto-jeroboao.github.io/fair-bc250-mg/query}\par\vspace{.25cm}
+{\med Repositório: github.com/Adauto-jeroboao/fair-bc250-mg \quad·\quad DOI: 10.5281/zenodo.25374962}}
+\vspace{.3cm}
+\end{slide}
+
+\end{document}
