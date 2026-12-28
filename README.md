@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25374962.svg)](https://doi.org/10.5281/zenodo.25374962)
 
-Archived on Zenodo: [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962) (all versions, resolves to the latest; v0.5.6 is [10.5281/zenodo.25403055](https://doi.org/10.5281/zenodo.25403055), v0.5.5 is [10.5281/zenodo.25380824](https://doi.org/10.5281/zenodo.25380824), v0.5.3 is [10.5281/zenodo.25374963](https://doi.org/10.5281/zenodo.25374963)).
+Archived on Zenodo: [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962) (all versions, resolves to the latest; v0.5.7 is [10.5281/zenodo.25722634](https://doi.org/10.5281/zenodo.25722634), v0.5.6 is [10.5281/zenodo.25403055](https://doi.org/10.5281/zenodo.25403055), v0.5.5 is [10.5281/zenodo.25380824](https://doi.org/10.5281/zenodo.25380824), v0.5.3 is [10.5281/zenodo.25374963](https://doi.org/10.5281/zenodo.25374963)).
 Catalogue records (DCAT): [`metadata/catalog.ttl`](metadata/catalog.ttl). Changes per release: [`CHANGELOG.md`](CHANGELOG.md).
 
 FAIRification of the IBGE BC250 (2025) layer `CCAR:BC250_2025_hid_massa_dagua_a`
