@@ -4,18 +4,21 @@
 \setmainfont{Arial}
 \setmonofont[Scale=.92]{Consolas}
 \usepackage[brazilian]{babel}
-\usepackage[margin=1.8cm,top=1.6cm,bottom=1.7cm]{geometry}
+\usepackage[margin=1.8cm,top=1.3cm,bottom=1.4cm,footskip=.7cm]{geometry}
 \usepackage{graphicx,enumitem,xcolor,array,booktabs,longtable}
 \newcommand\Needspace[1]{\par\ifdim\pagetotal>0pt\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi\fi}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Roteiro de fala},pdfauthor={Felipe Torres Schowantz}}
-\definecolor{bred}{HTML}{CC0000}\definecolor{g4}{HTML}{333333}\definecolor{g3}{HTML}{777777}\definecolor{g1}{HTML}{CCCCCC}\definecolor{glight}{HTML}{F5F5F5}
+\definecolor{bred}{HTML}{CC0000}\definecolor{ink}{HTML}{191919}\definecolor{g4}{HTML}{333333}\definecolor{g3}{HTML}{777777}\definecolor{g1}{HTML}{CCCCCC}\definecolor{glight}{HTML}{F5F5F5}
 \setlength\parindent{0pt}\setlength\parskip{4pt}
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \raggedright
 \setlist{nosep,leftmargin=1.3em,itemsep=2pt}
 \renewcommand\arraystretch{1.25}
 \newcommand\cod[1]{\texttt{#1}}
 \newcommand\secao[1]{\Needspace{4\baselineskip}\vspace{.35cm}{\large\bfseries\color{bred}#1\par}\vspace{-.15cm}\textcolor{g1}{\rule{\linewidth}{.8pt}}\par}
+\newcommand\perg[1]{\Needspace{5\baselineskip}\vspace{.3cm}{\bfseries\color{bred}#1\par}}
+\newcommand\diga[1]{\vspace{.12cm}\par\colorbox{glight}{\parbox{\dimexpr\linewidth-2\fboxsep}{\raggedright\textbf{Diga assim:} ``#1''}}\par\vspace{.1cm}}
 % \sl{n}{título curto}{o que dizer}{como funciona}
 \newcommand\sld[4]{\Needspace{5.6cm}\vspace{.25cm}%
 \begin{minipage}[t]{6.1cm}\vspace{0pt}\setlength\fboxsep{0pt}\setlength\fboxrule{.5pt}\fcolorbox{g1}{white}{\includegraphics[page=#1,width=6cm]{apresentacao.pdf}}\end{minipage}\hfill
@@ -29,12 +32,60 @@
 \vspace{.1cm}
 Em cada slide: o texto normal é o que dizer; ``Para entender'' é a explicação para você, que só entra se perguntarem. Se o tempo for curto, corte os slides 5, 13, 18 e 19.
 
-\secao{As três perguntas da reunião}
-\begin{enumerate}
-\item Com as ferramentas que eu tenho, como eu abro os dados, faço a consulta e recebo o dado de volta? A ideia é mostrar que a modelagem e a base funcionam e atingiram o propósito. \textbf{Slides 7 a 13.}
-\item De onde surgiu o \cod{geo:sfWithin}, resultado de uma função espacial? Foi algo que eu fiz ou de um sistema? \textbf{Slides 14 e 15.}
-\item Qual é a cadeia de transformação, do WFS até a tripla, com ferramentas, scripts e bibliotecas? \textbf{Slides 16 e 17.}
-\end{enumerate}
+\secao{As três perguntas da reunião, explicadas do zero}
+Um exemplo serve para as três: a \textbf{Lagoa Preta}, registro 154709 do IBGE. E uma palavra: \textbf{tripla} é uma frase de três partes, como ``a Lagoa Preta'' + ``tem tipo'' + ``lago''. O nosso arquivo tem 530.903 frases assim.
+
+\perg{1. Como eu abro os dados, pergunto e recebo a resposta de volta? (slides 7 a 13)}
+O professor quer ver que o trabalho serve para algo. A prova é perguntar e receber a resposta certa.
+\begin{itemize}
+\item Na página de consulta, escolha ``All lakes on the map'' e clique em Run query: voltam 768 lagos, no mapa e na tabela.
+\item No IBGE seria preciso saber o nome da camada e o código que significa ``lago''. Aqui se pergunta direto pelos lagos.
+\item O Protégé mostra que a modelagem ``pensa'': no arquivo só está escrito o \emph{tipo} da Lagoa Preta, a regra diz que quem tem esse tipo é um lago, e o programa conclui sozinho.
+\end{itemize}
+\diga{Eu pergunto pelo significado, e a resposta volta no mapa, na tabela ou no QGIS.}
+
+\perg{2. De onde surgiu o \cod{sfWithin}? (slides 14 e 15)}
+\cod{sfWithin} quer dizer ``está dentro de''. A frase é: ``a Lagoa Preta está dentro de Minas Gerais''. O IBGE não entrega essa frase; entrega dois desenhos, o da lagoa e o do estado. Para o computador, um desenho é uma lista de pontos com coordenadas: a lagoa tem 27 pontos e o limite do estado tem 32.829.
+
+O script \cod{04\_to\_rdf.py}, em Python, faz quatro coisas:
+
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
+\toprule
+\textbf{Passo} & \textbf{Ferramenta} & \textbf{O comando, simplificado} \\ \midrule
+1. Lê o desenho do estado & geopandas & \cod{estado = read\_file("...federacao\_a.gml")} \\
+2. Lê o desenho da lagoa & pandas e geopandas & \cod{lagoa = from\_wkt("POLYGON((...))")} \\
+3. Pergunta: está dentro? & \textbf{shapely} & \cod{shapely.within(lagoa, estado)} \\
+4. Escreve a frase & rdflib & \cod{g.add((lagoa, sfWithin, MinasGerais))} \\
+\bottomrule
+\end{tabular}
+
+O passo 3 é o coração. O shapely é uma biblioteca de geometria para Python, e quem faz a conta dentro dele é o GEOS. Ele verifica se alguma parte da lagoa passa da linha do estado e responde só \cod{True} (sim) ou \cod{False} (não). Dois casos reais:
+
+\begin{center}
+\begin{tikzpicture}
+\input{figuras/teste-sfwithin.tex}
+\node[anchor=north west,text width=7.6cm,align=flush left,font=\small,inner xsep=0] at (0,-.1) {\textbf{Lagoa Preta:} toda dentro.\\ \cod{within} = True\\ Grava \cod{geo:sfWithin}};
+\node[anchor=north west,text width=7.6cm,align=flush left,font=\small,inner xsep=0] at (8.6,-.1) {\textbf{Represa São Simão:} 48\% da área em MG.\\ \cod{within} = False, \cod{intersects} = True\\ Grava \cod{geo:sfIntersects}};
+\end{tikzpicture}
+\end{center}
+{\small\color{g4}Cinza: Minas Gerais. Linha preta: a divisa. Vermelho: a massa d'água. Desenhado com as geometrias da BC250.\par}
+
+Se as duas respostas forem \cod{False}, está fora e nada é gravado. O script repete isso para as 1.607 massas d'água (1.589 dentro, 18 na divisa) e para as linhas de drenagem. Não se usa o QGIS nem se faz nada à mão. É a mesma ideia da ferramenta ``Selecionar por localização'' do QGIS, só que por código.
+\diga{O IBGE deu os desenhos, o padrão GeoSPARQL deu o nome da relação, e o meu script fez a conta em Python, com a biblioteca shapely.}
+
+\perg{3. Qual é o caminho do WFS até a tripla? (slides 16 e 17)}
+WFS é o serviço do IBGE de onde se baixam os dados. São quatro passos, cada um com um script em Python:
+
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.7cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+\textbf{Passo} & \textbf{O que acontece com a Lagoa Preta} & \textbf{Script} & \textbf{Bibliotecas} \\ \midrule
+1. Baixar & vem do IBGE junto com as outras & \cod{01\_fetch\_ibge\_wfs.py} & urllib, xml.etree \\
+2. Recortar & está em Minas Gerais, então fica & \cod{02\_clip\_clean.py} & geopandas, shapely \\
+3. Ligar & o nome é procurado no Wikidata e no GeoNames & \cod{03\_link\_wikidata.py} & urllib, rdflib \\
+4. Converter & cada coluna da tabela vira uma frase; aqui o \cod{sfWithin} é calculado & \cod{04\_to\_rdf.py} & rdflib, shapely \\
+\bottomrule
+\end{tabular}
+\diga{Eu baixo, recorto, ligo com outras bases e transformo cada linha da tabela em frases.}
 
 \secao{Antes de começar}
 \begin{itemize}
