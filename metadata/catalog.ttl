@@ -233,11 +233,11 @@ fbm:catalog a dcat:Catalog ;
     dct:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
     dct:description "Catalogue of the FAIRified water bodies of the IBGE BC250 2025 for Minas Gerais, the ontologies that describe them and their IBGE source."@en,
         "Catálogo das massas d'água da BC250 2025 do IBGE em Minas Gerais em versão FAIR, das ontologias que as descrevem e da fonte no IBGE."@pt ;
-    dct:issued "2026-12-27"^^xsd:date ;
+    dct:issued "2026-12-28"^^xsd:date ;
     dct:language <http://publications.europa.eu/resource/authority/language/ENG>,
         <http://publications.europa.eu/resource/authority/language/POR> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-12-27"^^xsd:date ;
+    dct:modified "2026-12-28"^^xsd:date ;
     dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
     dct:title "FAIR BC250 hydrography of Minas Gerais"@en,
         "Hidrografia da BC250 em Minas Gerais, versão FAIR"@pt ;
@@ -276,11 +276,11 @@ fbm:contact a vcard:Kind ;
     dct:hasPart fbm:edgv,
         fbm:ontology ;
     dct:isPartOf fbm:catalog ;
-    dct:issued "2026-12-27"^^xsd:date ;
+    dct:issued "2026-12-28"^^xsd:date ;
     dct:language <http://publications.europa.eu/resource/authority/language/ENG>,
         <http://publications.europa.eu/resource/authority/language/POR> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-12-27"^^xsd:date ;
+    dct:modified "2026-12-28"^^xsd:date ;
     dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
     dct:rights [ a dct:RightsStatement ;
             rdfs:label "Reuse under CC BY 4.0. The ontology encodes the ET-EDGV 3.0 of DSG and CONCAR."@en,
@@ -325,11 +325,11 @@ fbm:contact a vcard:Kind ;
     dct:description "The 1,607 water body polygons of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) of Minas Gerais (selected by their representative point and kept whole, so a few cross the state border), 25,004 drainage lines (those that cross these water bodies, the rest of the same watercourses in the state, and every river named Rio) and the 3,639 water features (rivers, lakes and reservoirs) they form, in RDF. Rivers are complete within the state, not beyond its border. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O) and, where known, to Wikidata and GeoNames."@en,
         "Os 1.607 polígonos de massa d'água da Base Cartográfica Contínua do IBGE na escala 1:250.000 (BC250, edição 2025) dentro de Minas Gerais, 25.004 trechos de drenagem (os que cruzam essas massas d'água, o restante dos mesmos cursos d'água no estado e todos os rios com nome Rio) e as 3.639 feições hídricas (rios, lagos e represas) que eles formam, em RDF. Os rios estão completos dentro do estado, não além da divisa. Classes e valores seguem a ET-EDGV 3.0 da DSG e da CONCAR; as geometrias são WKT GeoSPARQL em SIRGAS 2000; cada registro aponta para o registro de origem no IBGE (PROV-O) e, quando conhecido, para o Wikidata e o GeoNames."@pt ;
     dct:isPartOf fbm:catalog ;
-    dct:issued "2026-12-27"^^xsd:date ;
+    dct:issued "2026-12-28"^^xsd:date ;
     dct:language <http://publications.europa.eu/resource/authority/language/ENG>,
         <http://publications.europa.eu/resource/authority/language/POR> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-12-27"^^xsd:date ;
+    dct:modified "2026-12-28"^^xsd:date ;
     dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
     dct:rights [ a dct:RightsStatement ;
             rdfs:label "Derived from IBGE BC250 2025, open government data (Decree 8.777/2016). Reuse under CC BY 4.0, attributing this work and IBGE as the source: Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025."@en,
@@ -337,18 +337,18 @@ fbm:contact a vcard:Kind ;
             rdfs:seeAlso <https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/versao2019/informacoes_tecnicas/BC250_termo_uso_2019.pdf> ] ;
     dct:source <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> ;
     dct:spatial [ a dct:Location ;
-            rdfs:seeAlso wd:Q39109 ;
-            skos:prefLabel "Minas Gerais, Brazil (bounding box of the IBGE BC250 2025 state boundary)"@en,
-                "Minas Gerais, Brasil (retângulo envolvente do limite estadual da BC250 2025 do IBGE)"@pt ;
-            dcat:bbox "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-51.0494 -22.9228, -51.0494 -14.2321, -39.8567 -14.2321, -39.8567 -22.9228, -51.0494 -22.9228))"^^geo:wktLiteral ],
+            skos:prefLabel "Extent of the water body geometries"@en,
+                "Extensão das geometrias das massas d'água"@pt ;
+            dcat:bbox "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-22.9154 -51.0786, -14.2321 -51.0786, -14.2321 -39.9041, -22.9154 -39.9041, -22.9154 -51.0786))"^^geo:wktLiteral ],
         [ a dct:Location ;
             skos:prefLabel "Extent of the water body geometries"@en,
                 "Extensão das geometrias das massas d'água"@pt ;
             dcat:bbox "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-51.0786 -22.9154, -51.0786 -14.2321, -39.9041 -14.2321, -39.9041 -22.9154, -51.0786 -22.9154))"^^geo:wktLiteral ],
         [ a dct:Location ;
-            skos:prefLabel "Extent of the water body geometries"@en,
-                "Extensão das geometrias das massas d'água"@pt ;
-            dcat:bbox "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-22.9154 -51.0786, -14.2321 -51.0786, -14.2321 -39.9041, -22.9154 -39.9041, -22.9154 -51.0786))"^^geo:wktLiteral ],
+            rdfs:seeAlso wd:Q39109 ;
+            skos:prefLabel "Minas Gerais, Brazil (bounding box of the IBGE BC250 2025 state boundary)"@en,
+                "Minas Gerais, Brasil (retângulo envolvente do limite estadual da BC250 2025 do IBGE)"@pt ;
+            dcat:bbox "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POLYGON ((-51.0494 -22.9228, -51.0494 -14.2321, -39.8567 -14.2321, -39.8567 -22.9228, -51.0494 -22.9228))"^^geo:wktLiteral ],
         wd:Q39109 ;
     dct:title "Water bodies of Minas Gerais from the IBGE BC250 2025, as linked data"@en,
         "Massas d'água de Minas Gerais da BC250 2025 do IBGE, como dados ligados"@pt ;

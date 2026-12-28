@@ -4,7 +4,7 @@ Releases of this repository (data, ontologies, pipeline and metadata). The ontol
 also recorded in `owl:versionInfo` of `ontology/wbmg.ttl`. Releases are archived on Zenodo under
 the concept DOI [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962).
 
-## 0.5.7 (2026-12-27)
+## 0.5.7 (2026-12-28)
 
 Application ontology `wbmg` 0.5.7 (notes only), ET-EDGV layer `edgv` 0.2.1.
 
@@ -32,6 +32,7 @@ Application ontology `wbmg` 0.5.7 (notes only), ET-EDGV layer `edgv` 0.2.1.
   test records give 38 violations.
 - **Wikidata links searched again** for all 2,453 named features: 206 linked (was 107); Wikidata and GeoNames
   agree on 195 (177 rivers, 14 lakes, 4 reservoirs).
+- **The w3id.org IRIs resolve**: perma-id/w3id.org accepted the redirect rules (pull request 7593).
 - `scripts/03_link_wikidata.py` runs again (broken in 0.5.6 by a changed function) and records when each
   Wikidata item was read.
 - The data file grew from 21 to 54 MB; the query page loads it in 3 to 7 s (was 1.6 s).

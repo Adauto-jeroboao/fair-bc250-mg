@@ -45,7 +45,7 @@ OUT = ROOT / "metadata" / "catalog.ttl"
 VERSION = "0.5.7"
 REPO = "https://github.com/Adauto-jeroboao/fair-bc250-mg"
 RAW = f"https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v{VERSION}/"
-ISSUED = date(2026, 12, 27)
+ISSUED = date(2026, 12, 28)
 
 VCARD = Namespace("http://www.w3.org/2006/vcard/ns#")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")

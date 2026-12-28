@@ -32,7 +32,7 @@ We FAIRified the water bodies layer (`CCAR:BC250_2025_hid_massa_dagua_a`) of IBG
 7. **Use.** Anyone can ask "where is a lake or a river?" without knowing ET-EDGV: the query page in `docs/query/` runs SPARQL on the whole dataset in the browser, with example queries, a map and CSV download (<https://adauto-jeroboao.github.io/fair-bc250-mg/query/>); `scripts/14_demo_queries.py` runs the same questions in Python and writes CSV files for QGIS; in Protégé, `ontology/wbmg-examples.owl` with HermiT classifies real records from their ET-EDGV type.
 
 ## FAIR principles addressed
-- **F1:** Globally unique IRIs for every water body (persistent once the w3id.org redirect is accepted) and a DOI for the whole release.
+- **F1:** Globally unique IRIs for every water body (persistent, redirected by w3id.org) and a DOI for the whole release.
 - **F2, F4:** Rich metadata (DCAT) and a DataCite record through Zenodo; indexing through a public FAIR Data Point is still to do.
 - **A1:** Data and metadata retrievable over HTTPS (GitHub, Zenodo). Provenance links resolve to the IBGE service.
 - **I1, I2:** RDF with shared, FAIR vocabularies (GeoSPARQL, SKOS, PROV-O), ET-EDGV itself in OWL/SKOS, and mappings to INSPIRE, IGN topo, GeoNames, Wikidata, ENVO, WHOW and HY_Features.
@@ -42,8 +42,7 @@ We FAIRified the water bodies layer (`CCAR:BC250_2025_hid_massa_dagua_a`) of IBG
 - **R1.3:** Community standards (ET-EDGV, OGC GeoSPARQL, SHACL, DCAT).
 
 ## Limitations and next steps
-- The w3id.org redirect rules are written and tested but not yet accepted by w3id.org. Until then the IRIs, including the download URLs, are stable names but do not resolve.
+- The w3id.org IRIs resolve, but the IRI of a single water body, line or feature leads to the whole data file; one document per resource needs a server.
 - Only 206 of 2,453 named features have a Wikidata item; most small streams have none. Wikidata has errors: 5 bot-created items mark reservoirs as lakes, and the Furnas reservoir has a duplicate item.
 - Data-quality findings in the source: jurisdiction unknown for all records, "artificial" unknown for 1,595 (filled by inference for reservoirs), 43 polygons with no type (including the large Furnas and Três Marias reservoirs, now typed from Wikidata and GeoNames), 134 polygons whose `possuiTrechoDrenagem` contradicts the drainage lines, 1,066 drainage widths written as 0, and 4 coastal lagoons in a landlocked state.
-- The URI scheme is still to be decided.
 - Publish the DCAT records in a public FAIR Data Point (needs a server).

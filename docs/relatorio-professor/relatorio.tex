@@ -42,8 +42,8 @@ código de atributo. E um rio fica dividido entre polígonos e linhas.
 O objetivo é tornar esses dados primeiro mais \textbf{encontráveis (F)} e, a partir daí,
 \textbf{acessíveis, interoperáveis e reutilizáveis (A, I, R)}. A contribuição do trabalho é:
 \begin{itemize}\setlength\itemsep{0pt}
-\item \textbf{F}: cada massa d'água, trecho e feição tem identificador próprio (IRI em w3id.org; as regras de
-redirecionamento estão prontas e testadas, aguardando aprovação no w3id.org), o conjunto tem DOI e registros de catálogo DCAT, e o tipo vira classe, de modo que se pode
+\item \textbf{F}: cada massa d'água, trecho e feição tem identificador próprio (IRI permanente em
+w3id.org, já em funcionamento), o conjunto tem DOI e registros de catálogo DCAT, e o tipo vira classe, de modo que se pode
 perguntar diretamente por ``lagos'' ou ``rios'';
 \item \textbf{A}: os dados originais do IBGE, os dados em RDF, as ontologias e os metadados podem ser baixados
 por HTTPS (GitHub), estão arquivados no Zenodo e descritos num FAIR Data Point (seção~\ref{sec:pub});
@@ -157,7 +157,7 @@ distribuições, entre elas os dados \emph{originais} do IBGE (GML e GeoJSON, co
 distribuição, que exigem licença, palavras-chave, cobertura espacial e norma de referência; o registro raiz traz
 título, descrição, publicador e licença do projeto, e o RDF de cada registro foi copiado para o repositório.
 \item \textbf{w3id}: o link de download de cada distribuição é o seu identificador w3id, que redireciona para o
-arquivo no GitHub; as regras foram testadas num Apache local e aguardam aprovação do w3id.org.
+arquivo no GitHub; as regras foram aceitas pelo w3id.org e os links funcionam. O IRI de uma só feição leva ao arquivo de dados inteiro.
 \end{itemize}
 
 \section{Como encontrar e consultar os dados}
@@ -199,7 +199,7 @@ feito para ela. As regras de consistência da ET-ADGV 3.0 entram como avisos.
 Achados na BC250: dominialidade desconhecida em todos os registros, 43 polígonos sem tipo (incluindo Furnas
 e Três Marias), 1 polígono de rio marcado como sem trecho de drenagem (\texttt{possuiTrechoDrenagem} = Não), 4 lagunas
 (tipo costeiro) num estado sem litoral, 1.066 larguras de trecho iguais a 0 e 34 trechos curtos com outro nome no meio de um rio (``Rio Urupucã''
-no Rio Urupuca). Próximos passos: um FAIR Data Point público (hoje só local), a aprovação no w3id.org, a publicação do limite estadual em RDF (para que a
+no Rio Urupuca). Próximos passos: um FAIR Data Point público (hoje só local), a publicação do limite estadual em RDF (para que a
 relação com Minas Gerais possa ser recalculada por GeoSPARQL) e as demais camadas da BC250, a partir da
 modelagem da DSG.
 

@@ -30,8 +30,9 @@ none of which needs the WFS layer name or the ET-EDGV attribute codes:
    `ontology/catalog-v001.xml`), start the HermiT reasoner, and in the DL Query tab ask `Lake` with
    "Instances" ticked: the reasoner finds the lake polygons from their ET-EDGV type alone.
 
-The persistent IRIs (`https://w3id.org/fair-bc250-mg/...`) do not resolve yet: the redirect rules in
-`w3id/fair-bc250-mg/` wait in [perma-id/w3id.org pull request 7593](https://github.com/perma-id/w3id.org/pull/7593).
+The persistent IRIs (`https://w3id.org/fair-bc250-mg/...`) resolve through w3id.org, with the redirect rules in
+`w3id/fair-bc250-mg/`. The IRI of one water body, line or feature leads to the whole data file (Turtle) or, in a
+browser, to this page.
 
 **Which rivers are in the data.** Every river of the state whose name starts with "Rio", and every other
 named watercourse that crosses a water body polygon, complete within Minas Gerais (the Rio das Velhas has
@@ -54,7 +55,7 @@ gap is longer, the river is more than one feature: the Rio Caratinga, for exampl
 | `shapes/` | SHACL shapes (`hydrography.shacl.ttl`) and test records (`tests/`). |
 | `queries/` | SPARQL queries for the motivating question "where do I find a lake or a river?". |
 | `metadata/` | `catalog.ttl`: DCAT 3 catalogue records (catalogue, datasets, distributions with the original and the FAIRified data, IBGE source). `schemas/`: our FDP metadata schemas for Dataset and Distribution (SHACL). `fdp-records/`: the records as the FAIR Data Point serves them (Turtle), with its root record in `fdp.ttl`. |
-| `w3id/` | Redirect rules for `https://w3id.org/fair-bc250-mg/` (copy of the folder submitted to perma-id/w3id.org). |
+| `w3id/` | Redirect rules for `https://w3id.org/fair-bc250-mg/` (copy of the folder in [perma-id/w3id.org](https://github.com/perma-id/w3id.org/pull/7593)). |
 | `fdp/` | Local FAIR Data Point (Docker Compose). |
 | `docs/` | Diagram, term mapping, ontology decision report (pt), query results, validation reports; `query/`: the SPARQL query page (static, for GitHub Pages). |
 

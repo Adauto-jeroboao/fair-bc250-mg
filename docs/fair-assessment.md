@@ -463,6 +463,10 @@ match their SHA-256 checksums at that tag. GitHub Pages is on, so the query page
 ontologies are still missing). The w3id rules in pull request 7593 now send version IRIs to the release tags.
 GitHub reports the licence as `CC-BY-4.0`.
 
+**w3id, after this assessment (item 1; 2026-12-27).** Pull request 7593 was merged. The ontology, version, catalogue
+and download IRIs and one IRI of each kind of resource were requested and answered 200 after the redirect. The
+tools' scores above (FOOPS! and others) were not measured again.
+
 **Licence compatibility, after this assessment (items 3, 6, 10, 11, 12).**
 
 - `LICENSE` is now the official CC BY 4.0 legal code (`creativecommons.org/licenses/by/4.0/legalcode.txt`). The copyright line, the IBGE source and the ET-EDGV note moved to `NOTICE`.
