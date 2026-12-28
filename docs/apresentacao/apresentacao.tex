@@ -79,13 +79,13 @@
     {\fs{21}\color{g4}Ontologia e dados RDF com base na ET-EDGV 3.0};
   \draw[g1,line width=1pt] ([xshift=3cm,yshift=-10.6cm]current page.north west) -- ++(27cm,0);
   \node[anchor=north west,text width=27cm,align=flush left,inner sep=0] at ([xshift=3cm,yshift=-11.2cm]current page.north west)
-    {\fs{18}\color{ink}Felipe Torres Schowantz\\[.2cm]\fs{15}\color{g4}Dezembro de 2026 · versão 0.5.7 · DOI 10.5281/zenodo.25374962};
+    {\fs{18}\color{ink}Felipe Torres Schowantz\\[.2cm]\fs{15}\color{g4}Dezembro de 2026 · versão 0.5.8 · DOI 10.5281/zenodo.25374962};
   \node[anchor=south west,inner sep=0] at ([xshift=3cm,yshift=1.2cm]current page.south west)
     {\fs{11}\color{g3}Dados de origem: IBGE, Base Cartográfica Contínua do Brasil, 1:250.000, BC250, versão 2025};
 \end{tikzpicture}
 
 % ---------------------------------------------------------------- 2 perguntas
-\begin{slide}{As três perguntas da reunião e a resposta curta de cada uma}{Fonte: repositório fair-bc250-mg, versão 0.5.7}
+\begin{slide}{As três perguntas da reunião e a resposta curta de cada uma}{Fonte: repositório fair-bc250-mg, versão 0.5.8}
 \vspace{.5cm}
 \renewcommand\arraystretch{1.25}
 \begin{tabular}{@{}>{\centering\arraybackslash}m{1.6cm}M{12.6cm}@{\hspace{.9cm}}M{15.4cm}@{}}
@@ -104,7 +104,7 @@ Qual é a cadeia do WFS até a tripla, com scripts e bibliotecas? &
 \end{slide}
 
 % ---------------------------------------------------------------- 3 problema
-\begin{slide}{O problema: os dados do IBGE são abertos, mas achar um lago ou um rio exige saber onde procurar}{Fonte: IBGE, WFS da BC250 2025; dados da versão 0.5.7}
+\begin{slide}{O problema: os dados do IBGE são abertos, mas achar um lago ou um rio exige saber onde procurar}{Fonte: IBGE, WFS da BC250 2025; dados da versão 0.5.8}
 \begin{minipage}[t]{14.7cm}\vspace{.3cm}
 \cab{g4}{No serviço do IBGE}
 \begin{itemize}
@@ -129,7 +129,7 @@ Qual é a cadeia do WFS até a tripla, com scripts e bibliotecas? &
 \end{slide}
 
 % ---------------------------------------------------------------- 4 resultado
-\begin{slide}{O resultado: 1.607 massas d'água e 25.004 trechos de drenagem descritos em 530.903 triplas}{Fonte: IBGE, BC250 2025 (tipos dos polígonos); contagens da versão 0.5.7}
+\begin{slide}{O resultado: 1.607 massas d'água e 25.004 trechos de drenagem descritos em 530.903 triplas}{Fonte: IBGE, BC250 2025 (tipos dos polígonos); contagens da versão 0.5.8}
 \vspace{.4cm}
 \begin{minipage}[t]{11.5cm}\vspace{0pt}
 \newcommand\kpi[2]{{\fs{36}\bfseries\color{bred}#1}\par\vspace{.1cm}{\med #2}\par\vspace{.6cm}}
@@ -187,7 +187,7 @@ Python & \cod{python 14\_demo\_queries.py} & As mesmas consultas SPARQL & Respos
 \arrayrulecolor{g1}\bottomrule
 \end{tabularx}
 \vfill
-\caixa{30cm}{\corpo A página, o QGIS e o Python usam os dados completos. O Protégé abre 6 feições reais, porque serve para mostrar o raciocínio, não o volume.}
+\caixa{30cm}{\corpo O Protégé abre 6 feições reais; os outros usam os dados completos. No Apache Jena Fuseki, um servidor SPARQL, as mesmas consultas dão os mesmos resultados.}
 \vspace{.2cm}
 \end{slide}
 
@@ -393,7 +393,7 @@ Discordam: nenhum tipo é usado & \textbf{11} \\ \bottomrule
 \end{slide}
 
 % ---------------------------------------------------------------- 19 verificacao
-\begin{slide}{A verificação é automática: nenhuma violação nos dados, e os erros de teste são todos detectados}{Fonte: docs/shacl e docs/reasoner-check.txt, versão 0.5.7}
+\begin{slide}{A verificação é automática: nenhuma violação nos dados, e os erros de teste são todos detectados}{Fonte: docs/shacl e docs/reasoner-check.txt, versão 0.5.8}
 \vspace{.4cm}
 \begin{minipage}[t]{14.7cm}\vspace{0pt}
 \cab{bred}{SHACL: os dados seguem as regras?}
@@ -444,13 +444,13 @@ Discordam: nenhum tipo é usado & \textbf{11} \\ \bottomrule
 \item Cobre só Minas Gerais e só duas camadas da BC250
 \item Córregos e ribeirões que não cruzam um polígono ficam de fora
 \item Alguns rios ocupam mais de uma feição, onde o IBGE interrompe o nome (Rio Caratinga: três)
-\item O FAIR Data Point funciona só no computador local
+\item O FAIR Data Point é público, mas ainda não está num índice
 \end{itemize}
 \end{minipage}\hfill
 \begin{minipage}[t]{14.7cm}\vspace{0pt}
 \cab{bred}{Próximos passos}
 \begin{itemize}
-\item Hospedar um FAIR Data Point público
+\item Registrar o FAIR Data Point num índice público
 \item Publicar o limite estadual em RDF, para recalcular o \cod{sfWithin} na própria consulta
 \item Levar o mesmo método a outras camadas da BC250
 \end{itemize}

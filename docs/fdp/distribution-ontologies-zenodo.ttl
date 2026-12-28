@@ -1,0 +1,31 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fdp-o: <https://w3id.org/fdp/fdp-o#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-ontologies-zenodo.ttl> a dcat:Distribution,
+        dcat:Resource ;
+    rdfs:label "Zenodo archive of the latest release (zip, with data and ontologies)" ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/ZIP> ;
+    dct:hasVersion "0.5.8" ;
+    dct:identifier "https://w3id.org/fair-bc250-mg/distribution/ontologies-zenodo" ;
+    dct:isPartOf <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/dataset-ontologies.ttl> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
+    dct:title "Zenodo archive of the latest release (zip, with data and ontologies)"@en ;
+    dcat:accessURL <https://doi.org/10.5281/zenodo.25374962> ;
+    dcat:mediaType "application/zip" ;
+    dcat:version "0.5.8" ;
+    fdp-o:metadataIdentifier <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-ontologies-zenodo.ttl#identifier> ;
+    fdp-o:metadataIssued "2026-12-28T00:00:00+00:00"^^xsd:dateTime ;
+    fdp-o:metadataModified "2026-12-28T00:00:00+00:00"^^xsd:dateTime .
+
+<https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-ontologies-zenodo.ttl#identifier> a <http://purl.org/spar/datacite/Identifier> ;
+    dct:identifier "https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-ontologies-zenodo.ttl" .
+
+<https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person ;
+    foaf:name "Felipe Torres Schowantz" .
+

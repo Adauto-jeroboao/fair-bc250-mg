@@ -27,7 +27,7 @@
 
 \begin{center}
 {\large\bfseries Ontologia e dados RDF das massas d'água da BC250 em Minas Gerais,\\ com base na ET-EDGV 3.0}\\[3pt]
-Relatório preliminar \quad·\quad Felipe Torres Schowantz \quad·\quad dezembro de 2026\\
+Relatório do projeto \quad·\quad Felipe Torres Schowantz \quad·\quad dezembro de 2026\\
 {\small Extensão do projeto da disciplina FAIR Data (University of Twente)}\\[1pt]
 {\small Repositório: \url{https://github.com/Adauto-jeroboao/fair-bc250-mg} \quad·\quad DOI: \href{https://doi.org/10.5281/zenodo.25374962}{10.5281/zenodo.25374962}}
 \end{center}
@@ -153,9 +153,9 @@ relação calculada é \texttt{geo:sfWithin}.}
 \item \textbf{Catálogo DCAT}: 1 catálogo e 3 conjuntos (dados, ontologias e a fonte no WFS do IBGE), com 12
 distribuições, entre elas os dados \emph{originais} do IBGE (GML e GeoJSON, como o WFS entrega) e os dados
 \emph{triplificados} (Turtle).
-\item \textbf{FAIR Data Point 1.18} (local, Docker): com esquemas de metadados próprios (SHACL) para conjunto e
-distribuição, que exigem licença, palavras-chave, cobertura espacial e norma de referência; o registro raiz traz
-título, descrição, publicador e licença do projeto, e o RDF de cada registro foi copiado para o repositório.
+\item \textbf{FAIR Data Point}: público e sem servidor, em \url{https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/}. Cada
+registro é um arquivo Turtle no GitHub Pages, validado com esquemas próprios (SHACL), que exigem licença,
+palavras-chave, cobertura espacial e norma de referência. Os mesmos registros foram testados no software FAIR Data Point 1.18 (local).
 \item \textbf{w3id}: o link de download de cada distribuição é o seu identificador w3id, que redireciona para o
 arquivo no GitHub; as regras foram aceitas pelo w3id.org e os links funcionam. O IRI de uma só feição leva ao arquivo de dados inteiro.
 \end{itemize}
@@ -198,22 +198,23 @@ tabela e em CSV (Fig.~\ref{fig:consulta}); ``todos os lagos'' devolve 768;
 Lagoa Preta e \texttt{River} devolve o Rio Matipó, classes que não estão declaradas no arquivo (Fig.~\ref{fig:protege});
 \item \textbf{Python}: \texttt{14\_demo\_queries.py} executa as mesmas consultas com a rdflib e grava os CSV.
 \end{itemize}
+No servidor Apache Jena Fuseki 6.4.0, as seis consultas do repositório dão os mesmos resultados.
 
 \begin{figure}[h]
 \centering
 \begin{minipage}[t]{0.45\textwidth}\centering
-\includegraphics[height=4.5cm]{figuras/fig4-consulta-velhas.png}
+\includegraphics[height=4.3cm]{figuras/fig4-consulta-velhas.png}
 \caption{Página de consulta: o Rio das Velhas inteiro, com 2 polígonos e 272 trechos. Mapa de fundo: OpenStreetMap.}\label{fig:consulta}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.53\textwidth}\centering
-\includegraphics[height=4.5cm]{figuras/fig5-qgis.png}
+\includegraphics[height=4.3cm]{figuras/fig5-qgis.png}
 \caption{QGIS: os CSV da consulta como camadas; lagos em vermelho, Rio das Velhas em preto, sobre o limite estadual do IBGE.}\label{fig:qgis}
 \end{minipage}
 \end{figure}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.66\textwidth]{figuras/fig6-protege-lagoa-preta.png}
+\includegraphics[width=0.58\textwidth]{figuras/fig6-protege-lagoa-preta.png}
 \caption{Protégé: a Lagoa Preta (registro 154709). Em amarelo, o que o HermiT deduziu, entre eles a classe
 \emph{Lake or pond} (Lago ou lagoa); em branco, o que está no arquivo: o tipo do IBGE, a relação \emph{within} com
 Minas Gerais e a origem no WFS.}\label{fig:protege}
@@ -262,7 +263,7 @@ feito para ela. As regras de consistência da ET-ADGV 3.0 entram como avisos.
 Achados na BC250: dominialidade desconhecida em todos os registros, 43 polígonos sem tipo (incluindo Furnas
 e Três Marias), 1 polígono de rio marcado como sem trecho de drenagem (\texttt{possuiTrechoDrenagem} = Não), 4 lagunas
 (tipo costeiro) num estado sem litoral, 1.066 larguras de trecho iguais a 0 e 34 trechos curtos com outro nome no meio de um rio (``Rio Urupucã''
-no Rio Urupuca). Próximos passos: um FAIR Data Point público (hoje só local), a publicação do limite estadual em RDF (para que a
+no Rio Urupuca). Próximos passos: o registro do FAIR Data Point num índice público, a publicação do limite estadual em RDF (para que a
 relação com Minas Gerais possa ser recalculada por GeoSPARQL) e as demais camadas da BC250, a partir da
 modelagem da DSG.
 

@@ -33,7 +33,7 @@ We FAIRified the water bodies layer (`CCAR:BC250_2025_hid_massa_dagua_a`) of IBG
 
 ## FAIR principles addressed
 - **F1:** Globally unique IRIs for every water body (persistent, redirected by w3id.org) and a DOI for the whole release.
-- **F2, F4:** Rich metadata (DCAT) and a DataCite record through Zenodo; indexing through a public FAIR Data Point is still to do.
+- **F2, F4:** Rich metadata (DCAT) and a DataCite record through Zenodo; the DCAT records are public as a static FAIR Data Point (<https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/>), not yet registered in an FDP index.
 - **A1:** Data and metadata retrievable over HTTPS (GitHub, Zenodo). Provenance links resolve to the IBGE service.
 - **I1, I2:** RDF with shared, FAIR vocabularies (GeoSPARQL, SKOS, PROV-O), ET-EDGV itself in OWL/SKOS, and mappings to INSPIRE, IGN topo, GeoNames, Wikidata, ENVO, WHOW and HY_Features.
 - **I3:** Qualified links to Minas Gerais, to the source features, to Wikidata items and to GeoNames records, with provenance.
@@ -45,4 +45,4 @@ We FAIRified the water bodies layer (`CCAR:BC250_2025_hid_massa_dagua_a`) of IBG
 - The w3id.org IRIs resolve, but the IRI of a single water body, line or feature leads to the whole data file; one document per resource needs a server.
 - Only 206 of 2,453 named features have a Wikidata item; most small streams have none. Wikidata has errors: 5 bot-created items mark reservoirs as lakes, and the Furnas reservoir has a duplicate item.
 - Data-quality findings in the source: jurisdiction unknown for all records, "artificial" unknown for 1,595 (filled by inference for reservoirs), 43 polygons with no type (including the large Furnas and Três Marias reservoirs, now typed from Wikidata and GeoNames), 134 polygons whose `possuiTrechoDrenagem` contradicts the drainage lines, 1,066 drainage widths written as 0, and 4 coastal lagoons in a landlocked state.
-- Publish the DCAT records in a public FAIR Data Point (needs a server).
+- Register the FAIR Data Point in an FDP index.

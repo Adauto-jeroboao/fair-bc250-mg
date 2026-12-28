@@ -42,7 +42,7 @@ from config import BASE, EDGV, WBO, WD
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "metadata" / "catalog.ttl"
 
-VERSION = "0.5.7"
+VERSION = "0.5.8"
 REPO = "https://github.com/Adauto-jeroboao/fair-bc250-mg"
 RAW = f"https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v{VERSION}/"
 ISSUED = date(2026, 12, 28)

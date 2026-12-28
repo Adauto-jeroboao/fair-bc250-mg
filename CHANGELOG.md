@@ -4,6 +4,21 @@ Releases of this repository (data, ontologies, pipeline and metadata). The ontol
 also recorded in `owl:versionInfo` of `ontology/wbmg.ttl`. Releases are archived on Zenodo under
 the concept DOI [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962).
 
+## 0.5.8 (2026-12-28)
+
+Documents and metadata only: the data and both ontologies are the same as in 0.5.7 (`wbmg` 0.5.7, `edgv` 0.2.1).
+
+- **Public FAIR Data Point without a server:** `scripts/15_static_fdp.py` writes the DCAT records as linked Turtle
+  files to `docs/fdp/`, which GitHub Pages serves at <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/>. The
+  script checks the links and validates the records against `metadata/schemas/`.
+- **Presentation and speaker script** (Portuguese) in `docs/apresentacao/`; the report answers the three questions of the
+  project meeting (how to query the data, where `geo:sfWithin` comes from, the chain from the WFS to the triples).
+- **Apache Jena Fuseki:** the README explains how to query the data on a local SPARQL server. With Fuseki 6.4.0 the
+  six queries of `queries/` give the same results as rdflib.
+- **FAIR self-assessment:** the summary gives the state of 2026-12-28. FOOPS! scores of the w3id ontology IRIs: 0.76 (`wbmg`,
+  was 0.08) and 0.72 (`edgv`).
+- Author name corrected in `docs/relatorio-orientadores.pdf`.
+
 ## 0.5.7 (2026-12-28)
 
 Application ontology `wbmg` 0.5.7 (notes only), ET-EDGV layer `edgv` 0.2.1.

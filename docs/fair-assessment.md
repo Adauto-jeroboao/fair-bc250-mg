@@ -1,6 +1,10 @@
 # FAIR self-assessment
 
-**Date of assessment:** 2026-12-18
+> **Section 1 gives the state of 2026-12-28 (release 0.5.8).** Sections 2 to 6 are the record of the first
+> assessment, made on 2026-12-18 with release 0.5.5; the gaps they list were partly closed since then. What
+> changed is noted at the end of section 5.
+
+**Date of the first assessment:** 2026-12-18; summary updated on 2026-12-28
 **Scope:** the dataset (water bodies, drainage lines and water features of Minas Gerais, `data/processed/waterbodies_mg.ttl`, with the original IBGE files in `data/original/`) and the two ontologies (`ontology/wbmg.ttl`, application ontology 0.5.6; `ontology/edgv-hidrografia.ttl`, ET-EDGV 3.0 hydrography 0.2.1).
 **State assessed:** the published Zenodo release v0.5.5 (DOI [10.5281/zenodo.25380824](https://doi.org/10.5281/zenodo.25380824), concept DOI [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962)) and the working tree of release v0.5.6, which was still being prepared and was not yet committed. Line numbers (`file:line`) refer to that working tree on the date above. Other files were being edited at the same time, so a line number may have moved by a few lines.
 
@@ -14,35 +18,33 @@ Status values: **met**, **partly** (met for one part of the resource or only aft
 
 | Principle | Dataset | Ontologies | Main evidence | Main gap |
 |---|---|---|---|---|
-| F1 Globally unique, persistent identifier | met (DOI); partly (record IRIs) | partly | Concept and version DOIs resolve (302 → Zenodo 200). Every record and term has a `https://w3id.org/fair-bc250-mg/...` IRI | The w3id IRIs return 404: [PR #7593](https://github.com/perma-id/w3id.org/pull/7593) is open and not merged. The ontologies have no DOI of their own |
-| F2 Rich metadata | met | partly | DataCite: title, creator, 10 subjects, licence, 5 related identifiers. DCAT: titles in two languages, 18 keywords, bbox, themes | No ORCID, no geolocation and no Portuguese text in DataCite. Ontology headers lack `dct:title`, publisher, issued date, citation and DOI (FOOPS!) |
-| F3 Metadata names the data identifier | met (Zenodo); partly (DCAT) | partly | Zenodo and schema.org list the zip file with its MD5. DCAT distributions have `dcat:downloadURL` | DCAT download URLs are w3id IRIs (404 for now). Access URLs point to tag `v0.5.6`, which is not pushed yet (404). DCAT datasets do not carry the DOI |
-| F4 Registered in a searchable resource | met (DataCite, Zenodo); partly (DCAT) | not yet | DataCite search ranks the record 1st to 3rd for all 7 queries tried. Zenodo ranks it in the top 6 for specialist terms | Not in the top 25 of Zenodo for plain-language queries. The FDP is only on localhost. The ontologies are in no registry (LOV, BioPortal, EarthPortal) |
-| A1 Retrievable by identifier over a standard protocol | met (DOI → HTTPS); partly (linked-data IRIs) | partly | DOI → landing page → zip (F-UJI A1-02MD 2/2). All 12 w3id redirect targets return 200 | The w3id IRIs return 404. Version IRIs redirect to `main`, not to the tagged version. GitHub raw serves Turtle as `text/plain` |
+| F1 Globally unique, persistent identifier | met | met | Concept and version DOIs resolve. Every record and term has a `https://w3id.org/fair-bc250-mg/...` IRI, and these resolve since [pull request 7593](https://github.com/perma-id/w3id.org/pull/7593) was merged | The ontologies have no DOI of their own, only that of the whole package |
+| F2 Rich metadata | met | partly | DataCite: title, creator, 23 subjects, licence, 5 related identifiers, place, descriptions in English and Portuguese. DCAT: titles and keywords in two languages, bounding box, themes | No ORCID. Ontology headers lack `dct:title`, publisher, issued date, citation and DOI (FOOPS!) |
+| F3 Metadata names the data identifier | met | partly | Zenodo and schema.org list the zip file with its MD5. DCAT: `dcat:downloadURL` and SHA-256 for every file, and the DOI (`adms:identifier`) | Ontology headers do not carry the DOI |
+| F4 Registered in a searchable resource | met (DataCite, Zenodo); partly (DCAT) | not yet | DataCite search: the five DOIs of the record are ranks 1 to 5 for `BC250`, `ET-EDGV`, `water bodies Minas Gerais` and `hydrography ontology` (2026-12-28). The DCAT records are public as a static FAIR Data Point (<https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/>) | The FAIR Data Point is not registered in an FDP index. The ontologies are in no registry (LOV, BioPortal, EarthPortal) |
+| A1 Retrievable by identifier over a standard protocol | met | met | DOI → landing page → zip. The w3id IRIs lead to the files; version IRIs lead to the file at that release tag | The IRI of one record leads to the whole data file (54 MB). GitHub raw serves Turtle as `text/plain` |
 | A1.1 Open, free protocol | met | met | HTTPS everywhere | – |
 | A1.2 Authentication where needed | met (not needed) | met (not needed) | Open access; HTTPS supports authentication | – |
-| A2 Metadata kept when the data are gone | met (Zenodo, DataCite); partly (DCAT) | partly | DataCite metadata is independent of the files | DCAT records live only in the GitHub repository. The repository is not in Software Heritage (origin 404) |
+| A2 Metadata kept when the data are gone | met (Zenodo, DataCite); partly (DCAT) | partly | DataCite metadata is independent of the files. The DCAT records are in every Zenodo release | The repository is not in Software Heritage (origin 404 on 2026-12-28) |
 | I1 Formal, shared language | met | met | RDF 1.1 Turtle, OWL 2 (HermiT: consistent), GeoSPARQL WKT, DCAT 3, DataCite, schema.org JSON-LD | Turtle is served as `text/plain` by raw.githubusercontent.com |
-| I2 FAIR vocabularies | partly | partly | GeoSPARQL, SKOS, PROV-O, DCAT, Wikidata, GeoNames, IGN topo and HY_Features dereference as RDF (200) | There is no official machine-readable ET-EDGV. Our encoding of it is not resolvable or registered yet. F-UJI I2 0/2 and FAIR-Checker I2 1/2 on the Zenodo metadata |
-| I3 Qualified references | met | met | 8,444 `prov:wasDerivedFrom` links to IBGE WFS records, 107 `skos:closeMatch` to Wikidata, `geo:sfWithin`/`geo:sfIntersects wd:Q39109`. DataCite relations | FAIR-Checker I3 0/2: the Zenodo JSON-LD has fewer than 3 URL authorities |
-| R1 Rich description | met | partly | Scale, version notes, SHACL report (`Conforms: True`), source check of 50 records, decision report | FOOPS!: 8 of 36 `wbo:` terms have no label (all deprecated ones). There is no HTML documentation |
-| R1.1 Clear licence | partly | partly | CC BY 4.0 in DataCite (SPDX), Zenodo, DCAT (every distribution), ontology headers, `LICENSE`, `CITATION.cff` | **Possible conflict with IBGE terms** (see §4.11). The data file carries no licence triple. GitHub reports the licence as `NOASSERTION` |
-| R1.2 Provenance | met (data); partly (metadata) | partly | Each of the 1,607 + 6,837 records links to its exact WFS GetFeature URL. 2 of 2 tested return the feature (200). Gazetteer typings carry `prov:generatedAtTime` and the Wikidata revision | No dataset-level `prov:Activity` (when, with which code version). F-UJI R1.2-01M-2: no formal PROV in the repository metadata |
-| R1.3 Community standards | partly | partly | ET-EDGV 3.0, GeoSPARQL 1.1, DCAT 3 / DCAT-AP / GeoDCAT-AP bbox, FDP metadata schemas (SHACL), OWL 2, SKOS | No ISO 19115 / INDE (Perfil MGB) record. F-UJI R1.3 "initial". The DCAT-AP conformance was not checked with the official DCAT-AP SHACL (**not verified**) |
+| I2 FAIR vocabularies | partly | partly | GeoSPARQL, SKOS, PROV-O, DCAT, Wikidata, GeoNames, IGN topo and HY_Features dereference as RDF. Our encoding of the ET-EDGV resolves through w3id | There is no official machine-readable ET-EDGV, and our encoding is not in a registry |
+| I3 Qualified references | met | met | 26,611 records with `prov:wasDerivedFrom` to their IBGE WFS record, 206 links to Wikidata, `geo:sfWithin`/`geo:sfIntersects wd:Q39109`. DataCite relations | FAIR-Checker I3 0/2 on the DOI: the Zenodo JSON-LD has fewer than 3 URL authorities |
+| R1 Rich description | met | partly | Scale, version notes, SHACL report (0 violations), every drainage line compared with the IBGE download, decision report | 8 of 36 `wbo:` terms have no label (all deprecated ones). There is no HTML documentation of the ontologies |
+| R1.1 Clear licence | partly | partly | CC BY 4.0 in DataCite, Zenodo, DCAT (every distribution), ontology headers, `LICENSE` (recognised by GitHub), `CITATION.cff`. IBGE's credit text in `NOTICE` | **Possible conflict with IBGE terms** (see R1.1 in section 4): not confirmed with IBGE. The data file itself carries no licence triple |
+| R1.2 Provenance | met | partly | Every record links to its exact WFS GetFeature URL. Dataset-level `prov:Activity` in the catalogue. Gazetteer typings carry `prov:generatedAtTime` and the Wikidata revision | Zenodo's own metadata has no formal PROV |
+| R1.3 Community standards | partly | partly | ET-EDGV 3.0, GeoSPARQL 1.1, DCAT 3 / DCAT-AP / GeoDCAT-AP bbox, FDP metadata schemas (SHACL), OWL 2, SKOS | No ISO 19115 / INDE (Perfil MGB) record. The DCAT-AP conformance was not checked with the official DCAT-AP SHACL (**not verified**) |
 
-**Automated scores (2026-12-18):**
+**Automated scores:**
 
-| Tool | Target | Score |
-|---|---|---|
-| F-UJI 4.0.1, metrics v0.8 | DOI v0.5.5 | **23/26** (F 7/7, A 6/7, I 4/6, R 6/6) |
-| F-UJI 4.0.1, metrics v0.8 | concept DOI | 23/26 on the second run (the first run timed out reading the landing page and gave 15/26) |
-| FAIR-Checker | each DOI | **17/24** |
-| FAIR-Checker | `metadata/catalog.ttl` (raw file) | **20/24** |
-| FOOPS! | `wbmg.ttl` from `main` (still ontology 0.5.4) | **0.57** |
-| FOOPS! | `edgv-hidrografia.ttl` from `main` | **0.53** |
-| FOOPS! | the w3id ontology IRI | **0.08** (it does not resolve) |
+| Tool | Target | 2026-12-18 | 2026-12-28 |
+|---|---|---|---|
+| FOOPS! | `https://w3id.org/fair-bc250-mg/ontology` | 0.08 (did not resolve) | **0.76** |
+| FOOPS! | `https://w3id.org/fair-bc250-mg/edgv` | not measured (0.53 for the raw file) | **0.72** |
+| FAIR-Checker | version DOI | 17/24 (v0.5.5) | not measured (the service did not answer) |
+| FAIR-Checker | `metadata/catalog.ttl` (raw file) | 20/24 | not measured (the service did not answer) |
+| F-UJI 4.0.1, metrics v0.8 | version DOI | **23/26** (v0.5.5; F 7/7, A 6/7, I 4/6, R 6/6) | not measured again |
 
-Details are in §3.
+The details in §3 are those of 2026-12-18.
 
 ---
 
@@ -465,7 +467,12 @@ GitHub reports the licence as `CC-BY-4.0`.
 
 **w3id, after this assessment (item 1; 2026-12-27).** Pull request 7593 was merged. The ontology, version, catalogue
 and download IRIs and one IRI of each kind of resource were requested and answered 200 after the redirect. The
-tools' scores above (FOOPS! and others) were not measured again.
+scores of the tools were measured again on 2026-12-28 (section 1).
+
+**FAIR Data Point, after this assessment (item 9; 2026-12-28).** The DCAT records are published as a static FAIR
+Data Point: Turtle files in `docs/fdp/`, written by `scripts/15_static_fdp.py` and served by GitHub Pages, so no
+server is needed. Static FAIR Data Points are also used by other projects ([Lean FDP](https://github.com/LeanFDP)).
+It has no REST API and no content negotiation. Registering it in an FDP index is still the author's action.
 
 **Licence compatibility, after this assessment (items 3, 6, 10, 11, 12).**
 

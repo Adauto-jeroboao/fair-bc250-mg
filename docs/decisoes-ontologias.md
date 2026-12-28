@@ -691,8 +691,8 @@ Wikidata e do GeoNames (seção 11.1).
 - Feito: o redirecionamento w3id.org foi aceito (<https://github.com/perma-id/w3id.org/pull/7593>) e os IRIs
   `https://w3id.org/fair-bc250-mg/...` resolvem (testado em 27/12/2026). O IRI de uma só feição leva ao
   arquivo de dados inteiro; um documento por feição exigiria um servidor.
-- Publicar os registros DCAT (`metadata/catalog.ttl`) num FAIR Data Point público; hoje há só a
-  instalação local (`fdp/`, FDP 1.18, com os nossos esquemas de metadados de `metadata/schemas/`).
+- Registrar o FAIR Data Point num índice público. Desde a versão 0.5.8 os registros DCAT estão num FAIR Data
+  Point estático, sem servidor (`docs/fdp/`, <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/>).
 - Comunicar ao Wikidata o erro de Q22041748 (lago × reservatório) e a duplicata de Furnas.
 - Verificar as licenças marcadas como não verificadas.
 - Enviar os achados da seção 12 ao IBGE.

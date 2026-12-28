@@ -8,14 +8,15 @@ Catalogue records (DCAT): [`metadata/catalog.ttl`](metadata/catalog.ttl). Change
 FAIRification of the IBGE BC250 (2025) layer `CCAR:BC250_2025_hid_massa_dagua_a`
 (water bodies), selected for the state of Minas Gerais (polygons kept whole, not cut at the border), with the drainage lines
 (`CCAR:BC250_2025_hid_trecho_drenagem_l`) of its rivers, with DCAT catalogue records
-ready for a FAIR Data Point (`scripts/06_publish_fdp.py` loads them; tested on the local FDP in `fdp/`).
+published as a FAIR Data Point without a server: <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/>
+(`scripts/15_static_fdp.py`). `scripts/06_publish_fdp.py` loads the same records into the FDP software (local, `fdp/`).
 
 Author: Felipe Torres Schowantz (s3992004), with the project coordinator.
 An extension of the FAIR Data course project (University of Twente).
 
 ## Query the data
 
-The motivating question is "where do I find a lake or a river in Minas Gerais?". Three ways to ask it,
+The motivating question is "where do I find a lake or a river in Minas Gerais?". Four ways to ask it,
 none of which needs the WFS layer name or the ET-EDGV attribute codes:
 
 1. **In the browser, nothing to install:** the query page in [`docs/query/`](docs/query/README.md) loads the
@@ -29,6 +30,17 @@ none of which needs the WFS layer name or the ET-EDGV attribute codes:
 3. **Protégé:** open `ontology/wbmg-examples.owl` (the imports resolve to the local files through
    `ontology/catalog-v001.xml`), start the HermiT reasoner, and in the DL Query tab ask `Lake` with
    "Instances" ticked: the reasoner finds the lake polygons from their ET-EDGV type alone.
+
+4. **A SPARQL server on your computer:** [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/) (Java 21
+   or later). From its folder, with `P` the path of this repository (in PowerShell):
+
+   ```powershell
+   .\fuseki-server.bat --localhost --file="$P\data\processed\waterbodies_mg.ttl" --file="$P\ontology\wbmg.ttl" --file="$P\ontology\edgv-hidrografia.ttl" /bc250
+   ```
+
+   Then open <http://localhost:3030/#/dataset/bc250/query> and paste a query from `queries/`. Tested with Fuseki
+   6.4.0: the six queries give the same results as rdflib. GeoSPARQL functions are not needed, because the
+   relation to Minas Gerais is stored in the data.
 
 The persistent IRIs (`https://w3id.org/fair-bc250-mg/...`) resolve through w3id.org, with the redirect rules in
 `w3id/fair-bc250-mg/`. The IRI of one water body, line or feature leads to the whole data file (Turtle) or, in a
@@ -56,8 +68,8 @@ gap is longer, the river is more than one feature: the Rio Caratinga, for exampl
 | `queries/` | SPARQL queries for the motivating question "where do I find a lake or a river?". |
 | `metadata/` | `catalog.ttl`: DCAT 3 catalogue records (catalogue, datasets, distributions with the original and the FAIRified data, IBGE source). `schemas/`: our FDP metadata schemas for Dataset and Distribution (SHACL). `fdp-records/`: the records as the FAIR Data Point serves them (Turtle), with its root record in `fdp.ttl`. |
 | `w3id/` | Redirect rules for `https://w3id.org/fair-bc250-mg/` (copy of the folder in [perma-id/w3id.org](https://github.com/perma-id/w3id.org/pull/7593)). |
-| `fdp/` | Local FAIR Data Point (Docker Compose). |
-| `docs/` | Diagram, term mapping, ontology decision report (pt), query results, validation reports; `query/`: the SPARQL query page (static, for GitHub Pages). |
+| `fdp/` | The FAIR Data Point software, to run locally (Docker Compose). |
+| `docs/` | Diagram, term mapping, ontology decision report (pt), query results, validation reports; `query/`: the SPARQL query page; `fdp/`: the FAIR Data Point (both static, on GitHub Pages). |
 
 ## Pipeline
 
@@ -76,6 +88,7 @@ python scripts/11_report_figures.py     # ontology figures for the report (Graph
 python scripts/12_catalog.py            # DCAT catalogue records -> metadata/catalog.ttl
 python scripts/13_original_data.py      # original IBGE files -> data/original/
 python scripts/14_demo_queries.py       # demo: lakes and one river by SPARQL -> data/demo/*.csv (open in QGIS)
+python scripts/15_static_fdp.py        # metadata/catalog.ttl -> static FAIR Data Point, docs/fdp/
 ```
 
 ## Setup
@@ -86,7 +99,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-FAIR Data Point: see `fdp/README.md`.
+FAIR Data Point software (optional): see `fdp/README.md`.
 
 HermiT runs on the Java bundled with Protégé; set `JAVA_EXE` to use another one.
 
@@ -94,6 +107,9 @@ HermiT runs on the Java bundled with Protégé; set `JAVA_EXE` to use another on
 
 | File | Contents |
 |---|---|
+| [`docs/apresentacao/apresentacao.pdf`](docs/apresentacao/apresentacao.pdf) | Presentation, 21 slides (Portuguese) |
+| [`docs/apresentacao/roteiro.pdf`](docs/apresentacao/roteiro.pdf) | Speaker script, with a step-by-step explanation of how the data are made and queried (Portuguese) |
+| [`docs/relatorio-professor/relatorio.pdf`](docs/relatorio-professor/relatorio.pdf) | Project report, 4 pages (Portuguese) |
 | `docs/semantic-model.png` | Diagram of both ontology layers |
 | `docs/term-mapping.md` | ET-EDGV term → our IRI → external vocabularies (generated) |
 | `docs/decisoes-ontologias.md` | Which ontologies were chosen and why (Portuguese) |
