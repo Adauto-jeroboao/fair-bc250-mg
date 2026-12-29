@@ -31,12 +31,12 @@
     r3d:repositoryIdentifier <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/index.ttl#identifier> ;
     dcat:endpointURL <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/index.ttl> ;
     dcat:landingPage <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/> ;
-    dcat:version "0.5.8" ;
+    dcat:version "0.5.9" ;
     foaf:homepage <https://github.com/Adauto-jeroboao/fair-bc250-mg> ;
     fdp-o:metadataCatalog <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/catalog.ttl> ;
     fdp-o:metadataIdentifier <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/index.ttl#identifier> ;
-    fdp-o:metadataIssued "2026-12-28T00:00:00+00:00"^^xsd:dateTime ;
-    fdp-o:metadataModified "2026-12-28T00:00:00+00:00"^^xsd:dateTime .
+    fdp-o:metadataIssued "2026-12-29T00:00:00+00:00"^^xsd:dateTime ;
+    fdp-o:metadataModified "2026-12-29T00:00:00+00:00"^^xsd:dateTime .
 
 <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/index.ttl#identifier> a <http://purl.org/spar/datacite/Identifier> ;
     dct:identifier "https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/index.ttl" .

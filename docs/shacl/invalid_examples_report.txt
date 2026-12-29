@@ -181,7 +181,7 @@ Constraint Violation in OrConstraintComponent (http://www.w3.org/ns/shacl#OrCons
 	Message: Node ds:900005 must conform to one or more shapes in [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path edgv:dentroDeMassaDagua ] , [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path edgv:nome ]
 Constraint Violation in PatternConstraintComponent (http://www.w3.org/ns/shacl#PatternConstraintComponent):
 	Severity: sh:Violation
-	Source Shape: [ sh:datatype geo:wktLiteral ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path geo:asWKT ; sh:pattern Literal("^<http://www\.opengis\.net/def/crs/EPSG/0/4674> [A-Z]+ \(+([A-Z]+ \(+)?-(1[3-9]|2[0-4])\.[0-9]+ -(39|4[0-9]|5[0-2])\.[0-9]+") ]
+	Source Shape: [ sh:datatype geo:wktLiteral ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path geo:asWKT ; sh:pattern Literal("^<http://www\.opengis\.net/def/crs/EPSG/0/4674> [A-Z]+ \(+([A-Z]+ \(+)?-(1[3-9]|2[0-4])(\.[0-9]+)? -(39|4[0-9]|5[0-2])(\.[0-9]+)?[ ,)]") ]
 	Focus Node: geom:900003
 	Value Node: Literal("LINESTRING (-43.9 -19.9, -43.9 -19.8)", datatype=geo:wktLiteral)
 	Result Path: geo:asWKT

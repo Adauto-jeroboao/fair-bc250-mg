@@ -11,7 +11,7 @@ to install. It is at
 - Downloads the dataset and its two ontologies as Turtle from the repository
   (raw.githubusercontent.com, branch `main`):
   `data/processed/waterbodies_mg.ttl`, `ontology/wbmg.ttl`,
-  `ontology/edgv-hidrografia.ttl` (about 52 MB, sent compressed; ~531,000 triples).
+  `ontology/edgv-hidrografia.ttl` (about 70 MB, sent compressed; ~531,000 triples).
 - Loads them into [Oxigraph](https://github.com/oxigraph/oxigraph), a SPARQL 1.1
   engine compiled to WebAssembly, inside a Web Worker. The page stays responsive
   and every query runs on the visitor's computer. There is no server, no account,
@@ -97,7 +97,7 @@ does not work, because browsers do not start module workers from `file://` URLs.
   in `edgv-hidrografia.ttl`: 532,531 loaded), measured from a local server. The download
   from raw.githubusercontent.com comes on top; it took about 2 s for the 20 MB of release 0.5.6. The example queries
   take from 1 ms to under 0.2 s.
-- Results checked against `scripts/14_demo_queries.py` and `docs/sparql-queries.md`:
+- Results checked against the same queries run with rdflib (see also `docs/sparql-queries.md`):
   768 lakes by both routes (149 named); Rio das Velhas = 1 `wbo:River` feature with
   2 polygons and 272 drainage lines; Lagoa Santa = `wf:192868`,
   `wd:Q22074126`, GeoNames 9883624; 10 features where Wikidata and GeoNames contradict
@@ -108,7 +108,7 @@ does not work, because browsers do not start module workers from `file://` URLs.
 
 - Streams (córregos, ribeirões) that cross no water body polygon are not in the data, and rivers
   are complete only within Minas Gerais (see "Which rivers are in the data" in the main README).
-- The whole dataset is downloaded to the visitor's browser (about 52 MB, about 11 MB compressed, cached by
+- The whole dataset is downloaded to the visitor's browser (about 70 MB, about 17 MB compressed, cached by
   the browser for a few minutes) and kept in its memory. This is fine on
   desktops and recent phones; a much larger dataset would need a SPARQL
   server instead.

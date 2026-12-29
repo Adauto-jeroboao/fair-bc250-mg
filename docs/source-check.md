@@ -81,3 +81,20 @@ service), by a script that shares no code with the pipeline:
 | Same vertices in the same order, within rounding to 7 decimals | 25,004/25,004 |
 | Name equal to the IBGE `nome` | 24,957/25,004; the other 47 are " Rio Mogi Guaçu", written without the leading space |
 | Each line belongs to exactly one water feature | 25,004/25,004 |
+
+## Release 0.5.9: every vertex, digit by digit
+
+Up to release 0.5.8 the coordinates were written with 7 decimals and the geometry of a water feature was a
+simplified version of its parts. Release 0.5.9 writes the 8 decimals IBGE publishes and every vertex. On
+2026-12-29 `scripts/13_check_geometry.py` compared the text of the coordinates with the IBGE files in
+`data/raw/`, as decimal numbers, so without floating point:
+
+| Check | Result |
+|---|---|
+| Water bodies: same vertices, same order, same digits | 1,607/1,607 (224,322 vertices) |
+| Drainage lines: same vertices, same order, same digits | 25,004/25,004 (695,305 vertices) |
+| Water features: their parts, unchanged | 3,639/3,639 |
+
+The same script reports a difference in every geometry of release 0.5.8. The location is now computed from the
+IBGE coordinates, so the difference described above for the lines along the border no longer exists: 284 drainage
+lines along the border, and 55 water features made of them, have another relation than in 0.5.8; no water body has.

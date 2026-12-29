@@ -7,202 +7,9 @@
    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
    xmlns:vann="http://purl.org/vocab/vann/"
 >
-  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000020">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">lake</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#notation">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb87">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb93"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#externalClassification">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
-    <rdfs:label xml:lang="en">external classification</rdfs:label>
-    <rdfs:label xml:lang="pt">classificação externa</rdfs:label>
-    <skos:definition xml:lang="en">Links a water feature to what Wikidata and GeoNames say it is.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb111">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb112"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#wikidataItem">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
-    <rdfs:label xml:lang="en">Wikidata item</rdfs:label>
-    <rdfs:label xml:lang="pt">item do Wikidata</rdfs:label>
-    <skos:definition xml:lang="en">The Wikidata item matched to the water feature. The feature also links to it with skos:closeMatch (not owl:sameAs: IBGE splits some reservoirs into several features, which would all become one).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Lake">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb5"/>
-    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000020"/>
-    <rdfs:label xml:lang="en">Lake or pond</rdfs:label>
-    <rdfs:label xml:lang="pt">Lago ou lagoa</rdfs:label>
-    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Lago ou lagoa': standing water in a depression, of any size.</skos:definition>
-    <skos:closeMatch rdf:resource="https://www.opengis.net/def/schema/hy_features/hyf/HY_Lake"/>
-    <skos:closeMatch rdf:resource="https://w3id.org/whow/onto/hydrography/LakeWaterBody"/>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.LK"/>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.PND"/>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q23397"/>
-    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/StandingWater"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/isReplacedBy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#ReservoirByGazetteers">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb95"/>
-    <rdfs:label xml:lang="en">Reservoir according to Wikidata and GeoNames</rdfs:label>
-    <rdfs:label xml:lang="pt">Represa segundo Wikidata e GeoNames</rdfs:label>
-    <skos:definition xml:lang="en">Wikidata says reservoir (Q131681) and GeoNames says reservoir (H.RSV) or intermittent reservoir (H.RSVI).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb95">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb101"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
-    <owl:imports rdf:resource="https://w3id.org/fair-bc250-mg/edgv"/>
-    <owl:versionIRI rdf:resource="https://w3id.org/fair-bc250-mg/ontology/0.5.7"/>
-    <owl:versionInfo>0.5.7 - notes only, for complete rivers in the data: how the parts of a water feature are grouped across short name gaps, and why drainage lines outside the state are kept; no class or property changed; 0.5.6 - location computed per feature from the IBGE state boundary: geo:sfWithin wd:Q39109 only when the geometry lies entirely in Minas Gerais, geo:sfIntersects wd:Q39109 when it intersects (crosses or touches) the border without lying entirely in the state, none when it lies outside; 0.5.4 - review fixes: dataset-specific restrictions (Minas Gerais, IBGE id, source feature) removed from WaterBody, which is equivalent to edgv:Massa_Dagua, and left to the SHACL shapes; Pluvial only relatedMatch to ephemeral flow; GeoNames seeAlso in the https namespace; Inlet definition, labels and annotation declarations; 0.5.3 - links for Pluvial, geometriaAproximada, navegavel, larguraMedia and the drainage relations, Enseada also to Wikidata Q31615; 0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type</owl:versionInfo>
-    <owl:priorVersion rdf:resource="https://w3id.org/fair-bc250-mg/ontology/0.5.6"/>
-    <rdfs:label xml:lang="en">Water bodies of Minas Gerais ontology (BC250)</rdfs:label>
-    <rdfs:label xml:lang="pt">Ontologia de massas d'água de Minas Gerais (BC250)</rdfs:label>
-    <dct:description xml:lang="en">Application ontology for the FAIRified water bodies of IBGE's BC250 2025, clipped to Minas Gerais. Built on an OWL/SKOS encoding of ET-EDGV 3.0 hydrography; reuses GeoSPARQL, PROV-O and SKOS; aligned with ENVO, GeoNames, Wikidata, INSPIRE Hydrography, IGN France topo, WHOW Hydrography and OGC HY_Features; follows the water feature analysis of Brodaric, Hahmann and Gruninger (2019).</dct:description>
-    <dct:references rdf:resource="https://doi.org/10.3233/AO-190205"/>
-    <dct:references rdf:resource="https://w3id.org/whow/onto/hydrography"/>
-    <dct:references rdf:resource="https://www.opengis.net/def/schema/hy_features/hyf/"/>
-    <dct:references rdf:resource="http://data.ign.fr/def/topo"/>
-    <dct:references rdf:resource="https://www.geonames.org/ontology"/>
-    <dct:references rdf:resource="http://inspire.ec.europa.eu/featureconcept"/>
-    <dct:creator>Felipe Torres Schowantz</dct:creator>
-    <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
-    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-19</dct:modified>
-    <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-    <dct:source rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs"/>
-    <vann:preferredNamespacePrefix>wbo</vann:preferredNamespacePrefix>
-    <vann:preferredNamespaceUri>https://w3id.org/fair-bc250-mg/ontology#</vann:preferredNamespaceUri>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#ReservoirFeature">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb87"/>
-    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000025"/>
-    <rdfs:label xml:lang="en">Reservoir (feature)</rdfs:label>
-    <rdfs:label xml:lang="pt">Represa (feição)</rdfs:label>
-    <skos:definition xml:lang="en">A water feature with at least one reservoir polygon among its parts, or that Wikidata and GeoNames both call a reservoir.</skos:definition>
-    <skos:example xml:lang="en">Represa de Furnas and Represa de Três Marias: IBGE gives most of their polygons no type; Wikidata (Q18624357, Q22033747) and GeoNames (H.RSV) both say reservoir.</skos:example>
-    <skos:closeMatch rdf:resource="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Reservatorio_Hidrico"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb69">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb70"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#StandingWaterBody">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb52"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdfs:label xml:lang="en">Standing water body</rdfs:label>
-    <rdfs:label xml:lang="pt">Massa d'água parada</rdfs:label>
-    <skos:definition xml:lang="en">A lake, reservoir, abandoned meander or lagoon: water surrounded by land, without the current of a river.</skos:definition>
-    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/StandingWater"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/nome">
-    <rdfs:seeAlso rdf:resource="https://www.geonames.org/ontology#name"/>
-    <rdfs:seeAlso rdf:resource="https://schema.org/name"/>
-    <skos:scopeNote xml:lang="en">The same notion as GeoNames gn:name and schema:name; INSPIRE geographicalName has no IRI (XML schema only). The converter also copies nome into rdfs:label.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000038">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">lagoon</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb54">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Reservoir"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb55"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb90">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#externalClassification"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ReservoirByGazetteers"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#geonamesFeature">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
-    <rdfs:label xml:lang="en">GeoNames feature</rdfs:label>
-    <rdfs:label xml:lang="pt">registro GeoNames</rdfs:label>
-    <skos:definition xml:lang="en">The GeoNames record that the Wikidata item cites (P1566).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb44">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Reservoir"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb45"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#impoundedBy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Reservoir"/>
-    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Barragem"/>
-    <rdfs:label xml:lang="en">impounded by</rdfs:label>
-    <rdfs:label xml:lang="pt">represada por</rdfs:label>
-    <skos:definition xml:lang="en">Links a reservoir to the dam that holds its water.</skos:definition>
-    <skos:scopeNote xml:lang="en">In the model only: ET-EDGV 3.0 states no association between Massa_Dagua and Barragem, and BC250 dams are not in this dataset.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/salgada">
-    <rdfs:seeAlso rdf:resource="http://inspire.ec.europa.eu/codelist/WaterSalinityValue/salineWater"/>
-    <rdfs:seeAlso rdf:resource="http://purl.obolibrary.org/obo/ENVO_00002010"/>
-    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q496805"/>
-    <skos:scopeNote xml:lang="en">true (salinity of 30 per mil or more) is a narrower case of saline water as INSPIRE, ENVO and Wikidata define it (ENVO starts at about 1 to 3 per mil).</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb125">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-    <rdfs:label xml:lang="en">External classification</rdfs:label>
-    <rdfs:label xml:lang="pt">Classificação externa</rdfs:label>
-    <skos:definition xml:lang="en">What Wikidata and GeoNames say a water feature is, as read on a given date: the Wikidata item matched to the feature, its classes (P31), the GeoNames record it cites and that record's feature code.</skos:definition>
-    <skos:scopeNote xml:lang="en">prov:wasDerivedFrom gives the Wikidata revision and the GeoNames record that were read, prov:generatedAtTime when. A match needs the same specific name (generic words such as 'Represa de' or 'Lagoa' removed, flowing and standing generics not mixed) and a Wikidata coordinate within 10 km of the feature.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#SpatialObject">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">Spatial object</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Inlet">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb30"/>
-    <rdfs:label xml:lang="en">Inlet (wide bay)</rdfs:label>
-    <rdfs:label xml:lang="pt">Enseada</rdfs:label>
-    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Enseada': a wide-open indentation of the coast that reaches only a little way inland.</skos:definition>
-    <skos:scopeNote xml:lang="en">Marine; none occur in Minas Gerais.</skos:scopeNote>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.BGHT"/>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q17018380"/>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q31615"/>
-    <skos:broadMatch rdf:resource="http://www.wikidata.org/entity/Q39594"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb23">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Laguna"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb63">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb74"/>
-  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Bay">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb26"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b26"/>
     <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000032"/>
     <rdfs:label xml:lang="en">Bay</rdfs:label>
     <rdfs:label xml:lang="pt">Baía</rdfs:label>
@@ -211,63 +18,56 @@
     <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.BAY"/>
     <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q39594"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#WideRiverStretch">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#River">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb14"/>
-    <rdfs:label xml:lang="en">Wide river stretch</rdfs:label>
-    <rdfs:label xml:lang="pt">Rio (massa d'água)</rdfs:label>
-    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Rio': a stretch of river wide enough to be mapped as a polygon (smallest dimension at least 0.8 mm at the product scale).</skos:definition>
-    <skos:scopeNote xml:lang="en">A section of a river, not the whole river: the whole river is a :River (water feature). Matches a WFD river water body, which is also a discrete section of a river.</skos:scopeNote>
-    <skos:closeMatch rdf:resource="https://w3id.org/whow/onto/hydrography/RiverWaterBody"/>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.STMX"/>
-    <skos:broadMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000022"/>
-    <skos:broadMatch rdf:resource="http://www.wikidata.org/entity/Q4022"/>
-    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b62"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000022"/>
+    <rdfs:label xml:lang="en">River</rdfs:label>
+    <rdfs:label xml:lang="pt">Rio</rdfs:label>
+    <skos:definition xml:lang="en">A water feature with a river polygon (Massa_Dagua tipo Rio) among its parts, or made only of drainage lines (and river polygons), or that Wikidata and GeoNames both call a river. A drainage line inside a lake or reservoir is the flow through that lake, not a river of its own; and a feature with a polygon of unknown or 'Outros' type is left unclassified rather than called a river.</skos:definition>
+    <skos:changeNote xml:lang="en">0.4.1: the second condition was 'drainage lines and no standing water body'; it classified as rivers the reservoirs whose polygons have no type in BC250 (Represa de Furnas, Represa de Três Marias).</skos:changeNote>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q4022"/>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.STM"/>
+    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
+    <skos:scopeNote xml:lang="en">Answers the motivating question 'where do I find a river?': its parts are both the polygons and the drainage lines that ET-EDGV keeps in two separate classes.</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#hasRegime">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/regime"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada">
+    <rdfs:seeAlso rdf:resource="http://www.opengis.net/ont/geosparql#hasSpatialAccuracy"/>
+    <rdfs:seeAlso rdf:resource="http://data.ign.fr/def/topo#precPlani"/>
+    <dct:source rdf:resource="https://portal.dgiwg.org/files/3915"/>
+    <skos:scopeNote xml:lang="en">true corresponds to DGIWG FACC attribute ACC 'Accuracy Category' value 2 'Approximate' (DIGEST Part 4 Annex B, ed. 2.1, 2000), the same notion as NAS/MGCP 'Horizontal Accuracy Category'. GeoSPARQL 1.1 geo:hasSpatialAccuracy and IGN topo:precPlani give the accuracy as a number on the geometry; ISO 19157 calls it absolute (external) positional accuracy. INSPIRE delineationKnown is not equivalent: its specification forbids using it to signal low accuracy.</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb56">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Lagoon"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:about="http://www.wikidata.org/entity/Q39109">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:label xml:lang="pt">Minas Gerais</rdfs:label>
+    <rdfs:label xml:lang="en">Minas Gerais</rdfs:label>
+    <rdfs:comment xml:lang="en">State of Brazil (Wikidata item). Water bodies, drainage lines and water features are linked to it by geo:sfWithin when their geometry lies entirely in the state and by geo:sfIntersects when it intersects (crosses or touches) the border without lying entirely in the state, as computed from the IBGE state boundary (BC250 lml_unidade_federacao_a). geo:sfIntersects is stated only for resources that are not within: GeoSPARQL's sfWithin implies sfIntersects, but the implication is not materialised, so a resource that touches Minas Gerais is found with geo:sfWithin|geo:sfIntersects. Drainage lines wholly outside the state (kept because they cross a Minas Gerais water body that crosses the border, or because they run along the border), and water features made only of such lines, have no link.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#isArtificial">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b2">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#isApproximate">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
     <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial"/>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#hasGeometry">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdfs:label xml:lang="en">has geometry</rdfs:label>
-    <rdfs:label xml:lang="pt">tem geometria</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/larguraMedia">
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/P2049"/>
+    <rdfs:seeAlso rdf:resource="http://qudt.org/vocab/quantitykind/Width"/>
+    <rdfs:seeAlso rdf:resource="http://purl.obolibrary.org/obo/PATO_0000921"/>
+    <skos:scopeNote xml:lang="en">A mean value of width (Wikidata P2049, QUDT quantity kind Width, PATO width), in metres. INSPIRE Watercourse.width (WidthRange, a range) and DGIWG WID 'Width' are the cartographic counterparts; neither has an IRI.</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb94">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb88"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b90">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#externalClassification"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ReservoirByGazetteers"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb39">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b35">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000202">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">oxbow lake</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb2">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb3"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Jurisdiction">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Oceano"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#WaterBody">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -285,261 +85,14 @@
     <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q15324"/>
     <skos:closeMatch rdf:resource="http://data.ign.fr/def/topo#SurfaceDEau"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="en">was derived from</rdfs:label>
-    <rdfs:comment xml:lang="en">Links each water body or drainage line to the IBGE source feature it was converted from, and each external classification to the Wikidata revision and the GeoNames record that were read.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Seco">
-    <skos:exactMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/ephemeral"/>
-    <skos:scopeNote xml:lang="en">ET-EDGV: 'Também conhecido como efêmero'.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#WaterFeature">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/whow/onto/hydrography/WaterFeature"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-    <rdfs:subClassOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb57"/>
-    <rdfs:subClassOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb58"/>
-    <owl:disjointWith rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <owl:disjointWith rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdfs:label xml:lang="en">Water feature</rdfs:label>
-    <rdfs:label xml:lang="pt">Feição hídrica</rdfs:label>
-    <skos:definition xml:lang="en">A lake, reservoir or river as a whole: the real-world feature that one or more BC250 water body polygons and drainage lines represent.</skos:definition>
-    <skos:scopeNote xml:lang="en">Brodaric, Hahmann and Gruninger (2019) distinguish the water feature (a rigid whole) from its water body and container. ET-EDGV 3.0 has no class for the whole: 2.1.3 had Curso_Dagua for a watercourse, dropped in 3.0. Built by grouping parts that share a name and touch, also across one line of at most 500 m that IBGE gives another name; an unnamed polygon is its own feature. Complete within Minas Gerais, not beyond its border. Its geometry is the collection of its parts' geometries, simplified to the 1:250,000 scale.</skos:scopeNote>
-    <rdfs:seeAlso rdf:resource="https://doi.org/10.3233/AO-190205"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb26">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb28"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb8">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb6"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada">
-    <rdfs:seeAlso rdf:resource="http://www.opengis.net/ont/geosparql#hasSpatialAccuracy"/>
-    <rdfs:seeAlso rdf:resource="http://data.ign.fr/def/topo#precPlani"/>
-    <dct:source rdf:resource="https://portal.dgiwg.org/files/3915"/>
-    <skos:scopeNote xml:lang="en">true corresponds to DGIWG FACC attribute ACC 'Accuracy Category' value 2 'Approximate' (DIGEST Part 4 Annex B, ed. 2.1, 2000), the same notion as NAS/MGCP 'Horizontal Accuracy Category'. GeoSPARQL 1.1 geo:hasSpatialAccuracy and IGN topo:precPlani give the accuracy as a number on the geometry; ISO 19157 calls it absolute (external) positional accuracy. INSPIRE delineationKnown is not equivalent: its specification forbids using it to signal low accuracy.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb93">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb94"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb119">
-    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.STMI"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb7">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb8"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb36">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb37"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#River">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb62"/>
-    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000022"/>
-    <rdfs:label xml:lang="en">River</rdfs:label>
-    <rdfs:label xml:lang="pt">Rio</rdfs:label>
-    <skos:definition xml:lang="en">A water feature with a river polygon (Massa_Dagua tipo Rio) among its parts, or made only of drainage lines (and river polygons), or that Wikidata and GeoNames both call a river. A drainage line inside a lake or reservoir is the flow through that lake, not a river of its own; and a feature with a polygon of unknown or 'Outros' type is left unclassified rather than called a river.</skos:definition>
-    <skos:changeNote xml:lang="en">0.4.1: the second condition was 'drainage lines and no standing water body'; it classified as rivers the reservoirs whose polygons have no type in BC250 (Represa de Furnas, Represa de Três Marias).</skos:changeNote>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q4022"/>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.STM"/>
-    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
-    <skos:scopeNote xml:lang="en">Answers the motivating question 'where do I find a river?': its parts are both the polygons and the drainage lines that ET-EDGV keeps in two separate classes.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#LakeFeature">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb79"/>
-    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000020"/>
-    <rdfs:label xml:lang="en">Lake (feature)</rdfs:label>
-    <rdfs:label xml:lang="pt">Lago (feição)</rdfs:label>
-    <skos:definition xml:lang="en">A water feature with at least one lake or pond polygon among its parts, or that Wikidata and GeoNames both call a lake.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Ocean">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb34"/>
-    <rdfs:label xml:lang="en">Ocean</rdfs:label>
-    <rdfs:label xml:lang="pt">Oceano</rdfs:label>
-    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Oceano'.</skos:definition>
-    <skos:scopeNote xml:lang="en">None occur in Minas Gerais.</skos:scopeNote>
-    <skos:exactMatch rdf:resource="http://www.wikidata.org/entity/Q9430"/>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.OCN"/>
-    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000015"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial">
-    <rdfs:seeAlso rdf:resource="http://inspire.ec.europa.eu/codelist/OriginValue"/>
-    <rdfs:seeAlso rdf:resource="http://data.ign.fr/def/topo#artif"/>
-    <skos:scopeNote xml:lang="en">true corresponds to INSPIRE OriginValue manMade, false to natural; IGN topo:artif is the same flag.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb98">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb99"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb58">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b116">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
-    <owl:someValuesFrom rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb59"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#geonamesFeatureCode"/>
+    <owl:someValuesFrom rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b117"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#sfWithin">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
-    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
-    <rdfs:label xml:lang="en">within</rdfs:label>
-    <rdfs:label xml:lang="pt">dentro de</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb52">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb53"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb91">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb89"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb92"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb88">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb91"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Barragem">
-    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/DamOrWeir"/>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#S.DAM"/>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q12323"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb124">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb125"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#GeometryCollection">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdfs:label xml:lang="en">Geometry collection</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal">
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q12284"/>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.CNL"/>
-    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/navegavel">
-    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q140596704"/>
-    <skos:scopeNote xml:lang="en">The same notion as IGN BD TOPO v3 TRONCON_HYDROGRAPHIQUE.navigabilite (boolean; Descriptif de contenu, July 2024, section 9.11) and NAS/TDS attribute NVS 'Navigability Information'. true corresponds to Wikidata 'navigable waterway' (Q140596704). None of these gives the attribute itself an IRI.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb65">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb71"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000022">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">river</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/TemporarioComLeitoPermanente">
-    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/intermittent"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#sfIntersects">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
-    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
-    <rdfs:label xml:lang="en">intersects</rdfs:label>
-    <rdfs:label xml:lang="pt">intersecta</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb35">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Oceano"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb12">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb10"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b29">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b27"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Geometry">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
-    <rdfs:label xml:lang="en">Geometry</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb115">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#wikidataClass"/>
-    <owl:hasValue rdf:resource="http://www.wikidata.org/entity/Q4022"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#AbandonedMeander">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb18"/>
-    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000202"/>
-    <rdfs:label xml:lang="en">Abandoned meander (oxbow lake)</rdfs:label>
-    <rdfs:label xml:lang="pt">Meandro abandonado</rdfs:label>
-    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Meandro abandonado': a lake formed when a meander is cut off from the main channel.</skos:definition>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.LKO"/>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q209333"/>
-    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/StandingWater"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb27">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Baia"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala">
-    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#hasPart">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <owl:inverseOf rdf:resource="https://w3id.org/fair-bc250-mg/ontology#isPartOf"/>
-    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdfs:range rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb123"/>
-    <rdfs:label xml:lang="en">has part</rdfs:label>
-    <rdfs:label xml:lang="pt">tem parte</rdfs:label>
-    <skos:definition xml:lang="en">Links a water feature to a polygon or drainage line that represents part of it.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#hasDrainageStretch">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/possuiTrechoDrenagem"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#HydrologicalRegime">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#hasJurisdiction">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/dominialidade"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000032">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">bay</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb18">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb20"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb24">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb25"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb104">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb111"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb103">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb97"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#isApproximate">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/geometriaAproximada"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#wikidataClass">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -549,31 +102,77 @@
     <skos:definition xml:lang="en">A value of 'instance of' (P31) of the Wikidata item, in the revision read.</skos:definition>
     <rdfs:seeAlso rdf:resource="http://www.wikidata.org/prop/direct/P31"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#OtherWaterBody">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb38"/>
-    <rdfs:label xml:lang="en">Other water body</rdfs:label>
-    <rdfs:label xml:lang="pt">Outros</rdfs:label>
-    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Outros' (another value not listed).</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb123">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb124"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb33">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb31"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b21">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b19"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb32">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#externalClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
+    <rdfs:label xml:lang="en">external classification</rdfs:label>
+    <rdfs:label xml:lang="pt">classificação externa</rdfs:label>
+    <skos:definition xml:lang="en">Links a water feature to what Wikidata and GeoNames say it is.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b24">
     <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb33"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b25"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb110">
-    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.LKS"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/contemTrechoDrenagem">
+    <rdfs:subPropertyOf rdf:resource="http://www.opengis.net/ont/geosparql#sfIntersects"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b30">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b32"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#RiverByGazetteers">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b114"/>
+    <rdfs:label xml:lang="en">River according to Wikidata and GeoNames</rdfs:label>
+    <rdfs:label xml:lang="pt">Rio segundo Wikidata e GeoNames</rdfs:label>
+    <skos:definition xml:lang="en">Wikidata says river (Q4022) and GeoNames says stream (H.STM) or intermittent stream (H.STMI).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#StandingWaterBody">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b52"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdfs:label xml:lang="en">Standing water body</rdfs:label>
+    <rdfs:label xml:lang="pt">Massa d'água parada</rdfs:label>
+    <skos:definition xml:lang="en">A lake, reservoir, abandoned meander or lagoon: water surrounded by land, without the current of a river.</skos:definition>
+    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/StandingWater"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b124">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b125"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#sfIntersects">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+    <rdfs:label xml:lang="en">intersects</rdfs:label>
+    <rdfs:label xml:lang="pt">intersecta</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#WideRiverStretch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b14"/>
+    <rdfs:label xml:lang="en">Wide river stretch</rdfs:label>
+    <rdfs:label xml:lang="pt">Rio (massa d'água)</rdfs:label>
+    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Rio': a stretch of river wide enough to be mapped as a polygon (smallest dimension at least 0.8 mm at the product scale).</skos:definition>
+    <skos:scopeNote xml:lang="en">A section of a river, not the whole river: the whole river is a :River (water feature). Matches a WFD river water body, which is also a discrete section of a river.</skos:scopeNote>
+    <skos:closeMatch rdf:resource="https://w3id.org/whow/onto/hydrography/RiverWaterBody"/>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.STMX"/>
+    <skos:broadMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000022"/>
+    <skos:broadMatch rdf:resource="http://www.wikidata.org/entity/Q4022"/>
+    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b54">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Reservoir"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b55"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b33">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b31"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem">
-    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/WatercourseLink"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Ilha">
     <skos:exactMatch rdf:resource="http://www.wikidata.org/entity/Q23442"/>
@@ -581,57 +180,21 @@
     <skos:broadMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000098"/>
     <skos:narrowMatch rdf:resource="http://www.wikidata.org/entity/Q162602"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb57">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/navegavel">
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q140596704"/>
+    <skos:scopeNote xml:lang="en">The same notion as IGN BD TOPO v3 TRONCON_HYDROGRAPHIQUE.navigabilite (boolean; Descriptif de contenu, July 2024, section 9.11) and NAS/TDS attribute NVS 'Navigability Information'. true corresponds to Wikidata 'navigable waterway' (Q140596704). None of these gives the attribute itself an IRI.</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb106">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#geonamesFeatureCode"/>
-    <owl:someValuesFrom rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb107"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/modified">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb70">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WideRiverStretch"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#isSaline">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/salgada"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#broadMatch">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb107">
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Feature">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb108"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb49">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Inlet"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb50"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb114">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb120"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb17">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb15"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb86">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb80"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+    <rdfs:label xml:lang="en">Feature</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Reservoir">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb9"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b9"/>
     <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000025"/>
-    <rdfs:subClassOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb13"/>
+    <rdfs:subClassOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b13"/>
     <rdfs:label xml:lang="en">Reservoir</rdfs:label>
     <rdfs:label xml:lang="pt">Represa/açude</rdfs:label>
     <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Represa/açude': water accumulated behind a dam.</skos:definition>
@@ -640,76 +203,149 @@
     <skos:broadMatch rdf:resource="https://w3id.org/whow/onto/hydrography/LakeWaterBody"/>
     <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/StandingWater"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb67">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
-    <owl:allValuesFrom rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb68"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b110">
+    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.LKS"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb99">
-    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.RSV"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb100"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="https://w3id.org/fair-bc250-mg/edgv"/>
+    <owl:versionIRI rdf:resource="https://w3id.org/fair-bc250-mg/ontology/0.5.9"/>
+    <owl:versionInfo>0.5.9 - notes only: the geometry of a water feature is the collection of its parts' geometries with every vertex, no longer simplified; no class or property changed; 0.5.7 - notes only, for complete rivers in the data: how the parts of a water feature are grouped across short name gaps, and why drainage lines outside the state are kept; no class or property changed; 0.5.6 - location computed per feature from the IBGE state boundary: geo:sfWithin wd:Q39109 only when the geometry lies entirely in Minas Gerais, geo:sfIntersects wd:Q39109 when it intersects (crosses or touches) the border without lying entirely in the state, none when it lies outside; 0.5.4 - review fixes: dataset-specific restrictions (Minas Gerais, IBGE id, source feature) removed from WaterBody, which is equivalent to edgv:Massa_Dagua, and left to the SHACL shapes; Pluvial only relatedMatch to ephemeral flow; GeoNames seeAlso in the https namespace; Inlet definition, labels and annotation declarations; 0.5.3 - links for Pluvial, geometriaAproximada, navegavel, larguraMedia and the drainage relations, Enseada also to Wikidata Q31615; 0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type</owl:versionInfo>
+    <owl:priorVersion rdf:resource="https://w3id.org/fair-bc250-mg/ontology/0.5.7"/>
+    <rdfs:label xml:lang="en">Water bodies of Minas Gerais ontology (BC250)</rdfs:label>
+    <rdfs:label xml:lang="pt">Ontologia de massas d'água de Minas Gerais (BC250)</rdfs:label>
+    <dct:description xml:lang="en">Application ontology for the FAIRified water bodies of IBGE's BC250 2025, clipped to Minas Gerais. Built on an OWL/SKOS encoding of ET-EDGV 3.0 hydrography; reuses GeoSPARQL, PROV-O and SKOS; aligned with ENVO, GeoNames, Wikidata, INSPIRE Hydrography, IGN France topo, WHOW Hydrography and OGC HY_Features; follows the water feature analysis of Brodaric, Hahmann and Gruninger (2019).</dct:description>
+    <dct:references rdf:resource="https://doi.org/10.3233/AO-190205"/>
+    <dct:references rdf:resource="https://w3id.org/whow/onto/hydrography"/>
+    <dct:references rdf:resource="https://www.opengis.net/def/schema/hy_features/hyf/"/>
+    <dct:references rdf:resource="http://data.ign.fr/def/topo"/>
+    <dct:references rdf:resource="https://www.geonames.org/ontology"/>
+    <dct:references rdf:resource="http://inspire.ec.europa.eu/featureconcept"/>
+    <dct:creator>Felipe Torres Schowantz</dct:creator>
+    <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
+    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-29</dct:modified>
+    <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <dct:source rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs"/>
+    <vann:preferredNamespacePrefix>wbo</vann:preferredNamespacePrefix>
+    <vann:preferredNamespaceUri>https://w3id.org/fair-bc250-mg/ontology#</vann:preferredNamespaceUri>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb6">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b31">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Enseada"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb71">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb66"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb72"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb53">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Lake"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb54"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000025">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#OtherWaterBody">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">reservoir</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b38"/>
+    <rdfs:label xml:lang="en">Other water body</rdfs:label>
+    <rdfs:label xml:lang="pt">Outros</rdfs:label>
+    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Outros' (another value not listed).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b42">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b43"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#impoundedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Reservoir"/>
+    <rdfs:range rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Barragem"/>
+    <rdfs:label xml:lang="en">impounded by</rdfs:label>
+    <rdfs:label xml:lang="pt">represada por</rdfs:label>
+    <skos:definition xml:lang="en">Links a reservoir to the dam that holds its water.</skos:definition>
+    <skos:scopeNote xml:lang="en">In the model only: ET-EDGV 3.0 states no association between Massa_Dagua and Barragem, and BC250 dams are not in this dataset.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#ReservoirFeature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b87"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000025"/>
+    <rdfs:label xml:lang="en">Reservoir (feature)</rdfs:label>
+    <rdfs:label xml:lang="pt">Represa (feição)</rdfs:label>
+    <skos:definition xml:lang="en">A water feature with at least one reservoir polygon among its parts, or that Wikidata and GeoNames both call a reservoir.</skos:definition>
+    <skos:example xml:lang="en">Represa de Furnas and Represa de Três Marias: IBGE gives most of their polygons no type; Wikidata (Q18624357, Q22033747) and GeoNames (H.RSV) both say reservoir.</skos:example>
+    <skos:closeMatch rdf:resource="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Reservatorio_Hidrico"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b93">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b94"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b120">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b121"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/nome">
+    <rdfs:seeAlso rdf:resource="https://www.geonames.org/ontology#name"/>
+    <rdfs:seeAlso rdf:resource="https://schema.org/name"/>
+    <skos:scopeNote xml:lang="en">The same notion as GeoNames gn:name and schema:name; INSPIRE geographicalName has no IRI (XML schema only). The converter also copies nome into rdfs:label.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Inlet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b30"/>
+    <rdfs:label xml:lang="en">Inlet (wide bay)</rdfs:label>
+    <rdfs:label xml:lang="pt">Enseada</rdfs:label>
+    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Enseada': a wide-open indentation of the coast that reaches only a little way inland.</skos:definition>
+    <skos:scopeNote xml:lang="en">Marine; none occur in Minas Gerais.</skos:scopeNote>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.BGHT"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q17018380"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q31615"/>
+    <skos:broadMatch rdf:resource="http://www.wikidata.org/entity/Q39594"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b8">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b6"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b11">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b12"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b20">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b21"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b61">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000032">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">bay</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb84">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb82"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/salgada">
+    <rdfs:seeAlso rdf:resource="http://inspire.ec.europa.eu/codelist/WaterSalinityValue/salineWater"/>
+    <rdfs:seeAlso rdf:resource="http://purl.obolibrary.org/obo/ENVO_00002010"/>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q496805"/>
+    <skos:scopeNote xml:lang="en">true (salinity of 30 per mil or more) is a narrower case of saline water as INSPIRE, ENVO and Wikidata define it (ENVO starts at about 1 to 3 per mil).</skos:scopeNote>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb34">
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#SpatialObject">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb36"/>
+    <rdfs:label xml:lang="en">Spatial object</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb105">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#wikidataClass"/>
-    <owl:hasValue rdf:resource="http://www.wikidata.org/entity/Q23397"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b99">
+    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.RSV"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b100"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/dentroDeMassaDagua">
-    <rdfs:subPropertyOf rdf:resource="http://www.opengis.net/ont/geosparql#sfIntersects"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#hasPart">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/fair-bc250-mg/ontology#isPartOf"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdfs:range rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b123"/>
+    <rdfs:label xml:lang="en">has part</rdfs:label>
+    <rdfs:label xml:lang="pt">tem parte</rdfs:label>
+    <skos:definition xml:lang="en">Links a water feature to a polygon or drainage line that represents part of it.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb16">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b60">
     <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb17"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b61"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb22">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb24"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb73">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#externalClassification"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#RiverByGazetteers"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb20">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb21"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb4">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#LakeByGazetteers">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb104"/>
-    <rdfs:label xml:lang="en">Lake according to Wikidata and GeoNames</rdfs:label>
-    <rdfs:label xml:lang="pt">Lago segundo Wikidata e GeoNames</rdfs:label>
-    <skos:definition xml:lang="en">Wikidata says lake (Q23397) and GeoNames says lake (H.LK), intermittent lake (H.LKI) or lakes (H.LKS).</skos:definition>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b85">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b86"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#ibgeFeatureId">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
@@ -720,56 +356,109 @@
     <rdfs:label xml:lang="pt">identificador da feição no IBGE</rdfs:label>
     <skos:definition xml:lang="en">The feature id (FID) of the record in the IBGE WFS layer; the basis of the IRI.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#isPartOf">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b109">
+    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.LKI"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b110"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b102">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b96"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b103"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b69">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b70"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#Polygon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdfs:label xml:lang="en">Polygon</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Lagoon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b22"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000038"/>
+    <rdfs:label xml:lang="en">Lagoon</rdfs:label>
+    <rdfs:label xml:lang="pt">Laguna</rdfs:label>
+    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Laguna': quiet water separated from the sea by a sandbar.</skos:definition>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.LGN"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q187223"/>
+    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/StandingWater"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b4">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/Pluvial">
+    <skos:relatedMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/ephemeral"/>
+    <skos:relatedMatch rdf:resource="http://www.wikidata.org/entity/Q16465938"/>
+    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_06105211"/>
+    <skos:relatedMatch rdf:resource="http://www.wikidata.org/entity/Q1444790"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#LakeByGazetteers">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b104"/>
+    <rdfs:label xml:lang="en">Lake according to Wikidata and GeoNames</rdfs:label>
+    <rdfs:label xml:lang="pt">Lago segundo Wikidata e GeoNames</rdfs:label>
+    <skos:definition xml:lang="en">Wikidata says lake (Q23397) and GeoNames says lake (H.LK), intermittent lake (H.LKI) or lakes (H.LKS).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b123">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b124"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b113">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b106"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">was derived from</rdfs:label>
+    <rdfs:comment xml:lang="en">Links each water body or drainage line to the IBGE source feature it was converted from, and each external classification to the Wikidata revision and the GeoNames record that were read.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Ocean">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b34"/>
+    <rdfs:label xml:lang="en">Ocean</rdfs:label>
+    <rdfs:label xml:lang="pt">Oceano</rdfs:label>
+    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Oceano'.</skos:definition>
+    <skos:scopeNote xml:lang="en">None occur in Minas Gerais.</skos:scopeNote>
+    <skos:exactMatch rdf:resource="http://www.wikidata.org/entity/Q9430"/>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.OCN"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000015"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b65">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b71"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#wikidataItem">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:label xml:lang="en">is part of</rdfs:label>
-    <rdfs:label xml:lang="pt">é parte de</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
+    <rdfs:label xml:lang="en">Wikidata item</rdfs:label>
+    <rdfs:label xml:lang="pt">item do Wikidata</rdfs:label>
+    <skos:definition xml:lang="en">The Wikidata item matched to the water feature. The feature also links to it with skos:closeMatch (not owl:sameAs: IBGE splits some reservoirs into several features, which would all become one).</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.wikidata.org/entity/Q39109">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:label xml:lang="pt">Minas Gerais</rdfs:label>
-    <rdfs:label xml:lang="en">Minas Gerais</rdfs:label>
-    <rdfs:comment xml:lang="en">State of Brazil (Wikidata item). Water bodies, drainage lines and water features are linked to it by geo:sfWithin when their geometry lies entirely in the state and by geo:sfIntersects when it intersects (crosses or touches) the border without lying entirely in the state, as computed from the IBGE state boundary (BC250 lml_unidade_federacao_a). geo:sfIntersects is stated only for resources that are not within: GeoSPARQL's sfWithin implies sfIntersects, but the implication is not materialised, so a resource that touches Minas Gerais is found with geo:sfWithin|geo:sfIntersects. Drainage lines wholly outside the state (kept because they cross a Minas Gerais water body that crosses the border, or because they run along the border), and water features made only of such lines, have no link.</rdfs:comment>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b97">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#geonamesFeatureCode"/>
+    <owl:someValuesFrom rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b98"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#exactMatch">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb9">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb11"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#relatedMatch">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb72">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb67"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b78">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b63"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb108">
-    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.LK"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb109"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#hasRegime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/regime"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb78">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb63"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b37">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b35"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb60">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb61"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb77">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb78"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb75">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb65"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb76"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb68">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb69"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b118">
+    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.STM"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b119"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#geonamesFeatureCode">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -780,75 +469,23 @@
     <skos:definition xml:lang="en">The feature code of that GeoNames record.</skos:definition>
     <rdfs:seeAlso rdf:resource="https://www.geonames.org/ontology#featureCode"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000063">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">water body</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua">
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.STM"/>
+    <skos:broadMatch rdf:resource="http://www.wikidata.org/entity/Q355304"/>
+    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Feature">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
-    <rdfs:label xml:lang="en">Feature</rdfs:label>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#hasDrainageStretch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/possuiTrechoDrenagem"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#sfWithin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+    <rdfs:label xml:lang="en">within</rdfs:label>
+    <rdfs:label xml:lang="pt">dentro de</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/whow/onto/hydrography/WaterFeature">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">Water Feature</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="https://w3id.org/whow/onto/hydrography"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb28">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb29"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb97">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#geonamesFeatureCode"/>
-    <owl:someValuesFrom rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb98"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb21">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb19"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb42">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb43"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb122">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb116"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb41">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb39"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb79">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb85"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb31">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Enseada"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb82">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#externalClassification"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#LakeByGazetteers"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb25">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb23"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb15">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#asWKT">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
@@ -857,34 +494,162 @@
     <rdfs:comment xml:lang="en">Its range is geo:wktLiteral (GeoSPARQL). The range is not restated here: geo:wktLiteral is not an OWL 2 datatype, and OWL 2 DL reasoners such as HermiT reject it. The SHACL shapes check the datatype instead.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Lagoon">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#geonamesFeature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
+    <rdfs:label xml:lang="en">GeoNames feature</rdfs:label>
+    <rdfs:label xml:lang="pt">registro GeoNames</rdfs:label>
+    <skos:definition xml:lang="en">The GeoNames record that the Wikidata item cites (P1566).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b80">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb22"/>
-    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000038"/>
-    <rdfs:label xml:lang="en">Lagoon</rdfs:label>
-    <rdfs:label xml:lang="pt">Laguna</rdfs:label>
-    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Laguna': quiet water separated from the sea by a sandbar.</skos:definition>
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.LGN"/>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q187223"/>
+    <owl:unionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b83"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b84">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b82"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b56">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Lagoon"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#exactMatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b46">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#AbandonedMeander"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b47"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#hasGeometry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdfs:label xml:lang="en">has geometry</rdfs:label>
+    <rdfs:label xml:lang="pt">tem geometria</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b58">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
+    <owl:someValuesFrom rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b59"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b68">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b69"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#WaterFeature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/whow/onto/hydrography/WaterFeature"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdfs:subClassOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b57"/>
+    <rdfs:subClassOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b58"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdfs:label xml:lang="en">Water feature</rdfs:label>
+    <rdfs:label xml:lang="pt">Feição hídrica</rdfs:label>
+    <skos:definition xml:lang="en">A lake, reservoir or river as a whole: the real-world feature that one or more BC250 water body polygons and drainage lines represent.</skos:definition>
+    <skos:scopeNote xml:lang="en">Brodaric, Hahmann and Gruninger (2019) distinguish the water feature (a rigid whole) from its water body and container. ET-EDGV 3.0 has no class for the whole: 2.1.3 had Curso_Dagua for a watercourse, dropped in 3.0. Built by grouping parts that share a name and touch, also across one line of at most 500 m that IBGE gives another name; an unnamed polygon is its own feature. Complete within Minas Gerais, not beyond its border. Its geometry is the collection of its parts' geometries, with every vertex as IBGE publishes it.</skos:scopeNote>
+    <rdfs:seeAlso rdf:resource="https://doi.org/10.3233/AO-190205"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b67">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
+    <owl:allValuesFrom rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b68"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b94">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b88"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b74">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b64"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b75"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b53">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Lake"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b54"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b3">
+    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b91">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b89"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b92"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000038">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">lagoon</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico">
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q271669"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_01001886"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#isPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">is part of</rdfs:label>
+    <rdfs:label xml:lang="pt">é parte de</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#AbandonedMeander">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b18"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000202"/>
+    <rdfs:label xml:lang="en">Abandoned meander (oxbow lake)</rdfs:label>
+    <rdfs:label xml:lang="pt">Meandro abandonado</rdfs:label>
+    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Meandro abandonado': a lake formed when a meander is cut off from the main channel.</skos:definition>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.LKO"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q209333"/>
     <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/StandingWater"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb1">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb2"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb10">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/RepresaAcude"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb13">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial"/>
-    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb38">
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000022">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb40"/>
+    <rdfs:label xml:lang="en">river</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b96">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#wikidataClass"/>
+    <owl:hasValue rdf:resource="http://www.wikidata.org/entity/Q131681"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/isReplacedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b95">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b101"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b106">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#geonamesFeatureCode"/>
+    <owl:someValuesFrom rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b107"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Geometry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+    <rdfs:label xml:lang="en">Geometry</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/geosparql"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b7">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b43">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Lake"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b44"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b77">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b78"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b114">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b120"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.opengis.net/ont/sf#LineString">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -892,288 +657,523 @@
     <rdfs:label xml:lang="en">Line string</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/encoberto">
-    <rdfs:seeAlso rdf:resource="http://inspire.ec.europa.eu/codelist/VerticalPositionValue/underground"/>
-    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q108263503"/>
-    <skos:scopeNote xml:lang="en">true corresponds to INSPIRE Watercourse.level = underground (VerticalPositionValue) and to Wikidata 'buried watercourse'.</skos:scopeNote>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb59">
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000025">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb60"/>
+    <rdfs:label xml:lang="en">reservoir</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb55">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#AbandonedMeander"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb56"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#isSaline">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/salgada"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/Pluvial">
-    <skos:relatedMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/ephemeral"/>
-    <skos:relatedMatch rdf:resource="http://www.wikidata.org/entity/Q16465938"/>
-    <skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_06105211"/>
-    <skos:relatedMatch rdf:resource="http://www.wikidata.org/entity/Q1444790"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b44">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Reservoir"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b45"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#Polygon">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b57">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/references">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b104">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdfs:label xml:lang="en">Polygon</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b111"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/larguraMedia">
-    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/P2049"/>
-    <rdfs:seeAlso rdf:resource="http://qudt.org/vocab/quantitykind/Width"/>
-    <rdfs:seeAlso rdf:resource="http://purl.obolibrary.org/obo/PATO_0000921"/>
-    <skos:scopeNote xml:lang="en">A mean value of width (Wikidata P2049, QUDT quantity kind Width, PATO width), in metres. INSPIRE Watercourse.width (WidthRange, a range) and DGIWG WID 'Width' are the cartographic counterparts; neither has an IRI.</skos:scopeNote>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b48">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Bay"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b49"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb102">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb96"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb103"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb45">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WideRiverStretch"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb46"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#RiverByGazetteers">
+  <rdf:Description rdf:about="https://w3id.org/whow/onto/hydrography/WaterFeature">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb114"/>
-    <rdfs:label xml:lang="en">River according to Wikidata and GeoNames</rdfs:label>
-    <rdfs:label xml:lang="pt">Rio segundo Wikidata e GeoNames</rdfs:label>
-    <skos:definition xml:lang="en">Wikidata says river (Q4022) and GeoNames says stream (H.STM) or intermittent stream (H.STMI).</skos:definition>
+    <rdfs:label xml:lang="en">Water Feature</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/whow/onto/hydrography"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b23">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Laguna"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/modified">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b75">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b65"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b76"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b17">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b15"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b64">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WideRiverStretch"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b52">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b53"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/created">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal">
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q12284"/>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.CNL"/>
+    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b40">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b41"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000202">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">oxbow lake</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Lake">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b5"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000020"/>
+    <rdfs:label xml:lang="en">Lake or pond</rdfs:label>
+    <rdfs:label xml:lang="pt">Lago ou lagoa</rdfs:label>
+    <skos:definition xml:lang="en">A water body whose ET-EDGV type is 'Lago ou lagoa': standing water in a depression, of any size.</skos:definition>
+    <skos:closeMatch rdf:resource="https://www.opengis.net/def/schema/hy_features/hyf/HY_Lake"/>
+    <skos:closeMatch rdf:resource="https://w3id.org/whow/onto/hydrography/LakeWaterBody"/>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.LK"/>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.PND"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q23397"/>
+    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/StandingWater"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b76">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b73"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b39">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#isArtificial">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b88">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b91"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b107">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b108"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b19">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Vala">
     <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q2048319"/>
     <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.DTCH"/>
     <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000037"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb43">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Lake"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb44"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario">
-    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/intermittent"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb61">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua">
-    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#H.STM"/>
-    <skos:broadMatch rdf:resource="http://www.wikidata.org/entity/Q355304"/>
-    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb89">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Reservoir"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb19">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
-    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb11">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb12"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb80">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb83"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb47">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Lagoon"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb48"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb30">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb32"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb100">
-    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.RSVI"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/identifier">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#example">
+  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb117">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb118"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Alteracao_Fisiografica_Antropica">
-    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/AnthropogenicGeomorphologicFeature"/>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q12529452"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb85">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb86"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb3">
-    <rdf:first rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb4"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb64">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WideRiverStretch"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb92">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb90"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb113">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb106"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb121">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb115"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb122"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb74">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb64"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb75"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb29">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb27"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb83">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb81"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb84"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb96">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#wikidataClass"/>
-    <owl:hasValue rdf:resource="http://www.wikidata.org/entity/Q131681"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb76">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb73"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb66">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
-    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb37">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb35"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb50">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Ocean"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb51"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb118">
-    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.STM"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb119"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb48">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Bay"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb49"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb101">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b101">
     <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb102"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b102"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb14">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#Jurisdiction">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb16"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Jurisdicao"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb40">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb41"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb5">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb7"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb112">
-    <rdf:first rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb105"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb113"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb81">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b81">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
     <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Lake"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b34">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b36"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#hasJurisdiction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/dominialidade"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/TemporarioComLeitoPermanente">
+    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/intermittent"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/regime">
     <rdfs:seeAlso rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue"/>
     <rdfs:seeAlso rdf:resource="http://data.ign.fr/def/topo#regime"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb46">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#AbandonedMeander"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb47"/>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000063">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">water body</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico">
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q271669"/>
-    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_01001886"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b16">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b17"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b59">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b60"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#GeometryCollection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdfs:label xml:lang="en">Geometry collection</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://www.opengis.net/ont/sf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b55">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#AbandonedMeander"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b56"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b11"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b51">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#OtherWaterBody"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b112">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b105"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b113"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/encoberto">
+    <rdfs:seeAlso rdf:resource="http://inspire.ec.europa.eu/codelist/VerticalPositionValue/underground"/>
+    <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q108263503"/>
+    <skos:scopeNote xml:lang="en">true corresponds to INSPIRE Watercourse.level = underground (VerticalPositionValue) and to Wikidata 'buried watercourse'.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdfs:label xml:lang="en">External classification</rdfs:label>
+    <rdfs:label xml:lang="pt">Classificação externa</rdfs:label>
+    <skos:definition xml:lang="en">What Wikidata and GeoNames say a water feature is, as read on a given date: the Wikidata item matched to the feature, its classes (P31), the GeoNames record it cites and that record's feature code.</skos:definition>
+    <skos:scopeNote xml:lang="en">prov:wasDerivedFrom gives the Wikidata revision and the GeoNames record that were read, prov:generatedAtTime when. A match needs the same specific name (generic words such as 'Represa de' or 'Lagoa' removed, flowing and standing generics not mixed) and a Wikidata coordinate within 10 km of the feature.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b27">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Baia"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b119">
+    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.STMI"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Barragem">
+    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/DamOrWeir"/>
+    <skos:closeMatch rdf:resource="https://www.geonames.org/ontology#S.DAM"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q12323"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#changeNote">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b45">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WideRiverStretch"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b46"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/dentroDeMassaDagua">
+    <rdfs:subPropertyOf rdf:resource="http://www.opengis.net/ont/geosparql#sfIntersects"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b111">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b112"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b87">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b93"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b98">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b99"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b12">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b10"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b117">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b118"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b14">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b16"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b28">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b29"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#relatedMatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b18">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b20"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b71">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b66"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b72"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b15">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b38">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b40"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b32">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b33"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Curso_Dagua">
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/ontology#River"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b86">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b80"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b66">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#ReservoirByGazetteers">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b95"/>
+    <rdfs:label xml:lang="en">Reservoir according to Wikidata and GeoNames</rdfs:label>
+    <rdfs:label xml:lang="pt">Represa segundo Wikidata e GeoNames</rdfs:label>
+    <skos:definition xml:lang="en">Wikidata says reservoir (Q131681) and GeoNames says reservoir (H.RSV) or intermittent reservoir (H.RSVI).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/prov#Entity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b70">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WideRiverStretch"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b47">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Lagoon"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b48"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Temporario">
+    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/intermittent"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b115">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#wikidataClass"/>
+    <owl:hasValue rdf:resource="http://www.wikidata.org/entity/Q4022"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#broadMatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b63">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b74"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b22">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b24"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b73">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#externalClassification"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#RiverByGazetteers"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b72">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b67"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b41">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b39"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Alteracao_Fisiografica_Antropica">
+    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/AnthropogenicGeomorphologicFeature"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q12529452"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b25">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b23"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b49">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Inlet"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b50"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#narrowMatch">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb120">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb121"/>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/identifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/contemTrechoDrenagem">
-    <rdfs:subPropertyOf rdf:resource="http://www.opengis.net/ont/geosparql#sfIntersects"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb109">
-    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.LKI"/>
-    <rdf:rest rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb110"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb116">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b89">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#geonamesFeatureCode"/>
-    <owl:someValuesFrom rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb117"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#hasPart"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Reservoir"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/tipoMassaDagua"/>
+    <owl:hasValue rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/RepresaAcude"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b122">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b116"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b83">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b81"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b84"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b50">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#Ocean"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b51"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b36">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterBody"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b37"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#LakeFeature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b79"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000020"/>
+    <rdfs:label xml:lang="en">Lake (feature)</rdfs:label>
+    <rdfs:label xml:lang="pt">Lago (feição)</rdfs:label>
+    <skos:definition xml:lang="en">A water feature with at least one lake or pond polygon among its parts, or that Wikidata and GeoNames both call a lake.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Seco">
+    <skos:exactMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/ephemeral"/>
+    <skos:scopeNote xml:lang="en">ET-EDGV: 'Também conhecido como efêmero'.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b92">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b90"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ENVO_00000020">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">lake</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/envo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b82">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#externalClassification"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/fair-bc250-mg/ontology#LakeByGazetteers"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b105">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/fair-bc250-mg/ontology#wikidataClass"/>
+    <owl:hasValue rdf:resource="http://www.wikidata.org/entity/Q23397"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b121">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b115"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b122"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#example">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b79">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b85"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b103">
+    <rdf:first rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b97"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/artificial">
+    <rdfs:seeAlso rdf:resource="http://inspire.ec.europa.eu/codelist/OriginValue"/>
+    <rdfs:seeAlso rdf:resource="http://data.ign.fr/def/topo#artif"/>
+    <skos:scopeNote xml:lang="en">true corresponds to INSPIRE OriginValue manMade, false to natural; IGN topo:artif is the same flag.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology#HydrologicalRegime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Canal_Vala">
+    <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/Watercourse"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b62">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b77"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem">
+    <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/WatercourseLink"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Elemento_Fisiografico_Natural">
     <skos:closeMatch rdf:resource="http://inspire.ec.europa.eu/featureconcept/NaturalGeomorphologicFeature"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb62">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b26">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb77"/>
+    <owl:intersectionOf rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b28"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/references">
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b125">
+    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b100">
+    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.RSVI"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#notation">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/PermanenteComGrandeVariacao">
     <skos:broadMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/perennial"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente">
-    <skos:exactMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/perennial"/>
+  <rdf:Description rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b108">
+    <rdf:first rdf:resource="https://www.geonames.org/ontology#H.LK"/>
+    <rdf:rest rdf:nodeID="n7ddb606ecac340fd8e10531572a44e01b109"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/dc/terms/description">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix">
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/ns/prov#Entity">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nb5b51ee60e534947adbdfc460bc800cdb51">
-    <rdf:first rdf:resource="https://w3id.org/fair-bc250-mg/ontology#OtherWaterBody"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Curso_Dagua">
-    <dct:isReplacedBy rdf:resource="https://w3id.org/fair-bc250-mg/ontology#River"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/created">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente">
+    <skos:exactMatch rdf:resource="http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue/perennial"/>
   </rdf:Description>
 </rdf:RDF>

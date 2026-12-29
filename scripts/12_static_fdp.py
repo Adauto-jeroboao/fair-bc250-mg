@@ -1,5 +1,5 @@
 """
-15_static_fdp.py
+12_static_fdp.py
 
 Writes a static FAIR Data Point (FDP) to docs/fdp/, which GitHub Pages serves at
 https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/ . There is no server to run: every
@@ -11,7 +11,7 @@ record is a Turtle file, and its IRI is the address of that file.
     distribution-*.ttl        the distributions, link to the files
     index.html                the same records as a page for people
 
-The records come from metadata/catalog.ttl (12_catalog.py) and are fitted to the FDP schemas
+The records come from metadata/catalog.ttl (11_catalog.py) and are fitted to the FDP schemas
 by the functions of 06_publish_fdp.py, so they say the same as those of the FDP software. The
 project IRI of each record is kept as dct:identifier. What a static FDP does not have is the
 FDP's REST API, its edit forms and content negotiation (the Turtle has its own address).
@@ -20,7 +20,7 @@ Checks: every link between records leads to a file, and every dataset and distri
 conforms to metadata/schemas/.
 
 Usage:
-    python 15_static_fdp.py
+    python 12_static_fdp.py
 """
 import html
 import importlib

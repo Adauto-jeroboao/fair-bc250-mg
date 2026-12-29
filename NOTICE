@@ -33,9 +33,7 @@ No terms of use were found for the 2025 edition; its technical documentation is
 https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/versao2025/informacoes_tecnicas/documentacao_tecnica__bc250_2025_12_04.pdf
 
 The BC250 is reused here as open government data (Decree 8.777/2016; IBGE,
-Plano de Dados Abertos 2024-2025). Whether IBGE's terms allow redistributing a
-derived version under CC BY 4.0 has not been confirmed with IBGE; see
-docs/fair-assessment.md (R1.1). The CC BY 4.0 licence above applies to the
+Plano de Dados Abertos 2024-2025). The CC BY 4.0 licence above applies to the
 contributions of this project; it does not change the terms under which IBGE
 publishes the BC250.
 

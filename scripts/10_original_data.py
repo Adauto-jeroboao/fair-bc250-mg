@@ -1,5 +1,5 @@
 """
-13_original_data.py
+10_original_data.py
 
 Puts the original IBGE data in data/original/, the folder published with the
 repository (data/raw/ is not, because the drainage layer is larger than
@@ -12,7 +12,7 @@ GitHub allows):
   answer, with the layer's XSD.
 
 Usage:
-    python 13_original_data.py
+    python 10_original_data.py
 """
 import csv
 import json

@@ -3,14 +3,14 @@
 **Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
 **Autor:** Felipe Torres Schowantz (orientação: coordenador do projeto)
 **Origem:** extensão do projeto da disciplina FAIR Data, Universidade de Twente
-**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.7 e à camada `edgv` 0.2.1
-(localização em Minas Gerais calculada por feição, seção 11.6; rios completos no estado, seção 11.7). As versões publicadas estão arquivadas no Zenodo, DOI
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.9 e à camada `edgv` 0.2.1
+(localização em Minas Gerais calculada por feição, seção 11.6; rios completos no estado, seção 11.7; coordenadas com as 8 casas do IBGE, seção 11.6). As versões publicadas estão arquivadas no Zenodo, DOI
 [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962) (todas as versões; a última publicada
 é a 0.5.8, [10.5281/zenodo.25727434](https://doi.org/10.5281/zenodo.25727434)).
 
 Este documento registra quais ontologias e vocabulários existentes foram avaliados, com que
 critérios, quais foram adotados e por quê. Registra também a decisão sobre as versões da ET-EDGV.
-A tabela termo a termo está em `docs/term-mapping.md` (gerada a partir das ontologias); as
+A tabela termo a termo está em `docs/term-mapping.md` (termos das duas ontologias); as
 consultas que mostram o resultado estão em `docs/sparql-queries.md`.
 
 ---
@@ -79,8 +79,8 @@ Cada candidato foi avaliado em seis critérios, com nota 0, 1 ou 2:
 | C5 Licença | Licença aberta declarada | nenhuma ou restritiva | não verificada | aberta |
 | C6 Reuso seguro | Pode ser ligado sem trazer axiomas que contradigam o modelo | importação traria conflitos | exige cuidado | SKOS ou classes compatíveis |
 
-Os critérios C3 e C1/C2 respondem diretamente às duas perguntas do coordenador (melhor para
-cartografia; conceitos da ET-EDGV). C4 e C5 vêm dos princípios FAIR (identificadores persistentes,
+Os critérios C3 e C1/C2 respondem diretamente a duas perguntas do projeto (o melhor vocabulário para
+cartografia; os conceitos da ET-EDGV). C4 e C5 vêm dos princípios FAIR (identificadores persistentes,
 licença clara). C6 evita um problema conhecido: importar uma ontologia traz todos os seus axiomas, e
 alguns contradizem o nosso modelo (exemplos na seção 6).
 
@@ -91,7 +91,7 @@ OGC HY_Features, WHOW Hydrography, HyFO (Brodaric, Hahmann e Gruninger, 2019) e 
 UFPR. Desta rodada saíram as escolhas de infraestrutura (GeoSPARQL para geometria, PROV-O para
 proveniência, SKOS para listas de códigos) e os primeiros alinhamentos.
 
-**Segunda rodada (04/12/2026), após a reunião com o coordenador:** 15 candidatos com foco em
+**Segunda rodada (04/12/2026):** 15 candidatos com foco em
 cartografia e nos tipos da ET-EDGV. Cada IRI foi testado ao vivo; o que não foi possível verificar
 está marcado como "não verificado".
 
@@ -293,7 +293,7 @@ resolve com `wbo:WaterFeature` e `wbo:River`.
 
 ## 9. Como "é um tipo de" ficou legível por máquina
 
-A pedido do coordenador, os conceitos da ET-EDGV foram codificados como estão na norma:
+Os conceitos da ET-EDGV foram codificados como estão na norma:
 
 - **Hierarquia de classes** ("é um tipo de" = `rdfs:subClassOf`): `Canal ⊑ Canal_Vala ⊑
   Alteracao_Fisiografica_Antropica ⊑ Elemento_Fisiografico`; `Ilha ⊑ Elemento_Fisiografico_Natural ⊑
@@ -551,14 +551,11 @@ geopandas/shapely, na mesma ordem de eixos lon/lat das geometrias intermediária
 | intersecta a divisa (atravessa ou toca a divisa), sem estar inteiramente no estado | `geo:sfIntersects wd:Q39109` |
 | inteiramente fora (não toca o estado) | nenhuma |
 
-Para a feição hídrica vale a união das partes, como o IBGE as desenha (não a coleção simplificada
-publicada), aplicando a DE-9IM a cada parte: `sfWithin` se todas as partes estão cobertas pelo estado
-(`covered_by`) e pelo menos uma está dentro dele; nenhuma relação se nenhuma parte toca o estado;
-`sfIntersects` nos demais casos. O teste é feito parte a parte porque os predicados do GEOS sobre uma
-`GeometryCollection` não são confiáveis. Assim, uma parte que esteja exatamente sobre a divisa (coberta
-pelo estado, mas sem interior em comum com ele, e portanto `sfIntersects` sozinha) não impede que a
-feição seja `sfWithin` quando as outras partes estão dentro; nos dados atuais isso não ocorre, e o
-resultado é idêntico ao da regra anterior ("todas as partes dentro").
+A feição hídrica segue as suas partes: `sfWithin` se todas estão dentro do estado; nenhuma relação se nenhuma
+parte toca o estado; `sfIntersects` nos demais casos. Uma parte que corre exatamente sobre a divisa não está
+"dentro" pela DE-9IM (não tem interior em comum com o estado), e a feição conta então como tocando a divisa; é o caso
+do Rio Espigão e do Rio Alcobaça ou Itanhém. O teste é feito parte a parte porque os predicados do GEOS sobre
+uma `GeometryCollection` não são confiáveis, e a regra pode ser refeita a partir das triplas publicadas (SHACL).
 
 Escolheu-se `sfIntersects`, e não `sfOverlaps` ou `sfCrosses`, porque na DE-9IM `sfOverlaps` só se
 aplica a geometrias da mesma dimensão (polígono com polígono) e `sfCrosses` a linha com polígono; uma
@@ -609,14 +606,15 @@ geometria nos nossos dados. Por isso um motor GeoSPARQL não pode recalcular `sf
 `sfIntersects` a partir dos dados publicados: as triplas são o resultado do teste feito no conversor,
 registrado como dado.
 
-**Precisão nas linhas que seguem a divisa.** O teste usa as geometrias publicadas, arredondadas a 7 casas
-decimais (cerca de 1 cm), e não as do IBGE, que têm 8. Para os polígonos isso não muda nada: o mesmo
-teste feito com as coordenadas originais dá o mesmo resultado nos 1.607. Para 97 das 6.837 linhas
-(1,4%) o resultado muda. São rios que correm exatamente sobre a divisa estadual, a menos de 1e-6 grau
-(cerca de 0,1 m) do limite; um exemplo é o Rio Verde Pequeno, na divisa com a Bahia. Nesses casos
-"dentro", "intersecta" ou "fora" depende de centímetros. Manteve-se o cálculo sobre a geometria publicada,
-porque assim quem refizer o teste com os nossos dados e o limite do IBGE obtém as mesmas triplas. A
-conferência com o WFS ao vivo está em `docs/source-check.md`.
+**Precisão das coordenadas (versão 0.5.9).** O IBGE publica as coordenadas com até 8 casas decimais (cerca de
+1 mm). Até a versão 0.5.8 o conversor gravava 7, um desvio de até 5 mm por coordenada, e a geometria das
+feições hídricas era uma versão simplificada das partes. Desde a 0.5.9 são gravadas as 8 casas, e a feição leva todos os
+vértices das suas partes. O script `scripts/13_check_geometry.py` compara os textos, dígito a dígito, com os
+arquivos do IBGE: os 919.627 vértices são iguais.
+
+O teste de localização usa agora as mesmas coordenadas do IBGE. Isso mudou a relação de 284 linhas que correm
+sobre a divisa (e a de 55 feições delas), a menos de 1e-6 grau (cerca de 0,1 m) do limite, como o Rio Verde Pequeno, na divisa com a
+Bahia; para as 1.607 massas d'água nada mudou. A conferência com o WFS está em `docs/source-check.md`.
 
 ### 11.7 Quais trechos de drenagem entram: rios completos no estado (versão 0.5.7)
 
@@ -640,7 +638,7 @@ completos dentro do estado, não além da divisa.
 
 **Rios que são a divisa.** Alguns trechos do Rio Grande e do Rio Paranaíba ficam a cerca de 1e-9 grau do limite
 estadual, e o teste exato os descartava, cortando o rio. Aceita-se uma distância de até 1e-6 grau (cerca de
-0,1 m); com 1e-5 a seleção é a mesma. Por isso 37 trechos não têm relação com Minas Gerais, embora façam
+0,1 m); com 1e-5 a seleção é a mesma. Por isso 21 trechos não têm relação com Minas Gerais, embora façam
 parte de um rio da divisa.
 
 **Rios interrompidos por um nome errado.** Às vezes o IBGE dá outro nome a um trecho curto no meio de um rio:
@@ -665,8 +663,8 @@ dados, com `owl:deprecated` e `dct:isReplacedBy` para a feição que as contém.
 | Recurso | `sfWithin` | `sfIntersects` | nenhuma | total |
 |---|---|---|---|---|
 | Massa_Dagua | 1.589 | 18 | 0 | 1.607 |
-| Trecho_Drenagem | 23.326 | 1.366 | 312 | 25.004 |
-| Feição hídrica | 3.369 | 184 | 86 | 3.639 |
+| Trecho_Drenagem | 23.402 | 1.296 | 306 | 25.004 |
+| Feição hídrica | 3.368 | 179 | 92 | 3.639 |
 
 ## 12. Achados de qualidade nos dados de origem
 
@@ -688,9 +686,6 @@ Wikidata e do GeoNames (seção 11.1).
 
 ## 13. Próximos passos
 
-- Feito: o redirecionamento w3id.org foi aceito (<https://github.com/perma-id/w3id.org/pull/7593>) e os IRIs
-  `https://w3id.org/fair-bc250-mg/...` resolvem (testado em 27/12/2026). O IRI de uma só feição leva ao
-  arquivo de dados inteiro; um documento por feição exigiria um servidor.
 - Registrar o FAIR Data Point num índice público. Desde a versão 0.5.8 os registros DCAT estão num FAIR Data
   Point estático, sem servidor (`docs/fdp/`, <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/>).
 - Comunicar ao Wikidata o erro de Q22041748 (lago × reservatório) e a duplicata de Furnas.

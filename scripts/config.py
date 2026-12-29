@@ -21,8 +21,9 @@ DRAINAGE_LAYER = "CCAR:BC250_2025_hid_trecho_drenagem_l"
 STATE_GML = RAW / "CCAR_BC250_2025_lml_unidade_federacao_a.gml"
 CRS = "EPSG:4674"  # SIRGAS 2000
 CRS_IRI = "http://www.opengis.net/def/crs/EPSG/0/4674"
+COORD_DECIMALS = 8  # IBGE publishes up to 8 decimals (about 1 mm); writing 8 keeps every vertex as published
 
-# Our identifiers. Placeholder until a w3id.org redirect is registered.
+# Our identifiers, resolved by the w3id.org redirects of w3id/fair-bc250-mg/.htaccess.
 BASE = Namespace("https://w3id.org/fair-bc250-mg/")
 WB = Namespace(BASE + "waterbody/")       # one IRI per water body FID
 DS = Namespace(BASE + "drainage/")        # one IRI per drainage line FID

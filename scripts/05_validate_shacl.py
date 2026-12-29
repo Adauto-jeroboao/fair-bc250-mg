@@ -85,7 +85,7 @@ def missing(rows, expected):
 
 
 def write_findings(rows):
-    """Warnings and infos of the real data, for the report."""
+    """Warnings and infos of the real data, for findings.csv."""
     with FINDINGS.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["focus_node", "rule", "severity", "message"])

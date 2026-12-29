@@ -6,7 +6,7 @@ Out: ontology/edgv-hidrografia.owl  ET-EDGV 3.0 layer in RDF/XML (Protégé's de
                                     real water features with all their parts, as OWL
                                     individuals
      ontology/catalog-v001.xml      lets Protégé resolve both imports to the local files
-                                    (the w3id.org IRIs are not registered yet)
+                                    (no download from w3id.org needed)
 
 The examples keep only what IBGE says (edgv:Massa_Dagua, tipoMassaDagua, ...) and the
 grouping into water features. The wbo classes that 04_to_rdf.py asserts (wbo:Lake,
@@ -27,7 +27,7 @@ EXAMPLES_IRI = URIRef("https://w3id.org/fair-bc250-mg/ontology/examples")
 EX = Namespace(str(EXAMPLES_IRI) + "#")
 EDGV213 = Namespace(config.BASE + "edgv/2.1.3/")
 
-# Water features always included: the two of the report sample (a river with a
+# Water features always included: the two of the sample file (a river with a
 # wide stretch and its drainage lines; a lake crossed by a line)
 FIXED = ["173986", "154709"]
 
@@ -53,7 +53,7 @@ def pick_features(data, df):
     chosen = [WF[f] for f in FIXED]
     missing = [str(c) for c in chosen if data.value(c, GEO.hasGeometry) is None]
     if missing:  # IBGE ids or the grouping changed after a new download
-        raise SystemExit(f"Fixed example features not in the data: {missing}. Update FIXED in 07 and fig3 in 11.")
+        raise SystemExit(f"Fixed example features not in the data: {missing}. Update FIXED in 07.")
     named = df[df.nome.notna() & df.tipomassadagua.notna()]
     for _, group in named.groupby("tipomassadagua", sort=True):
         if any(data.value(config.WB[str(f)], WBO.isPartOf) in chosen for f in group.fid):

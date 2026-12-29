@@ -34,7 +34,7 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10177906
+	Focus Node: ds:10153046
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -53,6 +53,24 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:10238218
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:10256131
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:10288480
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:10299472
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -94,6 +112,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:10404840
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:10417718
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -107,12 +131,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:10448559
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10452832
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -137,12 +155,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:10477152
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10480352
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -190,25 +202,13 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10570699
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10584031
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10605848
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:10605930
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:10612166
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -220,37 +220,19 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10633844
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:10665090
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10674144
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10679994
+	Focus Node: ds:10689694
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:10698869
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10722524
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -292,13 +274,7 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10771648
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10773670
+	Focus Node: ds:10755434
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -316,7 +292,19 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:10811036
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:10847164
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:10889790
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -335,12 +323,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:10909552
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10925868
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -370,7 +352,7 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:10996827
+	Focus Node: ds:10987588
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -389,6 +371,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11089035
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:11121093
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -448,19 +436,13 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:11259762
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11266822
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11277054
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11298248
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -472,7 +454,7 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11312076
+	Focus Node: ds:11321648
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -491,18 +473,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11341742
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11386507
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11386686
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -544,12 +514,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11483200
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11527821
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -580,7 +544,25 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:11590588
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:11612931
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11623118
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:11658664
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -592,19 +574,13 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11668862
+	Focus Node: ds:11693368
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11720198
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11722159
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -628,19 +604,7 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11798254
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11815928
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11820308
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -676,12 +640,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11850824
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11855236
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -706,12 +664,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11892390
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11904408
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -724,19 +676,13 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:11947644
+	Focus Node: ds:11940392
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:11959897
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:12006746
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -760,12 +706,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:12122986
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:12123875
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -773,12 +713,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:12141140
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:12200470
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -803,6 +737,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:12269942
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:12291710
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -844,6 +784,18 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:12337718
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:12354909
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:12357254
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -856,19 +808,7 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:12372184
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:12415508
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:12416242
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -880,7 +820,25 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:12489124
+	Focus Node: ds:12500667
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:12504826
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:12544676
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:12551352
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -905,36 +863,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:12579190
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:14223994
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:14223996
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:15825548
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:15825553
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:15825597
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1114,6 +1042,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15868595
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:15868603
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -1133,12 +1067,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:15868615
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:15868619
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1223,12 +1151,6 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:15868704
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:15868709
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1432,6 +1354,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15869154
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:15869164
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -1474,7 +1402,19 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15869200
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:15869230
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15869241
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1630,7 +1570,25 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15869585
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15869595
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:15869605
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15869607
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1714,13 +1672,43 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:15874832
+	Focus Node: ds:15874898
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15874968
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15875164
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15875174
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:15875183
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15875259
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:15875319
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1738,25 +1726,25 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:15881913
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:15881914
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:15891124
+	Focus Node: ds:15890942
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:15891334
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:9222657
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1792,13 +1780,19 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:9696662
+	Focus Node: ds:9461005
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:9744769
+	Focus Node: ds:9567441
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: ds:9696662
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1822,43 +1816,13 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:9772537
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:9811581
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:9820277
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:9859891
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:9863153
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: ds:9864545
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: ds:9866621
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1888,6 +1852,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d10111904
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: wf:d10178888
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -1901,6 +1871,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: wf:d10399300
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d10404840
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1930,7 +1906,13 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d10605848
+	Focus Node: wf:d10502816
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d10612166
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -1978,6 +1960,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d10889790
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: wf:d10932274
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -1996,13 +1984,13 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d11311960
+	Focus Node: wf:d11259762
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d11386507
+	Focus Node: wf:d11311960
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -2014,49 +2002,25 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d11722159
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: wf:d12213192
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d12372184
+	Focus Node: wf:d12354909
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d12489124
+	Focus Node: wf:d12500667
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: wf:d12579190
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d15825548
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d15825553
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d15825597
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -2308,6 +2272,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d15869241
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: wf:d15869243
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -2338,6 +2308,12 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d15869595
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: wf:d15870370
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
@@ -2362,7 +2338,37 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d15874968
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d15875259
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d15875319
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d15890942
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: wf:d15891334
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d9222657
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
@@ -2374,19 +2380,13 @@ Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#Has
 Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
 	Severity: sh:Info
 	Source Shape: wbs:inMinasGeraisInfo
+	Focus Node: wf:d9567441
+	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
+	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
+Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Info
+	Source Shape: wbs:inMinasGeraisInfo
 	Focus Node: wf:d9696662
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d9744769
-	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
-	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
-Validation Result in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
-	Severity: sh:Info
-	Source Shape: wbs:inMinasGeraisInfo
-	Focus Node: wf:d9859891
 	Result Path: [ sh:alternativePath ( geo:sfWithin geo:sfIntersects ) ]
 	Message: Lies outside Minas Gerais: in the data because it crosses a Minas Gerais water body or runs along the border (or is made of such lines).
 Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):

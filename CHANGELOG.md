@@ -4,20 +4,35 @@ Releases of this repository (data, ontologies, pipeline and metadata). The ontol
 also recorded in `owl:versionInfo` of `ontology/wbmg.ttl`. Releases are archived on Zenodo under
 the concept DOI [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962).
 
+## 0.5.9 (2026-12-29)
+
+Application ontology `wbmg` 0.5.9 (notes only), ET-EDGV layer `edgv` 0.2.1.
+
+- **Coordinates exactly as IBGE publishes them.** The converter rounded to 7 decimals (up to 5 mm per coordinate); it now
+  writes the 8 decimals of the IBGE WFS. `scripts/13_check_geometry.py` (new) compares the published text with the IBGE
+  files digit by digit: 919,627 vertices of 26,611 geometries, no difference.
+- **Water features keep every vertex.** Their geometry was simplified with a tolerance of 0.0005 degrees (about 50 m);
+  it is now the collection of the unchanged geometries of their parts.
+- **Location computed from the exact coordinates:** drainage lines 23,402 within / 1,296 intersecting / 306 outside (285 cross
+  a border water body, 21 run along the border); water features 3,368 / 179 / 92. 284 lines along the state border
+  and 55 features changed; the water bodies did not (1,589 within, 18 intersecting). A feature is within only when
+  every part is, so the relation can be checked from the published triples.
+- **SHACL.** The coordinate pattern accepts a value without decimals (IBGE has latitude -22 in the Rio Ingaí).
+- The data file grew from 54 to 74 MB (17 MB compressed). Number of triples unchanged (530,903).
+- **Repository contents.** The repository now holds only the data, the ontologies, the pipeline and the technical
+  documentation. The scripts after `09` are renumbered: `10_original_data.py`, `11_catalog.py`, `12_static_fdp.py`,
+  `13_check_geometry.py`. The older entries below use the new numbers.
+- The query page draws the shapes in blue.
+
 ## 0.5.8 (2026-12-28)
 
 Documents and metadata only: the data and both ontologies are the same as in 0.5.7 (`wbmg` 0.5.7, `edgv` 0.2.1).
 
-- **Public FAIR Data Point without a server:** `scripts/15_static_fdp.py` writes the DCAT records as linked Turtle
+- **Public FAIR Data Point without a server:** `scripts/12_static_fdp.py` writes the DCAT records as linked Turtle
   files to `docs/fdp/`, which GitHub Pages serves at <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/>. The
   script checks the links and validates the records against `metadata/schemas/`.
-- **Presentation and speaker script** (Portuguese) in `docs/apresentacao/`; the report answers the three questions of the
-  project meeting (how to query the data, where `geo:sfWithin` comes from, the chain from the WFS to the triples).
 - **Apache Jena Fuseki:** the README explains how to query the data on a local SPARQL server. With Fuseki 6.4.0 the
   six queries of `queries/` give the same results as rdflib.
-- **FAIR self-assessment:** the summary gives the state of 2026-12-28. FOOPS! scores of the w3id ontology IRIs: 0.76 (`wbmg`,
-  was 0.08) and 0.72 (`edgv`).
-- Author name corrected in `docs/relatorio-orientadores.pdf`.
 
 ## 0.5.7 (2026-12-28)
 
@@ -87,17 +102,14 @@ Application ontology `wbmg` 0.5.6, ET-EDGV layer `edgv` 0.2.1.
   `metadata/fdp-records/fdp.ttl`.
 - **Query page** `docs/query/`: SPARQL in the browser (Oxigraph 0.5.14, WebAssembly) with example
   queries, a results table, a Leaflet map and CSV download; for GitHub Pages (`main`, `/docs`).
-- **Demo script** `scripts/14_demo_queries.py`: lakes by both routes, every lake, one whole river by
-  name and one lake's external links, with CSV files for QGIS in `data/demo/` (not in git).
 - **requirements.txt** adds owlready2 (used by `08_check_reasoner.py`) and records the tested versions.
 - Catalogue records (`metadata/catalog.ttl`) regenerated for 0.5.6; access URLs point at tag `v0.5.6`.
 - **Licence and credit.** LICENSE is now the official CC BY 4.0 legal code (GitHub reported
   NOASSERTION); the copyright line, the IBGE source and the ET-EDGV note moved to the new NOTICE file.
   IBGE's credit text, in the wording of the BC250 terms of use ("Fonte: IBGE/DGC. Base Cartográfica
   Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025."), is in NOTICE,
-  README ("Source and credit"), .zenodo.json, CITATION.cff and the DCAT records; whether IBGE's terms
-  allow redistribution under CC BY 4.0 is still to be confirmed with IBGE.
-- **Catalogue** (`scripts/12_catalog.py`, 282 -> 418 triples): SHA-256 `spdx:checksum` on every file
+  README ("Source and credit"), .zenodo.json, CITATION.cff and the DCAT records.
+- **Catalogue** (`scripts/11_catalog.py`, 282 -> 418 triples): SHA-256 `spdx:checksum` on every file
   distribution; a dataset-level PROV activity (sources used, author, pipeline at tag v0.5.6, start and
   end times); `dct:accessRights` PUBLIC; Portuguese titles, labels and keywords; `dct:spatial` with the
   Minas Gerais bounding box (CRS84 WKT) from the IBGE state boundary. FDP records republished.
@@ -105,13 +117,12 @@ Application ontology `wbmg` 0.5.6, ET-EDGV layer `edgv` 0.2.1.
   the IBGE credit. **CITATION.cff**: more keywords and a full reference for IBGE BC250 2025.
 - **w3id rules**: a version IRI (`/ontology/0.5.4`, `/edgv/0.2.1`) now resolves to the files of the
   release tag that holds that version, not to the current files on `main` (147 local checks pass).
-- **FAIR self-assessment** `docs/fair-assessment.md`, with F-UJI, FAIR-Checker and FOOPS! results.
 
 ## 0.5.5 (2026-12-18)
 
 - `data/original/`: the IBGE water body layer as the WFS returned it (GML) and the drainage lines
   that cross the Minas Gerais water bodies (GeoJSON, features unchanged), with their XSDs
-  (`scripts/13_original_data.py`); catalogued as distributions of the original data.
+  (`scripts/10_original_data.py`); catalogued as distributions of the original data.
 - `metadata/schemas/`: our FDP metadata schemas for Dataset and Distribution (SHACL);
   `scripts/06_publish_fdp.py` loads them, publishes the records and saves them in
   `metadata/fdp-records/`. `fdp/`: FAIR Data Point 1.18 with MongoDB 7.0.
@@ -129,7 +140,7 @@ Application ontology `wbmg` 0.5.6, ET-EDGV layer `edgv` 0.2.1.
 
 ## 0.5.3 (2026-12-18)
 
-- First archived release. DCAT catalogue records (`scripts/12_catalog.py`, `metadata/catalog.ttl`),
+- First archived release. DCAT catalogue records (`scripts/11_catalog.py`, `metadata/catalog.ttl`),
   licence (CC BY 4.0, crediting IBGE), `CITATION.cff` and `.zenodo.json`.
 - Earlier ontology changes (0.5.0 to 0.5.3: feature type from Wikidata and GeoNames, geometry axioms
   in the ET-EDGV layer, external links for the remaining terms) are listed in `owl:versionInfo`.

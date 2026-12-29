@@ -6,7 +6,7 @@ In:  data/interim/waterbodies_mg.csv
      data/retired_features.csv         (feature IRIs published before and no longer used)
      data/raw/CCAR_BC250_2025_lml_unidade_federacao_a.gml   (IBGE boundary of Minas Gerais)
 Out: data/processed/waterbodies_mg.ttl
-     data/processed/waterbodies_mg_sample.ttl   (a few records, for the report)
+     data/processed/waterbodies_mg_sample.ttl   (a few records, to look at)
 
 Three kinds of resources:
  - water bodies (edgv:Massa_Dagua = wbo:WaterBody), typed also with the wbo
@@ -31,8 +31,7 @@ crosses a border water body, or a water feature made only of such lines).
 geo:sfIntersects is stated only for resources that are not within: GeoSPARQL's
 sfWithin implies sfIntersects, but that implication is not materialised, so
 "touches Minas Gerais" is geo:sfWithin|geo:sfIntersects. A water feature is within
-when every part is covered by the state and at least one part is within it (the
-DE-9IM rule for the union of its parts). The boundary is not published, so the
+when every one of its parts is within. The boundary is not published, so the
 relation is materialised here, not computed at query time.
 """
 import urllib.parse
@@ -53,10 +52,6 @@ LINKS_CSV = config.INTERIM / "wikidata_links.csv"
 RETIRED_CSV = config.ROOT / "data" / "retired_features.csv"   # feature IRIs of past releases
 OUT = config.PROCESSED / "waterbodies_mg.ttl"
 SAMPLE = config.PROCESSED / "waterbodies_mg_sample.ttl"
-
-# Feature geometries are simplified to the product scale: 0.0005 degrees is
-# about 50 m, a quarter of the 0.8 mm x 250,000 = 200 m acquisition threshold.
-FEATURE_TOLERANCE = 0.0005
 
 # IBGE value -> (ET-EDGV code value, wbo class defined by it)
 TYPES = {
@@ -99,7 +94,7 @@ def latlon(geom):
 
 
 def wkt_literal(geom):
-    text = f"<{config.CRS_IRI}> {wkt.dumps(latlon(geom), rounding_precision=7)}"
+    text = f"<{config.CRS_IRI}> {wkt.dumps(latlon(geom), trim=True, rounding_precision=config.COORD_DECIMALS)}"
     return Literal(text, datatype=GEO.wktLiteral)
 
 
@@ -114,31 +109,23 @@ MG_PROPERTY = {WITHIN: GEO.sfWithin, INTERSECTS: GEO.sfIntersects}
 
 
 def mg_relations(geoms, state):
-    """Per geometry: (relation, covered).
-
-    relation is within / intersects (crosses or touches the border, not within) /
-    outside; covered is shapely covered_by, needed to combine parts (a part lying
-    exactly on the border is covered but not within). Both sides are lon/lat as
-    geopandas reads them; the lat/lon swap happens only when the WKT literal is
-    written."""
+    """Relation of each geometry to the state: within / intersects (crosses or touches
+    the border, not within) / outside. Both sides are lon/lat as geopandas reads them;
+    the lat/lon swap happens only when the WKT literal is written."""
     shapely.prepare(state)
     within = shapely.within(geoms, state)
-    covered = shapely.covered_by(geoms, state)
     touches = shapely.intersects(geoms, state)
-    relations = [WITHIN if w else INTERSECTS if t else OUTSIDE for w, t in zip(within, touches)]
-    return relations, list(covered)
+    return [WITHIN if w else INTERSECTS if t else OUTSIDE for w, t in zip(within, touches)]
 
 
 def combined_relation(parts):
-    """Relation of a whole made of parts, from (relation, covered) per part.
-
-    DE-9IM for the union: within iff every part is covered by the state and the
-    interior of at least one part meets the interior of the state (that part is
-    within); outside if no part intersects; otherwise intersects. Tested per part
-    because predicates on a GeometryCollection are unreliable in GEOS."""
-    if all(covered for _, covered in parts) and any(r == WITHIN for r, _ in parts):
+    """Relation of a water feature, from the relations of its parts: within when every
+    part is within, outside when every part is outside, otherwise intersects. A part that
+    runs exactly on the border is not within, so its feature counts as touching the border.
+    The rule can be repeated from the published triples (shapes/hydrography.shacl.ttl)."""
+    if all(r == WITHIN for r in parts):
         return WITHIN
-    return INTERSECTS if any(r != OUTSIDE for r, _ in parts) else OUTSIDE
+    return INTERSECTS if any(r != OUTSIDE for r in parts) else OUTSIDE
 
 
 def add_location(g, s, relation):
@@ -337,7 +324,7 @@ def add_feature(g, iri, polys, lines, water_by_fid, drainage_by_fid, link=None):
         row = water_by_fid[f]
         g.add((iri, WBO.hasPart, WB[str(f)]))
         parts_geom.append(row.geometry)
-        relations.append((row.mg_relation, row.mg_covered))
+        relations.append(row.mg_relation)
         if pd.notna(row.tipomassadagua):
             kinds.add(TYPES[row.tipomassadagua][1])
         if pd.notna(row.nome):
@@ -346,7 +333,7 @@ def add_feature(g, iri, polys, lines, water_by_fid, drainage_by_fid, link=None):
         row = drainage_by_fid[f]
         g.add((iri, WBO.hasPart, DS[str(f)]))
         parts_geom.append(row.geometry)
-        relations.append((row.mg_relation, row.mg_covered))
+        relations.append(row.mg_relation)
         if pd.notna(row.nome):
             names.add(row.nome)
 
@@ -369,11 +356,9 @@ def add_feature(g, iri, polys, lines, water_by_fid, drainage_by_fid, link=None):
         g.add((iri, RDF.type, c))
     for name in sorted(names):
         g.add((iri, RDFS.label, Literal(name, lang="pt")))
-    # from the parts as IBGE draws them, not from the simplified collection below
     add_location(g, iri, combined_relation(relations))
 
-    collection = shapely.GeometryCollection(
-        [p.simplify(FEATURE_TOLERANCE, preserve_topology=True) for p in parts_geom])
+    collection = shapely.GeometryCollection(parts_geom)  # every vertex of the parts, as IBGE draws them
     g.add((iri, GEO.hasGeometry, geom))
     g.add((geom, RDF.type, GEO.Geometry))
     g.add((geom, SCN.escalaPrevista, config.BC250_SCALE))
@@ -395,7 +380,7 @@ def load(path, state):
     df = pd.read_csv(path, dtype={"fid": int})
     df = df.astype({c: "object" for c in df.columns if df[c].dtype == "string"})
     gdf = gpd.GeoDataFrame(df, geometry=gpd.GeoSeries.from_wkt(df.pop("wkt")), crs=config.CRS)
-    gdf["mg_relation"], gdf["mg_covered"] = mg_relations(gdf.geometry.values, state)
+    gdf["mg_relation"] = mg_relations(gdf.geometry.values, state)
     return gdf
 
 
@@ -472,7 +457,7 @@ def main():
         print(f"  {name}: {within} sfWithin, {crossing} sfIntersects (cross or touch the border), "
               f"{len(subjects) - within - crossing} outside Minas Gerais")
 
-    # Sample for the report: a small named river feature and a small named lake feature
+    # Sample file: a small named river feature and a small named lake feature
     sizes = {iri: (polys, lines) for iri, polys, lines in features}
     named = water[water.nome.notna()]
     pick = []

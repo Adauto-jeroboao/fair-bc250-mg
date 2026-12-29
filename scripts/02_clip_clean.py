@@ -164,7 +164,7 @@ def select_drainage(water, mg):
     continues = lines.course.isin(lines.course[crosses].dropna().unique())
     river = lines.nome.str.match(r"Rio\b").fillna(False).astype(bool)
     df = lines[crosses | continues | river].copy()
-    df["wkt"] = df.geometry.apply(lambda g: wkt.dumps(g, rounding_precision=7))
+    df["wkt"] = df.geometry.apply(lambda g: wkt.dumps(g, trim=True, rounding_precision=config.COORD_DECIMALS))
     print(f"{downloaded} drainage lines downloaded, {len(lines)} in Minas Gerais or crossing its water bodies")
     print(f"{len(df)} kept: {crosses.sum()} cross a water body, {(continues & ~crosses).sum()} continue a "
           f"watercourse that does, {(river & ~continues & ~crosses).sum()} belong to other rivers")
@@ -190,7 +190,7 @@ def main():
 
     df["fid"] = df["gml_id"].str.rsplit(".", n=1).str[1].astype(int)
     clean(df, ATTRS)
-    df["wkt"] = df.geometry.apply(lambda g: wkt.dumps(g, rounding_precision=7))
+    df["wkt"] = df.geometry.apply(lambda g: wkt.dumps(g, trim=True, rounding_precision=config.COORD_DECIMALS))
 
     config.INTERIM.mkdir(parents=True, exist_ok=True)
     drainage = select_drainage(df, mg)

@@ -12,15 +12,15 @@ data/interim/*
 fdp/mongo/
 fdp/fdp-store/
 
+# Records of the local FDP server, written by scripts/06
+metadata/fdp-records/
+
 # Protégé backups
 ontology/*.bak
 
 # Ontop plugin (Protégé) connection file
 ontology/*.properties
 
-# LaTeX build files
-docs/relatorio-professor/*.aux
-docs/relatorio-professor/*.log
-docs/relatorio-professor/*.out
+# Working files that are not part of the published project
+local/
 entrega/
-data/demo/

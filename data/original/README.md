@@ -1,6 +1,6 @@
 # Original data (IBGE)
 
-The source data of this project, as IBGE serves it. Written by `scripts/13_original_data.py`
+The source data of this project, as IBGE serves it. Written by `scripts/10_original_data.py`
 from the downloads in `data/raw/` (not in the repository; `scripts/01_fetch_ibge_wfs.py` makes them).
 
 | File | What it is |

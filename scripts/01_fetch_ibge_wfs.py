@@ -2,7 +2,7 @@
 01_fetch_ibge_wfs.py
 --------------------
 Downloads IBGE WFS layers for the FAIRification project into data/raw/
-(not in git; 13_original_data.py copies the original data into data/original/).
+(not in git; 10_original_data.py copies the original data into data/original/).
 
 For the water bodies and the Minas Gerais state boundary it writes:
     <layer>.xsd    the schema  (DescribeFeatureType)
@@ -84,7 +84,7 @@ def get(params):
     """
     url = BASE + "?" + urllib.parse.urlencode(params)
     print("    GET", url[:120] + ("..." if len(url) > 120 else ""))
-    req = urllib.request.Request(url, headers={"User-Agent": "fair-course/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "fair-bc250-mg/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             return r.read()

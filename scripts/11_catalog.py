@@ -1,5 +1,5 @@
 """
-12_catalog.py
+11_catalog.py
 
 Writes the catalogue records (DCAT 3) for this project to metadata/catalog.ttl:
 
@@ -24,7 +24,7 @@ distribution's own w3id identifier, which redirects to the file on GitHub
 of VERSION, so it keeps pointing at the bytes this record describes.
 
 Usage:
-    python 12_catalog.py
+    python 11_catalog.py
 """
 import csv
 import hashlib
@@ -42,10 +42,10 @@ from config import BASE, EDGV, WBO, WD
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "metadata" / "catalog.ttl"
 
-VERSION = "0.5.8"
+VERSION = "0.5.9"
 REPO = "https://github.com/Adauto-jeroboao/fair-bc250-mg"
 RAW = f"https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v{VERSION}/"
-ISSUED = date(2026, 12, 28)
+ISSUED = date(2026, 12, 29)
 
 VCARD = Namespace("http://www.w3.org/2006/vcard/ns#")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
@@ -86,7 +86,7 @@ CITATION = ("Torres Schowantz, F. (2026). Water bodies of Minas Gerais from the 
 # data/raw/ is present.
 MG_BBOX = (-51.0494, -22.9228, -39.8567, -14.2321)
 
-# Record IRIs, under the project's base (w3id.org redirect still to be registered).
+# Record IRIs, under the project's base (resolved by the w3id.org redirects).
 CAT = URIRef(BASE + "catalog")
 DS_WB = URIRef(BASE + "dataset/waterbodies-mg")
 DS_ONT = URIRef(BASE + "dataset/ontologies")
@@ -413,7 +413,7 @@ def main():
             ("waterbodies-mg-sample-ttl", "Water bodies of Minas Gerais, sample (Turtle)",
              "Massas d'água de Minas Gerais, amostra (Turtle)", "data/processed/waterbodies_mg_sample.ttl")]:
         add_dist(g, DS_WB, slug, en, pt, path, "text/turtle")
-    # The original IBGE data, as the WFS returned it (data/original/, see 13_original_data.py).
+    # The original IBGE data, as the WFS returned it (data/original/, see 10_original_data.py).
     xsd_wb = URIRef(RAW + "data/original/CCAR_BC250_2025_hid_massa_dagua_a.xsd")
     xsd_ds = URIRef(RAW + "data/original/CCAR_BC250_2025_hid_trecho_drenagem_l.xsd")
     d = add_dist(g, DS_WB, "original-massa-dagua-gml",
@@ -492,10 +492,10 @@ def main():
     rights(g, DS_SRC,
            "Open government data (Decree 8.777/2016), reused with attribution to IBGE. Credit required by IBGE "
            f"(BC250 terms of use, 2019 wording with the 2025 edition): {IBGE_CREDIT} No terms of use specific to the "
-           "2025 edition were found; compatibility with CC BY 4.0 redistribution is to be confirmed with IBGE.",
+           "2025 edition were found.",
            "Dado aberto governamental (Decreto 8.777/2016), reutilizado com crédito ao IBGE. Crédito exigido pelo IBGE "
            f"(termo de uso da BC250, redação de 2019 com a versão 2025): {IBGE_CREDIT} Não foi encontrado termo de uso "
-           "próprio da versão 2025; a compatibilidade com a redistribuição sob CC BY 4.0 ainda deve ser confirmada com o IBGE.",
+           "próprio da versão 2025.",
            IBGE_TERMS_2019)
     for kw_en, kw_pt in [("hydrography", "hidrografia"), ("water body", "massa d'água"), ("drainage", "drenagem"),
                          ("BC250", "BC250"), ("IBGE", "IBGE"), ("Brazil", "Brasil")]:

@@ -175,8 +175,8 @@ let resultLayer = null;
 let rowLayers = new Map(); // row index -> array of layers
 
 const STYLE = {
-    polygon: { color: "#c2185b", weight: 2, fillColor: "#e91e63", fillOpacity: 0.4 },
-    line: { color: "#c2185b", weight: 2.5, opacity: 0.9 },
+    polygon: { color: "#2251ff", weight: 2, fillColor: "#2251ff", fillOpacity: 0.4 },
+    line: { color: "#2251ff", weight: 2.5, opacity: 0.9 },
 };
 
 function flatten(geom, out = []) {

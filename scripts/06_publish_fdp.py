@@ -2,7 +2,7 @@
 06_publish_fdp.py
 
 Loads our metadata schemas (metadata/schemas/*.shacl.ttl) and the catalogue
-records of metadata/catalog.ttl (written by 12_catalog.py) into a FAIR Data
+records of metadata/catalog.ttl (written by 11_catalog.py) into a FAIR Data
 Point through its REST API, publishes them, and saves each record as the FDP
 serves it (Turtle) in metadata/fdp-records/ (the root record as fdp.ttl). It also
 replaces the FDP's default root record ("My FAIR Data Point") with a description
