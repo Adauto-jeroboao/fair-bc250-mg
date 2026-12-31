@@ -12,7 +12,7 @@
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
     dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
-    dct:hasVersion "0.5.9" ;
+    dct:hasVersion "0.6.0" ;
     dct:identifier "https://w3id.org/fair-bc250-mg/distribution/wbmg-ttl" ;
     dct:isPartOf <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/dataset-ontologies.ttl> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -20,15 +20,15 @@
     dct:title "Water body application ontology (Turtle)"@en ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "c91b7c59fedabf29ddf4c4604d65173ca80278bdcbf5f61dc8e835977cdd23cf"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.9/ontology/wbmg.ttl> ;
-    dcat:byteSize "37199"^^xsd:nonNegativeInteger ;
+            spdx:checksumValue "52cf06ffd27265c0da1cc417a1ea3212f0b7a97d35dd1b0fece5fd6bff545d55"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/ontology/wbmg.ttl> ;
+    dcat:byteSize "37764"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/wbmg-ttl> ;
     dcat:mediaType "text/turtle" ;
-    dcat:version "0.5.9" ;
+    dcat:version "0.6.0" ;
     fdp-o:metadataIdentifier <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-wbmg-ttl.ttl#identifier> ;
-    fdp-o:metadataIssued "2026-12-29T00:00:00+00:00"^^xsd:dateTime ;
-    fdp-o:metadataModified "2026-12-29T00:00:00+00:00"^^xsd:dateTime .
+    fdp-o:metadataIssued "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    fdp-o:metadataModified "2026-12-31T00:00:00+00:00"^^xsd:dateTime .
 
 <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-wbmg-ttl.ttl#identifier> a <http://purl.org/spar/datacite/Identifier> ;
     dct:identifier "https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-wbmg-ttl.ttl" .

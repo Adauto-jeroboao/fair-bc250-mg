@@ -42,10 +42,10 @@ from config import BASE, EDGV, WBO, WD
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "metadata" / "catalog.ttl"
 
-VERSION = "0.5.9"
+VERSION = "0.6.0"
 REPO = "https://github.com/Adauto-jeroboao/fair-bc250-mg"
 RAW = f"https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v{VERSION}/"
-ISSUED = date(2026, 12, 29)
+ISSUED = date(2026, 12, 31)
 
 VCARD = Namespace("http://www.w3.org/2006/vcard/ns#")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
@@ -321,12 +321,12 @@ def main():
              f"of Minas Gerais (selected by their representative point and kept whole, so a few cross the state border), {fmt(n_ds)} drainage lines (those that cross these water bodies, the rest of the same watercourses in the state, and every river named Rio) "
              f"and the {fmt(n_wf)} water features (rivers, lakes and reservoirs) they form, in RDF. Rivers are complete within the state, not beyond its border. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; "
              "geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O) and, "
-             "where known, to Wikidata and GeoNames.",
+             "where known, to Wikidata and GeoNames. A second file has the 853 municipalities of the state and the relation of every record to them.",
              f"Os {fmt_pt(n_wb)} polígonos de massa d'água da Base Cartográfica Contínua do IBGE na escala 1:250.000 (BC250, edição 2025) "
              f"dentro de Minas Gerais, {fmt_pt(n_ds)} trechos de drenagem (os que cruzam essas massas d'água, o restante dos mesmos cursos d'água no estado e todos os rios com nome Rio) "
              f"e as {fmt_pt(n_wf)} feições hídricas (rios, lagos e represas) que eles formam, em RDF. Os rios estão completos dentro do estado, não além da divisa. Classes e valores seguem a ET-EDGV 3.0 da DSG e da CONCAR; as "
              "geometrias são WKT GeoSPARQL em SIRGAS 2000; cada registro aponta para o registro de origem no IBGE (PROV-O) "
-             "e, quando conhecido, para o Wikidata e o GeoNames.")
+             "e, quando conhecido, para o Wikidata e o GeoNames. Um segundo arquivo traz os 853 municípios do estado e a relação de cada registro com eles.")
     common(g, DS_WB)
     rights(g, DS_WB,
            "Derived from IBGE BC250 2025, open government data (Decree 8.777/2016). Reuse under CC BY 4.0, "
@@ -337,7 +337,7 @@ def main():
     for kw_en, kw_pt in [("water body", "massa d'água"), ("hydrography", "hidrografia"), ("lake", "lago"),
                          ("river", "rio"), ("reservoir", "represa"), ("Minas Gerais", "Minas Gerais"),
                          ("BC250", "BC250"), ("ET-EDGV", "ET-EDGV"), ("linked data", "dados ligados"),
-                         ("Brazil", "Brasil"), ("drainage", "drenagem"), ("IBGE", "IBGE")]:
+                         ("Brazil", "Brasil"), ("drainage", "drenagem"), ("municipality", "município"), ("IBGE", "IBGE")]:
         g.add((DS_WB, DCAT.keyword, Literal(kw_en, lang="en")))
         g.add((DS_WB, DCAT.keyword, Literal(kw_pt, lang="pt")))
     g.add((DS_WB, DCAT.theme, INSPIRE_HY))
@@ -367,16 +367,16 @@ def main():
     g.add((DS_WB, PROV.wasDerivedFrom, DS_SRC))
     g.add((DS_WB, DCTERMS.source, DS_SRC))
     add_text(g, DS_WB, ADMS.versionNotes,
-             f"Release v{VERSION}; data built by scripts 01 to 04 of the repository; map scale 1:250,000.",
-             f"Versão v{VERSION}; dados gerados pelos scripts 01 a 04 do repositório; escala 1:250.000.")
+             f"Release v{VERSION}; data built by scripts 01 to 04 and 14 of the repository; map scale 1:250,000.",
+             f"Versão v{VERSION}; dados gerados pelos scripts 01 a 04 e 14 do repositório; escala 1:250.000.")
 
     # Dataset-level provenance (PROV-O): how the data were made.
     act = BNode()
     g.add((DS_WB, PROV.wasGeneratedBy, act))
     g.add((act, RDF.type, PROV.Activity))
     add_text(g, act, RDFS.label,
-             f"FAIRification of the IBGE BC250 2025 water bodies of Minas Gerais (pipeline scripts 01 to 04, release v{VERSION})",
-             f"FAIRificação das massas d'água de Minas Gerais da BC250 2025 do IBGE (scripts 01 a 04, versão v{VERSION})")
+             f"FAIRification of the IBGE BC250 2025 water bodies of Minas Gerais (pipeline scripts 01 to 04 and 14, release v{VERSION})",
+             f"FAIRificação das massas d'água de Minas Gerais da BC250 2025 do IBGE (scripts 01 a 04 e 14, versão v{VERSION})")
     software = URIRef(f"{REPO}/tree/v{VERSION}")
     g.add((software, RDF.type, PROV.Plan))
     g.add((software, RDFS.label, Literal(f"fair-bc250-mg pipeline (Python), git tag v{VERSION}", lang="en")))
@@ -411,7 +411,9 @@ def main():
             ("waterbodies-mg-ttl", "Water bodies of Minas Gerais, complete (Turtle)",
              "Massas d'água de Minas Gerais, completo (Turtle)", "data/processed/waterbodies_mg.ttl"),
             ("waterbodies-mg-sample-ttl", "Water bodies of Minas Gerais, sample (Turtle)",
-             "Massas d'água de Minas Gerais, amostra (Turtle)", "data/processed/waterbodies_mg_sample.ttl")]:
+             "Massas d'água de Minas Gerais, amostra (Turtle)", "data/processed/waterbodies_mg_sample.ttl"),
+            ("municipalities-mg-ttl", "Municipalities of Minas Gerais and the relation of the water to them (Turtle)",
+             "Municípios de Minas Gerais e a relação das águas com eles (Turtle)", "data/processed/municipalities_mg.ttl")]:
         add_dist(g, DS_WB, slug, en, pt, path, "text/turtle")
     # The original IBGE data, as the WFS returned it (data/original/, see 10_original_data.py).
     xsd_wb = URIRef(RAW + "data/original/CCAR_BC250_2025_hid_massa_dagua_a.xsd")
@@ -425,6 +427,12 @@ def main():
                  "Original IBGE drainage lines that cross the Minas Gerais water bodies, features unchanged (GeoJSON)",
                  "Trechos de drenagem originais do IBGE que cruzam as massas d'água de Minas Gerais, feições inalteradas (GeoJSON)",
                  "data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson", "application/geo+json", conforms=xsd_ds)
+    g.add((d, PROV.wasDerivedFrom, DS_SRC))
+    d = add_dist(g, DS_WB, "original-municipio-gml",
+                 "Original IBGE municipalities of Minas Gerais, as returned by the WFS (GML 3.2)",
+                 "Municípios de Minas Gerais originais do IBGE, como o WFS os devolveu (GML 3.2)",
+                 "data/original/CCAR_BC250_2025_lml_municipio_a.gml", "application/gml+xml",
+                 conforms=URIRef(RAW + "data/original/CCAR_BC250_2025_lml_municipio_a.xsd"))
     g.add((d, PROV.wasDerivedFrom, DS_SRC))
     zenodo(g, DS_WB, "waterbodies-mg-zenodo")
 
@@ -477,12 +485,12 @@ def main():
     # IBGE source
     g.add((DS_SRC, RDF.type, DCAT.Dataset))
     add_text(g, DS_SRC, DCTERMS.title,
-             "IBGE BC250 2025: water bodies and drainage stretches (WFS layers)",
-             "IBGE BC250 2025: massas d'água e trechos de drenagem (camadas WFS)")
+             "IBGE BC250 2025: water bodies, drainage stretches and municipalities (WFS layers)",
+             "IBGE BC250 2025: massas d'água, trechos de drenagem e municípios (camadas WFS)")
     add_text(g, DS_SRC, DCTERMS.description,
-             "Source layers CCAR:BC250_2025_hid_massa_dagua_a and CCAR:BC250_2025_hid_trecho_drenagem_l of the IBGE WFS, "
+             "Source layers CCAR:BC250_2025_hid_massa_dagua_a, CCAR:BC250_2025_hid_trecho_drenagem_l and CCAR:BC250_2025_lml_municipio_a of the IBGE WFS, "
              "the Continuous Cartographic Base of Brazil at 1:250,000, 2025 edition.",
-             "Camadas de origem CCAR:BC250_2025_hid_massa_dagua_a e CCAR:BC250_2025_hid_trecho_drenagem_l do WFS do IBGE, "
+             "Camadas de origem CCAR:BC250_2025_hid_massa_dagua_a, CCAR:BC250_2025_hid_trecho_drenagem_l e CCAR:BC250_2025_lml_municipio_a do WFS do IBGE, "
              "Base Cartográfica Contínua do Brasil na escala 1:250.000, edição 2025.")
     g.add((DS_SRC, DCTERMS.publisher, IBGE))
     g.add((DS_SRC, DCTERMS.creator, IBGE))
@@ -513,7 +521,8 @@ def main():
     g.add((service, DCTERMS.conformsTo, URIRef("http://www.opengis.net/def/serviceType/ogc/wfs")))
     g.add((service, DCTERMS.publisher, IBGE))
     g.add((service, DCAT.servesDataset, DS_SRC))
-    for layer in ("CCAR:BC250_2025_hid_massa_dagua_a", "CCAR:BC250_2025_hid_trecho_drenagem_l"):
+    for layer in ("CCAR:BC250_2025_hid_massa_dagua_a", "CCAR:BC250_2025_hid_trecho_drenagem_l",
+                  "CCAR:BC250_2025_lml_municipio_a"):
         d = new_dist(g, DS_SRC, "ibge-wfs-" + layer.split("_", 3)[-1].replace("_", "-"),
                      f"WFS layer {layer} (GML)", f"Camada WFS {layer} (GML)", "application/gml+xml")
         g.add((d, DCAT.accessURL, URIRef(f"{WFS}?service=WFS&version=2.0.0&request=GetCapabilities")))

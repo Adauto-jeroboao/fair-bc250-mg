@@ -1,0 +1,17 @@
+# title: Municipalities with the most lakes
+# question: Which municipalities have the most lakes?
+# change: the class to rank by (wbo:Lake, wbo:Reservoir, wbo:AbandonedMeander, ...)
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX wbo:  <https://w3id.org/fair-bc250-mg/ontology#>
+PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
+
+SELECT ?municipality ?ibgeCode (COUNT(DISTINCT ?w) AS ?waterBodies) (COUNT(DISTINCT ?inside) AS ?entirelyInside) WHERE {
+    VALUES ?class { wbo:Lake }                                       # <- change here
+    ?w a ?class ; ?located ?m .
+    FILTER (?located IN (geo:sfWithin, geo:sfIntersects))
+    ?m edgv:nome ?municipality ; edgv:geocodigo ?ibgeCode .
+    OPTIONAL { ?w geo:sfWithin ?m . BIND (?w AS ?inside) }
+}
+GROUP BY ?municipality ?ibgeCode
+ORDER BY DESC(?waterBodies) ?municipality
+LIMIT 15

@@ -10,71 +10,151 @@
    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
    xmlns:wbo="https://w3id.org/fair-bc250-mg/ontology#"
 >
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12275716">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10934562">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9860998">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10115360">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9860998"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10115360"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9860998"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10115360"/>
     <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
     <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
     <edgv:nome>Rio Matipó</edgv:nome>
     <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
     <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>9860998</wbo:ibgeFeatureId>
+    <wbo:ibgeFeatureId>10115360</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10094954">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/15889707">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/15889707"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.15889707"/>
+    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173986"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>15889707</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9337770">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9337770"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9337770"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>9337770</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11287232">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11287232"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11287232"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>11287232</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10762235">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10762235"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10762235"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10762235</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10115360">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10809177">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10131152">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10131152"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10131152"/>
+    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/154709"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10131152</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/154709"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11065932">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10809177"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11065932"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10809177"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11065932"/>
     <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
     <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
     <edgv:nome>Rio Matipó</edgv:nome>
     <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
     <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10809177</wbo:ibgeFeatureId>
+    <wbo:ibgeFeatureId>11065932</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9976425">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12116642">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9976425"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/191187">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa do Cedro</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/191187"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9976425"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.191187"/>
     <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:nome>Lagoa do Cedro</edgv:nome>
+    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
     <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>9976425</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado"/>
+    <wbo:ibgeFeatureId>191187</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/191187"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11065932">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10934562">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
@@ -92,20 +172,20 @@
     <wbo:ibgeFeatureId>10934562</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10115360">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9800505">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10115360"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9800505"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10115360"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9800505"/>
     <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
     <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
     <edgv:nome>Rio Matipó</edgv:nome>
     <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
     <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10115360</wbo:ibgeFeatureId>
+    <wbo:ibgeFeatureId>9800505</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12116690">
@@ -114,11 +194,69 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12143554">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11792632">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11792632"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11792632"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>11792632</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10943652">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10943652"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10943652"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10943652</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11826208">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11826208"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11826208"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>11826208</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12116642">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12116642"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12116642"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>12116642</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/173986">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
@@ -142,16 +280,322 @@
     <wbo:ibgeFeatureId>173986</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/204034">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12086320">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12086320"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12086320"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>12086320</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9860998">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11677730">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11677730"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11677730"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>11677730</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12276266">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12276266"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12276266"/>
+    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/222667"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>12276266</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/150925">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa da Água Limpa</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/150925"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.150925"/>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Lagoa da Água Limpa</edgv:nome>
+    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:salgada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:salgada>
+    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
+    <wbo:ibgeFeatureId>150925</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/150925"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9740129">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10097986">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10097986"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10097986"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10097986</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9740129">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9740129"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9740129"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>9740129</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9800505">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/15889708">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/15889708"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.15889708"/>
+    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173986"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>15889708</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11395320">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11395320"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11395320"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>11395320</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10094954">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10094954"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10094954"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10094954</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11792632">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/154709">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa Preta</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/154709"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.154709"/>
+    <edgv:contemTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/drainage/10131152"/>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Lagoa Preta</edgv:nome>
+    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:salgada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:salgada>
+    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa"/>
+    <wbo:ibgeFeatureId>154709</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/154709"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11793553">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11793553"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11793553"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>11793553</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/154709">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa dos Ingleses</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/204034"/>
+    <rdfs:label xml:lang="pt">Lagoa Preta</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/154709"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q10315820"/>
-    <wbo:externalClassification rdf:resource="https://w3id.org/fair-bc250-mg/ontology/examples#classification-204034"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/204034"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/10131152"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/154709"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11254044">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11254044"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11254044"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>11254044</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12115448">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12115448"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12115448"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>12115448</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/173290">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Represa do Rio Todos Os Santos</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/173290"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173290"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/173986">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10792824">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10792824"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10792824"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10792824</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10166300">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10835516">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10835516"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10835516"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10835516</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9530489">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9530489"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9530489"/>
+    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/222667"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>9530489</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/173986">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
@@ -211,6 +655,54 @@
     <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/9984525"/>
     <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173986"/>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/204034">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa dos Ingleses</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/204034"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q10315820"/>
+    <wbo:externalClassification rdf:resource="https://w3id.org/fair-bc250-mg/ontology/examples#classification-204034"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/204034"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11287232">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/150925">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Lagoa da Água Limpa</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/150925"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/150925"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12115448">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12116690">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12116690"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12116690"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>12116690</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10166300">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
@@ -226,6 +718,218 @@
     <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
     <wbo:ibgeFeatureId>10166300</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10792824">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10097986">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11395867">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11357694">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9349075">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9349075"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9349075"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>9349075</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10721368">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10660068">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10660068"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10660068"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10660068</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10912785">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10912785"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10912785"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10912785</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9976425">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9976425"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9976425"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>9976425</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10793340">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9337770">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/154709">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12288020">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12288020"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12288020"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>12288020</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12143554">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12143554"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12143554"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>12143554</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples#Legacy213RiverStretch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Massa_Dagua"/>
+    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
+    <rdfs:label xml:lang="en">Synthetic ET-EDGV 2.1.3 river stretch</rdfs:label>
+    <rdfs:comment xml:lang="en">Not from the BC250 data: a test individual for the 2.1.3 -&gt; 3.0 mapping.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10793340">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10793340"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10793340"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10793340</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11395867">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11395867"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11395867"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>11395867</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10912785">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12275716">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12275716"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12275716"/>
+    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/204663"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>12275716</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/173986">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/204034">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
@@ -245,66 +949,27 @@
     <wbo:ibgeFeatureId>204034</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/204034"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples#classification-204034">
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-19T07:22:01+00:00</prov:generatedAtTime>
-    <prov:wasDerivedFrom rdf:resource="https://sws.geonames.org/7571577/about.rdf"/>
-    <prov:wasDerivedFrom rdf:resource="https://www.wikidata.org/w/index.php?title=Q10315820&amp;oldid=2119910239"/>
-    <wbo:geonamesFeature rdf:resource="https://sws.geonames.org/7571577/"/>
-    <wbo:geonamesFeatureCode rdf:resource="https://www.geonames.org/ontology#H.RSV"/>
-    <wbo:wikidataClass rdf:resource="http://www.wikidata.org/entity/Q131681"/>
-    <wbo:wikidataClass rdf:resource="http://www.wikidata.org/entity/Q23397"/>
-    <wbo:wikidataItem rdf:resource="http://www.wikidata.org/entity/Q10315820"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9337770">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10809177">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9337770"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10809177"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9337770"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10809177"/>
     <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
     <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
     <edgv:nome>Rio Matipó</edgv:nome>
     <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
     <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>9337770</wbo:ibgeFeatureId>
+    <wbo:ibgeFeatureId>10809177</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11011389">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9976425">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11011389"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11011389"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11011389</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9530489">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9530489"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9530489"/>
-    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/222667"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>9530489</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11869021">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
@@ -322,27 +987,27 @@
     <wbo:ibgeFeatureId>11869021</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11792632">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11011389">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9860998">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11792632"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9860998"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11792632"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9860998"/>
     <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
     <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
     <edgv:nome>Rio Matipó</edgv:nome>
     <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
     <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11792632</wbo:ibgeFeatureId>
+    <wbo:ibgeFeatureId>9860998</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/173290">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/173290">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
@@ -362,131 +1027,83 @@
     <wbo:ibgeFeatureId>173290</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173290"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/15859953">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/191187">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10721368">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10721368"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10721368"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>10721368</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9984525">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9984525"/>
+    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9984525"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
+    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
+    <edgv:nome>Rio Matipó</edgv:nome>
+    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>9984525</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/204034">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10943652">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/191187">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11357694">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa do Cedro</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/191187"/>
+    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11357694"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.191187"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11357694"/>
+    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
     <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Lagoa do Cedro</edgv:nome>
-    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
+    <edgv:nome>Rio Matipó</edgv:nome>
     <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/MeandroAbandonado"/>
-    <wbo:ibgeFeatureId>191187</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/191187"/>
+    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
+    <wbo:ibgeFeatureId>11357694</wbo:ibgeFeatureId>
+    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11826208">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/150925">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10094954">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9800505">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9800505"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9800505"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>9800505</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/154709">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa Preta</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/154709"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.154709"/>
-    <edgv:contemTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/drainage/10131152"/>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Lagoa Preta</edgv:nome>
-    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:salgada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:salgada>
-    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/LagoOuLagoa"/>
-    <wbo:ibgeFeatureId>154709</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/154709"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12116642">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11287232">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11287232"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11287232"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11287232</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10094954">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10094954"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10094954"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10094954</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/154709">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa Preta</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/154709"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/drainage/10131152"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/154709"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9740129">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9740129"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9740129"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>9740129</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10762235">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
@@ -494,29 +1111,26 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/173290">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/154709">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Represa do Rio Todos Os Santos</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/173290"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173290"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10660068">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11011389">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10660068"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11011389"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10660068"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11011389"/>
     <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
     <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
     <edgv:nome>Rio Matipó</edgv:nome>
     <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
     <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10660068</wbo:ibgeFeatureId>
+    <wbo:ibgeFeatureId>11011389</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12351308">
@@ -535,166 +1149,53 @@
     <wbo:ibgeFeatureId>12351308</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12275716">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12275716"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12275716"/>
-    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/204663"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>12275716</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10115360">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10943652">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10943652"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10943652"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10943652</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10792824">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10792824"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10792824"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10792824</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12116642">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12116642"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12116642"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>12116642</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12116690">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12116690"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12116690"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>12116690</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11395867">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11395867"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11395867"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11395867</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/154709">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9984525">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9984525"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9984525"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>9984525</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/204034">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11065932">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/173986">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11677730">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12116806">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11677730"/>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12116806"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11677730"/>
+    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12116806"/>
     <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
     <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
     <edgv:nome>Rio Matipó</edgv:nome>
     <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
     <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11677730</wbo:ibgeFeatureId>
+    <wbo:ibgeFeatureId>12116806</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10131152">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10660068">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10809177">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/150925">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12276266">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12143554">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -703,42 +1204,6 @@
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/15889708">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9800505">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9740129">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/154709">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12086320">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10792824">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/173986">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
@@ -753,229 +1218,82 @@
     <wbo:wikidataClass rdf:resource="http://www.wikidata.org/entity/Q4022"/>
     <wbo:wikidataItem rdf:resource="http://www.wikidata.org/entity/Q6787590"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10131152">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10131152"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10131152"/>
-    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/154709"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10131152</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/154709"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10835516">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10835516"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10835516"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10835516</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10762235">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10762235"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10762235"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10762235</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12288020">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12288020"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12288020"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>12288020</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/waterbody/150925">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Massa_Dagua"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa da Água Limpa</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/geometry/150925"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_massa_dagua_a&amp;featureID=BC250_2025_hid_massa_dagua_a.150925"/>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Lagoa da Água Limpa</edgv:nome>
-    <edgv:possuiTrechoDrenagem rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:possuiTrechoDrenagem>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:salgada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:salgada>
-    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Outros"/>
-    <wbo:ibgeFeatureId>150925</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/150925"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11011389">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10793340">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10793340"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10793340"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10793340</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12351308">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11254044">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11254044"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11254044"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11254044</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11065932">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11065932"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11065932"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11065932</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12288020">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/204034">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/173290">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11826208">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11826208"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11826208"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11826208</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples#Legacy213RiverStretch">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/2.1.3/Trecho_Massa_Dagua"/>
-    <edgv:tipoMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/Rio"/>
-    <rdfs:label xml:lang="en">Synthetic ET-EDGV 2.1.3 river stretch</rdfs:label>
-    <rdfs:comment xml:lang="en">Not from the BC250 data: a test individual for the 2.1.3 -&gt; 3.0 mapping.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10097986">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10097986"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10097986"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10097986</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12115448">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12115448"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12115448"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>12115448</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10097986">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11677730">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/150925">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11869021">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10835516">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/191187">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa da Água Limpa</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/150925"/>
+    <rdfs:label xml:lang="pt">Lagoa do Cedro</rdfs:label>
+    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/191187"/>
     <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/150925"/>
+    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/191187"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples#classification-204034">
+    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#ExternalClassification"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-19T07:22:01+00:00</prov:generatedAtTime>
+    <prov:wasDerivedFrom rdf:resource="https://sws.geonames.org/7571577/about.rdf"/>
+    <prov:wasDerivedFrom rdf:resource="https://www.wikidata.org/w/index.php?title=Q10315820&amp;oldid=2119910239"/>
+    <wbo:geonamesFeature rdf:resource="https://sws.geonames.org/7571577/"/>
+    <wbo:geonamesFeatureCode rdf:resource="https://www.geonames.org/ontology#H.RSV"/>
+    <wbo:wikidataClass rdf:resource="http://www.wikidata.org/entity/Q131681"/>
+    <wbo:wikidataClass rdf:resource="http://www.wikidata.org/entity/Q23397"/>
+    <wbo:wikidataItem rdf:resource="http://www.wikidata.org/entity/Q10315820"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12086320">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11826208">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12116806">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/191187">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/173290">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11793553">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -998,195 +1316,13 @@
     <wbo:ibgeFeatureId>15859953</wbo:ibgeFeatureId>
     <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10912785">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="https://w3id.org/fair-bc250-mg/ontology"/>
+    <rdfs:label xml:lang="en">Example water features of Minas Gerais (BC250)</rdfs:label>
+    <rdfs:comment xml:lang="en">6 real water features with all their polygons and drainage lines, copied from data/processed/waterbodies_mg.ttl without the wbo classes the converter asserts (a reasoner infers them) and without WKT literals (geo:wktLiteral is not an OWL 2 datatype).</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10721368">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10721368"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10721368"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10721368</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11357694">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12115448">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/15889708">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/15889708"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.15889708"/>
-    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173986"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>15889708</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12276266">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12276266"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12276266"/>
-    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/222667"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>12276266</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/10912785">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/10912785"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.10912785"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>10912785</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/15889707">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/15889707"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.15889707"/>
-    <edgv:dentroDeMassaDagua rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/173986"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>15889707</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/9349075">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/9349075"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.9349075"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>9349075</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10793340">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10721368">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11869021">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/191187">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11357694">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11357694"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11357694"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11357694</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12086320">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12086320"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12086320"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>12086320</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9984525">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature/191187">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/ontology#WaterFeature"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Lagoa do Cedro</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/feature-geometry/191187"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <wbo:hasPart rdf:resource="https://w3id.org/fair-bc250-mg/waterbody/191187"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9860998">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12351308">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -1198,143 +1334,37 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11395320">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11395320">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11395320"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11395320"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11395320</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/11793553">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/11793553"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.11793553"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>11793553</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/191187">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12116806">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12116806"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12116806"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>12116806</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10166300">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11677730">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9337770">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10835516">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/ontology/examples">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
-    <owl:imports rdf:resource="https://w3id.org/fair-bc250-mg/ontology"/>
-    <rdfs:label xml:lang="en">Example water features of Minas Gerais (BC250)</rdfs:label>
-    <rdfs:comment xml:lang="en">6 real water features with all their polygons and drainage lines, copied from data/processed/waterbodies_mg.ttl without the wbo classes the converter asserts (a reasoner infers them) and without WKT literals (geo:wktLiteral is not an OWL 2 datatype).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/173290">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11395867">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9349075">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11287232">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11395320">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage/12143554">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdf:type rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Trecho_Drenagem"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label xml:lang="pt">Rio Matipó</rdfs:label>
-    <geo:hasGeometry rdf:resource="https://w3id.org/fair-bc250-mg/drainage-geometry/12143554"/>
-    <geo:sfWithin rdf:resource="http://www.wikidata.org/entity/Q39109"/>
-    <prov:wasDerivedFrom rdf:resource="https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=CCAR%3ABC250_2025_hid_trecho_drenagem_l&amp;featureID=BC250_2025_hid_trecho_drenagem_l.12143554"/>
-    <edgv:encoberto rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:encoberto>
-    <edgv:geometriaAproximada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</edgv:geometriaAproximada>
-    <edgv:nome>Rio Matipó</edgv:nome>
-    <edgv:regime rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/Permanente"/>
-    <edgv:tipoTrechoDrenagem rdf:resource="https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/CursoDagua"/>
-    <wbo:ibgeFeatureId>12143554</wbo:ibgeFeatureId>
-    <wbo:isPartOf rdf:resource="https://w3id.org/fair-bc250-mg/feature/173986"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/geometry/150925">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9984525">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10660068">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12275716">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10934562">
+    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/15859953">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -1346,51 +1376,21 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10809177">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11254044">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10943652">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12288020">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/9976425">
+  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/10131152">
     <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
     <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11793553">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/11792632">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/drainage-geometry/12276266">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/fair-bc250-mg/feature-geometry/150925">
-    <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-    <rdf:type rdf:resource="http://www.opengis.net/ont/sf#GeometryCollection"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <scn:escalaPrevista rdf:resource="https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/1-250000"/>
   </rdf:Description>

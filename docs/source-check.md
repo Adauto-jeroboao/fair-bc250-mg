@@ -98,3 +98,15 @@ simplified version of its parts. Release 0.5.9 writes the 8 decimals IBGE publis
 The same script reports a difference in every geometry of release 0.5.8. The location is now computed from the
 IBGE coordinates, so the difference described above for the lines along the border no longer exists: 284 drainage
 lines along the border, and 55 water features made of them, have another relation than in 0.5.8; no water body has.
+
+## Release 0.6.0: municipalities
+
+The 853 municipalities and the relations of the water to them were checked on 2026-12-29:
+
+| Check | Result |
+|---|---|
+| Boundaries: same vertices, same order, same digits as IBGE (`scripts/13_check_geometry.py`) | 853/853 (804,702 vertices) |
+| Union of the municipalities = the IBGE state boundary | yes |
+| Relation of 250 water bodies and 900 drainage lines, recomputed in another way (DE-9IM matrix, and what is left of the geometry without the municipality) | 1,150/1,150 |
+| Wikidata item: type "municipality of Brazil" and the same IBGE code | 853/853 |
+| The eleven queries in Apache Jena Fuseki 6.4.0 and in rdflib | same results (query 05 shows any one name as an example, so that name can differ) |

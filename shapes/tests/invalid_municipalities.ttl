@@ -1,0 +1,37 @@
+@prefix edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/> .
+@prefix escala: <https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix mun: <https://w3id.org/fair-bc250-mg/municipality/> .
+@prefix mungeom: <https://w3id.org/fair-bc250-mg/municipality-geometry/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scn: <https://w3id.org/fair-bc250-mg/scn/> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix wb: <https://w3id.org/fair-bc250-mg/waterbody/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+# Deliberately wrong records: each one must be reported (scripts/05_validate_shacl.py).
+
+# a valid municipality, used by the records below
+mun:3199001 a edgv:Municipio , geo:Feature ; rdfs:label "Teste A"@pt ; edgv:nome "Teste A" ; edgv:geocodigo "3199001" ;
+    geo:sfWithin wd:Q39109 ; geo:hasGeometry mungeom:3199001 ;
+    prov:wasDerivedFrom <https://example.org/wfs?typeNames=CCAR:BC250_2025_lml_municipio_a> .
+mungeom:3199001 a geo:Geometry , sf:Polygon ; scn:escalaPrevista escala:1-250000 ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-19 -44, -19 -43, -18 -43, -19 -44))"^^geo:wktLiteral .
+
+# 1. code of another municipality in the IRI
+mun:3199002 a edgv:Municipio , geo:Feature ; rdfs:label "Teste B"@pt ; edgv:nome "Teste B" ; edgv:geocodigo "3199009" ;
+    geo:sfWithin wd:Q39109 ; geo:hasGeometry mungeom:3199001 ;
+    prov:wasDerivedFrom <https://example.org/wfs?typeNames=CCAR:BC250_2025_lml_municipio_a> .
+# 2. longitude before latitude
+mun:3199003 a edgv:Municipio , geo:Feature ; rdfs:label "Teste C"@pt ; edgv:nome "Teste C" ; edgv:geocodigo "3199003" ;
+    geo:sfWithin wd:Q39109 ; geo:hasGeometry mungeom:3199003 ;
+    prov:wasDerivedFrom <https://example.org/wfs?typeNames=CCAR:BC250_2025_lml_municipio_a> .
+mungeom:3199003 a geo:Geometry , sf:Polygon ; scn:escalaPrevista escala:1-250000 ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-44 -19, -43 -19, -43 -18, -44 -19))"^^geo:wktLiteral .
+# 3. within two municipalities
+wb:990003 geo:sfWithin mun:3199001 , mun:3199003 .
+# 4. within one municipality and intersecting another
+wb:990004 geo:sfWithin mun:3199001 ; geo:sfIntersects mun:3199003 .
+# 5. a municipality that is not in the data
+wb:990005 geo:sfIntersects mun:3199099 .

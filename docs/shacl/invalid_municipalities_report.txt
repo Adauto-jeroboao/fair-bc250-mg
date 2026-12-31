@@ -1,0 +1,44 @@
+Validation Report
+Conforms: False
+Results (5):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class edgv:Municipio ; sh:message Literal("sfIntersects must point to a municipality of the data.") ; sh:path geo:sfIntersects ]
+	Focus Node: wb:990005
+	Value Node: mun:3199099
+	Result Path: geo:sfIntersects
+	Message: sfIntersects must point to a municipality of the data.
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:message Literal("sfIntersects is stated only when no municipality holds the whole resource.") ; sh:path geo:sfIntersects ]
+	Focus Node: wb:990004
+	Result Path: geo:sfIntersects
+	Message: sfIntersects is stated only when no municipality holds the whole resource.
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("Within exactly one municipality of the data (a municipality itself is within Minas Gerais).") ; sh:or ( [ sh:class edgv:Municipio ] [ sh:in ( wd:Q39109 ) ] ) ; sh:path geo:sfWithin ]
+	Focus Node: wb:990003
+	Result Path: geo:sfWithin
+	Message: Within exactly one municipality of the data (a municipality itself is within Minas Gerais).
+Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#NodeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:node wbs:MunicipioGeometryShape ; sh:path geo:hasGeometry ]
+	Focus Node: mun:3199003
+	Value Node: mungeom:3199003
+	Result Path: geo:hasGeometry
+	Message: Value does not conform to Shape wbs:MunicipioGeometryShape. See details for more information.
+	Details:
+		Constraint Violation in PatternConstraintComponent (http://www.w3.org/ns/shacl#PatternConstraintComponent):
+			Severity: sh:Violation
+			Source Shape: [ sh:datatype geo:wktLiteral ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path geo:asWKT ; sh:pattern Literal("^<http://www\.opengis\.net/def/crs/EPSG/0/4674> (POLYGON \(\(|MULTIPOLYGON \(\(\()-(1[3-9]|2[0-4])(\.[0-9]+)? -(39|4[0-9]|5[0-2])(\.[0-9]+)?[ ,)]") ]
+			Focus Node: mungeom:3199003
+			Value Node: Literal("<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-44 -19, -43 -19, -43 -18, -44 -19))", datatype=geo:wktLiteral)
+			Result Path: geo:asWKT
+			Message: asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: wbs:MunicipioShape
+	Focus Node: mun:3199002
+	Value Node: Literal("3199009")
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("The IRI must end with the IBGE code of the municipality.") ; sh:prefixes wbs:prefixes ; sh:select Literal("SELECT $this ?value WHERE { $this edgv:geocodigo ?value . FILTER (!STRENDS(STR($this), CONCAT("/", ?value))) }") ]
+	Message: The IRI must end with the IBGE code of the municipality.

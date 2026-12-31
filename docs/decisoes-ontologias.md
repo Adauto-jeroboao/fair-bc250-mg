@@ -3,8 +3,8 @@
 **Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
 **Autor:** Felipe Torres Schowantz (orientação: coordenador do projeto)
 **Origem:** extensão do projeto da disciplina FAIR Data, Universidade de Twente
-**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.5.9 e à camada `edgv` 0.2.1
-(localização em Minas Gerais calculada por feição, seção 11.6; rios completos no estado, seção 11.7; coordenadas com as 8 casas do IBGE, seção 11.6). As versões publicadas estão arquivadas no Zenodo, DOI
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.6.0 e à camada `edgv` 0.3.0
+(localização em Minas Gerais calculada por feição, seção 11.6; rios completos no estado, seção 11.7; coordenadas com as 8 casas do IBGE, seção 11.6; municípios, seção 11.8). As versões publicadas estão arquivadas no Zenodo, DOI
 [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962) (todas as versões; a última publicada
 é a 0.5.9, [10.5281/zenodo.25746703](https://doi.org/10.5281/zenodo.25746703)).
 
@@ -665,6 +665,27 @@ dados, com `owl:deprecated` e `dct:isReplacedBy` para a feição que as contém.
 | Massa_Dagua | 1.589 | 18 | 0 | 1.607 |
 | Trecho_Drenagem | 23.402 | 1.296 | 306 | 25.004 |
 | Feição hídrica | 3.368 | 179 | 92 | 3.639 |
+
+### 11.8 Municípios: classe da norma e relação calculada (versão 0.6.0)
+
+**Classe.** A ET-EDGV 3.0 tem a classe `Municipio` (1.4.14), especialização de `Area_Politico_Administrativa` (1.4.7),
+com `geocodigo` obrigatório. As duas foram codificadas na camada `edgv`, com o texto da norma. O IRI de cada município
+usa o código do IBGE (`municipality/3106200` é Belo Horizonte), que é a chave única definida pela própria norma.
+
+**Relação.** A norma não associa `Municipio` às classes de hidrografia. Por isso não foi criada uma propriedade nova: são
+usadas as mesmas do GeoSPARQL que já ligam os dados ao estado. O recurso inteiro num município tem `geo:sfWithin`; os
+demais têm `geo:sfIntersects` com cada município que contém um pedaço deles. Um rio que serve de divisa intersecta os
+dois municípios.
+
+**Contatos mínimos.** Onde um rio encontra a divisa, os dois desenhos do IBGE diferem por milímetros: 641 pedaços de
+linha têm 10 cm ou menos. Pedaços com menos de cerca de 1 m são ignorados, valor muito abaixo da precisão da escala
+1:250.000. Sem essa regra, o Rio das Velhas passaria também por Buritizeiro.
+
+**Ligação externa.** O item do Wikidata vem do código do IBGE (propriedade P1585), e não do nome. Os 853 foram conferidos:
+todos são do tipo "município do Brasil" e têm o mesmo código.
+
+**Arquivo separado.** Os municípios ficam em `data/processed/municipalities_mg.ttl`, para que o arquivo das massas d'água
+não mude e continue abaixo do limite de tamanho do GitHub.
 
 ## 12. Achados de qualidade nos dados de origem
 

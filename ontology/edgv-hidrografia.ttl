@@ -39,15 +39,15 @@
 
 <https://w3id.org/fair-bc250-mg/edgv>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/edgv/0.2.1> ;
-    owl:versionInfo "0.2.1 - review fixes: note on the salinity threshold, 'reservoirs' in the Massa_Dagua definition, scope note on regime, standard scales scheme labelled like the other schemes, header and description made accurate; 0.2.0 - geometry primitive of each class stated as an axiom (geo:hasGeometry); English definitions; standard scales of systematic mapping (Decreto-Lei 243/1967)" ;
-    owl:priorVersion <https://w3id.org/fair-bc250-mg/edgv/0.2.0> ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/edgv/0.3.0> ;
+    owl:versionInfo "0.3.0 - Municipio and its superclass Area_Politico_Administrativa (category 1.4) and geocodigo, to cross the hydrography with the municipalities; 0.2.1 - review fixes: note on the salinity threshold, 'reservoirs' in the Massa_Dagua definition, scope note on regime, standard scales scheme labelled like the other schemes, header and description made accurate; 0.2.0 - geometry primitive of each class stated as an axiom (geo:hasGeometry); English definitions; standard scales of systematic mapping (Decreto-Lei 243/1967)" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/edgv/0.2.1> ;
     rdfs:label "ET-EDGV 3.0 hydrography (machine-readable subset)"@en ,
                "ET-EDGV 3.0 Hidrografia (subconjunto legível por máquina)"@pt ;
-    dct:description "OWL and SKOS encoding of the ET-EDGV 3.0 hydrography classes Massa_Dagua, Trecho_Drenagem, Barragem, Canal_Vala, Canal, Vala and Ilha, their abstract superclasses and code lists, with the ET-EDGV 2.1.3 terms they replaced. It also encodes the standard scales of Brazilian systematic mapping (Decreto-Lei 243/1967, Art. 8)."@en ;
+    dct:description "OWL and SKOS encoding of the ET-EDGV 3.0 hydrography classes Massa_Dagua, Trecho_Drenagem, Barragem, Canal_Vala, Canal, Vala and Ilha, their abstract superclasses and code lists, and of the class Municipio, with the ET-EDGV 2.1.3 terms they replaced. It also encodes the standard scales of Brazilian systematic mapping (Decreto-Lei 243/1967, Art. 8)."@en ;
     dct:creator "Felipe Torres Schowantz" ;
     dct:created "2026-12-04"^^xsd:date ;
-    dct:modified "2026-12-18"^^xsd:date ;
+    dct:modified "2026-12-29"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "ET-EDGV 3.0, 1a Parte, Anexos A and B (CONCAR, 2017)" ,
                "ET-ADGV 3.0 (DSG, 2018)" , "ET-ADGV 2.1.3 (DSG, 2011)" .
@@ -99,6 +99,8 @@ sf:Point a owl:Class ; rdfs:subClassOf geo:Geometry ;
     rdfs:label "Point"@en , "Ponto"@pt ; rdfs:isDefinedBy <http://www.opengis.net/ont/sf> .
 sf:LineString a owl:Class ; rdfs:subClassOf geo:Geometry ;
     rdfs:label "Line string"@en , "Linha"@pt ; rdfs:isDefinedBy <http://www.opengis.net/ont/sf> .
+sf:MultiPolygon a owl:Class ; rdfs:subClassOf geo:Geometry ; rdfs:label "MultiPolygon"@en ;
+    rdfs:isDefinedBy <http://www.opengis.net/ont/sf> .
 sf:Polygon a owl:Class ; rdfs:subClassOf geo:Geometry ;
     rdfs:label "Polygon"@en , "Polígono"@pt ; rdfs:isDefinedBy <http://www.opengis.net/ont/sf> .
 [] a owl:AllDisjointClasses ; owl:members ( sf:Point sf:LineString sf:Polygon ) .
@@ -227,6 +229,27 @@ edgv:Ilha a owl:Class ;
         [ a owl:Restriction ; owl:onProperty geo:hasGeometry ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass [ a owl:Class ; owl:unionOf ( sf:Point sf:Polygon ) ] ] .
 
+# Limites e Localidades (category 1.4): only what the municipalities need
+edgv:Area_Politico_Administrativa a owl:Class ;
+    rdfs:subClassOf geo:Feature ;
+    rdfs:label "Área político-administrativa"@pt , "Political-administrative area"@en ;
+    skos:notation "1.4.7" ;
+    skos:definition "Área político-administrativa compreende o país, os estados federados, os municípios, os territórios federais e distritos."@pt ;
+    skos:scopeNote "Abstract superclass: gives nome and geometriaAproximada to Municipio."@en ;
+    skos:editorialNote "[ANEXOS] 1.4.7, PDF p.31" .
+
+edgv:Municipio a owl:Class ;
+    rdfs:subClassOf edgv:Area_Politico_Administrativa ;
+    rdfs:label "Município"@pt , "Municipality"@en ;
+    skos:notation "1.4.14" ;
+    skos:definition "Município é um polígono referente à unidade político-administrativa, criada através de leis ordinárias das Assembléias Legislativas de cada Unidade da Federação."@pt ;
+    skos:scopeNote "Geometry: polygon. A municipality made of separate areas is a multipolygon in BC250. ET-EDGV states no association between Municipio and the hydrography classes: the relation in the data is geo:sfWithin or geo:sfIntersects, computed from the geometries."@en ;
+    skos:editorialNote "[ANEXOS] 1.4.14, PDF p.34; [ADGV213] PDF p.194" ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty edgv:geocodigo ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty geo:hasGeometry ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass [ a owl:Class ; owl:unionOf ( sf:Polygon sf:MultiPolygon ) ] ] .
+
 [] a owl:AllDisjointClasses ;
     owl:members ( edgv:Massa_Dagua edgv:Trecho_Drenagem edgv:Barragem edgv:Canal_Vala edgv:Ilha ) .
 
@@ -248,6 +271,14 @@ edgv:geometriaAproximada a owl:DatatypeProperty ;
     rdfs:label "geometria aproximada"@pt , "approximate geometry"@en ;
     skos:definition "Indica que a geometria adquirida é aproximada em relação à escala prevista para o produto cartográfico."@pt ;
     skos:editorialNote "[ANEXOS] PDF p.23 and p.27" .
+
+edgv:geocodigo a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain edgv:Municipio ;
+    rdfs:range xsd:string ;
+    rdfs:label "geocódigo"@pt , "IBGE geographic code"@en ;
+    skos:definition "Indica o código criado pelo IBGE para identificar as unidades político-administrativas da Divisão Territorial Brasileira, compondo chave única das unidades de coleta, apuração e disseminação de dados estatísticos e territoriais."@pt ;
+    skos:scopeNote "Alfanumérico (15). Municipalities have 7 digits; the first two are the state (31 = Minas Gerais)."@en ;
+    skos:editorialNote "[ANEXOS] PDF p.34" .
 
 edgv:tipoMassaDagua a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:domain edgv:Massa_Dagua ;

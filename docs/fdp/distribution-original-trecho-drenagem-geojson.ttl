@@ -11,9 +11,9 @@
         dcat:Resource ;
     rdfs:label "Original IBGE drainage lines that cross the Minas Gerais water bodies, features unchanged (GeoJSON)" ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
-    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.9/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l.xsd> ;
+    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.6.0/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l.xsd> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/GEOJSON> ;
-    dct:hasVersion "0.5.9" ;
+    dct:hasVersion "0.6.0" ;
     dct:identifier "https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-geojson" ;
     dct:isPartOf <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/dataset-waterbodies-mg.ttl> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -22,15 +22,15 @@
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "a4eb4aecac464c21dbfac4f56638bd87b9db6b989fae9064a94076fdf5c9fe51"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.9/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson> ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson> ;
     dcat:byteSize "31159614"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-geojson> ;
     dcat:mediaType "application/geo+json" ;
-    dcat:version "0.5.9" ;
+    dcat:version "0.6.0" ;
     prov:wasDerivedFrom <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> ;
     fdp-o:metadataIdentifier <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-original-trecho-drenagem-geojson.ttl#identifier> ;
-    fdp-o:metadataIssued "2026-12-29T00:00:00+00:00"^^xsd:dateTime ;
-    fdp-o:metadataModified "2026-12-29T00:00:00+00:00"^^xsd:dateTime .
+    fdp-o:metadataIssued "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    fdp-o:metadataModified "2026-12-31T00:00:00+00:00"^^xsd:dateTime .
 
 <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-original-trecho-drenagem-geojson.ttl#identifier> a <http://purl.org/spar/datacite/Identifier> ;
     dct:identifier "https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-original-trecho-drenagem-geojson.ttl" .

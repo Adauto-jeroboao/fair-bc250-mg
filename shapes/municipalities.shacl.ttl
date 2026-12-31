@@ -1,0 +1,83 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix geo:    <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:     <http://www.opengis.net/ont/sf#> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix edgv:   <https://w3id.org/fair-bc250-mg/edgv/3.0/> .
+@prefix scn:    <https://w3id.org/fair-bc250-mg/scn/> .
+@prefix escala: <https://w3id.org/fair-bc250-mg/scn/Escala_Padrao/> .
+@prefix wbs:    <https://w3id.org/fair-bc250-mg/shapes#> .
+
+# SHACL shapes for data/processed/municipalities_mg.ttl: the municipalities of Minas
+# Gerais and the relation of the hydrography to them (scripts/14_municipalities.py).
+# Run: python scripts/05_validate_shacl.py --municipalities
+
+<https://w3id.org/fair-bc250-mg/shapes/municipalities>
+    a owl:Ontology ;
+    rdfs:label "SHACL shapes for the municipalities of Minas Gerais"@en ;
+    owl:versionInfo "0.6.0" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> .
+
+wbs:prefixes
+    sh:declare [ sh:prefix "geo" ; sh:namespace "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ] ,
+               [ sh:prefix "edgv" ; sh:namespace "https://w3id.org/fair-bc250-mg/edgv/3.0/"^^xsd:anyURI ] .
+
+wbs:MunicipioShape
+    a sh:NodeShape ;
+    sh:targetClass edgv:Municipio ;
+    rdfs:label "Municipio (municipality)"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/municipality/31[0-9]{5}$" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "pt" ) ] ;
+    sh:property [ sh:path edgv:nome ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 80 ] ;
+    sh:property [ sh:path edgv:geocodigo ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^31[0-9]{5}$" ;
+        sh:message "A municipality of Minas Gerais has one IBGE code of 7 digits that starts with 31." ] ;
+    sh:property [ sh:path edgv:geometriaAproximada ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path geo:sfWithin ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue wd:Q39109 ] ;
+    sh:property [ sh:path geo:hasGeometry ; sh:minCount 1 ; sh:maxCount 1 ; sh:node wbs:MunicipioGeometryShape ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "BC250_2025_lml_municipio_a" ] ;
+    sh:property [ sh:path skos:exactMatch ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The IRI must end with the IBGE code of the municipality." ;
+        sh:prefixes wbs:prefixes ;
+        sh:select """SELECT $this ?value WHERE { $this edgv:geocodigo ?value . FILTER (!STRENDS(STR($this), CONCAT("/", ?value))) }"""
+    ] .
+
+wbs:MunicipioGeometryShape
+    a sh:NodeShape ;
+    rdfs:label "Geometry of a municipality"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue geo:Geometry ] ;
+    sh:xone ( [ sh:property [ sh:path rdf:type ; sh:hasValue sf:Polygon ] ] [ sh:property [ sh:path rdf:type ; sh:hasValue sf:MultiPolygon ] ] ) ;
+    sh:property [ sh:path geo:asWKT ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype geo:wktLiteral ;
+        sh:pattern "^<http://www\\.opengis\\.net/def/crs/EPSG/0/4674> (POLYGON \\(\\(|MULTIPOLYGON \\(\\(\\()-(1[3-9]|2[0-4])(\\.[0-9]+)? -(39|4[0-9]|5[0-2])(\\.[0-9]+)?[ ,)]" ;
+        sh:message "asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order." ] ;
+    sh:property [ sh:path scn:escalaPrevista ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue escala:1-250000 ] .
+
+# Relation of a water body, drainage line or water feature to the municipalities
+wbs:MunicipalityWithinShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf geo:sfWithin ;
+    rdfs:label "Within a municipality"@en ;
+    sh:property [ sh:path geo:sfWithin ; sh:maxCount 1 ;
+        sh:or ( [ sh:class edgv:Municipio ] [ sh:in ( wd:Q39109 ) ] ) ;
+        sh:message "Within exactly one municipality of the data (a municipality itself is within Minas Gerais)." ] ;
+    sh:property [ sh:path geo:sfIntersects ; sh:maxCount 0 ;
+        sh:message "sfIntersects is stated only when no municipality holds the whole resource." ] .
+
+wbs:MunicipalityIntersectsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf geo:sfIntersects ;
+    rdfs:label "Intersects municipalities"@en ;
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/(waterbody|drainage|feature)/d?[0-9]+$" ;
+    sh:property [ sh:path geo:sfIntersects ; sh:class edgv:Municipio ;
+        sh:message "sfIntersects must point to a municipality of the data." ] .

@@ -27,8 +27,9 @@
       continuous topographic base at 1:250,000 (<abbr title="Base Cartográfica Contínua">BC250</abbr>, 2025 edition),
       converted to linked data that follow the Brazilian vector data standard ET-EDGV 3.0, with an application
       ontology that turns "a Massa_Dagua whose tipoMassaDagua is Lago ou lagoa" into simply a <code>wbo:Lake</code>
-      and groups the polygons and lines of one river or lake into a single water feature. Features are linked to
-      Wikidata and GeoNames, and every record points back to the IBGE web service it came from.
+      and groups the polygons and lines of one river or lake into a single water feature. The water is related to
+      the 853 municipalities of the state, features are linked to Wikidata and GeoNames, and every record points back
+      to the IBGE web service it came from.
       Code and data: <a href="https://github.com/Adauto-jeroboao/fair-bc250-mg">github.com/Adauto-jeroboao/fair-bc250-mg</a>.
       Dataset DOI: <a href="https://doi.org/10.5281/zenodo.25374962">10.5281/zenodo.25374962</a>.
       License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (source data © IBGE).
@@ -36,18 +37,21 @@
     <details>
       <summary>How this page works</summary>
       <p>
-        When the page opens, your browser downloads the dataset and its two ontologies as Turtle files
-        from the project's GitHub repository (about 74 MB, then cached) and loads them into
+        When the page opens, your browser downloads the water, the municipalities and the two ontologies as Turtle files
+        from the project's GitHub repository (about 91 MB, then cached) and loads them into
         <a href="https://github.com/oxigraph/oxigraph">Oxigraph</a>, a SPARQL 1.1 engine compiled to WebAssembly.
         Every query runs on your own computer; nothing is sent anywhere. Geometries are GeoSPARQL WKT literals in
         SIRGAS 2000 (EPSG:4674, latitude–longitude order), drawn with <a href="https://leafletjs.com/">Leaflet</a>
-        on an OpenStreetMap background. Any result column holding <code>geo:wktLiteral</code> values appears on the map.
+        on an OpenStreetMap background. Any result column holding <code>geo:wktLiteral</code> values appears on the map;
+        a column with <code>outline</code> in its name is drawn as an outline under the water.
       </p>
       <p>
         Location: a resource is linked to Minas Gerais (<code>wd:Q39109</code>) by <code>geo:sfWithin</code> when it lies
         entirely in the state, and by <code>geo:sfIntersects</code> only when it is <em>not</em> entirely within it (it crosses
         the border). To find everything in or touching Minas Gerais, use the path
-        <code>geo:sfWithin|geo:sfIntersects</code>.
+        <code>geo:sfWithin|geo:sfIntersects</code>. The same two properties relate the water to each municipality
+        (<code>mun:</code> plus its IBGE code): <code>geo:sfWithin</code> the one that holds it entirely, otherwise
+        <code>geo:sfIntersects</code> each one that holds a piece of it.
       </p>
       <p>
         Tips: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs the query. Common prefixes (<code>wbo:</code>, <code>edgv:</code>,
@@ -74,11 +78,18 @@
     </div>
     <p id="example-desc" class="desc"></p>
     <div id="param-row" class="field param" hidden>
-      <label id="param-label" for="param">Name</label>
-      <input id="param" type="text" autocomplete="off" spellcheck="false">
-      <span class="hint">Press Enter to run with this name.</span>
+      <span id="param-field" class="field-part">
+        <label id="param-label" for="param">Name</label>
+        <input id="param" type="text" autocomplete="off" spellcheck="false">
+      </span>
+      <span id="param2-field" class="field-part" hidden>
+        <label id="param2-label" for="param2">Second name</label>
+        <input id="param2" type="text" autocomplete="off" spellcheck="false">
+      </span>
+      <span class="hint">Press Enter to run with the new name.</span>
       <datalist id="list-rivers"></datalist>
       <datalist id="list-linked"></datalist>
+      <datalist id="list-municipalities"></datalist>
     </div>
     <label for="editor" class="sr-only">SPARQL query</label>
     <textarea id="editor" rows="16" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"

@@ -4,6 +4,25 @@ Releases of this repository (data, ontologies, pipeline and metadata). The ontol
 also recorded in `owl:versionInfo` of `ontology/wbmg.ttl`. Releases are archived on Zenodo under
 the concept DOI [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962).
 
+## 0.6.0 (2026-12-31)
+
+Application ontology `wbmg` 0.6.0 (notes and mappings), ET-EDGV layer `edgv` 0.3.0.
+
+- **Municipalities.** `scripts/14_municipalities.py` (new) writes `data/processed/municipalities_mg.ttl`: the 853
+  municipalities of Minas Gerais from the IBGE layer `CCAR:BC250_2025_lml_municipio_a` (code, name, boundary), each with
+  its Wikidata item (matched by the IBGE code), and the relation of every water body, drainage line and water feature to
+  them (`geo:sfWithin` or `geo:sfIntersects`). `waterbodies_mg.ttl` is unchanged.
+- **Query templates.** Five new queries (07 to 11) cross the water with the municipalities. They and query 03 are templates
+  with one line to change. The documentation shows each question, query and result together, and the full results are
+  in `queries/results/`.
+- **ET-EDGV.** `edgv:Municipio`, `edgv:Area_Politico_Administrativa` and `edgv:geocodigo` (category 1.4) encoded from the
+  specification.
+- **Checks.** Own SHACL shapes for the municipalities, with records that must fail; `13_check_geometry.py` also compares
+  the municipal boundaries with IBGE, digit by digit.
+- **Fuseki.** The command in the README has a new option. Fuseki 6.4.0 replaces `geo:sfWithin` and `geo:sfIntersects` with
+  its own spatial functions, so without the option a query that uses them finds nothing.
+- The query page has the new queries and draws the municipal boundaries.
+
 ## 0.5.9 (2026-12-29)
 
 Application ontology `wbmg` 0.5.9 (notes only), ET-EDGV layer `edgv` 0.2.1.

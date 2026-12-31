@@ -19,6 +19,8 @@ const FILES = [
     { name: "waterbodies_mg.ttl", path: "data/processed/waterbodies_mg.ttl", what: "data" },
     { name: "wbmg.ttl", path: "ontology/wbmg.ttl", what: "application ontology" },
     { name: "edgv-hidrografia.ttl", path: "ontology/edgv-hidrografia.ttl", what: "ET-EDGV ontology" },
+    // Optional: releases made before the municipalities were added do not have this file.
+    { name: "municipalities_mg.ttl", path: "data/processed/municipalities_mg.ttl", what: "municipalities", optional: true },
 ];
 const PROJECT_NS = "https://w3id.org/fair-bc250-mg/";
 const WKT_DATATYPE = "http://www.opengis.net/ont/geosparql#wktLiteral";
@@ -30,7 +32,8 @@ const $ = (id) => document.getElementById(id);
 const el = {
     progress: $("progress"), statusText: $("status-text"), source: $("data-source"),
     example: $("example"), exampleDesc: $("example-desc"),
-    paramRow: $("param-row"), paramLabel: $("param-label"), param: $("param"),
+    paramRow: $("param-row"),
+    params: ["param", "param2"].map((id) => ({ field: $(`${id}-field`), label: $(`${id}-label`), input: $(id) })),
     editor: $("editor"), run: $("run"), stop: $("stop"), copyLink: $("copy-link"),
     summary: $("result-summary"), csv: $("download-csv"), table: $("results-table"),
     mapNote: $("map-note"),
@@ -134,9 +137,10 @@ async function download() {
         const pct = total && got <= total ? got / total : null;
         setStatus(`Downloading the data… ${mb(got)}`, { busy: true, value: pct });
     };
-    return Promise.all(FILES.map(async (f, i) => {
+    const files = await Promise.all(FILES.map(async (f, i) => {
         const url = BASE + f.path;
         const res = await fetch(url);
+        if (res.status === 404 && f.optional) return null;
         if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
         totals[i] = Number(res.headers.get("Content-Length")) || 0;
         const reader = res.body.getReader();
@@ -153,6 +157,7 @@ async function download() {
         for (const c of chunks) { bytes.set(c, offset); offset += c.length; }
         return { name: f.name, url, bytes };
     }));
+    return files.filter(Boolean);
 }
 
 async function loadStore() {
@@ -177,7 +182,13 @@ let rowLayers = new Map(); // row index -> array of layers
 const STYLE = {
     polygon: { color: "#2251ff", weight: 2, fillColor: "#2251ff", fillOpacity: 0.4 },
     line: { color: "#2251ff", weight: 2.5, opacity: 0.9 },
+    // The faint fill makes the inside of an outline answer to the mouse.
+    outline: { color: "#051c2c", weight: 1.5, fillColor: "#051c2c", fillOpacity: 0.03 },
 };
+
+// A geometry column named ?outline (or ?municipalityOutline, ...) is drawn as an outline
+// under the other shapes, for areas such as municipalities.
+const isOutlineVar = (name) => /outline/i.test(name);
 
 function flatten(geom, out = []) {
     if (!geom) return out;
@@ -192,11 +203,19 @@ function isWktTerm(name, term) {
     return /wkt/i.test(name) && /^\s*(<[^>]*>\s*)?[A-Za-z]+\s*(Z|M|ZM)?\s*\(/.test(term.value);
 }
 
-function rowLabel(vars, row) {
-    const named = vars.find((v) => /name|label/i.test(v) && row[v] && row[v].type === "literal");
+// The identifier shown for a shape: the first IRI of its row, or for an outline the
+// municipality's when the row has one.
+function rowIri(vars, row, outline) {
+    const iris = vars.filter((v) => row[v] && row[v].type === "uri").map((v) => row[v].value);
+    return (outline && iris.find((iri) => iri.startsWith(PREFIXES.mun))) || iris[0] || null;
+}
+
+function rowLabel(vars, row, outline) {
+    const literal = (pattern) => vars.find((v) => pattern.test(v) && row[v] && row[v].type === "literal");
+    const named = (outline && literal(/municipality(Name|Label)?$/i)) || literal(/name|label/i);
     if (named) return row[named].value;
-    const iri = vars.find((v) => row[v] && row[v].type === "uri");
-    return iri ? shorten(row[iri].value) : "";
+    const iri = rowIri(vars, row, outline);
+    return iri ? shorten(iri) : "";
 }
 
 function drawMap(vars, rows) {
@@ -207,20 +226,21 @@ function drawMap(vars, rows) {
         el.mapNote.textContent = "No geometry in these results. A column with geo:wktLiteral values (e.g. ?wkt) is drawn on the map.";
         return 0;
     }
-    const iriVar = vars.find((v) => rows.some((r) => r[v] && r[v].type === "uri"));
     resultLayer = L.featureGroup();
+    const outlineLayer = L.featureGroup(); // only used to know where the outlines are
     let drawn = 0, failed = 0;
-    rows.forEach((row, index) => {
-        for (const v of wktVars) {
+    // Outlines go first: on the canvas later shapes lie on top and get the clicks.
+    const drawRows = (geometryVars, outline) => rows.forEach((row, index) => {
+        for (const v of geometryVars) {
             if (!isWktTerm(v, row[v])) continue;
             let geom;
             try { geom = parseWkt(row[v].value); } catch { failed++; continue; }
-            const label = rowLabel(vars, row);
-            const iri = iriVar && row[iriVar] ? row[iriVar].value : null;
+            const label = rowLabel(vars, row, outline);
+            const iri = rowIri(vars, row, outline);
             for (const g of flatten(geom)) {
                 const isLine = /LineString/.test(g.type);
                 const layer = L.geoJSON(g, {
-                    style: isLine ? STYLE.line : STYLE.polygon,
+                    style: outline ? STYLE.outline : isLine ? STYLE.line : STYLE.polygon,
                     pointToLayer: (_, latlng) => L.circleMarker(latlng, { radius: 5, ...STYLE.polygon }),
                 });
                 // Leaflet inserts string content as HTML: pass a text node, since the
@@ -228,16 +248,23 @@ function drawMap(vars, rows) {
                 if (label) layer.bindTooltip(document.createTextNode(label), { sticky: true });
                 layer.bindPopup(() => popupContent(label, iri));
                 layer.addTo(resultLayer);
+                if (outline) layer.addTo(outlineLayer);
                 if (!rowLayers.has(index)) rowLayers.set(index, []);
                 rowLayers.get(index).push(layer);
                 drawn++;
             }
         }
     });
+    const outlineVars = wktVars.filter(isOutlineVar);
+    drawRows(outlineVars, true);
+    drawRows(wktVars.filter((v) => !isOutlineVar(v)), false);
     resultLayer.addTo(map);
-    if (drawn) map.fitBounds(resultLayer.getBounds(), { padding: [20, 20], maxZoom: 14 });
+    // With outlines, show their area: a river can run far beyond the municipality asked for.
+    const focus = outlineLayer.getLayers().length ? outlineLayer : resultLayer;
+    if (drawn) map.fitBounds(focus.getBounds(), { padding: [20, 20], maxZoom: 14 });
     el.mapNote.textContent = `${fmt(drawn)} geometr${drawn === 1 ? "y" : "ies"} drawn from ${wktVars.map((v) => "?" + v).join(", ")}` +
-        (failed ? ` (${failed} could not be read)` : "") + ". Click a shape for its identifier.";
+        (failed ? ` (${failed} could not be read)` : "") +
+        (outlineVars.length ? ", with the outlines in navy" : "") + ". Click a shape for its identifier.";
     return drawn;
 }
 
@@ -445,13 +472,14 @@ async function stop() {
 function describe(iri) {
     el.example.value = "";
     showExample(null);
+    const geometry = iri.startsWith(PREFIXES.mun) ? "?outline" : "?wkt";
     el.editor.value =
 `# Everything the data say about one resource (outgoing and incoming triples)
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 
-SELECT ?direction ?property ?value ?wkt WHERE {
+SELECT ?direction ?property ?value ${geometry} WHERE {
   { <${iri}> ?property ?value . BIND ("out" AS ?direction)
-    OPTIONAL { ?value geo:asWKT ?wkt } }
+    OPTIONAL { ?value geo:asWKT ${geometry} } }
   UNION
   { ?value ?property <${iri}> . BIND ("in" AS ?direction) }
 }
@@ -464,21 +492,24 @@ LIMIT 1000`;
 // ---------------------------------------------------------------- examples
 function showExample(ex) {
     el.exampleDesc.textContent = ex ? ex.description : "Your own query. Pick an example to start from one.";
-    if (ex && ex.param) {
-        el.paramRow.hidden = false;
-        el.paramLabel.textContent = ex.param.label;
-        el.param.value = ex.param.default;
-        el.param.setAttribute("list", `list-${ex.param.list}`);
-    } else {
-        el.paramRow.hidden = true;
-    }
+    const exParams = (ex && ex.params) || [];
+    el.paramRow.hidden = !exParams.length;
+    el.params.forEach(({ field, label, input }, i) => {
+        const p = exParams[i];
+        field.hidden = !p;
+        if (!p) return;
+        label.textContent = p.label;
+        input.value = p.default;
+        input.setAttribute("list", `list-${p.list}`);
+    });
     if (ex) el.editor.value = fillTemplate(ex);
 }
 
 function fillTemplate(ex) {
-    const name = ex.param ? (el.param.value.trim() || ex.param.default) : "";
-    // A replacer function, so that "$&", "$'" etc. in the name are not special patterns.
-    return ex.query.replace("{{NAME}}", () => sparqlString(name));
+    // {{NAME}} takes the first field and {{NAME2}} the second. A replacer function, so
+    // that "$&", "$'" etc. in the name are not special patterns.
+    const names = (ex.params || []).map((p, i) => el.params[i].input.value.trim() || p.default);
+    return ex.query.replace(/\{\{NAME(2?)\}\}/g, (_, second) => sparqlString(names[second ? 1 : 0]));
 }
 
 function currentExample() {
@@ -500,11 +531,13 @@ el.example.addEventListener("change", () => {
     showExample(currentExample());
     if (currentExample()) run();
 });
-el.param.addEventListener("change", () => {
-    const ex = currentExample();
-    if (ex) { el.editor.value = fillTemplate(ex); run(); }
-});
-el.param.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.param.dispatchEvent(new Event("change")); } });
+for (const { input } of el.params) {
+    input.addEventListener("change", () => {
+        const ex = currentExample();
+        if (ex) { el.editor.value = fillTemplate(ex); run(); }
+    });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); input.dispatchEvent(new Event("change")); } });
+}
 el.editor.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
 });
@@ -525,13 +558,15 @@ el.copyLink.addEventListener("click", async () => {
     setTimeout(() => (el.copyLink.textContent = "Copy link to this query"), 2500);
 });
 
-// Fill the name suggestions (river names, features with gazetteer links).
+// Fill the name suggestions (river names, features with gazetteer links, municipalities).
 async function fillLists() {
     const lists = {
         rivers: `PREFIX wbo: <${PREFIXES.wbo}> PREFIX rdfs: <${PREFIXES.rdfs}>
                  SELECT DISTINCT ?n WHERE { ?f a wbo:River ; rdfs:label ?n } ORDER BY ?n`,
         linked: `PREFIX wbo: <${PREFIXES.wbo}> PREFIX rdfs: <${PREFIXES.rdfs}>
                  SELECT DISTINCT ?n WHERE { ?f wbo:externalClassification ?c ; rdfs:label ?n } ORDER BY ?n`,
+        municipalities: `PREFIX edgv: <${PREFIXES.edgv}>
+                 SELECT DISTINCT ?n WHERE { ?m edgv:geocodigo ?c ; edgv:nome ?n } ORDER BY ?n`,
     };
     for (const [id, q] of Object.entries(lists)) {
         try {
@@ -569,8 +604,10 @@ async function main() {
         const t1 = performance.now();
         const info = await loadStore();
         const tLoad = performance.now() - t1;
-        setStatus(`Ready: ${fmt(info.triples)} triples from ${FILES.length} files (${mb(totalBytes)}). ` +
-            `Download ${secs(tDownload)}, loading ${secs(tLoad)}.`);
+        setStatus(`Ready: ${fmt(info.triples)} triples from ${fileBytes.length} files (${mb(totalBytes)}). ` +
+            `Download ${secs(tDownload)}, loading ${secs(tLoad)}.` +
+            (fileBytes.some((f) => f.name === "municipalities_mg.ttl") ? "" :
+                " This version of the data has no municipalities, so the examples about them find none."));
         window.__loadTimes = { downloadMs: tDownload, loadMs: tLoad, triples: info.triples, bytes: totalBytes, files: [...loadLog] };
         el.run.disabled = false;
         await run();

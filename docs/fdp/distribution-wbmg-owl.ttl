@@ -12,7 +12,7 @@
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
     dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_XML> ;
-    dct:hasVersion "0.5.9" ;
+    dct:hasVersion "0.6.0" ;
     dct:identifier "https://w3id.org/fair-bc250-mg/distribution/wbmg-owl" ;
     dct:isPartOf <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/dataset-ontologies.ttl> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -20,15 +20,15 @@
     dct:title "Water body application ontology (RDF/XML)"@en ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "1f37de383f3d3d68a8a329a3afa6c1d3d30cd587e5f20550218f6da94a874c67"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.9/ontology/wbmg.owl> ;
-    dcat:byteSize "84810"^^xsd:nonNegativeInteger ;
+            spdx:checksumValue "cdd3e2dcb12686e482bf2209ed1801a17e30f5f6c73df02538acf561efa4f59f"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/ontology/wbmg.owl> ;
+    dcat:byteSize "85246"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/wbmg-owl> ;
     dcat:mediaType "application/rdf+xml" ;
-    dcat:version "0.5.9" ;
+    dcat:version "0.6.0" ;
     fdp-o:metadataIdentifier <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-wbmg-owl.ttl#identifier> ;
-    fdp-o:metadataIssued "2026-12-29T00:00:00+00:00"^^xsd:dateTime ;
-    fdp-o:metadataModified "2026-12-29T00:00:00+00:00"^^xsd:dateTime .
+    fdp-o:metadataIssued "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    fdp-o:metadataModified "2026-12-31T00:00:00+00:00"^^xsd:dateTime .
 
 <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-wbmg-owl.ttl#identifier> a <http://purl.org/spar/datacite/Identifier> ;
     dct:identifier "https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-wbmg-owl.ttl" .

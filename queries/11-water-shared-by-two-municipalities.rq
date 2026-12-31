@@ -1,0 +1,18 @@
+# title: The water two municipalities share
+# question: Which rivers, lakes and reservoirs lie in both of two municipalities?
+# change: the names of the two municipalities
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX wbo:  <https://w3id.org/fair-bc250-mg/ontology#>
+PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?name ?kind ?feature WHERE {
+    VALUES (?nameA ?nameB) { ("Uberaba" "Uberlândia") }           # <- change here
+    ?a edgv:nome ?nameA ; edgv:geocodigo ?codeA .
+    ?b edgv:nome ?nameB ; edgv:geocodigo ?codeB .
+    ?feature geo:sfIntersects ?a , ?b ; a ?class ; rdfs:label ?label .
+    FILTER (?class IN (wbo:River, wbo:LakeFeature, wbo:ReservoirFeature))
+    BIND (IF(?class = wbo:River, "river", IF(?class = wbo:LakeFeature, "lake", "reservoir")) AS ?kind)
+    BIND (STR(?label) AS ?name)
+}
+ORDER BY ?kind ?name

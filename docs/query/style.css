@@ -69,6 +69,7 @@ progress[hidden] { display: none; }
 
 .field { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
 .field label { font-weight: 600; }
+.field-part { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; max-width: 100%; }
 select, input[type="text"] {
     font: inherit;
     padding: 0.35rem 0.5rem;
@@ -147,4 +148,5 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     h1 { font-size: 1.4rem; }
     #map { height: 320px; }
     select, input[type="text"] { min-width: 0; width: 100%; }
+    .field-part { width: 100%; }
 }

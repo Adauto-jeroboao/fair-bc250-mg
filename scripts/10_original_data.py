@@ -7,6 +7,7 @@ GitHub allows):
 
 - the water body layer, exactly as the WFS returned it (GML 3.2, Minas Gerais
   bounding box) with its XSD;
+- the municipalities of Minas Gerais, exactly as the WFS returned them, with their XSD;
 - the drainage lines the FAIRified dataset uses (selected by 02_clip_clean.py),
   as GeoJSON features copied unchanged from the WFS
   answer, with the layer's XSD.
@@ -27,7 +28,8 @@ OUT = ROOT / "data" / "original"
 def main():
     OUT.mkdir(exist_ok=True)
     for name in ("CCAR_BC250_2025_hid_massa_dagua_a.gml", "CCAR_BC250_2025_hid_massa_dagua_a.xsd",
-                 "CCAR_BC250_2025_hid_trecho_drenagem_l.xsd"):
+                 "CCAR_BC250_2025_hid_trecho_drenagem_l.xsd",
+                 "CCAR_BC250_2025_lml_municipio_a.gml", "CCAR_BC250_2025_lml_municipio_a.xsd"):
         shutil.copyfile(RAW / name, OUT / name)
         print("->", (OUT / name).relative_to(ROOT))
 

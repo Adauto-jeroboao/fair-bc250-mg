@@ -2,7 +2,8 @@
 
 In:  data/raw/CCAR_BC250_2025_hid_massa_dagua_a.gml
      data/raw/CCAR_BC250_2025_hid_trecho_drenagem_l.geojson
-     data/processed/waterbodies_mg.ttl
+     data/raw/CCAR_BC250_2025_lml_municipio_a.gml
+     data/processed/waterbodies_mg.ttl, municipalities_mg.ttl
 
 Coordinates are compared as decimal numbers taken from the text of the files, so no
 floating point is involved. The water features are compared with their own parts.
@@ -26,13 +27,15 @@ def numbers(text):
     return [norm(n) for n in NUMBER.findall(text)]
 
 
-def ibge_polygons():
-    """gml:id number -> coordinates in the order of the GML (lat lon, ring by ring)."""
-    text = (config.RAW / "CCAR_BC250_2025_hid_massa_dagua_a.gml").read_text(encoding="utf-8")
+def ibge_polygons(layer="hid_massa_dagua_a", key=None):
+    """gml:id number (or the value of the element key) -> coordinates in the order of the GML
+    (lat lon, ring by ring)."""
+    name = "BC250_2025_" + layer
+    text = (config.RAW / f"CCAR_{name}.gml").read_text(encoding="utf-8")
     out = {}
-    for m in re.finditer(r'<CCAR:BC250_2025_hid_massa_dagua_a gml:id="[^"]*\.(\d+)">(.*?)'
-                         r"</CCAR:BC250_2025_hid_massa_dagua_a>", text, re.S):
-        out[m[1]] = [n for ring in re.findall(r"<gml:posList[^>]*>([^<]*)<", m[2]) for n in numbers(ring)]
+    for m in re.finditer(rf'<CCAR:{name} gml:id="[^"]*\.(\d+)">(.*?)</CCAR:{name}>', text, re.S):
+        local = re.search(rf"<CCAR:{key}>([^<]*)<", m[2])[1] if key else m[1]
+        out[local] = [n for ring in re.findall(r"<gml:posList[^>]*>([^<]*)<", m[2]) for n in numbers(ring)]
     return out
 
 
@@ -90,6 +93,13 @@ def main():
 
     bad = compare("water bodies", {k: numbers(v) for k, v in water.items()}, ibge_polygons())
     bad += compare("drainage lines", {k: numbers(v) for k, v in lines.items()}, ibge_lines(lines))
+
+    text = (config.PROCESSED / "municipalities_mg.ttl").read_text(encoding="utf-8")
+    municipalities = {code: numbers(w) for code, w in re.findall(
+        r'^mungeom:(\d+) [^"]*?geo:asWKT "<[^>]*> ([^"]*)"', text, re.S | re.M)}
+    if len(municipalities) != 853:
+        sys.exit(f"{len(municipalities)} municipalities in the published file, expected 853")
+    bad += compare("municipalities", municipalities, ibge_polygons("lml_municipio_a", "geocodigo"))
 
     folder = {"wb": water, "ds": lines}
     wrong = vertices = 0

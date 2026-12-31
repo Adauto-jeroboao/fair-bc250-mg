@@ -8,23 +8,29 @@ to install. It is at
 
 ## What it does
 
-- Downloads the dataset and its two ontologies as Turtle from the repository
-  (raw.githubusercontent.com, branch `main`):
-  `data/processed/waterbodies_mg.ttl`, `ontology/wbmg.ttl`,
-  `ontology/edgv-hidrografia.ttl` (about 70 MB, sent compressed; ~531,000 triples).
+- Downloads the water, the municipalities and the two ontologies as Turtle from the
+  repository (raw.githubusercontent.com, branch `main`):
+  `data/processed/waterbodies_mg.ttl`, `data/processed/municipalities_mg.ttl`,
+  `ontology/wbmg.ttl`, `ontology/edgv-hidrografia.ttl` (about 91 MB, sent compressed;
+  ~582,000 triples). A release made before the municipalities were added has no
+  `municipalities_mg.ttl`; the page then works with the other three files.
 - Loads them into [Oxigraph](https://github.com/oxigraph/oxigraph), a SPARQL 1.1
   engine compiled to WebAssembly, inside a Web Worker. The page stays responsive
   and every query runs on the visitor's computer. There is no server, no account,
   no cookies and no analytics.
-- Offers ready-made queries (lakes by the ET-EDGV route and by `wbo:Lake`; all
-  lakes on the map; a river by name; reservoirs; a feature's Wikidata and
+- Offers ready-made queries (all lakes on the map; the water of one municipality; the
+  municipalities of one river; reservoirs shared by several municipalities; municipalities
+  with the most lakes; the water two municipalities share; lakes by the ET-EDGV route and
+  by `wbo:Lake`; a river by name; reservoirs; a feature's Wikidata and
   GeoNames links and IBGE provenance; IBGE vs gazetteer disagreements; polygons
   per type; rivers with the most parts; water bodies on the state border;
   instances per class) and a free editor.
 - Shows the results in a table. Project IRIs open a list of all the
   triples about that resource, and external IRIs (Wikidata, GeoNames, IBGE WFS)
   open in a new tab. Any column of `geo:wktLiteral` values is drawn on a Leaflet
-  map: polygons, lines and points, with a tooltip from a `?name`/`?label` column.
+  map: polygons, lines and points, with a tooltip from a `?name`/`?label` column. A
+  geometry column with `outline` in its name (`?outline`) is drawn as a navy outline
+  under the water, and the map opens on the outlines.
 - Downloads the results as CSV and copies a link that reopens the page with the
   same query (`#query=...`).
 - Adds the common prefixes (`wbo:`, `edgv:`, `geo:`, `rdfs:`, `skos:`, `wd:`, ...)
@@ -36,6 +42,10 @@ Gerais (`wd:Q39109`) by `geo:sfWithin` when it lies entirely in the state, and b
 border). "In or touching Minas Gerais" is therefore queried with the path
 `geo:sfWithin|geo:sfIntersects`; the example "Water bodies that cross or touch the
 state border" uses `geo:sfIntersects` alone.
+
+Municipalities (`edgv:Municipio`, `mun:` plus the IBGE code) use the same two
+properties: `geo:sfWithin` relates the water to the municipality that holds it entirely,
+otherwise `geo:sfIntersects` relates it to each municipality that holds a piece of it.
 
 GeoSPARQL WKT here carries the CRS IRI of SIRGAS 2000
 (`<http://www.opengis.net/def/crs/EPSG/0/4674>`), whose axis order is latitude
@@ -93,28 +103,33 @@ does not work, because browsers do not start module workers from `file://` URLs.
 
 ## Measured (Chrome-based desktop browser)
 
-- Loading into Oxigraph: 3 to 7 s in two runs (530,903 data triples, plus 705 in `wbmg.ttl` and 923
-  in `edgv-hidrografia.ttl`: 532,531 loaded), measured from a local server. The download
+- Loading into Oxigraph: 7 to 10 s in four runs (530,903 triples of water and 49,817 of
+  municipalities, plus about 1,700 in the two ontologies: about 582,400 loaded), measured from a
+  local server. The municipalities take about 0.3 s of it. The download
   from raw.githubusercontent.com comes on top; it took about 2 s for the 20 MB of release 0.5.6. The example queries
-  take from 1 ms to under 0.2 s.
+  take from 1 ms to about 0.7 s; a river name shared by many rivers (Rio Preto) takes about 1 s.
 - Results checked against the same queries run with rdflib (see also `docs/sparql-queries.md`):
   768 lakes by both routes (149 named); Rio das Velhas = 1 `wbo:River` feature with
   2 polygons and 272 drainage lines; Lagoa Santa = `wf:192868`,
   `wd:Q22074126`, GeoNames 9883624; 10 features where Wikidata and GeoNames contradict
   the IBGE type (Lagoa dos Ingleses among them).
   18 water bodies (`edgv:Massa_Dagua`) cross or touch the state border.
+- Checked against `queries/07` to `11`: Lagoa Santa has 3 lakes and a stretch of the Rio das
+  Velhas (24 parts); the Rio das Velhas lies in 26 municipalities; 9 reservoirs lie in five or
+  more (Represa de Furnas in 27); Paracatu has the most lakes (84); Uberaba and Uberlândia share
+  8 named rivers and reservoirs.
 
 ## Limits
 
 - Streams (córregos, ribeirões) that cross no water body polygon are not in the data, and rivers
   are complete only within Minas Gerais (see "Which rivers are in the data" in the main README).
-- The whole dataset is downloaded to the visitor's browser (about 70 MB, about 17 MB compressed, cached by
+- The whole dataset is downloaded to the visitor's browser (about 91 MB, about 24 MB compressed, cached by
   the browser for a few minutes) and kept in its memory. This is fine on
   desktops and recent phones; a much larger dataset would need a SPARQL
   server instead.
 - No OWL reasoning in the browser: the classes (`wbo:Lake`, ...) are queried as
   the converter asserted them in the data.
 - Oxigraph cannot interrupt a running query. "Stop" restarts the engine and
-  reloads the data already downloaded (about 7 s).
+  reloads the data already downloaded (about 8 s).
 - GeoSPARQL functions (`geof:sfIntersects`, `geof:distance`, ...) are not
   available in Oxigraph; the map is drawn in the page from the WKT text.

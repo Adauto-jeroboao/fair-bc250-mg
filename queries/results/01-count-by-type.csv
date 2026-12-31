@@ -1,0 +1,8 @@
+etEdgvType,wboClass,polygons
+Lago ou lagoa,https://w3id.org/fair-bc250-mg/ontology#Lake,768
+Represa/açude,https://w3id.org/fair-bc250-mg/ontology#Reservoir,419
+Rio,https://w3id.org/fair-bc250-mg/ontology#WideRiverStretch,328
+(Desconhecido: no triple),-,43
+Meandro abandonado,https://w3id.org/fair-bc250-mg/ontology#AbandonedMeander,32
+Outros,https://w3id.org/fair-bc250-mg/ontology#OtherWaterBody,13
+Laguna,https://w3id.org/fair-bc250-mg/ontology#Lagoon,4

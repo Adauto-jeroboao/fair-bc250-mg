@@ -1,0 +1,26 @@
+# title: Reservoirs shared by several municipalities
+# question: Which reservoirs lie in the most municipalities, and which municipalities are they?
+# change: the minimum number of municipalities, in the HAVING line
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX tmd:  <https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/>
+PREFIX wbo:  <https://w3id.org/fair-bc250-mg/ontology#>
+PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
+
+SELECT ?reservoir (COUNT(?m) AS ?municipalities) (GROUP_CONCAT(?name; separator=", ") AS ?names) ?feature WHERE {
+    {
+        SELECT DISTINCT ?feature ?reservoir ?m ?name WHERE {
+            # the polygons of the reservoir: typed Represa/açude, or without a type in IBGE
+            # but known as a reservoir by Wikidata and GeoNames (Furnas, Três Marias)
+            ?feature a wbo:ReservoirFeature ; wbo:hasPart ?polygon .
+            ?polygon a edgv:Massa_Dagua ; edgv:nome ?reservoir .
+            FILTER NOT EXISTS { ?polygon edgv:tipoMassaDagua ?type . FILTER (?type != tmd:RepresaAcude) }
+            ?polygon ?located ?m .
+            FILTER (?located IN (geo:sfWithin, geo:sfIntersects))
+            ?m edgv:nome ?name ; edgv:geocodigo ?code .
+        }
+        ORDER BY ?name
+    }
+}
+GROUP BY ?feature ?reservoir
+HAVING (COUNT(?m) >= 5)                                              # <- change here
+ORDER BY DESC(?municipalities) ?reservoir

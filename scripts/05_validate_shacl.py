@@ -8,6 +8,9 @@
 3. shapes/tests/warning_examples.ttl must conform, and each ET-ADGV rule must fire
    on the record written for it (proves the warnings work).
 
+4. data/processed/municipalities_mg.ttl has its own shapes (shapes/municipalities.shacl.ttl)
+   and its own test file; --municipalities runs only these two checks (under a minute).
+
 The two ontologies are passed as ont_graph so rdfs:subClassOf is taken into account.
 Full reports are written to docs/shacl/.
 """
@@ -19,11 +22,12 @@ from pyshacl import validate
 from rdflib import BNode, Graph, Namespace
 
 import config
-from config import DS, WB, WF
+from config import DS, MUN, WB, WF
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 WBS = Namespace("https://w3id.org/fair-bc250-mg/shapes#")
 SHAPES = config.SHAPES / "hydrography.shacl.ttl"
+MUNICIPALITY_SHAPES = config.SHAPES / "municipalities.shacl.ttl"
 TESTS = config.SHAPES / "tests"
 REPORTS = config.ROOT / "docs" / "shacl"
 FINDINGS = REPORTS / "findings.csv"
@@ -55,6 +59,17 @@ CHECKS = [
         (WF["910005"], WBS.GazetteerVersusIbgeRule, SH.Warning),
         (None, WBS.GazetteersDisagreeRule, SH.Info),
         (DS["910008"], WBS.inMinasGeraisInfo, SH.Info),   # drainage line outside Minas Gerais
+    }),
+]
+
+MUNICIPALITY_CHECKS = [
+    (config.PROCESSED / "municipalities_mg.ttl", True, set()),
+    (TESTS / "invalid_municipalities.ttl", False, {
+        (MUN["3199002"], WBS.MunicipioShape, SH.Violation),            # IRI and code differ
+        (MUN["3199003"], WBS.MunicipioShape, SH.Violation),            # longitude first
+        (WB["990003"], WBS.MunicipalityWithinShape, SH.Violation),     # within two municipalities
+        (WB["990004"], WBS.MunicipalityWithinShape, SH.Violation),     # within one, intersects another
+        (WB["990005"], WBS.MunicipalityIntersectsShape, SH.Violation), # unknown municipality
     }),
 ]
 
@@ -95,14 +110,17 @@ def write_findings(rows):
 
 
 def main():
-    shapes = Graph().parse(SHAPES)
     ontology = Graph()
     for name in ("edgv-hidrografia.ttl", "wbmg.ttl"):
         ontology.parse(config.ONTOLOGY / name)
     REPORTS.mkdir(parents=True, exist_ok=True)
     ok = True
 
-    for data_file, expected, must_have in CHECKS:
+    checks = [(MUNICIPALITY_SHAPES, *c) for c in MUNICIPALITY_CHECKS]
+    if "--municipalities" not in sys.argv:
+        checks = [(SHAPES, *c) for c in CHECKS] + checks
+    for shapes_file, data_file, expected, must_have in checks:
+        shapes = Graph().parse(shapes_file)
         data = Graph().parse(data_file)
         conforms, report_graph, report_text = validate(
             data, shacl_graph=shapes, ont_graph=ontology, inference="rdfs",
@@ -132,7 +150,7 @@ def main():
             focus, msg = hits[0]
             print(f"    {sev:<9} {shape:<34} {path:<22} x{len(hits):<5} e.g. {focus}: {msg[:80]}")
 
-        if data_file.parent == config.PROCESSED:
+        if data_file == CHECKS[0][0]:
             write_findings(rows)
             print(f"    findings -> {FINDINGS.relative_to(config.ROOT)}")
 

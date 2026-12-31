@@ -4,7 +4,7 @@
 Downloads IBGE WFS layers for the FAIRification project into data/raw/
 (not in git; 10_original_data.py copies the original data into data/original/).
 
-For the water bodies and the Minas Gerais state boundary it writes:
+For the water bodies, the Minas Gerais state boundary and its municipalities it writes:
     <layer>.xsd    the schema  (DescribeFeatureType)
     <layer>.gml    the raw data, GML 3.2 (the original data)
     <layer>.csv    the same data, flat, geometry as WKT
@@ -15,6 +15,7 @@ Standard library only. No pip install, no GDAL.
 Usage:
     python 01_fetch_ibge_wfs.py               all layers
     python 01_fetch_ibge_wfs.py --drainage    only the drainage lines
+    python 01_fetch_ibge_wfs.py --layer <name> only one layer of LAYERS
     python 01_fetch_ibge_wfs.py --list [text] list the layers of the WFS
 """
 
@@ -44,6 +45,9 @@ LAYERS = {
     # state boundary of Minas Gerais, used for the clip
     "CCAR:BC250_2025_lml_unidade_federacao_a":
         {"CQL_FILTER": "sigla='MG'"},
+    # the 853 municipalities of Minas Gerais (IBGE codes that start with 31)
+    "CCAR:BC250_2025_lml_municipio_a":
+        {"CQL_FILTER": "geocodigo LIKE '31%'"},
 }
 
 # Drainage lines (Trecho_Drenagem): ~185,000 in the MG box, so they are
@@ -313,6 +317,14 @@ def main():
         print(DRAINAGE_LAYER)
         fetch_schema(DRAINAGE_LAYER)
         fetch_geojson(DRAINAGE_LAYER)
+        return
+
+    # python 01_fetch_ibge_wfs.py --layer CCAR:BC250_2025_lml_municipio_a
+    if len(sys.argv) > 2 and sys.argv[1] == "--layer":
+        layer = sys.argv[2]
+        assert layer in LAYERS, "not in LAYERS: " + layer
+        for fn in (fetch_schema, fetch_gml, fetch_csv):
+            fn(layer)
         return
 
     print("capabilities")

@@ -1,0 +1,24 @@
+# title: The water of one municipality
+# question: Which rivers, lakes and reservoirs does a municipality have, and is each one entirely in it or shared with another?
+# change: the name of the municipality, with its accents
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX wbo:  <https://w3id.org/fair-bc250-mg/ontology#>
+PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?name ?kind ?relation (COUNT(DISTINCT ?part) AS ?partsHere) ?feature WHERE {
+    VALUES ?municipalityName { "Lagoa Santa"@pt }                    # <- change here
+    ?municipality a edgv:Municipio ; rdfs:label ?municipalityName .
+
+    # the pieces of water in it, and the river, lake or reservoir each one belongs to
+    ?part ?located ?municipality ; wbo:isPartOf ?feature .
+    FILTER (?located IN (geo:sfWithin, geo:sfIntersects))
+    ?feature a ?class .
+    FILTER (?class IN (wbo:River, wbo:LakeFeature, wbo:ReservoirFeature))
+    BIND (IF(?class = wbo:River, "river", IF(?class = wbo:LakeFeature, "lake", "reservoir")) AS ?kind)
+    BIND (IF(EXISTS { ?feature geo:sfWithin ?municipality }, "entirely in it", "partly in it") AS ?relation)
+    OPTIONAL { ?feature rdfs:label ?label }
+    BIND (COALESCE(STR(?label), "(no name)") AS ?name)
+}
+GROUP BY ?name ?kind ?relation ?feature
+ORDER BY ?kind ?name ?feature

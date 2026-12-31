@@ -22,7 +22,7 @@ version from the `main` branch, a version IRI from its release tag.
 | `/ontology/<x.y.z>` (version IRI) | `text/turtle`, or no match | `ontology/wbmg.ttl` at tag `v<x.y.z>` (303) |
 | | `application/rdf+xml` | `ontology/wbmg.owl` at tag `v<x.y.z>` (303) |
 | | `text/html` | `docs/term-mapping.md` at tag `v<x.y.z>` (303) |
-| `/edgv/0.2.0`, `/edgv/0.2.1` (version IRIs) | `text/turtle`, or no match | `ontology/edgv-hidrografia.ttl` at tag `v0.5.3`, `v0.5.4` (303) |
+| `/edgv/0.2.0`, `/edgv/0.2.1`, `/edgv/0.3.0` (version IRIs) | `text/turtle`, or no match | `ontology/edgv-hidrografia.ttl` at tag `v0.5.3`, `v0.5.4`, `v0.6.0` (303) |
 | | `application/rdf+xml` | `ontology/edgv-hidrografia.owl` at the same tag (303) |
 | | `text/html` | `docs/term-mapping.md` at the same tag (303) |
 | `/edgv`, `/edgv/...`, `/scn/...` | `text/turtle`, or no match | `ontology/edgv-hidrografia.ttl` (303) |
@@ -30,10 +30,14 @@ version from the `main` branch, a version IRI from its release tag.
 | | `text/html` | `docs/term-mapping.md` (303) |
 | `/waterbody/<id>`, `/drainage/<id>`, `/feature/<id>`, `/geometry/<id>`, `/drainage-geometry/<id>`, `/feature-geometry/<id>` | `text/turtle`, or no match | `data/processed/waterbodies_mg.ttl` (303) |
 | | `text/html` | repository page (303) |
+| `/municipality/<code>`, `/municipality-geometry/<code>` | `text/turtle`, or no match | `data/processed/municipalities_mg.ttl` (303) |
+| | `text/html` | repository page (303) |
 | `/catalog`, `/contact`, `/dataset/<slug>`, `/agent/<slug>`, `/service/<slug>`, `/distribution/<slug>` (not listed below) | `text/turtle`, or no match | `metadata/catalog.ttl` (303) |
 | | `text/html` | repository page (303) |
 | `/distribution/waterbodies-mg-ttl` | any | `data/processed/waterbodies_mg.ttl` (302) |
 | `/distribution/waterbodies-mg-sample-ttl` | any | `data/processed/waterbodies_mg_sample.ttl` (302) |
+| `/distribution/municipalities-mg-ttl` | any | `data/processed/municipalities_mg.ttl` (302) |
+| `/distribution/original-municipio-gml` | any | `data/original/CCAR_BC250_2025_lml_municipio_a.gml` (302) |
 | `/distribution/original-massa-dagua-gml` | any | `data/original/CCAR_BC250_2025_hid_massa_dagua_a.gml` (302) |
 | `/distribution/original-trecho-drenagem-geojson` | any | `data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson` (302) |
 | `/distribution/wbmg-ttl`, `/distribution/wbmg-owl` | any | `ontology/wbmg.ttl`, `ontology/wbmg.owl` (302) |

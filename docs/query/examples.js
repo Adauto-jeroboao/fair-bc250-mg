@@ -1,5 +1,7 @@
 // Ready-made queries shown in the "Example query" list.
-// {{NAME}} in a template is replaced by the text of the name field (as a SPARQL string).
+// {{NAME}} in a template is replaced by the text of the first name field (as a SPARQL
+// string), {{NAME2}} by the second. A geometry variable named ?outline is drawn as an
+// outline under the water.
 
 const P = {
     edgv: "PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>",
@@ -30,6 +32,170 @@ export const EXAMPLES = [
 ORDER BY DESC(BOUND(?name)) ?name`,
     },
     {
+        id: "municipality-water",
+        title: "The water of one municipality",
+        description:
+            "The rivers, lakes and reservoirs of a municipality, one row for each polygon or line that lies in it, and the municipality's outline. " +
+            "?relation tells whether the whole river, lake or reservoir is entirely in the municipality or only partly.",
+        params: [{ label: "Municipality", default: "Lagoa Santa", list: "municipalities" }],
+        query: prefixes("edgv", "wbo", "geo", "rdfs") +
+`SELECT ?name (GROUP_CONCAT(?k; separator = ", ") AS ?kind) ?relation ?feature ?part
+       (SAMPLE(?w) AS ?wkt) (SAMPLE(?o) AS ?outline)
+WHERE {
+  VALUES ?municipalityName { {{NAME}}@pt }
+  ?municipality a edgv:Municipio ; rdfs:label ?municipalityName .
+  {
+    # one row for the municipality itself, with its outline
+    ?municipality geo:hasGeometry/geo:asWKT ?o .
+    BIND (?municipality AS ?feature)
+    BIND ("municipality" AS ?k)
+  } UNION {
+    # the pieces of water in it, and the river, lake or reservoir each one belongs to
+    VALUES ?located { geo:sfWithin geo:sfIntersects }
+    ?part ?located ?municipality ; wbo:isPartOf ?feature ;
+          geo:hasGeometry/geo:asWKT ?w .
+    ?feature a ?class .
+    FILTER (?class IN (wbo:River, wbo:LakeFeature, wbo:ReservoirFeature))
+    BIND (IF(?class = wbo:River, "river", IF(?class = wbo:LakeFeature, "lake", "reservoir")) AS ?k)
+    BIND (IF(EXISTS { ?feature geo:sfWithin ?municipality }, "entirely in it", "partly in it") AS ?relation)
+  }
+  OPTIONAL { ?feature rdfs:label ?label }
+  BIND (COALESCE(STR(?label), "(no name)") AS ?name)
+}
+GROUP BY ?name ?relation ?feature ?part
+ORDER BY BOUND(?part) ?kind ?name ?feature ?part`,
+    },
+    {
+        id: "river-municipalities",
+        title: "The municipalities of one river",
+        description:
+            "The municipalities a river runs through or along, with the number of its polygons and lines in each one (a part on a boundary counts on both sides). " +
+            "The river itself is in the first row; when several rivers have the same name, each has a row and all are drawn.",
+        params: [{ label: "River name", default: "Rio das Velhas", list: "rivers" }],
+        query: prefixes("edgv", "wbo", "geo", "rdfs", "skos") +
+`SELECT ?resource ?name ?ibgeCode ?parts ?wikidata ?outline ?wkt WHERE {
+  {
+    SELECT ?resource (COUNT(DISTINCT ?part) AS ?parts) WHERE {
+      VALUES ?riverName { {{NAME}}@pt }
+      ?river a wbo:River ; rdfs:label ?riverName ; wbo:hasPart ?part .
+      { VALUES ?located { geo:sfWithin geo:sfIntersects }
+        ?part ?located ?resource . ?resource edgv:geocodigo ?code }
+      UNION
+      { ?resource wbo:hasPart ?part }   # the river itself
+    }
+    GROUP BY ?resource
+  }
+  ?resource rdfs:label ?label .
+  BIND (STR(?label) AS ?name)
+  OPTIONAL { ?resource edgv:geocodigo ?ibgeCode ; geo:hasGeometry/geo:asWKT ?outline }
+  OPTIONAL { ?resource edgv:geocodigo ?ibgeCode ; skos:exactMatch ?wikidata }
+  OPTIONAL { ?resource a wbo:River ; geo:hasGeometry/geo:asWKT ?wkt }
+}
+ORDER BY BOUND(?ibgeCode) ?name`,
+    },
+    {
+        id: "shared-reservoirs",
+        title: "Reservoirs shared by several municipalities",
+        description:
+            "The reservoirs that lie in five or more municipalities, and which ones. Change the 5 in the HAVING line for a longer or shorter list.",
+        query: prefixes("edgv", "tmd", "wbo", "geo") +
+`SELECT ?reservoir ?name ?municipalities ?municipalityNames ?wkt WHERE {
+  {
+    SELECT ?reservoir ?name (COUNT(?m) AS ?municipalities)
+           (GROUP_CONCAT(?mName; separator = ", ") AS ?municipalityNames)
+    WHERE {
+      {
+        SELECT DISTINCT ?reservoir ?name ?m ?mName WHERE {
+          # the polygons typed Represa/açude, or without a type in IBGE but known as a
+          # reservoir by Wikidata and GeoNames (Furnas, Três Marias)
+          ?reservoir a wbo:ReservoirFeature ; wbo:hasPart ?polygon .
+          ?polygon a edgv:Massa_Dagua ; edgv:nome ?name .
+          FILTER NOT EXISTS { ?polygon edgv:tipoMassaDagua ?type . FILTER (?type != tmd:RepresaAcude) }
+          VALUES ?located { geo:sfWithin geo:sfIntersects }
+          ?polygon ?located ?m .
+          ?m edgv:nome ?mName ; edgv:geocodigo ?code .
+        }
+        ORDER BY ?mName
+      }
+    }
+    GROUP BY ?reservoir ?name
+    HAVING (COUNT(?m) >= 5)
+  }
+  {
+    # the same polygons, joined into one geometry per reservoir for the map
+    SELECT ?reservoir ?name
+           (STRDT(CONCAT("<http://www.opengis.net/def/crs/EPSG/0/4674> GEOMETRYCOLLECTION (",
+                         GROUP_CONCAT(STRAFTER(STR(?w), "> "); separator = ", "), ")"), geo:wktLiteral) AS ?wkt)
+    WHERE {
+      ?reservoir a wbo:ReservoirFeature ; wbo:hasPart ?polygon .
+      ?polygon a edgv:Massa_Dagua ; edgv:nome ?name ; geo:hasGeometry/geo:asWKT ?w .
+      FILTER NOT EXISTS { ?polygon edgv:tipoMassaDagua ?type . FILTER (?type != tmd:RepresaAcude) }
+    }
+    GROUP BY ?reservoir ?name
+  }
+}
+ORDER BY DESC(?municipalities) ?name`,
+    },
+    {
+        id: "most-lakes",
+        title: "Municipalities with the most lakes",
+        description:
+            "The 15 municipalities with the most lakes. A lake on a boundary counts in each municipality it lies in; ?entirelyInside leaves it out. " +
+            "Change wbo:Lake to rank by another class (wbo:Reservoir, wbo:AbandonedMeander, ...).",
+        query: prefixes("edgv", "wbo", "geo") +
+`SELECT ?municipality ?name ?ibgeCode ?waterBodies ?entirelyInside ?outline WHERE {
+  {
+    SELECT ?municipality ?name ?ibgeCode
+           (COUNT(DISTINCT ?w) AS ?waterBodies) (COUNT(DISTINCT ?inside) AS ?entirelyInside)
+    WHERE {
+      VALUES ?class { wbo:Lake }
+      VALUES ?located { geo:sfWithin geo:sfIntersects }
+      ?w a ?class ; ?located ?municipality .
+      ?municipality edgv:nome ?name ; edgv:geocodigo ?ibgeCode .
+      OPTIONAL { ?w geo:sfWithin ?municipality . BIND (?w AS ?inside) }
+    }
+    GROUP BY ?municipality ?name ?ibgeCode
+    ORDER BY DESC(?waterBodies) ?name
+    LIMIT 15
+  }
+  ?municipality geo:hasGeometry/geo:asWKT ?outline .
+}
+ORDER BY DESC(?waterBodies) ?name`,
+    },
+    {
+        id: "shared-water",
+        title: "The water two municipalities share",
+        description:
+            "The named rivers, lakes and reservoirs that lie in both of two municipalities, with the two outlines. " +
+            "Each river is drawn whole, so it can run beyond the area the map opens on.",
+        params: [
+            { label: "Municipality", default: "Uberaba", list: "municipalities" },
+            { label: "and", default: "Uberlândia", list: "municipalities" },
+        ],
+        query: prefixes("edgv", "wbo", "geo", "rdfs") +
+`SELECT ?name (GROUP_CONCAT(?k; separator = ", ") AS ?kind) ?feature
+       (SAMPLE(?w) AS ?wkt) (SAMPLE(?o) AS ?outline)
+WHERE {
+  VALUES (?nameA ?nameB) { ({{NAME}} {{NAME2}}) }
+  ?a edgv:nome ?nameA ; edgv:geocodigo ?codeA .
+  ?b edgv:nome ?nameB ; edgv:geocodigo ?codeB .
+  {
+    ?feature geo:sfIntersects ?a , ?b ; a ?class ; geo:hasGeometry/geo:asWKT ?w .
+    FILTER (?class IN (wbo:River, wbo:LakeFeature, wbo:ReservoirFeature))
+    BIND (IF(?class = wbo:River, "river", IF(?class = wbo:LakeFeature, "lake", "reservoir")) AS ?k)
+  } UNION {
+    # one row for each municipality, with its outline
+    ?a geo:hasGeometry/geo:asWKT ?o . BIND (?a AS ?feature) BIND ("municipality" AS ?k)
+  } UNION {
+    ?b geo:hasGeometry/geo:asWKT ?o . BIND (?b AS ?feature) BIND ("municipality" AS ?k)
+  }
+  ?feature rdfs:label ?label .
+  BIND (STR(?label) AS ?name)
+}
+GROUP BY ?name ?feature
+ORDER BY BOUND(?wkt) ?kind ?name`,
+    },
+    {
         id: "lakes-two-routes",
         title: "Lakes: the ET-EDGV route vs the application class",
         description:
@@ -54,7 +220,7 @@ GROUP BY ?route`,
         description:
             "In ET-EDGV a river is split between Massa_Dagua polygons (where it is wide) and Trecho_Drenagem lines. " +
             "The water feature (wbo:River) groups its parts, so one name finds the whole river within Minas Gerais.",
-        param: { label: "River name", default: "Rio das Velhas", list: "rivers" },
+        params: [{ label: "River name", default: "Rio das Velhas", list: "rivers" }],
         query: prefixes("edgv", "wbo", "geo", "rdfs") +
 `SELECT ?river ?riverName ?part ?etEdgvClass ?wkt WHERE {
   VALUES ?riverName { {{NAME}}@pt }
@@ -100,7 +266,7 @@ ORDER BY DESC(BOUND(?name)) ?name`,
         title: "A water feature with Wikidata / GeoNames links and IBGE provenance",
         description:
             "The feature, its Wikidata item and class, its GeoNames record, and the IBGE WFS request each of its parts came from (prov:wasDerivedFrom).",
-        param: { label: "Feature name", default: "Lagoa Santa", list: "linked" },
+        params: [{ label: "Feature name", default: "Lagoa Santa", list: "linked" }],
         query: prefixes("wbo", "geo", "rdfs", "skos", "prov") +
 `SELECT ?feature ?name ?wikidata ?wikidataClass ?geonames ?geonamesCode ?part ?ibgeSource ?wkt WHERE {
   VALUES ?name { {{NAME}}@pt }
@@ -214,6 +380,8 @@ export const PREFIXES = {
     geom: "https://w3id.org/fair-bc250-mg/geometry/",
     dsgeom: "https://w3id.org/fair-bc250-mg/drainage-geometry/",
     wfgeom: "https://w3id.org/fair-bc250-mg/feature-geometry/",
+    mun: "https://w3id.org/fair-bc250-mg/municipality/",
+    mungeom: "https://w3id.org/fair-bc250-mg/municipality-geometry/",
     tmd: "https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/",
     ttd: "https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/",
     reg: "https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/",
