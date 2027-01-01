@@ -139,7 +139,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 td.wkt, td.muted { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
 .tag { color: var(--muted); font-size: 0.8em; }
 a.ext { text-decoration: none; font-size: 0.85em; }
-button.zoom { padding: 0 0.4rem; line-height: 1.4; }
+button.zoom { padding: 0 0.4rem; line-height: 1.4; min-width: 2rem; min-height: 1.75rem; }
 tbody tr:hover { background: var(--panel); }
 
 footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 0.75rem; padding-bottom: 2rem; }

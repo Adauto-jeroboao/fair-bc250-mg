@@ -15,12 +15,16 @@
    a stream and its lines are always in the same part. --streams runs only this check,
    and --water only checks 1 to 3.
 
+The main file is checked in parts too. Records linked by any triple stay in the same part,
+so each rule sees the same neighbours as in the whole file.
+
 The two ontologies are passed as ont_graph so rdfs:subClassOf is taken into account.
 Full reports are written to docs/shacl/.
 """
 import collections
 import csv
 import os
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -124,7 +128,59 @@ def load_ontology():
 
 
 STREAM_PARTS = 48      # pieces the streams are cut into
-STREAM_WORKERS = max(1, (os.cpu_count() or 2) // 2)     # pieces checked at the same time
+WATER_PARTS = 32       # pieces the main file is cut into
+WORKERS = max(1, (os.cpu_count() or 2) // 2)     # pieces checked at the same time
+
+
+def linked_parts(path, count):
+    """The file as `count` graphs in N-Triples. Every triple between two records of the file
+    keeps them together, so no part has a link to a record of another part."""
+    g = Graph().parse(path)
+    parent = {s: s for s in g.subjects()}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for s, _, o in g:
+        if o in parent:
+            parent[find(s)] = find(o)
+    size = collections.Counter(find(s) for s, _, _ in g)
+    load, part_of = [0] * count, {}
+    for group, n in sorted(size.items(), key=lambda x: (-x[1], str(x[0]))):   # largest first, to the emptiest part
+        part_of[group] = i = load.index(min(load))
+        load[i] += n
+    parts = [Graph() for _ in range(count)]
+    for s, p, o in g:
+        parts[part_of[find(s)]].add((s, p, o))
+    assert sum(map(len, parts)) == len(g)
+    return [p.serialize(format="nt") for p in parts if len(p)]
+
+
+def check_water_part(part):
+    shapes = Graph().parse(SHAPES)
+    conforms, report, text = validate(Graph().parse(data=part, format="nt"), shacl_graph=shapes,
+                                      ont_graph=load_ontology(), inference="rdfs",
+                                      abort_on_first=False, allow_warnings=True)
+    return conforms, results(report, shapes), text
+
+
+def check_water(path):
+    """(conforms, results, report text) of the main file, like one pySHACL run."""
+    parts = linked_parts(path, WATER_PARTS)
+    found = []
+    with ProcessPoolExecutor(WORKERS) as pool:
+        for i, part in enumerate(pool.map(check_water_part, parts), 1):
+            found.append(part)
+            print(f"    main file: part {i} of {len(parts)} checked", flush=True)
+    # a path that is a blank node has another name in each part
+    rows = [(f, s, sev, None if isinstance(p, BNode) else p, msg) for _, r, _ in found for f, s, sev, p, msg in r]
+    conforms = all(ok for ok, _, _ in found)
+    # one heading for all the parts
+    texts = [re.sub(r"\AValidation Report\nConforms: \w+\n(Results \(\d+\):\n)?", "", text) for _, _, text in found]
+    return conforms, rows, f"Validation Report\nConforms: {conforms}\nResults ({len(rows)}):\n" + "".join(sorted(texts))
 
 
 def stream_parts():
@@ -169,7 +225,7 @@ def check_stream_part(part):
 
 
 def check_streams():
-    with ProcessPoolExecutor(STREAM_WORKERS) as pool:
+    with ProcessPoolExecutor(WORKERS) as pool:
         found = []
         for i, part in enumerate(pool.map(check_stream_part, stream_parts()), 1):
             found.append(part)
@@ -203,14 +259,16 @@ def main():
         checks += [(MUNICIPALITY_SHAPES, *c) for c in MUNICIPALITY_CHECKS]
     for shapes_file, data_file, expected, must_have in checks:
         shapes = Graph().parse(shapes_file)
-        data = Graph().parse(data_file)
-        conforms, report_graph, report_text = validate(
-            data, shacl_graph=shapes, ont_graph=ontology, inference="rdfs",
-            abort_on_first=False, allow_warnings=True)
+        if data_file == CHECKS[0][0]:
+            conforms, rows, report_text = check_water(data_file)
+        else:
+            conforms, report_graph, report_text = validate(
+                Graph().parse(data_file), shacl_graph=shapes, ont_graph=ontology, inference="rdfs",
+                abort_on_first=False, allow_warnings=True)
+            rows = results(report_graph, shapes)
         out = REPORTS / (data_file.stem + "_report.txt")
         out.write_text(report_text, encoding="utf-8")
 
-        rows = results(report_graph, shapes)
         absent = missing(rows, must_have)
         passed = conforms == expected and not absent
         ok &= passed

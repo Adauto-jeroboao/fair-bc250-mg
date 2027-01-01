@@ -653,9 +653,11 @@ tocar, e o rio ficava em duas feições. Trechos de mesmo nome a até 1e-5 grau 
 conectados. Isso uniu o Rio Grande e completou o Ribeirão do Pinheirinho e o Ribeirão Capitão da Mata.
 
 **O que continua separado.** Um rio ainda pode estar em mais de uma feição quando a interrupção não cumpre essas
-regras, por exemplo quando tem mais de 500 m. Há 28 pares de cursos "Rio ..." de mesmo nome a menos de
-5 km um do outro, com 21 nomes, por exemplo o Rio Caratinga (168, 35 e 21 km). Alguns podem ser rios homônimos,
-e só o nome não permite decidir; por isso não foram unidos.
+regras, por exemplo quando tem mais de 500 m. Há 26 pares de feições "Rio ..." de mesmo nome a menos de
+5 km uma da outra, com 21 nomes, por exemplo o Rio Caratinga (168, 35 e 21 km). Alguns podem ser rios homônimos,
+e só o nome não permite decidir; por isso não foram unidos. `docs/interrupted-rivers.csv` lista cada par com o
+caminho mais curto entre os dois pelos outros trechos e o nome que o IBGE dá a esses trechos: no Rio Caratinga, são
+797 m com o nome Ribeirão Queiroga e 1.035 m com o nome Córrego Pega Bem (`scripts/16_interrupted_rivers.py`).
 
 **Identificadores.** 47 feições se fundiram em outras. Como o IRI delas já estava publicado, ele continua nos
 dados, com `owl:deprecated` e `dct:isReplacedBy` para a feição que as contém. Nenhuma feição foi dividida.

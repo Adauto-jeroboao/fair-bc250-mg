@@ -4,6 +4,14 @@ Releases of this repository (data, ontologies, pipeline and metadata). The ontol
 also recorded in `owl:versionInfo` of `ontology/wbmg.ttl`. Releases are archived on Zenodo under
 the concept DOI [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962).
 
+## Unreleased
+
+- **Interrupted rivers.** `scripts/16_interrupted_rivers.py` (new) lists the 26 pairs of river features of one name that
+  lie within 5 km of each other, with the lines between them: `docs/interrupted-rivers.csv`. The data do not change.
+- **Faster validation.** `05_validate_shacl.py` checks the main file in parts at the same time, with the same results.
+- The button that shows a row on the map is larger on the query page.
+- README: the scripts are listed in the order in which they run.
+
 ## 0.7.0 (2027-01-01)
 
 Application ontology `wbmg` 0.7.0 (notes and mappings), ET-EDGV layer `edgv` 0.4.0.
