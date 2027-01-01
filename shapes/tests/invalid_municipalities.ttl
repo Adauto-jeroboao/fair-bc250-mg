@@ -7,6 +7,8 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix scn: <https://w3id.org/fair-bc250-mg/scn/> .
 @prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix state: <https://w3id.org/fair-bc250-mg/state/> .
 @prefix wb: <https://w3id.org/fair-bc250-mg/waterbody/> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 
@@ -35,3 +37,6 @@ wb:990003 geo:sfWithin mun:3199001 , mun:3199003 .
 wb:990004 geo:sfWithin mun:3199001 ; geo:sfIntersects mun:3199003 .
 # 5. a municipality that is not in the data
 wb:990005 geo:sfIntersects mun:3199099 .
+# 6. a state with a wrong abbreviation and without a source record
+state:31 a edgv:Unidade_Federacao , geo:Feature ; rdfs:label "Teste D"@pt ; edgv:nome "Teste D" ; edgv:geocodigo "31" ;
+    edgv:sigla "Minas" ; skos:exactMatch wd:Q39109 ; geo:hasGeometry mungeom:3199001 .

@@ -1,6 +1,7 @@
 """Cross the water bodies, drainage lines and water features with the municipalities of Minas Gerais.
 
-In:  data/raw/CCAR_BC250_2025_lml_municipio_a.gml   (IBGE BC250 2025, 853 municipalities)
+In:  data/raw/CCAR_BC250_2025_lml_unidade_federacao_a.gml   (IBGE BC250 2025, the state)
+     data/raw/CCAR_BC250_2025_lml_municipio_a.gml   (IBGE BC250 2025, 853 municipalities)
      data/interim/waterbodies_mg.csv, data/interim/drainage_mg.csv
      data/interim/municipality_links.csv   (Wikidata item per IBGE code; fetched when missing)
 Out: data/processed/municipalities_mg.ttl
@@ -8,6 +9,8 @@ Out: data/processed/municipalities_mg.ttl
 The file adds to data/processed/waterbodies_mg.ttl and does not repeat it:
  - each municipality (edgv:Municipio) with its name, IBGE code, geometry, Wikidata item
    and IBGE source record;
+ - the state itself (edgv:Unidade_Federacao, = wd:Q39109) with its boundary, the one used for
+   the relation to Minas Gerais, so that relation can be computed again from the data;
  - the relation of every water body, drainage line and water feature to the
    municipalities, with the GeoSPARQL properties used for the state (see 04_to_rdf.py):
    geo:sfWithin the one municipality that holds it entirely; otherwise geo:sfIntersects
@@ -35,7 +38,7 @@ from rdflib import Literal
 from rdflib.namespace import PROV, RDF, RDFS, SKOS
 
 import config
-from config import DS, EDGV, GEO, MUN, MUNGEOM, SCN, SF, WB, WD
+from config import DS, EDGV, GEO, MUN, MUNGEOM, SCN, SF, STATE, STATEGEOM, WB, WD
 
 to_rdf = importlib.import_module("04_to_rdf")
 
@@ -109,25 +112,38 @@ def combined(parts):
     return all(within for within, _ in parts) and len(codes) == 1, codes
 
 
-def add_municipality(g, row, qid):
-    s, geom = MUN[row.geocodigo], MUNGEOM[row.geocodigo]
-    g.add((s, RDF.type, EDGV.Municipio))
+def add_area(g, s, geom, cls, layer, row):
+    """A state or municipality: name, IBGE code, source record and boundary."""
+    g.add((s, RDF.type, cls))
     g.add((s, RDF.type, GEO.Feature))
     g.add((s, RDFS.label, Literal(row.nome, lang="pt")))
     g.add((s, EDGV.nome, Literal(row.nome)))
     g.add((s, EDGV.geocodigo, Literal(row.geocodigo)))
     to_rdf.add_bool(g, s, EDGV.geometriaAproximada, row.geometriaaproximada)
-    g.add((s, GEO.sfWithin, config.MINAS_GERAIS))
-    g.add((s, PROV.wasDerivedFrom, to_rdf.source_iri(config.MUNICIPALITY_LAYER, row.gml_id)))
-    if qid:
-        g.add((s, SKOS.exactMatch, WD[qid]))
-    # IBGE sends every municipality as a MultiPolygon; one with a single polygon is written as Polygon
+    g.add((s, PROV.wasDerivedFrom, to_rdf.source_iri(layer, row.gml_id)))
+    # IBGE sends every area as a MultiPolygon; one with a single polygon is written as Polygon
     shape = row.geometry.geoms[0] if len(row.geometry.geoms) == 1 else row.geometry
     g.add((s, GEO.hasGeometry, geom))
     g.add((geom, RDF.type, GEO.Geometry))
     g.add((geom, RDF.type, SF[shape.geom_type]))
     g.add((geom, SCN.escalaPrevista, config.BC250_SCALE))
     g.add((geom, GEO.asWKT, to_rdf.wkt_literal(shape)))
+
+
+def add_municipality(g, row, qid):
+    s = MUN[row.geocodigo]
+    add_area(g, s, MUNGEOM[row.geocodigo], EDGV.Municipio, config.MUNICIPALITY_LAYER, row)
+    g.add((s, GEO.sfWithin, config.MINAS_GERAIS))
+    if qid:
+        g.add((s, SKOS.exactMatch, WD[qid]))
+
+
+def add_state(g):
+    row, = gpd.read_file(config.STATE_GML).itertuples(index=False)
+    s = STATE[row.geocodigo]
+    add_area(g, s, STATEGEOM[row.geocodigo], EDGV.Unidade_Federacao, config.STATE_LAYER, row)
+    g.add((s, EDGV.sigla, Literal(row.sigla)))
+    g.add((s, SKOS.exactMatch, config.MINAS_GERAIS))
 
 
 def add_relation(g, s, within, codes):
@@ -143,6 +159,7 @@ def main():
     _, features = to_rdf.group_features(water, drainage)
 
     g = to_rdf.new_graph()
+    add_state(g)
     for row in municipalities.itertuples(index=False):
         add_municipality(g, row, links.get(row.geocodigo))
     print(f"{len(municipalities)} municipalities, {len(set(municipalities.geocodigo) & set(links))} with a Wikidata item")

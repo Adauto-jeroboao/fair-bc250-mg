@@ -1,0 +1,2 @@
+[PASS] streams_mg.ttl with stream_features_mg.ttl: conforms=True (expected True)
+    Info      inMinasGeraisInfo                  -                      x154

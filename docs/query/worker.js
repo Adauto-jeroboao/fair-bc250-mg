@@ -1,5 +1,5 @@
 // SPARQL engine worker: holds the Oxigraph store so that loading and querying
-// never freeze the page. Messages in:  {type: "load", files: [{name, bytes}]}
+// never freeze the page. Messages in:  {type: "load", files: [{name, bytes}], add}   (add: keep what is loaded)
 //                                      {type: "query", id, sparql}
 // Messages out: {type: "loaded", name, triples, ms} / {type: "ready", triples}
 //               {type: "result", id, kind, json, ms} / {type: "error", id?, message}
@@ -35,7 +35,7 @@ self.onmessage = async (event) => {
     try {
         await ready;
         if (msg.type === "load") {
-            store = new Store();
+            if (!msg.add || !store) store = new Store();
             for (const file of msg.files) {
                 const start = performance.now();
                 const before = store.size;

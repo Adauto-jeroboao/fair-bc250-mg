@@ -10,19 +10,25 @@
 
 4. data/processed/municipalities_mg.ttl has its own shapes (shapes/municipalities.shacl.ttl)
    and its own test file; --municipalities runs only these two checks (under a minute).
+5. The streams (data/processed/streams_mg.ttl with stream_features_mg.ttl) must have no
+   sh:Violation against both shapes files. They are checked in parts, several at a time:
+   a stream and its lines are always in the same part. --streams runs only this check,
+   and --water only checks 1 to 3.
 
 The two ontologies are passed as ont_graph so rdfs:subClassOf is taken into account.
 Full reports are written to docs/shacl/.
 """
 import collections
 import csv
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 from pyshacl import validate
 from rdflib import BNode, Graph, Namespace
 
 import config
-from config import DS, MUN, WB, WF
+from config import DS, EDGV, GEO, MUN, STATE, WB, WBO, WF
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 WBS = Namespace("https://w3id.org/fair-bc250-mg/shapes#")
@@ -70,6 +76,7 @@ MUNICIPALITY_CHECKS = [
         (WB["990003"], WBS.MunicipalityWithinShape, SH.Violation),     # within two municipalities
         (WB["990004"], WBS.MunicipalityWithinShape, SH.Violation),     # within one, intersects another
         (WB["990005"], WBS.MunicipalityIntersectsShape, SH.Violation), # unknown municipality
+        (STATE["31"], WBS.UnidadeFederacaoShape, SH.Violation),       # wrong abbreviation, no source
     }),
 ]
 
@@ -109,16 +116,91 @@ def write_findings(rows):
                 w.writerow([focus, short(shape), short(sev), msg])
 
 
-def main():
+def load_ontology():
     ontology = Graph()
     for name in ("edgv-hidrografia.ttl", "wbmg.ttl"):
         ontology.parse(config.ONTOLOGY / name)
+    return ontology
+
+
+STREAM_PARTS = 48      # pieces the streams are cut into
+STREAM_WORKERS = max(1, (os.cpu_count() or 2) // 2)     # pieces checked at the same time
+
+
+def stream_parts():
+    """The streams as (hydrography, municipality relations) graphs in N-Triples: each has
+    whole streams with all their lines and geometries."""
+    g = Graph()
+    for name in ("streams_mg.ttl", "stream_features_mg.ttl"):
+        g.parse(config.PROCESSED / name)
+    features = sorted(g.subjects(config.RDF.type, WBO.WaterFeature))
+    lines = set(g.subjects(config.RDF.type, EDGV.Trecho_Drenagem))
+    seen = 0
+    for i in range(STREAM_PARTS):
+        water, relations = Graph(), Graph()
+        for feature in features[i::STREAM_PARTS]:
+            for s in (feature, *g.objects(feature, WBO.hasPart)):
+                seen += s in lines
+                for p, o in g.predicate_objects(s):
+                    # a relation to a municipality has shapes of its own
+                    if p in (GEO.sfWithin, GEO.sfIntersects) and o != config.MINAS_GERAIS:
+                        relations.add((s, p, o))
+                        relations.add((o, config.RDF.type, EDGV.Municipio))
+                    else:
+                        water.add((s, p, o))
+                for geometry in g.objects(s, GEO.hasGeometry):
+                    for triple in g.triples((geometry, None, None)):
+                        water.add(triple)
+        yield water.serialize(format="nt"), relations.serialize(format="nt")
+    assert seen == len(lines), "a line belongs to no stream, or to two"
+
+
+def check_stream_part(part):
+    ontology, rows, conforms = load_ontology(), [], True
+    municipality_shapes = Graph().parse(MUNICIPALITY_SHAPES)
+    # the municipalities themselves are checked with municipalities_mg.ttl, not here
+    municipality_shapes.remove((WBS.MunicipioShape, SH.targetClass, None))
+    for data, shapes in ((part[0], Graph().parse(SHAPES)), (part[1], municipality_shapes)):
+        ok, report, _ = validate(Graph().parse(data=data, format="nt"), shacl_graph=shapes, ont_graph=ontology,
+                                 inference="rdfs", abort_on_first=False, allow_warnings=True)
+        conforms &= ok
+        rows += results(report, shapes)
+    return conforms, rows
+
+
+def check_streams():
+    with ProcessPoolExecutor(STREAM_WORKERS) as pool:
+        found = []
+        for i, part in enumerate(pool.map(check_stream_part, stream_parts()), 1):
+            found.append(part)
+            print(f"    streams: part {i} of {STREAM_PARTS} checked", flush=True)
+    passed = all(ok for ok, _ in found)
+    # a path that is a blank node has another name in each part
+    counts = collections.Counter((short(sev), short(shape), short(None if isinstance(path, BNode) else path)) for _, rows in found
+                                 for _, shape, sev, path, _ in rows)
+    lines = [f"[{'PASS' if passed else 'FAIL'}] streams_mg.ttl with stream_features_mg.ttl: conforms={passed} (expected True)"]
+    lines += [f"    {sev:<9} {shape:<34} {path:<22} x{n}" for (sev, shape, path), n in sorted(counts.items())]
+    lines += sorted(f"    {short(sev)} {short(focus)}: {msg}" for _, rows in found
+                    for focus, _, sev, _, msg in rows if sev != SH.Info)
+    out = REPORTS / "streams_mg_report.txt"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines[:MAX_LINES]), "\n    ->", out.relative_to(config.ROOT))
+    return passed
+
+
+def main():
+    ontology = load_ontology()
     REPORTS.mkdir(parents=True, exist_ok=True)
     ok = True
 
-    checks = [(MUNICIPALITY_SHAPES, *c) for c in MUNICIPALITY_CHECKS]
-    if "--municipalities" not in sys.argv:
-        checks = [(SHAPES, *c) for c in CHECKS] + checks
+    if "--streams" in sys.argv:
+        sys.exit(0 if check_streams() else 1)
+    everything = not {"--municipalities", "--water"} & set(sys.argv)
+    checks = []
+    if everything or "--water" in sys.argv:
+        checks += [(SHAPES, *c) for c in CHECKS]
+    if everything or "--municipalities" in sys.argv:
+        checks += [(MUNICIPALITY_SHAPES, *c) for c in MUNICIPALITY_CHECKS]
     for shapes_file, data_file, expected, must_have in checks:
         shapes = Graph().parse(shapes_file)
         data = Graph().parse(data_file)
@@ -154,6 +236,8 @@ def main():
             write_findings(rows)
             print(f"    findings -> {FINDINGS.relative_to(config.ROOT)}")
 
+    if everything:
+        ok &= check_streams()
     sys.exit(0 if ok else 1)
 
 

@@ -22,6 +22,11 @@ const FILES = [
     // Optional: releases made before the municipalities were added do not have this file.
     { name: "municipalities_mg.ttl", path: "data/processed/municipalities_mg.ttl", what: "municipalities", optional: true },
 ];
+// The streams (córregos, ribeirões) are loaded only when asked for: "Add the streams" or ?streams=1.
+const STREAM_FILES = [
+    { name: "streams_mg.ttl", path: "data/processed/streams_mg.ttl", what: "streams, lines" },
+    { name: "stream_features_mg.ttl", path: "data/processed/stream_features_mg.ttl", what: "streams, whole" },
+];
 const PROJECT_NS = "https://w3id.org/fair-bc250-mg/";
 const WKT_DATATYPE = "http://www.opengis.net/ont/geosparql#wktLiteral";
 const MAX_ROWS_SHOWN = 1000;
@@ -36,7 +41,7 @@ const el = {
     params: ["param", "param2"].map((id) => ({ field: $(`${id}-field`), label: $(`${id}-label`), input: $(id) })),
     editor: $("editor"), run: $("run"), stop: $("stop"), copyLink: $("copy-link"),
     summary: $("result-summary"), csv: $("download-csv"), table: $("results-table"),
-    mapNote: $("map-note"),
+    mapNote: $("map-note"), addStreams: $("add-streams"),
 };
 
 // ---------------------------------------------------------------- helpers
@@ -126,9 +131,9 @@ function query(sparql) {
     });
 }
 
-async function download() {
-    const received = new Array(FILES.length).fill(0);
-    const totals = new Array(FILES.length).fill(0);
+async function download(list) {
+    const received = new Array(list.length).fill(0);
+    const totals = new Array(list.length).fill(0);
     const report = () => {
         const got = received.reduce((a, b) => a + b, 0);
         const total = totals.reduce((a, b) => a + b, 0);
@@ -137,7 +142,7 @@ async function download() {
         const pct = total && got <= total ? got / total : null;
         setStatus(`Downloading the data… ${mb(got)}`, { busy: true, value: pct });
     };
-    const files = await Promise.all(FILES.map(async (f, i) => {
+    const files = await Promise.all(list.map(async (f, i) => {
         const url = BASE + f.path;
         const res = await fetch(url);
         if (res.status === 404 && f.optional) return null;
@@ -166,6 +171,31 @@ async function loadStore() {
     setStatus("Loading the triples into the SPARQL engine…", { busy: true });
     worker.postMessage({ type: "load", files: fileBytes });
     return ready;
+}
+
+// Add the streams to the data already loaded, and run the current query again.
+async function addStreams() {
+    el.addStreams.disabled = true;
+    try {
+        await ready;
+        const files = await download(STREAM_FILES);
+        const start = performance.now();
+        setStatus("Loading the streams into the SPARQL engine…", { busy: true });
+        fileBytes = [...fileBytes, ...files];   // "Stop" reloads them too
+        ready = new Promise((r) => (readyResolve = r));
+        worker.postMessage({ type: "load", files, add: true });
+        const info = await ready;
+        el.addStreams.hidden = true;
+        const url = new URL(location.href);
+        url.searchParams.set("streams", "1");   // so that a copied link loads them too
+        history.replaceState(null, "", url);
+        setStatus(`Ready, with the streams: ${fmt(info.triples)} triples. Loading the streams took ${secs(performance.now() - start)}.`);
+        await run();
+        fillLists();
+    } catch (err) {
+        el.addStreams.disabled = false;
+        setStatus(`Could not load the streams: ${err.message}. The rest of the data still works.`);
+    }
 }
 
 // ---------------------------------------------------------------- map
@@ -544,6 +574,7 @@ el.editor.addEventListener("keydown", (e) => {
 el.editor.addEventListener("input", () => { if (el.example.value) { el.example.value = ""; el.exampleDesc.textContent = "Edited query."; el.paramRow.hidden = true; } });
 el.run.addEventListener("click", run);
 el.stop.addEventListener("click", stop);
+el.addStreams.addEventListener("click", addStreams);
 el.csv.addEventListener("click", downloadCsv);
 el.copyLink.addEventListener("click", async () => {
     const url = new URL(location.href);
@@ -598,7 +629,7 @@ async function main() {
     try {
         startWorker();
         const t0 = performance.now();
-        fileBytes = await download();
+        fileBytes = await download(params.get("streams") === "1" ? [...FILES, ...STREAM_FILES] : FILES);
         const tDownload = performance.now() - t0;
         const totalBytes = fileBytes.reduce((a, f) => a + f.bytes.length, 0);
         const t1 = performance.now();
@@ -610,6 +641,7 @@ async function main() {
                 " This version of the data has no municipalities, so the examples about them find none."));
         window.__loadTimes = { downloadMs: tDownload, loadMs: tLoad, triples: info.triples, bytes: totalBytes, files: [...loadLog] };
         el.run.disabled = false;
+        el.addStreams.hidden = params.get("streams") === "1";
         await run();
         fillLists();
     } catch (err) {

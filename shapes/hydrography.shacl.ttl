@@ -20,7 +20,8 @@
 @prefix wbs:    <https://w3id.org/fair-bc250-mg/shapes#> .
 
 # SHACL shapes for the FAIRified BC250 hydrography of Minas Gerais.
-# They check data/processed/waterbodies_mg.ttl against ontology/edgv-hidrografia.ttl
+# They check data/processed/waterbodies_mg.ttl, and the streams (streams_mg.ttl with
+# stream_features_mg.ttl), against ontology/edgv-hidrografia.ttl
 # (ET-EDGV 3.0 layer) and ontology/wbmg.ttl (application layer).
 # Run: python scripts/05_validate_shacl.py
 #
@@ -33,7 +34,7 @@
 <https://w3id.org/fair-bc250-mg/shapes>
     a owl:Ontology ;
     rdfs:label "SHACL shapes for the BC250 hydrography of Minas Gerais"@en ;
-    owl:versionInfo "0.5.0" ;
+    owl:versionInfo "0.7.0" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     # Consistency rules written as SPARQL over the ontology, after Ding et al. (2021)
     dct:references <https://doi.org/10.1007/s10707-019-00384-9> ;
@@ -199,7 +200,7 @@ wbs:TrechoDrenagemShape
     sh:targetClass edgv:Trecho_Drenagem ;
     rdfs:label "Trecho_Drenagem (drainage line)"@en ;
     sh:nodeKind sh:IRI ;
-    sh:pattern "^https://w3id\\.org/fair-bc250-mg/drainage/[0-9]+$" ;
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/(drainage|stream)/[0-9]+$" ;
     sh:closed true ;
     # geo:sfIntersects is stated for Minas Gerais when the geometry intersects
     # (crosses or touches) the border without lying entirely in the state, and
@@ -278,7 +279,8 @@ wbs:WaterFeatureShape
     rdfs:label "Water feature (whole river or lake)"@en ;
     sh:nodeKind sh:IRI ;
     # named after its first polygon, or "d" + first line when it has no polygon
-    sh:pattern "^https://w3id\\.org/fair-bc250-mg/feature/d?[0-9]+$" ;
+    # (always "d" + first line for the streams, which cross no polygon)
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/(feature/d?|stream-feature/d)[0-9]+$" ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
 

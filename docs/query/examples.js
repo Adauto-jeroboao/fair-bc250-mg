@@ -66,6 +66,28 @@ GROUP BY ?name ?relation ?feature ?part
 ORDER BY BOUND(?part) ?kind ?name ?feature ?part`,
     },
     {
+        id: "only-streams",
+        title: "Municipalities where only streams flow",
+        description:
+            "The municipalities with no lake, reservoir or river named Rio in the data, and the number of streams of each one. " +
+            "Use \"Add the streams\" first: without them the list is empty.",
+        query: prefixes("edgv", "wbo", "geo") +
+`SELECT ?name ?ibgeCode ?streams ?municipality ?outline WHERE {
+  {
+    SELECT ?name ?ibgeCode ?municipality (COUNT(?feature) AS ?streams) WHERE {
+      VALUES ?located { geo:sfWithin geo:sfIntersects }
+      ?feature a wbo:WaterFeature ; ?located ?municipality .
+      ?municipality edgv:geocodigo ?ibgeCode ; edgv:nome ?name .
+      BIND (IF(STRSTARTS(STR(?feature), "https://w3id.org/fair-bc250-mg/stream-feature/"), 0, 1) AS ?main)
+    }
+    GROUP BY ?name ?ibgeCode ?municipality
+    HAVING (SUM(?main) = 0)
+  }
+  ?municipality geo:hasGeometry/geo:asWKT ?outline .
+}
+ORDER BY DESC(?streams) ?name`,
+    },
+    {
         id: "river-municipalities",
         title: "The municipalities of one river",
         description:
@@ -382,6 +404,12 @@ export const PREFIXES = {
     wfgeom: "https://w3id.org/fair-bc250-mg/feature-geometry/",
     mun: "https://w3id.org/fair-bc250-mg/municipality/",
     mungeom: "https://w3id.org/fair-bc250-mg/municipality-geometry/",
+    state: "https://w3id.org/fair-bc250-mg/state/",
+    stategeom: "https://w3id.org/fair-bc250-mg/state-geometry/",
+    st: "https://w3id.org/fair-bc250-mg/stream/",
+    stf: "https://w3id.org/fair-bc250-mg/stream-feature/",
+    stgeom: "https://w3id.org/fair-bc250-mg/stream-geometry/",
+    stfgeom: "https://w3id.org/fair-bc250-mg/stream-feature-geometry/",
     tmd: "https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Massa_Dagua/",
     ttd: "https://w3id.org/fair-bc250-mg/edgv/3.0/Tipo_Trecho_Drenagem/",
     reg: "https://w3id.org/fair-bc250-mg/edgv/3.0/Regime/",

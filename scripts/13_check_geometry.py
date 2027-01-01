@@ -2,8 +2,8 @@
 
 In:  data/raw/CCAR_BC250_2025_hid_massa_dagua_a.gml
      data/raw/CCAR_BC250_2025_hid_trecho_drenagem_l.geojson
-     data/raw/CCAR_BC250_2025_lml_municipio_a.gml
-     data/processed/waterbodies_mg.ttl, municipalities_mg.ttl
+     data/raw/CCAR_BC250_2025_lml_municipio_a.gml, CCAR_BC250_2025_lml_unidade_federacao_a.gml
+     data/processed/waterbodies_mg.ttl, municipalities_mg.ttl, streams_mg.ttl, stream_features_mg.ttl
 
 Coordinates are compared as decimal numbers taken from the text of the files, so no
 floating point is involved. The water features are compared with their own parts.
@@ -50,9 +50,9 @@ def ibge_lines(wanted):
     return out
 
 
-def published():
+def published(name):
     """Geometry IRI (local part) -> WKT coordinates, and feature -> its parts."""
-    text = (config.PROCESSED / "waterbodies_mg.ttl").read_text(encoding="utf-8")
+    text = (config.PROCESSED / name).read_text(encoding="utf-8")
     prefixes = dict(re.findall(r"@prefix (\w*): <([^>]+)>", text))
     wkt, parts = {}, defaultdict(list)
     for block in re.split(r"\n\n+", text):
@@ -81,31 +81,12 @@ def compare(name, ours, source):
     return differ
 
 
-def main():
-    wkt, parts = published()
-    layers = defaultdict(dict)
-    for iri, text in wkt.items():
-        folder, _, local = iri.rpartition("/")
-        layers[folder][local] = text
-    water, lines, features = (layers[n] for n in ("geometry", "drainage-geometry", "feature-geometry"))
-    if not (water and lines and features):
-        sys.exit("a layer is missing from the published file")
-
-    bad = compare("water bodies", {k: numbers(v) for k, v in water.items()}, ibge_polygons())
-    bad += compare("drainage lines", {k: numbers(v) for k, v in lines.items()}, ibge_lines(lines))
-
-    text = (config.PROCESSED / "municipalities_mg.ttl").read_text(encoding="utf-8")
-    municipalities = {code: numbers(w) for code, w in re.findall(
-        r'^mungeom:(\d+) [^"]*?geo:asWKT "<[^>]*> ([^"]*)"', text, re.S | re.M)}
-    if len(municipalities) != 853:
-        sys.exit(f"{len(municipalities)} municipalities in the published file, expected 853")
-    bad += compare("municipalities", municipalities, ibge_polygons("lml_municipio_a", "geocodigo"))
-
-    folder = {"wb": water, "ds": lines}
+def compare_features(name, features, parts, folder, members_of):
+    """Each feature must be exactly the collection of the geometries of its parts."""
     wrong = vertices = 0
     for key, text in features.items():
         members = []
-        for p in parts["feature/" + key]:
+        for p in parts[members_of + key]:
             prefix, _, local = p.partition(":")
             members.append(folder[prefix][local])
         n = sum(len(numbers(m)) for m in members)
@@ -114,7 +95,47 @@ def main():
             wrong += 1
             if wrong <= 3:
                 print("  differs: feature", key)
-    print(f"water features: {len(features)} geometries, {vertices} vertices, {wrong} differ from their parts")
+    print(f"{name}: {len(features)} geometries, {vertices} vertices, {wrong} differ from their parts")
+    return wrong
+
+
+def main():
+    wkt, parts = {}, {}
+    for name in ("waterbodies_mg.ttl", "streams_mg.ttl", "stream_features_mg.ttl"):
+        w, p = published(name)
+        wkt.update(w)
+        parts.update(p)
+    layers = defaultdict(dict)
+    for iri, text in wkt.items():
+        folder, _, local = iri.rpartition("/")
+        layers[folder][local] = text
+    water, lines, features = (layers[n] for n in ("geometry", "drainage-geometry", "feature-geometry"))
+    stream_lines, streams = layers["stream-geometry"], layers["stream-feature-geometry"]
+    if not (water and lines and features and stream_lines and streams):
+        sys.exit("a layer is missing from the published file")
+
+    bad = compare("water bodies", {k: numbers(v) for k, v in water.items()}, ibge_polygons())
+    source = ibge_lines(lines.keys() | stream_lines.keys())
+    bad += compare("drainage lines", {k: numbers(v) for k, v in lines.items()}, source)
+    bad += compare("streams, lines", {k: numbers(v) for k, v in stream_lines.items()}, source)
+    if lines.keys() & stream_lines.keys():
+        sys.exit("a drainage line is in both files")
+
+    text = (config.PROCESSED / "municipalities_mg.ttl").read_text(encoding="utf-8")
+    municipalities = {code: numbers(w) for code, w in re.findall(
+        r'^mungeom:(\d+) [^"]*?geo:asWKT "<[^>]*> ([^"]*)"', text, re.S | re.M)}
+    if len(municipalities) != 853:
+        sys.exit(f"{len(municipalities)} municipalities in the published file, expected 853")
+    bad += compare("municipalities", municipalities, ibge_polygons("lml_municipio_a", "geocodigo"))
+    state = dict(re.findall(r'^stategeom:(\d+) [^"]*?geo:asWKT "<[^>]*> ([^"]*)"', text, re.S | re.M))
+    if list(state) != ["31"]:
+        sys.exit("the state boundary is missing from the published file")
+    bad += compare("state", {k: numbers(v) for k, v in state.items()},
+                   ibge_polygons("lml_unidade_federacao_a", "geocodigo"))
+
+    folder = {"wb": water, "ds": lines, "st": stream_lines}
+    wrong = compare_features("water features", features, parts, folder, "feature/")
+    wrong += compare_features("streams, whole", streams, parts, folder, "stream-feature/")
 
     if bad or wrong:
         sys.exit("some published geometry differs from the source")

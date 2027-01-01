@@ -6,6 +6,8 @@ In:  data/raw/CCAR_BC250_2025_hid_massa_dagua_a.gml
 Out: data/interim/waterbodies_mg.csv  (geometry as WKT, lon/lat order)
      data/interim/drainage_mg.csv     (drainage lines, see below)
      docs/name-gaps.csv               (short stretches whose name interrupts a river)
+     data/interim/streams_mg.csv      (every other named watercourse of the state)
+     docs/name-gaps-streams.csv       (the same for them)
 
 A water body belongs to Minas Gerais when its representative point (a point
 guaranteed to lie inside the polygon) falls inside the state. Polygons that
@@ -19,7 +21,8 @@ A drainage line (Trecho_Drenagem) is kept when one of these holds:
  3. it lies in, touches or runs along the border and its name starts with "Rio", so every
     named river of the state is in the data, also those without any polygon.
 Rivers are complete within Minas Gerais, not beyond the border. Streams that
-cross no water body (córregos, ribeirões) and unnamed lines stay out.
+cross no water body (córregos, ribeirões, ...) go to a table of their own, which
+15_streams.py converts; unnamed lines that cross no water body stay out.
 
 For each line we record every polygon it crosses, the one holding the longest
 part of it, and its course (the lowest FID of the connected lines of that name).
@@ -42,6 +45,8 @@ DRAINAGE_JSON = config.RAW / "CCAR_BC250_2025_hid_trecho_drenagem_l.geojson"
 OUT = config.INTERIM / "waterbodies_mg.csv"
 DRAINAGE_OUT = config.INTERIM / "drainage_mg.csv"
 NAME_GAPS_OUT = config.ROOT / "docs" / "name-gaps.csv"
+STREAMS_OUT = config.INTERIM / "streams_mg.csv"
+STREAM_GAPS_OUT = config.ROOT / "docs" / "name-gaps-streams.csv"
 
 METRIC_CRS = "EPSG:5880"  # SIRGAS 2000 / Brazil Polyconic
 MAX_GAP_M = 500           # 2 mm on a 1:250,000 map
@@ -134,8 +139,17 @@ def same_name_courses(lines):
     return course, gaps
 
 
+def save_gaps(gaps, table, path):
+    kept = set(table.course.dropna())
+    rows = [r for r in gaps if r["course"] in kept]
+    pd.DataFrame(rows).sort_values(["river", "gap_fid"]).drop(columns="course").to_csv(
+        path, index=False, encoding="utf-8", lineterminator="\n")
+    print(f"{len(rows)} name gaps bridged ->", path)
+
+
 def select_drainage(water, mg):
-    """The drainage lines of the dataset, with the polygons they cross and their course."""
+    """The drainage lines of the dataset, with the polygons they cross and their course,
+    and the lines of every other named watercourse of the state (same columns)."""
     lines = gpd.read_file(DRAINAGE_JSON)
     lines = lines.rename(columns={"id": "gml_id"})
     if "gml_id" not in lines.columns:  # pyogrio exposes the GeoJSON id as an index
@@ -163,19 +177,19 @@ def select_drainage(water, mg):
     lines["course"] = pd.Series(course).astype("Int64")
     continues = lines.course.isin(lines.course[crosses].dropna().unique())
     river = lines.nome.str.match(r"Rio\b").fillna(False).astype(bool)
-    df = lines[crosses | continues | river].copy()
-    df["wkt"] = df.geometry.apply(lambda g: wkt.dumps(g, trim=True, rounding_precision=config.COORD_DECIMALS))
+    lines["wkt"] = lines.geometry.apply(lambda g: wkt.dumps(g, trim=True, rounding_precision=config.COORD_DECIMALS))
+    in_data = crosses | continues | river
+    df = lines[in_data]
+    streams = lines[~in_data & lines.nome.notna()]
     print(f"{downloaded} drainage lines downloaded, {len(lines)} in Minas Gerais or crossing its water bodies")
     print(f"{len(df)} kept: {crosses.sum()} cross a water body, {(continues & ~crosses).sum()} continue a "
           f"watercourse that does, {(river & ~continues & ~crosses).sum()} belong to other rivers")
 
-    kept = set(df.course.dropna())
-    rows = [r for r in gaps if r["course"] in kept]
-    pd.DataFrame(rows).sort_values(["river", "gap_fid"]).drop(columns="course").to_csv(
-        NAME_GAPS_OUT, index=False, encoding="utf-8", lineterminator="\n")
-    print(f"{len(rows)} name gaps bridged ->", NAME_GAPS_OUT)
-    return df.sort_values("fid")[["fid", "gml_id", *DRAINAGE_ATTRS,
-                                  "water_fids", "main_water_fid", "course", "wkt"]]
+    print(f"{len(streams)} lines of {streams.course.nunique()} other named watercourses")
+    save_gaps(gaps, df, NAME_GAPS_OUT)
+    save_gaps(gaps, streams, STREAM_GAPS_OUT)
+    columns = ["fid", "gml_id", *DRAINAGE_ATTRS, "water_fids", "main_water_fid", "course", "wkt"]
+    return df.sort_values("fid")[columns], streams.sort_values("fid")[columns]
 
 
 def main():
@@ -193,9 +207,10 @@ def main():
     df["wkt"] = df.geometry.apply(lambda g: wkt.dumps(g, trim=True, rounding_precision=config.COORD_DECIMALS))
 
     config.INTERIM.mkdir(parents=True, exist_ok=True)
-    drainage = select_drainage(df, mg)
-    drainage.to_csv(DRAINAGE_OUT, index=False, encoding="utf-8")
-    print("->", DRAINAGE_OUT)
+    drainage, streams = select_drainage(df, mg)
+    for table, path in ((drainage, DRAINAGE_OUT), (streams, STREAMS_OUT)):
+        table.to_csv(path, index=False, encoding="utf-8")
+        print("->", path)
 
     df = df.sort_values("fid")[["fid", "gml_id", *ATTRS, "wkt"]]
     df.to_csv(OUT, index=False, encoding="utf-8")

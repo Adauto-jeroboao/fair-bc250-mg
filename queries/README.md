@@ -20,9 +20,12 @@ and run the query again:
 
 Names are written as IBGE writes them, with accents and capitals (`Rio das Velhas`, `São João del Rei`).
 
+Query 12 also needs the two files of the streams (`data/processed/streams_mg.ttl` and `stream_features_mg.ttl`), marked with
+the line `# data: streams`. The other queries work with or without them.
+
 ## Add a query
 
-Copy this into a new file, `12-short-name.rq`, and run `python scripts/09_run_queries.py`:
+Copy this into a new file, `13-short-name.rq`, and run `python scripts/09_run_queries.py`:
 
 ```sparql
 # title: Short title

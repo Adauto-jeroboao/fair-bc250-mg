@@ -18,6 +18,7 @@ WATER_LAYER = "CCAR:BC250_2025_hid_massa_dagua_a"
 DRAINAGE_LAYER = "CCAR:BC250_2025_hid_trecho_drenagem_l"
 # IBGE boundary of Minas Gerais (one feature, lon/lat as read by geopandas): used to
 # select the water bodies (02) and to compute their relation to the state (04).
+STATE_LAYER = "CCAR:BC250_2025_lml_unidade_federacao_a"
 STATE_GML = RAW / "CCAR_BC250_2025_lml_unidade_federacao_a.gml"
 MUNICIPALITY_LAYER = "CCAR:BC250_2025_lml_municipio_a"   # the 853 municipalities of the state (14)
 MUNICIPALITY_GML = RAW / "CCAR_BC250_2025_lml_municipio_a.gml"
@@ -35,6 +36,12 @@ DSGEOM = Namespace(BASE + "drainage-geometry/")
 WFGEOM = Namespace(BASE + "feature-geometry/")
 MUN = Namespace(BASE + "municipality/")   # municipalities, one IRI per IBGE code (geocodigo)
 MUNGEOM = Namespace(BASE + "municipality-geometry/")
+STATE = Namespace(BASE + "state/")        # the state, by its IBGE code (31 = Minas Gerais)
+STATEGEOM = Namespace(BASE + "state-geometry/")
+STREAM = Namespace(BASE + "stream/")      # drainage lines of the streams (15), one IRI per FID
+STREAMGEOM = Namespace(BASE + "stream-geometry/")
+STREAMF = Namespace(BASE + "stream-feature/")   # whole streams
+STREAMFGEOM = Namespace(BASE + "stream-feature-geometry/")
 WBO = Namespace(BASE + "ontology#")
 
 # ET-EDGV 3.0 layer (ontology/edgv-hidrografia.ttl) and its code lists
@@ -59,7 +66,8 @@ MINAS_GERAIS = WD.Q39109
 
 PREFIXES = {
     "wb": WB, "ds": DS, "wf": WF, "geom": GEOM, "dsgeom": DSGEOM, "wfgeom": WFGEOM,
-    "mun": MUN, "mungeom": MUNGEOM,
+    "mun": MUN, "mungeom": MUNGEOM, "state": STATE, "stategeom": STATEGEOM,
+    "st": STREAM, "stgeom": STREAMGEOM, "stf": STREAMF, "stfgeom": STREAMFGEOM,
     "wbo": WBO, "edgv": EDGV, "tmd": TMD, "reg": REG, "jur": JUR, "ttd": TTD, "scn": SCN, "escala": SCALE,
     "geo": GEO, "sf": SF, "envo": ENVO,
     "wd": WD, "gn": GN, "schema": SCHEMA, "dcat": DCAT, "dct": DCTERMS, "owl": OWL,

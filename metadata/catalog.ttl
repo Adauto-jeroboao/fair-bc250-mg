@@ -65,6 +65,19 @@ wd:Q10266841 a foaf:Organization ;
     dcat:downloadURL <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR:BC250_2025_hid_trecho_drenagem_l&count=10> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/application/gml+xml> .
 
+<https://w3id.org/fair-bc250-mg/distribution/ibge-wfs-unidade-federacao-a> a dcat:Distribution ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/GML> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> ;
+    dct:title "WFS layer CCAR:BC250_2025_lml_unidade_federacao_a (GML)"@en,
+        "Camada WFS CCAR:BC250_2025_lml_unidade_federacao_a (GML)"@pt ;
+    rdfs:comment "The download link returns the first 10 features; remove count to get the whole layer (large, paged by the server)."@en,
+        "O link de download devolve as 10 primeiras feições; retire count para obter a camada inteira (grande, paginada pelo servidor)."@pt ;
+    dcat:accessService <https://w3id.org/fair-bc250-mg/service/ibge-wfs> ;
+    dcat:accessURL <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities> ;
+    dcat:downloadURL <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR:BC250_2025_lml_unidade_federacao_a&count=10> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/gml+xml> .
+
 <https://w3id.org/fair-bc250-mg/distribution/ontologies-zenodo> a dcat:Distribution ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/ZIP> ;
@@ -91,8 +104,8 @@ wd:Q10266841 a foaf:Organization ;
 <https://www.wikidata.org/> a prov:Entity ;
     rdfs:label "Wikidata (search and entity API), for links and types of named features"@en .
 
-<https://github.com/Adauto-jeroboao/fair-bc250-mg/tree/v0.6.0> a prov:Plan ;
-    rdfs:label "fair-bc250-mg pipeline (Python), git tag v0.6.0"@en .
+<https://github.com/Adauto-jeroboao/fair-bc250-mg/tree/v0.7.0> a prov:Plan ;
+    rdfs:label "fair-bc250-mg pipeline (Python), git tag v0.7.0"@en .
 
 <https://github.com/dsgoficial/modelagens/blob/master/edgv_300/master_file_300.json> a dct:Standard ;
     dct:publisher wd:Q10266841 ;
@@ -109,9 +122,9 @@ wd:Q10266841 a foaf:Organization ;
         "Hidrografia da ET-EDGV 3.0 (RDF/XML)"@pt ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "9e1d22d70cd1802e4b77802c2ccb134023b5adfab74d3edf12c241e5446be81d"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/ontology/edgv-hidrografia.owl> ;
-    dcat:byteSize "110831"^^xsd:nonNegativeInteger ;
+            spdx:checksumValue "6f04b6e18af6fa3176dda4b7eda9d36ce23c8d02962317f4c2883d1f761dd9aa"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/ontology/edgv-hidrografia.owl> ;
+    dcat:byteSize "115607"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-owl> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/application/rdf+xml> .
 
@@ -125,9 +138,9 @@ wd:Q10266841 a foaf:Organization ;
         "Hidrografia da ET-EDGV 3.0 (Turtle)"@pt ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "e4cd662b4c747060daee0996dfa6f4d5878948e5207398a382e94a6f8803a23b"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/ontology/edgv-hidrografia.ttl> ;
-    dcat:byteSize "60000"^^xsd:nonNegativeInteger ;
+            spdx:checksumValue "3fe94760428c5e253e3686e5e65b8de563add6c001e677bc84627f60d6f23198"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/ontology/edgv-hidrografia.ttl> ;
+    dcat:byteSize "61729"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-ttl> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
 
@@ -140,15 +153,15 @@ wd:Q10266841 a foaf:Organization ;
         "Municípios de Minas Gerais e a relação das águas com eles (Turtle)"@pt ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "c7968d28635536f50c7faa23c86b370f1f890e234681846f3b6b318f5f3988e6"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/data/processed/municipalities_mg.ttl> ;
-    dcat:byteSize "21885486"^^xsd:nonNegativeInteger ;
+            spdx:checksumValue "39e6f61eaeff2810d84ed21851f20ac4196b29668905e384e5daae821ada13c3"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/processed/municipalities_mg.ttl> ;
+    dcat:byteSize "22731654"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/municipalities-mg-ttl> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
 
 <https://w3id.org/fair-bc250-mg/distribution/original-massa-dagua-gml> a dcat:Distribution ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
-    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.6.0/data/original/CCAR_BC250_2025_hid_massa_dagua_a.xsd> ;
+    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.7.0/data/original/CCAR_BC250_2025_hid_massa_dagua_a.xsd> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/GML> ;
     dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -157,7 +170,7 @@ wd:Q10266841 a foaf:Organization ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "33eec82f4d15e7f4651ed97b74f803edb1b44aa3cd396136b2ad961c3b9baaee"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/data/original/CCAR_BC250_2025_hid_massa_dagua_a.gml> ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/original/CCAR_BC250_2025_hid_massa_dagua_a.gml> ;
     dcat:byteSize "21244746"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/original-massa-dagua-gml> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/application/gml+xml> ;
@@ -165,7 +178,7 @@ wd:Q10266841 a foaf:Organization ;
 
 <https://w3id.org/fair-bc250-mg/distribution/original-municipio-gml> a dcat:Distribution ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
-    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.6.0/data/original/CCAR_BC250_2025_lml_municipio_a.xsd> ;
+    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.7.0/data/original/CCAR_BC250_2025_lml_municipio_a.xsd> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/GML> ;
     dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -174,7 +187,7 @@ wd:Q10266841 a foaf:Organization ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "fc221517f60af5fb8d492c5ad7acc9bac1f400af9f5e0d59e0edddad27632547"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/data/original/CCAR_BC250_2025_lml_municipio_a.gml> ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/original/CCAR_BC250_2025_lml_municipio_a.gml> ;
     dcat:byteSize "20065902"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/original-municipio-gml> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/application/gml+xml> ;
@@ -182,7 +195,7 @@ wd:Q10266841 a foaf:Organization ;
 
 <https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-geojson> a dcat:Distribution ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
-    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.6.0/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l.xsd> ;
+    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.7.0/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l.xsd> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/GEOJSON> ;
     dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -191,11 +204,75 @@ wd:Q10266841 a foaf:Organization ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "a4eb4aecac464c21dbfac4f56638bd87b9db6b989fae9064a94076fdf5c9fe51"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson> ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson> ;
     dcat:byteSize "31159614"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-geojson> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/application/geo+json> ;
     prov:wasDerivedFrom <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> .
+
+<https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-streams-geojson> a dcat:Distribution ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.7.0/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l.xsd> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/GEOJSON> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Original IBGE drainage lines of the other named streams of Minas Gerais, features unchanged (GeoJSON)"@en,
+        "Trechos de drenagem originais do IBGE dos demais cursos d'água com nome de Minas Gerais, feições inalteradas (GeoJSON)"@pt ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "0ba338cdae11b0b3535222c3264b647af166e931723ae3828937d749555caaf5"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg_streams.geojson> ;
+    dcat:byteSize "55056459"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-streams-geojson> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/geo+json> ;
+    prov:wasDerivedFrom <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> .
+
+<https://w3id.org/fair-bc250-mg/distribution/original-unidade-federacao-gml> a dcat:Distribution ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dct:conformsTo <https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.7.0/data/original/CCAR_BC250_2025_lml_unidade_federacao_a.xsd> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/GML> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Original IBGE boundary of Minas Gerais, as returned by the WFS (GML 3.2)"@en,
+        "Limite de Minas Gerais original do IBGE, como o WFS o devolveu (GML 3.2)"@pt ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "b96ff14ca37d94b342c9e137895361a2f68d34dd288ee36b56db6d0c8ef76f94"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/original/CCAR_BC250_2025_lml_unidade_federacao_a.gml> ;
+    dcat:byteSize "814635"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/original-unidade-federacao-gml> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/gml+xml> ;
+    prov:wasDerivedFrom <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> .
+
+<https://w3id.org/fair-bc250-mg/distribution/stream-features-mg-ttl> a dcat:Distribution ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Other named streams of Minas Gerais, whole streams (Turtle)"@en,
+        "Demais cursos d'água com nome de Minas Gerais, cursos inteiros (Turtle)"@pt ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e1157a1a5c1152fe436401e8b387718e18ef6b45c0ba7a33a79047282a2810db"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/processed/stream_features_mg.ttl> ;
+    dcat:byteSize "42231474"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/stream-features-mg-ttl> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://w3id.org/fair-bc250-mg/distribution/streams-mg-ttl> a dcat:Distribution ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
+    dct:isPartOf <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Other named streams of Minas Gerais, drainage lines (Turtle)"@en,
+        "Demais cursos d'água com nome de Minas Gerais, trechos de drenagem (Turtle)"@pt ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "f9f22ff170436fb80ac967cdbd4a4c5c6a1bf63b37959252db3d3e7700b80833"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/processed/streams_mg.ttl> ;
+    dcat:byteSize "67646522"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/streams-mg-ttl> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
 
 <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-sample-ttl> a dcat:Distribution ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
@@ -207,7 +284,7 @@ wd:Q10266841 a foaf:Organization ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "05b9fff5fd23f52f6cf01613b46a44cbeb60adec015c9c9988ca52563b38fe7a"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/data/processed/waterbodies_mg_sample.ttl> ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/processed/waterbodies_mg_sample.ttl> ;
     dcat:byteSize "10659"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-sample-ttl> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
@@ -222,7 +299,7 @@ wd:Q10266841 a foaf:Organization ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "11f23e340efae855cd52205fcb0f1aef4d89508e8ab10ec17c983a667a3f3602"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/data/processed/waterbodies_mg.ttl> ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/processed/waterbodies_mg.ttl> ;
     dcat:byteSize "73540266"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-ttl> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
@@ -237,9 +314,9 @@ wd:Q10266841 a foaf:Organization ;
         "Ontologia de aplicação das massas d'água (RDF/XML)"@pt ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "cdd3e2dcb12686e482bf2209ed1801a17e30f5f6c73df02538acf561efa4f59f"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/ontology/wbmg.owl> ;
-    dcat:byteSize "85246"^^xsd:nonNegativeInteger ;
+            spdx:checksumValue "d82d259361367c6ab6568df500b677ad036cfe1ecb2710562d60e7739a06b0ff"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/ontology/wbmg.owl> ;
+    dcat:byteSize "85902"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/wbmg-owl> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/application/rdf+xml> .
 
@@ -253,9 +330,9 @@ wd:Q10266841 a foaf:Organization ;
         "Ontologia de aplicação das massas d'água (Turtle)"@pt ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "52cf06ffd27265c0da1cc417a1ea3212f0b7a97d35dd1b0fece5fd6bff545d55"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/ontology/wbmg.ttl> ;
-    dcat:byteSize "37764"^^xsd:nonNegativeInteger ;
+            spdx:checksumValue "55cba1350c338fd7528ef6be96857e5910e8daae68f0d45e66460ddcf3faa315"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/ontology/wbmg.ttl> ;
+    dcat:byteSize "38279"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/wbmg-ttl> ;
     dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> .
 
@@ -268,11 +345,11 @@ fbm:catalog a dcat:Catalog ;
     dct:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
     dct:description "Catalogue of the FAIRified water bodies of the IBGE BC250 2025 for Minas Gerais, the ontologies that describe them and their IBGE source."@en,
         "Catálogo das massas d'água da BC250 2025 do IBGE em Minas Gerais em versão FAIR, das ontologias que as descrevem e da fonte no IBGE."@pt ;
-    dct:issued "2026-12-31"^^xsd:date ;
+    dct:issued "2027-01-01"^^xsd:date ;
     dct:language <http://publications.europa.eu/resource/authority/language/ENG>,
         <http://publications.europa.eu/resource/authority/language/POR> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-12-31"^^xsd:date ;
+    dct:modified "2027-01-01"^^xsd:date ;
     dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
     dct:title "FAIR BC250 hydrography of Minas Gerais"@en,
         "Hidrografia da BC250 em Minas Gerais, versão FAIR"@pt ;
@@ -288,7 +365,7 @@ fbm:catalog a dcat:Catalog ;
     dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg> ;
     dcat:themeTaxonomy <http://inspire.ec.europa.eu/theme>,
         <http://publications.europa.eu/resource/authority/data-theme> ;
-    dcat:version "0.6.0" ;
+    dcat:version "0.7.0" ;
     foaf:homepage <https://github.com/Adauto-jeroboao/fair-bc250-mg> .
 
 fbm:contact a vcard:Kind ;
@@ -312,7 +389,7 @@ fbm:contact a vcard:Kind ;
 
 <https://w3id.org/fair-bc250-mg/dataset/ontologies> a dcat:Dataset ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
-    dct:bibliographicCitation "Torres Schowantz, F. (2026). Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology (Version 0.6.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25374962" ;
+    dct:bibliographicCitation "Torres Schowantz, F. (2026). Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology (Version 0.7.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25374962" ;
     dct:conformsTo <https://github.com/dsgoficial/modelagens/blob/master/edgv_300/master_file_300.json>,
         <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> ;
     dct:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
@@ -321,11 +398,11 @@ fbm:contact a vcard:Kind ;
     dct:hasPart fbm:edgv,
         fbm:ontology ;
     dct:isPartOf fbm:catalog ;
-    dct:issued "2026-12-31"^^xsd:date ;
+    dct:issued "2027-01-01"^^xsd:date ;
     dct:language <http://publications.europa.eu/resource/authority/language/ENG>,
         <http://publications.europa.eu/resource/authority/language/POR> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-12-31"^^xsd:date ;
+    dct:modified "2027-01-01"^^xsd:date ;
     dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
     dct:rights [ a dct:RightsStatement ;
             rdfs:label "Reuse under CC BY 4.0. The ontology encodes the ET-EDGV 3.0 of DSG and CONCAR."@en,
@@ -356,7 +433,7 @@ fbm:contact a vcard:Kind ;
         "ontologia"@pt ;
     dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg> ;
     dcat:theme <http://inspire.ec.europa.eu/theme/hy> ;
-    dcat:version "0.6.0" ;
+    dcat:version "0.7.0" ;
     prov:wasDerivedFrom <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> .
 
 <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person ;
@@ -364,20 +441,20 @@ fbm:contact a vcard:Kind ;
 
 <https://w3id.org/fair-bc250-mg/dataset/waterbodies-mg> a dcat:Dataset ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
-    dct:bibliographicCitation "Torres Schowantz, F. (2026). Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology (Version 0.6.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25374962" ;
+    dct:bibliographicCitation "Torres Schowantz, F. (2026). Water bodies of Minas Gerais from the IBGE BC250 2025 as linked data, with an ET-EDGV 3.0 hydrography ontology (Version 0.7.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25374962" ;
     dct:conformsTo <http://www.opengis.net/doc/IS/geosparql/1.1>,
         <https://github.com/dsgoficial/modelagens/blob/master/edgv_300/master_file_300.json>,
         <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf>,
         fbm:ontology ;
     dct:creator <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
-    dct:description "The 1,607 water body polygons of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) of Minas Gerais (selected by their representative point and kept whole, so a few cross the state border), 25,004 drainage lines (those that cross these water bodies, the rest of the same watercourses in the state, and every river named Rio) and the 3,639 water features (rivers, lakes and reservoirs) they form, in RDF. Rivers are complete within the state, not beyond its border. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O) and, where known, to Wikidata and GeoNames. A second file has the 853 municipalities of the state and the relation of every record to them."@en,
-        "Os 1.607 polígonos de massa d'água da Base Cartográfica Contínua do IBGE na escala 1:250.000 (BC250, edição 2025) dentro de Minas Gerais, 25.004 trechos de drenagem (os que cruzam essas massas d'água, o restante dos mesmos cursos d'água no estado e todos os rios com nome Rio) e as 3.639 feições hídricas (rios, lagos e represas) que eles formam, em RDF. Os rios estão completos dentro do estado, não além da divisa. Classes e valores seguem a ET-EDGV 3.0 da DSG e da CONCAR; as geometrias são WKT GeoSPARQL em SIRGAS 2000; cada registro aponta para o registro de origem no IBGE (PROV-O) e, quando conhecido, para o Wikidata e o GeoNames. Um segundo arquivo traz os 853 municípios do estado e a relação de cada registro com eles."@pt ;
+    dct:description "The 1,607 water body polygons of the IBGE Continuous Cartographic Base at 1:250,000 (BC250, 2025 edition) of Minas Gerais (selected by their representative point and kept whole, so a few cross the state border), 25,004 drainage lines (those that cross these water bodies, the rest of the same watercourses in the state, and every river named Rio) and the 3,639 water features (rivers, lakes and reservoirs) they form, in RDF. Rivers are complete within the state, not beyond its border. Classes and code values follow the ET-EDGV 3.0 of DSG and CONCAR; geometries are GeoSPARQL WKT in SIRGAS 2000; every record links to its IBGE source record (PROV-O) and, where known, to Wikidata and GeoNames. A second file has the 853 municipalities and the boundary of the state, and the relation of every record to them. Two more files have the 14,911 other named streams of the state (córregos, ribeirões, riachos), made of 38,947 drainage lines, with the same model."@en,
+        "Os 1.607 polígonos de massa d'água da Base Cartográfica Contínua do IBGE na escala 1:250.000 (BC250, edição 2025) dentro de Minas Gerais, 25.004 trechos de drenagem (os que cruzam essas massas d'água, o restante dos mesmos cursos d'água no estado e todos os rios com nome Rio) e as 3.639 feições hídricas (rios, lagos e represas) que eles formam, em RDF. Os rios estão completos dentro do estado, não além da divisa. Classes e valores seguem a ET-EDGV 3.0 da DSG e da CONCAR; as geometrias são WKT GeoSPARQL em SIRGAS 2000; cada registro aponta para o registro de origem no IBGE (PROV-O) e, quando conhecido, para o Wikidata e o GeoNames. Um segundo arquivo traz os 853 municípios e o limite do estado, e a relação de cada registro com eles. Outros dois arquivos trazem os demais 14.911 cursos d'água com nome (córregos, ribeirões, riachos), formados por 38.947 trechos de drenagem, com o mesmo modelo."@pt ;
     dct:isPartOf fbm:catalog ;
-    dct:issued "2026-12-31"^^xsd:date ;
+    dct:issued "2027-01-01"^^xsd:date ;
     dct:language <http://publications.europa.eu/resource/authority/language/ENG>,
         <http://publications.europa.eu/resource/authority/language/POR> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-12-31"^^xsd:date ;
+    dct:modified "2027-01-01"^^xsd:date ;
     dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
     dct:rights [ a dct:RightsStatement ;
             rdfs:label "Derived from IBGE BC250 2025, open government data (Decree 8.777/2016). Reuse under CC BY 4.0, attributing this work and IBGE as the source: Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025."@en,
@@ -400,13 +477,17 @@ fbm:contact a vcard:Kind ;
         wd:Q39109 ;
     dct:title "Water bodies of Minas Gerais from the IBGE BC250 2025, as linked data"@en,
         "Massas d'água de Minas Gerais da BC250 2025 do IBGE, como dados ligados"@pt ;
-    adms:versionNotes "Release v0.6.0; data built by scripts 01 to 04 and 14 of the repository; map scale 1:250,000."@en,
-        "Versão v0.6.0; dados gerados pelos scripts 01 a 04 e 14 do repositório; escala 1:250.000."@pt ;
+    adms:versionNotes "Release v0.7.0; data built by scripts 01 to 04, 14 and 15 of the repository; map scale 1:250,000."@en,
+        "Versão v0.7.0; dados gerados pelos scripts 01 a 04, 14 e 15 do repositório; escala 1:250.000."@pt ;
     dcat:contactPoint fbm:contact ;
     dcat:distribution <https://w3id.org/fair-bc250-mg/distribution/municipalities-mg-ttl>,
         <https://w3id.org/fair-bc250-mg/distribution/original-massa-dagua-gml>,
         <https://w3id.org/fair-bc250-mg/distribution/original-municipio-gml>,
         <https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-geojson>,
+        <https://w3id.org/fair-bc250-mg/distribution/original-trecho-drenagem-streams-geojson>,
+        <https://w3id.org/fair-bc250-mg/distribution/original-unidade-federacao-gml>,
+        <https://w3id.org/fair-bc250-mg/distribution/stream-features-mg-ttl>,
+        <https://w3id.org/fair-bc250-mg/distribution/streams-mg-ttl>,
         <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-sample-ttl>,
         <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-ttl>,
         <https://w3id.org/fair-bc250-mg/distribution/waterbodies-mg-zenodo> ;
@@ -439,19 +520,19 @@ fbm:contact a vcard:Kind ;
     dcat:landingPage <https://github.com/Adauto-jeroboao/fair-bc250-mg> ;
     dcat:theme <http://inspire.ec.europa.eu/theme/hy>,
         <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
-    dcat:version "0.6.0" ;
+    dcat:version "0.7.0" ;
     prov:wasDerivedFrom <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia> ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            rdfs:label "FAIRification of the IBGE BC250 2025 water bodies of Minas Gerais (pipeline scripts 01 to 04 and 14, release v0.6.0)"@en,
-                "FAIRificação das massas d'água de Minas Gerais da BC250 2025 do IBGE (scripts 01 a 04 e 14, versão v0.6.0)"@pt ;
+            rdfs:label "FAIRification of the IBGE BC250 2025 water bodies of Minas Gerais (pipeline scripts 01 to 04, 14 and 15, release v0.7.0)"@en,
+                "FAIRificação das massas d'água de Minas Gerais da BC250 2025 do IBGE (scripts 01 a 04, 14 e 15, versão v0.7.0)"@pt ;
             rdfs:comment "Times from the files of the run: start = first IBGE WFS download (oldest modification time in data/raw/), end = last write of data/processed/waterbodies_mg.ttl; linked Wikidata items read 2026-12-19."@en ;
             prov:endedAtTime "2026-12-29T07:52:21+00:00"^^xsd:dateTime ;
             prov:qualifiedAssociation [ a prov:Association ;
                     prov:agent <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
-                    prov:hadPlan <https://github.com/Adauto-jeroboao/fair-bc250-mg/tree/v0.6.0> ] ;
+                    prov:hadPlan <https://github.com/Adauto-jeroboao/fair-bc250-mg/tree/v0.7.0> ] ;
             prov:startedAtTime "2026-10-29T11:22:15+00:00"^^xsd:dateTime ;
             prov:used <https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=CCAR:BC250_2025_lml_unidade_federacao_a>,
-                <https://github.com/Adauto-jeroboao/fair-bc250-mg/tree/v0.6.0>,
+                <https://github.com/Adauto-jeroboao/fair-bc250-mg/tree/v0.7.0>,
                 <https://w3id.org/fair-bc250-mg/dataset/ibge-bc250-2025-hidrografia>,
                 <https://www.geonames.org/>,
                 <https://www.wikidata.org/> ;
@@ -462,8 +543,8 @@ fbm:contact a vcard:Kind ;
     dct:bibliographicCitation "Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025."@pt ;
     dct:conformsTo <https://inde.gov.br/pdf/ET-EDGV_versao_3.0_2018_05_20.pdf> ;
     dct:creator wd:Q268072 ;
-    dct:description "Source layers CCAR:BC250_2025_hid_massa_dagua_a, CCAR:BC250_2025_hid_trecho_drenagem_l and CCAR:BC250_2025_lml_municipio_a of the IBGE WFS, the Continuous Cartographic Base of Brazil at 1:250,000, 2025 edition."@en,
-        "Camadas de origem CCAR:BC250_2025_hid_massa_dagua_a, CCAR:BC250_2025_hid_trecho_drenagem_l e CCAR:BC250_2025_lml_municipio_a do WFS do IBGE, Base Cartográfica Contínua do Brasil na escala 1:250.000, edição 2025."@pt ;
+    dct:description "Source layers CCAR:BC250_2025_hid_massa_dagua_a, CCAR:BC250_2025_hid_trecho_drenagem_l, CCAR:BC250_2025_lml_municipio_a and CCAR:BC250_2025_lml_unidade_federacao_a of the IBGE WFS, the Continuous Cartographic Base of Brazil at 1:250,000, 2025 edition."@en,
+        "Camadas de origem CCAR:BC250_2025_hid_massa_dagua_a, CCAR:BC250_2025_hid_trecho_drenagem_l, CCAR:BC250_2025_lml_municipio_a e CCAR:BC250_2025_lml_unidade_federacao_a do WFS do IBGE, Base Cartográfica Contínua do Brasil na escala 1:250.000, edição 2025."@pt ;
     dct:isPartOf fbm:catalog ;
     dct:language <http://publications.europa.eu/resource/authority/language/POR> ;
     dct:publisher wd:Q268072 ;
@@ -472,12 +553,13 @@ fbm:contact a vcard:Kind ;
                 "Dado aberto governamental (Decreto 8.777/2016), reutilizado com crédito ao IBGE. Crédito exigido pelo IBGE (termo de uso da BC250, redação de 2019 com a versão 2025): Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 – BC250: versão 2025. Rio de Janeiro, 2025. Não foi encontrado termo de uso próprio da versão 2025."@pt ;
             rdfs:seeAlso <https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/versao2019/informacoes_tecnicas/BC250_termo_uso_2019.pdf> ] ;
     dct:spatial wd:Q155 ;
-    dct:title "IBGE BC250 2025: water bodies, drainage stretches and municipalities (WFS layers)"@en,
-        "IBGE BC250 2025: massas d'água, trechos de drenagem e municípios (camadas WFS)"@pt ;
+    dct:title "IBGE BC250 2025: water bodies, drainage stretches, municipalities and states (WFS layers)"@en,
+        "IBGE BC250 2025: massas d'água, trechos de drenagem, municípios e estados (camadas WFS)"@pt ;
     rdfs:seeAlso <https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/versao2025/informacoes_tecnicas/documentacao_tecnica__bc250_2025_12_04.pdf> ;
     dcat:distribution <https://w3id.org/fair-bc250-mg/distribution/ibge-wfs-massa-dagua-a>,
         <https://w3id.org/fair-bc250-mg/distribution/ibge-wfs-municipio-a>,
-        <https://w3id.org/fair-bc250-mg/distribution/ibge-wfs-trecho-drenagem-l> ;
+        <https://w3id.org/fair-bc250-mg/distribution/ibge-wfs-trecho-drenagem-l>,
+        <https://w3id.org/fair-bc250-mg/distribution/ibge-wfs-unidade-federacao-a> ;
     dcat:keyword "BC250"@en,
         "Brazil"@en,
         "IBGE"@en,

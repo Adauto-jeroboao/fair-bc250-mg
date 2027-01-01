@@ -1,0 +1,37 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fdp-o: <https://w3id.org/fdp/fdp-o#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-stream-features-mg-ttl.ttl> a dcat:Distribution,
+        dcat:Resource ;
+    rdfs:label "Other named streams of Minas Gerais, whole streams (Turtle)" ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
+    dct:hasVersion "0.7.0" ;
+    dct:identifier "https://w3id.org/fair-bc250-mg/distribution/stream-features-mg-ttl" ;
+    dct:isPartOf <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/dataset-waterbodies-mg.ttl> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:publisher <https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> ;
+    dct:title "Other named streams of Minas Gerais, whole streams (Turtle)"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e1157a1a5c1152fe436401e8b387718e18ef6b45c0ba7a33a79047282a2810db"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/processed/stream_features_mg.ttl> ;
+    dcat:byteSize "42231474"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/stream-features-mg-ttl> ;
+    dcat:mediaType "text/turtle" ;
+    dcat:version "0.7.0" ;
+    fdp-o:metadataIdentifier <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-stream-features-mg-ttl.ttl#identifier> ;
+    fdp-o:metadataIssued "2027-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    fdp-o:metadataModified "2027-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+<https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-stream-features-mg-ttl.ttl#identifier> a <http://purl.org/spar/datacite/Identifier> ;
+    dct:identifier "https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-stream-features-mg-ttl.ttl" .
+
+<https://w3id.org/fair-bc250-mg/agent/felipe-torres-schowantz> a foaf:Person ;
+    foaf:name "Felipe Torres Schowantz" .
+

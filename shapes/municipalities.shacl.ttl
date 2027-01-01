@@ -21,7 +21,7 @@
 <https://w3id.org/fair-bc250-mg/shapes/municipalities>
     a owl:Ontology ;
     rdfs:label "SHACL shapes for the municipalities of Minas Gerais"@en ;
-    owl:versionInfo "0.6.0" ;
+    owl:versionInfo "0.7.0" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> .
 
 wbs:prefixes
@@ -52,9 +52,28 @@ wbs:MunicipioShape
         sh:select """SELECT $this ?value WHERE { $this edgv:geocodigo ?value . FILTER (!STRENDS(STR($this), CONCAT("/", ?value))) }"""
     ] .
 
+# The state, whose boundary defines the relation of the water to Minas Gerais
+wbs:UnidadeFederacaoShape
+    a sh:NodeShape ;
+    sh:targetClass edgv:Unidade_Federacao ;
+    rdfs:label "Unidade_Federacao (state)"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/state/31$" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "pt" ) ] ;
+    sh:property [ sh:path edgv:nome ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 80 ] ;
+    sh:property [ sh:path edgv:geocodigo ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "31" ] ;
+    sh:property [ sh:path edgv:sigla ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[A-Z]{2}$" ;
+        sh:message "sigla is the two-letter abbreviation of the state." ] ;
+    sh:property [ sh:path edgv:geometriaAproximada ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path geo:hasGeometry ; sh:minCount 1 ; sh:maxCount 1 ; sh:node wbs:MunicipioGeometryShape ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "BC250_2025_lml_unidade_federacao_a" ] ;
+    sh:property [ sh:path skos:exactMatch ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue wd:Q39109 ] .
+
 wbs:MunicipioGeometryShape
     a sh:NodeShape ;
-    rdfs:label "Geometry of a municipality"@en ;
+    rdfs:label "Geometry of a municipality or of the state"@en ;
     sh:nodeKind sh:IRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue geo:Geometry ] ;
     sh:xone ( [ sh:property [ sh:path rdf:type ; sh:hasValue sf:Polygon ] ] [ sh:property [ sh:path rdf:type ; sh:hasValue sf:MultiPolygon ] ] ) ;
@@ -78,6 +97,6 @@ wbs:MunicipalityIntersectsShape
     a sh:NodeShape ;
     sh:targetSubjectsOf geo:sfIntersects ;
     rdfs:label "Intersects municipalities"@en ;
-    sh:pattern "^https://w3id\\.org/fair-bc250-mg/(waterbody|drainage|feature)/d?[0-9]+$" ;
+    sh:pattern "^https://w3id\\.org/fair-bc250-mg/(waterbody|drainage|feature|stream|stream-feature)/d?[0-9]+$" ;
     sh:property [ sh:path geo:sfIntersects ; sh:class edgv:Municipio ;
         sh:message "sfIntersects must point to a municipality of the data." ] .

@@ -3,7 +3,7 @@
 **Projeto:** FAIRificação da camada de massas d'água da BC250 2025 (IBGE) para Minas Gerais
 **Autor:** Felipe Torres Schowantz (orientação: coordenador do projeto)
 **Origem:** extensão do projeto da disciplina FAIR Data, Universidade de Twente
-**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.6.0 e à camada `edgv` 0.3.0
+**Versão do documento:** dezembro de 2026, correspondendo à ontologia `wbmg` 0.7.0 e à camada `edgv` 0.4.0
 (localização em Minas Gerais calculada por feição, seção 11.6; rios completos no estado, seção 11.7; coordenadas com as 8 casas do IBGE, seção 11.6; municípios, seção 11.8). As versões publicadas estão arquivadas no Zenodo, DOI
 [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962) (todas as versões; a última publicada
 é a 0.5.9, [10.5281/zenodo.25746703](https://doi.org/10.5281/zenodo.25746703)).
@@ -326,7 +326,7 @@ Decisões de modelagem menores, registradas para rastreabilidade:
 
 - **"Desconhecido" não é escrito.** Valor desconhecido = ausência de tripla (mundo aberto). Os valores
   `Desconhecido` existem nas listas SKOS, mas não são usados nos dados.
-- **`larguraMedia = 0` é tratado como ausente.** Todos os 1.066 valores preenchidos em MG são 0, que não é
+- **`larguraMedia = 0` é tratado como ausente.** Dos 1.912 valores preenchidos, 1.910 são 0, que não é
   uma largura possível; a ET-EDGV define o atributo como 0..1 "a ser preenchido".
 - **Represa é artificial.** Pela definição da ET-EDGV ("acúmulo das águas represadas"), a ontologia
   declara `wbo:Reservoir ⊑ artificial = verdadeiro`. Isso preenche por inferência os 419 casos em que o
@@ -687,6 +687,28 @@ todos são do tipo "município do Brasil" e têm o mesmo código.
 **Arquivo separado.** Os municípios ficam em `data/processed/municipalities_mg.ttl`, para que o arquivo das massas d'água
 não mude e continue abaixo do limite de tamanho do GitHub.
 
+### 11.9 Córregos, ribeirões e limite do estado (versão 0.7.0)
+
+**Seleção.** Até a versão 0.6.0, um curso d'água cujo nome não começa com "Rio" só entrava se cruzasse um polígono de massa
+d'água. Os outros 14.911 cursos com nome (38.947 trechos: córregos, ribeirões, riachos, veredas) entraram em arquivos
+próprios. Trechos sem nome fora dos polígonos continuam de fora, porque não há como dizer a que curso pertencem.
+
+**Mesmo modelo.** Cada trecho é um `edgv:Trecho_Drenagem` e cada curso inteiro é uma `wbo:WaterFeature`. Pela definição da
+classe, uma feição formada só por trechos de drenagem é um `wbo:River`, seja o nome "Rio" ou "Córrego": o tamanho não faz
+parte da definição, e a ET-EDGV 3.0 também não separa rio de córrego. O nome guarda essa diferença.
+
+**IRIs próprios.** Os trechos usam `stream/` e os cursos inteiros `stream-feature/`. O motivo é prático: cada IRI precisa levar
+ao arquivo que descreve o recurso, e o redirecionamento do w3id só enxerga o endereço, não o conteúdo.
+
+**Dois arquivos.** O GitHub não aceita arquivo com mais de 100 MB. Os trechos têm 68 MB e os cursos inteiros, 42 MB.
+
+**Limite do estado.** A classe `Unidade_Federacao` (1.4.21) e o atributo `sigla` foram codificados com o texto da norma, e o
+limite de Minas Gerais usado no cálculo foi publicado (`state/31`, `skos:exactMatch wd:Q39109`). Assim, outra pessoa pode
+recalcular a relação de cada recurso com o estado a partir dos próprios dados. As relações continuam apontando para
+`wd:Q39109`, para não mudar as consultas existentes.
+
+**Resultado.** Os 853 municípios têm água nos dados. Na versão 0.6.0, 41 não tinham.
+
 ## 12. Achados de qualidade nos dados de origem
 
 Encontrados ao aplicar o modelo e as regras da norma:
@@ -695,8 +717,8 @@ Encontrados ao aplicar o modelo e as regras da norma:
 |---|---|---|
 | Polígono tipo Rio com `possuiTrechoDrenagem = Não` (wb:204063) | 1 | ET-ADGV 3.0, Tabela 3 |
 | `possuiTrechoDrenagem` em desacordo com as linhas que cruzam o polígono | 134 (133 "Não" com linha; 1 "Sim" sem linha) | Comparação atributo × geometria |
-| `larguraMedia` preenchida com 0 | 1.066 linhas | Definição do atributo |
-| Trecho curto com outro nome no meio de um rio (`docs/name-gaps.csv`) | 34 linhas | ET-ADGV 2.1.3: o nome do trecho é o do curso d'água |
+| `larguraMedia` preenchida com 0 | 1.910 linhas (1.066 no arquivo principal e 844 nos córregos) | Definição do atributo |
+| Trecho curto com outro nome no meio de um rio (`docs/name-gaps.csv` e `docs/name-gaps-streams.csv`) | 49 linhas (34 e 15) | ET-ADGV 2.1.3: o nome do trecho é o do curso d'água |
 | Polígonos sem tipo (`tipoMassaDagua` desconhecido), incluindo 12 dos 19 da Represa de Furnas e os 12 da Represa de Três Marias | 43 | - |
 | Lagunas (tipo costeiro) em um estado sem litoral, incluindo a Lagoa dos Ingleses | 4 | Definição de Laguna, Anexo B 3.113 |
 | `artificial` desconhecido em todas as represas | 419 | - |

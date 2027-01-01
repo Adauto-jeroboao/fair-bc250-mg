@@ -10,7 +10,7 @@
 
 ## 1. Classes
 
-ET-EDGV 3.0 classes encoded in `ontology/edgv-hidrografia.ttl` ("é um tipo de" = `rdfs:subClassOf`), the application class that corresponds to each, and external equivalents. Massa_Dagua, Trecho_Drenagem and Municipio are in the data; the others are encoded because the data or the rules refer to them.
+ET-EDGV 3.0 classes encoded in `ontology/edgv-hidrografia.ttl` ("é um tipo de" = `rdfs:subClassOf`), the application class that corresponds to each, and external equivalents. Massa_Dagua, Trecho_Drenagem, Municipio and Unidade_Federacao are in the data; the others are encoded because the data or the rules refer to them.
 
 | ET-EDGV 3.0 class | No. | Is a kind of | Source | Application class | ENVO | GeoNames | Wikidata | INSPIRE | IGN topo | WHOW | HY_Features |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -20,6 +20,7 @@ ET-EDGV 3.0 classes encoded in `ontology/edgv-hidrografia.ttl` ("é um tipo de" 
 | `edgv:Ilha`<br>Ilha | 1.3.11 | `edgv:Elemento_Fisiografico_Natural` | ANEXOS 1.3.11, PDF p.22 | - | ↑ [envo:00000098](http://purl.obolibrary.org/obo/ENVO_00000098) | ≈ [gn:T.ISL](https://www.geonames.org/ontology#T.ISL) | = [wd:Q23442](http://www.wikidata.org/entity/Q23442), ↓ [wd:Q162602](http://www.wikidata.org/entity/Q162602) |  |  |  |  |
 | `edgv:Area_Politico_Administrativa`<br>Área político-administrativa | 1.4.7 | `geo:Feature` | ANEXOS 1.4.7, PDF p.31 | - |  |  |  |  |  |  |  |
 | `edgv:Municipio`<br>Município | 1.4.14 | `edgv:Area_Politico_Administrativa` | ANEXOS 1.4.14, PDF p.34; ADGV 2.1.3 PDF p.194 | - |  | ≈ [gn:A.ADM2](https://www.geonames.org/ontology#A.ADM2) | = [wd:Q3184121](http://www.wikidata.org/entity/Q3184121) |  |  |  |  |
+| `edgv:Unidade_Federacao`<br>Unidade da federação | 1.4.21 | `edgv:Area_Politico_Administrativa` | ANEXOS 1.4.21, PDF p.37 | - |  | ≈ [gn:A.ADM1](https://www.geonames.org/ontology#A.ADM1) | = [wd:Q485258](http://www.wikidata.org/entity/Q485258) |  |  |  |  |
 | `edgv:Massa_Dagua`<br>Massa d'água | 1.3.12 | `geo:Feature` | ANEXOS 1.3.12, PDF p.22-23; ADGV 3.0 1.3.12, PDF p.52 | ≡ `wbo:WaterBody` | ⊑ [envo:00000063](http://purl.obolibrary.org/obo/ENVO_00000063) |  | ≈ [wd:Q15324](http://www.wikidata.org/entity/Q15324) |  | ≈ [topo:SurfaceDEau](http://data.ign.fr/def/topo#SurfaceDEau) | ≈ [whow:WaterBody](https://w3id.org/whow/onto/hydrography/WaterBody) | ≈ [hyf:HY_WaterBody](https://www.opengis.net/def/schema/hy_features/hyf/HY_WaterBody) |
 | `edgv:Trecho_Drenagem`<br>Trecho de drenagem | 1.3.19 | `geo:Feature` | ANEXOS 1.3.19, PDF p.26-27; ADGV 3.0 1.3.19, PDF p.58-60 | - |  |  |  | ≈ [inspire:WatercourseLink](http://inspire.ec.europa.eu/featureconcept/WatercourseLink) |  |  |  |
 | `edgv:Vala`<br>Vala | 1.3.20 | `edgv:Canal_Vala` | ANEXOS 1.3.20, PDF p.27 | - | ≈ [envo:00000037](http://purl.obolibrary.org/obo/ENVO_00000037) | ≈ [gn:H.DTCH](https://www.geonames.org/ontology#H.DTCH) | ≈ [wd:Q2048319](http://www.wikidata.org/entity/Q2048319) |  |  |  |  |
@@ -39,7 +40,8 @@ Attributes of Massa_Dagua and Trecho_Drenagem. Multiplicity as in the ET-EDGV at
 | `edgv:dominialidade` | dominialidade | `edgv:Massa_Dagua` | 0..1 | `edgv:Jurisdicao` | ANEXOS PDF p.23, domain section 3.29 |  |
 | `edgv:encoberto` | encoberto | `edgv:Trecho_Drenagem` | 1 | `xsd:boolean` | ANEXOS PDF p.27 | see [inspire-codelist:VerticalPositionValue/underground](http://inspire.ec.europa.eu/codelist/VerticalPositionValue/underground), see [wd:Q108263503](http://www.wikidata.org/entity/Q108263503) |
 | `edgv:geometriaAproximada` | geometria aproximada | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 1, 1 | `xsd:boolean` | ANEXOS PDF p.23 and p.27 | see `geo:hasSpatialAccuracy`, see [topo:precPlani](http://data.ign.fr/def/topo#precPlani) |
-| `edgv:geocodigo` | geocódigo | `edgv:Municipio` | 1 | `xsd:string` | ANEXOS PDF p.34 | = [wdt:P1585](http://www.wikidata.org/entity/P1585) |
+| `edgv:sigla` | sigla | `edgv:Unidade_Federacao` | 1 | `xsd:string` | ANEXOS PDF p.37, domain section 3.51 |  |
+| `edgv:geocodigo` | geocódigo | `edgv:Municipio`, `edgv:Unidade_Federacao` | 1, 1 | `xsd:string` | ANEXOS PDF p.34 and p.37 | see [wd:P1585](http://www.wikidata.org/entity/P1585) |
 | `edgv:larguraMedia` | largura média | `edgv:Trecho_Drenagem` | 0..1 | `xsd:decimal` | ANEXOS PDF p.27 | see [wd:P2049](http://www.wikidata.org/entity/P2049), see `qudt-qk:Width`, see `pato:0000921` |
 | `edgv:navegavel` | navegável | `edgv:Trecho_Drenagem` | 1 | `xsd:boolean` | ANEXOS PDF p.27, domain section 3.4 | see [wd:Q140596704](http://www.wikidata.org/entity/Q140596704) |
 | `edgv:nome` | nome | `edgv:Massa_Dagua`, `edgv:Trecho_Drenagem` | 0..1, 0..1 | `xsd:string` | ANEXOS PDF p.23 and p.27 | see [gn:name](https://www.geonames.org/ontology#name), see `https://schema.org/name` |

@@ -1,0 +1,18 @@
+# title: Municipalities where only streams flow
+# question: Which municipalities have no lake, reservoir or river of the main file, and how many streams does each one have?
+# data: streams
+PREFIX edgv: <https://w3id.org/fair-bc250-mg/edgv/3.0/>
+PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
+
+SELECT ?name ?ibgeCode (SUM(?isStream) AS ?streams) ?municipality WHERE {
+    ?municipality edgv:geocodigo ?ibgeCode ; edgv:nome ?name .
+    ?water ?located ?municipality .
+    FILTER (?located IN (geo:sfWithin, geo:sfIntersects))
+
+    # the streams have IRIs of their own: stream-feature/ (whole stream) and stream/ (line)
+    BIND (IF(STRSTARTS(STR(?water), "https://w3id.org/fair-bc250-mg/stream-feature/"), 1, 0) AS ?isStream)
+    BIND (IF(STRSTARTS(STR(?water), "https://w3id.org/fair-bc250-mg/stream"), 0, 1) AS ?isOther)
+}
+GROUP BY ?name ?ibgeCode ?municipality
+HAVING (SUM(?isOther) = 0)
+ORDER BY DESC(?streams) ?name

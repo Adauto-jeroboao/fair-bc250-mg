@@ -12,7 +12,7 @@
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
     dct:conformsTo <http://www.w3.org/TR/owl2-overview/> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
-    dct:hasVersion "0.6.0" ;
+    dct:hasVersion "0.7.0" ;
     dct:identifier "https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-ttl" ;
     dct:isPartOf <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/dataset-ontologies.ttl> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -20,15 +20,15 @@
     dct:title "ET-EDGV 3.0 hydrography (Turtle)"@en ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "e4cd662b4c747060daee0996dfa6f4d5878948e5207398a382e94a6f8803a23b"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/ontology/edgv-hidrografia.ttl> ;
-    dcat:byteSize "60000"^^xsd:nonNegativeInteger ;
+            spdx:checksumValue "3fe94760428c5e253e3686e5e65b8de563add6c001e677bc84627f60d6f23198"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/ontology/edgv-hidrografia.ttl> ;
+    dcat:byteSize "61729"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/edgv-hidrografia-ttl> ;
     dcat:mediaType "text/turtle" ;
-    dcat:version "0.6.0" ;
+    dcat:version "0.7.0" ;
     fdp-o:metadataIdentifier <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-edgv-hidrografia-ttl.ttl#identifier> ;
-    fdp-o:metadataIssued "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    fdp-o:metadataModified "2026-12-31T00:00:00+00:00"^^xsd:dateTime .
+    fdp-o:metadataIssued "2027-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    fdp-o:metadataModified "2027-01-01T00:00:00+00:00"^^xsd:dateTime .
 
 <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-edgv-hidrografia-ttl.ttl#identifier> a <http://purl.org/spar/datacite/Identifier> ;
     dct:identifier "https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-edgv-hidrografia-ttl.ttl" .

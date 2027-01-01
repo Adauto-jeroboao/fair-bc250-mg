@@ -11,7 +11,7 @@
     rdfs:label "Municipalities of Minas Gerais and the relation of the water to them (Turtle)" ;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
-    dct:hasVersion "0.6.0" ;
+    dct:hasVersion "0.7.0" ;
     dct:identifier "https://w3id.org/fair-bc250-mg/distribution/municipalities-mg-ttl" ;
     dct:isPartOf <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/dataset-waterbodies-mg.ttl> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -19,15 +19,15 @@
     dct:title "Municipalities of Minas Gerais and the relation of the water to them (Turtle)"@en ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "c7968d28635536f50c7faa23c86b370f1f890e234681846f3b6b318f5f3988e6"^^xsd:hexBinary ] ;
-    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.6.0/data/processed/municipalities_mg.ttl> ;
-    dcat:byteSize "21885486"^^xsd:nonNegativeInteger ;
+            spdx:checksumValue "39e6f61eaeff2810d84ed21851f20ac4196b29668905e384e5daae821ada13c3"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/data/processed/municipalities_mg.ttl> ;
+    dcat:byteSize "22731654"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://w3id.org/fair-bc250-mg/distribution/municipalities-mg-ttl> ;
     dcat:mediaType "text/turtle" ;
-    dcat:version "0.6.0" ;
+    dcat:version "0.7.0" ;
     fdp-o:metadataIdentifier <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-municipalities-mg-ttl.ttl#identifier> ;
-    fdp-o:metadataIssued "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    fdp-o:metadataModified "2026-12-31T00:00:00+00:00"^^xsd:dateTime .
+    fdp-o:metadataIssued "2027-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    fdp-o:metadataModified "2027-01-01T00:00:00+00:00"^^xsd:dateTime .
 
 <https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-municipalities-mg-ttl.ttl#identifier> a <http://purl.org/spar/datacite/Identifier> ;
     dct:identifier "https://adauto-jeroboao.github.io/fair-bc250-mg/fdp/distribution-municipalities-mg-ttl.ttl" .

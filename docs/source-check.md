@@ -99,6 +99,19 @@ The same script reports a difference in every geometry of release 0.5.8. The loc
 IBGE coordinates, so the difference described above for the lines along the border no longer exists: 284 drainage
 lines along the border, and 55 water features made of them, have another relation than in 0.5.8; no water body has.
 
+## Release 0.7.0: streams and state boundary
+
+Checked on 2026-12-31, from the published files:
+
+| Check | Result |
+|---|---|
+| Streams, lines: same vertices, same order, same digits as IBGE (`scripts/13_check_geometry.py`) | 38,947/38,947 (1,295,492 vertices) |
+| Whole streams: their lines, unchanged | 14,911/14,911 |
+| State boundary: same vertices as IBGE | 32,829/32,829 |
+| Relation of 1,800 stream lines to the state and to the municipalities, recomputed in another way (DE-9IM matrix, and what is left of the line without the municipality), with the boundaries read from the published RDF | 1,800/1,800 |
+| Relation of each whole stream follows from its lines | 14,911/14,911 |
+| Municipalities with water in the data | 853/853 (812 without the streams) |
+
 ## Release 0.6.0: municipalities
 
 The 853 municipalities and the relations of the water to them were checked on 2026-12-29:

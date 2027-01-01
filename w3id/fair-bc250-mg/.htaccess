@@ -33,6 +33,10 @@ RewriteRule ^$ https://github.com/Adauto-jeroboao/fair-bc250-mg [R=302,L]
 RewriteRule ^distribution/waterbodies-mg-ttl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/waterbodies_mg.ttl [R=302,L]
 RewriteRule ^distribution/waterbodies-mg-sample-ttl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/waterbodies_mg_sample.ttl [R=302,L]
 RewriteRule ^distribution/municipalities-mg-ttl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/municipalities_mg.ttl [R=302,L]
+RewriteRule ^distribution/streams-mg-ttl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/streams_mg.ttl [R=302,L]
+RewriteRule ^distribution/stream-features-mg-ttl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/stream_features_mg.ttl [R=302,L]
+RewriteRule ^distribution/original-trecho-drenagem-streams-geojson$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg_streams.geojson [R=302,L]
+RewriteRule ^distribution/original-unidade-federacao-gml$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/original/CCAR_BC250_2025_lml_unidade_federacao_a.gml [R=302,L]
 RewriteRule ^distribution/original-municipio-gml$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/original/CCAR_BC250_2025_lml_municipio_a.gml [R=302,L]
 RewriteRule ^distribution/original-massa-dagua-gml$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/original/CCAR_BC250_2025_hid_massa_dagua_a.gml [R=302,L]
 RewriteRule ^distribution/original-trecho-drenagem-geojson$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson [R=302,L]
@@ -75,7 +79,7 @@ RewriteRule ^ontology(/[0-9]+\.[0-9]+\.[0-9]+)?/?$ https://raw.githubusercontent
 # terms /edgv/3.0/Massa_Dagua, /edgv/3.0/Tipo_Massa_Dagua/Rio, the ET-EDGV
 # 2.1.3 terms it aligns to, and the standard scales under /scn/. Its version
 # IRIs are served from the first release tag that holds them: edgv 0.2.0 from
-# v0.5.3, edgv 0.2.1 from v0.5.4, edgv 0.3.0 from v0.6.0.
+# v0.5.3, edgv 0.2.1 from v0.5.4, edgv 0.3.0 from v0.6.0, edgv 0.4.0 from v0.7.0.
 # ---------------------------------------------------------------------------
 
 RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
@@ -102,6 +106,14 @@ RewriteRule ^edgv/0\.3\.0/?$ https://github.com/Adauto-jeroboao/fair-bc250-mg/bl
 
 RewriteRule ^edgv/0\.3\.0/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.6.0/ontology/edgv-hidrografia.ttl [R=303,L]
 
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^edgv/0\.4\.0/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.7.0/ontology/edgv-hidrografia.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^edgv/0\.4\.0/?$ https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.7.0/docs/term-mapping.md [R=303,L]
+
+RewriteRule ^edgv/0\.4\.0/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.7.0/ontology/edgv-hidrografia.ttl [R=303,L]
+
 RewriteCond %{HTTP_ACCEPT} text/turtle
 RewriteRule ^(edgv|scn)(/.*)?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/edgv-hidrografia.ttl [R=303,L]
 
@@ -127,16 +139,33 @@ RewriteRule ^(waterbody|drainage|feature|geometry|drainage-geometry|feature-geom
 RewriteRule ^(waterbody|drainage|feature|geometry|drainage-geometry|feature-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/waterbodies_mg.ttl [R=303,L]
 
 # ---------------------------------------------------------------------------
-# Municipalities and their geometries, in a file of their own.
+# Municipalities, the state and their geometries, in a file of their own.
 # ---------------------------------------------------------------------------
 
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^(municipality|municipality-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/municipalities_mg.ttl [R=303,L]
+RewriteRule ^(municipality|municipality-geometry|state|state-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/municipalities_mg.ttl [R=303,L]
 
 RewriteCond %{HTTP_ACCEPT} text/html
-RewriteRule ^(municipality|municipality-geometry)/[^/]+$ https://github.com/Adauto-jeroboao/fair-bc250-mg [R=303,L]
+RewriteRule ^(municipality|municipality-geometry|state|state-geometry)/[^/]+$ https://github.com/Adauto-jeroboao/fair-bc250-mg [R=303,L]
 
-RewriteRule ^(municipality|municipality-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/municipalities_mg.ttl [R=303,L]
+RewriteRule ^(municipality|municipality-geometry|state|state-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/municipalities_mg.ttl [R=303,L]
+
+# ---------------------------------------------------------------------------
+# Streams: their lines and the whole streams, in two files.
+# ---------------------------------------------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(stream|stream-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/streams_mg.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(stream-feature|stream-feature-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/stream_features_mg.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^(stream|stream-geometry|stream-feature|stream-feature-geometry)/[^/]+$ https://github.com/Adauto-jeroboao/fair-bc250-mg [R=303,L]
+
+RewriteRule ^(stream|stream-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/streams_mg.ttl [R=303,L]
+
+RewriteRule ^(stream-feature|stream-feature-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/stream_features_mg.ttl [R=303,L]
 
 # ---------------------------------------------------------------------------
 # Catalogue records: the catalogue, datasets, the remaining distributions

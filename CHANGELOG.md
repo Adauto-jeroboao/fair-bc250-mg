@@ -4,6 +4,23 @@ Releases of this repository (data, ontologies, pipeline and metadata). The ontol
 also recorded in `owl:versionInfo` of `ontology/wbmg.ttl`. Releases are archived on Zenodo under
 the concept DOI [10.5281/zenodo.25374962](https://doi.org/10.5281/zenodo.25374962).
 
+## 0.7.0 (2027-01-01)
+
+Application ontology `wbmg` 0.7.0 (notes and mappings), ET-EDGV layer `edgv` 0.4.0.
+
+- **Streams.** `scripts/15_streams.py` (new) converts the other named watercourses of Minas Gerais (córregos, ribeirões,
+  riachos, ...): 14,911 streams made of 38,947 lines, in `data/processed/streams_mg.ttl` (lines) and
+  `stream_features_mg.ttl` (whole streams), with their relation to the state and to the municipalities. The 41
+  municipalities that had no water in the data now have it. `waterbodies_mg.ttl` is unchanged.
+- **State boundary.** The IBGE boundary of Minas Gerais is published in `municipalities_mg.ttl` as `state/31`
+  (`edgv:Unidade_Federacao`, with `edgv:sigla`), so the relation of each resource to the state can be computed again.
+- **New identifiers:** `stream/`, `stream-geometry/`, `stream-feature/`, `stream-feature-geometry/`, `state/` and
+  `state-geometry/`.
+- **Query 12** lists the municipalities where only streams flow. The query page loads the streams on request
+  (button "Add the streams", or `?streams=1`).
+- **Checks.** The streams pass the same SHACL shapes as the rivers, checked in parts at the same time
+  (`05_validate_shacl.py --streams`); `13_check_geometry.py` also compares the streams and the state boundary with IBGE.
+
 ## 0.6.0 (2026-12-31)
 
 Application ontology `wbmg` 0.6.0 (notes and mappings), ET-EDGV layer `edgv` 0.3.0.

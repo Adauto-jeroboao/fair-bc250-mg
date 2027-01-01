@@ -1,6 +1,6 @@
 Validation Report
 Conforms: False
-Results (5):
+Results (7):
 Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: [ sh:class edgv:Municipio ; sh:message Literal("sfIntersects must point to a municipality of the data.") ; sh:path geo:sfIntersects ]
@@ -20,6 +20,12 @@ Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#
 	Focus Node: wb:990003
 	Result Path: geo:sfWithin
 	Message: Within exactly one municipality of the data (a municipality itself is within Minas Gerais).
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path prov:wasDerivedFrom ; sh:pattern Literal("BC250_2025_lml_unidade_federacao_a") ]
+	Focus Node: state:31
+	Result Path: prov:wasDerivedFrom
+	Message: Less than 1 values on state:31->prov:wasDerivedFrom
 Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#NodeConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:node wbs:MunicipioGeometryShape ; sh:path geo:hasGeometry ]
@@ -35,6 +41,13 @@ Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#Node
 			Value Node: Literal("<http://www.opengis.net/def/crs/EPSG/0/4674> POLYGON ((-44 -19, -43 -19, -43 -18, -44 -19))", datatype=geo:wktLiteral)
 			Result Path: geo:asWKT
 			Message: asWKT must use the EPSG:4674 CRS IRI and latitude-longitude order.
+Constraint Violation in PatternConstraintComponent (http://www.w3.org/ns/shacl#PatternConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("sigla is the two-letter abbreviation of the state.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path edgv:sigla ; sh:pattern Literal("^[A-Z]{2}$") ]
+	Focus Node: state:31
+	Value Node: Literal("Minas")
+	Result Path: edgv:sigla
+	Message: sigla is the two-letter abbreviation of the state.
 Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: wbs:MunicipioShape

@@ -18,8 +18,9 @@ The water body and drainage data (data/original/, data/processed/) are derived
 from the Continuous Cartographic Base of Brazil at 1:250,000 (BC250), 2025
 edition, of the Brazilian Institute of Geography and Statistics (IBGE),
 retrieved from the IBGE WFS (https://geoservicos.ibge.gov.br/geoserver/wfs),
-layers CCAR:BC250_2025_hid_massa_dagua_a and
-CCAR:BC250_2025_hid_trecho_drenagem_l. Any reuse must also credit IBGE as the
+layers CCAR:BC250_2025_hid_massa_dagua_a,
+CCAR:BC250_2025_hid_trecho_drenagem_l, CCAR:BC250_2025_lml_municipio_a
+and CCAR:BC250_2025_lml_unidade_federacao_a. Any reuse must also credit IBGE as the
 source, with IBGE's credit text:
 
     Fonte: IBGE/DGC. Base Cartográfica Contínua do Brasil, escala 1:250.000 –

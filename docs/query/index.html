@@ -38,12 +38,18 @@
       <summary>How this page works</summary>
       <p>
         When the page opens, your browser downloads the water, the municipalities and the two ontologies as Turtle files
-        from the project's GitHub repository (about 91 MB, then cached) and loads them into
+        from the project's GitHub repository (about 92 MB, then cached) and loads them into
         <a href="https://github.com/oxigraph/oxigraph">Oxigraph</a>, a SPARQL 1.1 engine compiled to WebAssembly.
         Every query runs on your own computer; nothing is sent anywhere. Geometries are GeoSPARQL WKT literals in
         SIRGAS 2000 (EPSG:4674, latitude–longitude order), drawn with <a href="https://leafletjs.com/">Leaflet</a>
         on an OpenStreetMap background. Any result column holding <code>geo:wktLiteral</code> values appears on the map;
         a column with <code>outline</code> in its name is drawn as an outline under the water.
+      </p>
+      <p>
+        The rivers named "Rio", the lakes and the reservoirs are loaded first. The 14,911 other named streams of the state
+        (córregos, ribeirões, riachos, …) are two more files, loaded with the button "Add the streams". The same queries then
+        find them too; they are a <code>wbo:River</code> like any watercourse and their identifiers start with
+        <code>stf:</code> (whole stream) and <code>st:</code> (line).
       </p>
       <p>
         Location: a resource is linked to Minas Gerais (<code>wd:Q39109</code>) by <code>geo:sfWithin</code> when it lies
@@ -67,6 +73,7 @@
   <section class="status" aria-label="Data loading status">
     <p><span id="status-text" role="status" aria-live="polite">Starting…</span>
        <span class="source">Source: <span id="data-source"></span></span></p>
+    <button id="add-streams" type="button" hidden>Add the streams (córregos, ribeirões; about 25 MB more)</button>
     <progress id="progress" max="1" aria-label="Download and load progress"></progress>
   </section>
 

@@ -1,7 +1,8 @@
 """Run the SPARQL queries in queries/ and write docs/sparql-queries.md.
 
 In:  queries/*.rq (header lines "# title:", "# question:" and, in a query made to be
-     reused, "# change:" with what to replace; see queries/README.md)
+     reused, "# change:" with what to replace; "# data: streams" in a query that also
+     needs the two files of the streams; see queries/README.md)
      data/processed/waterbodies_mg.ttl, municipalities_mg.ttl + both ontologies (so the queries can use the
      code-list labels and the class definitions)
 Out: docs/sparql-queries.md  every query with its question, text and result table
@@ -53,7 +54,9 @@ question can be read together with its answer; `queries/results/` has the full t
 
 The data have {triples:,} triples ({parts}), in `data/processed/waterbodies_mg.ttl` and
 `data/processed/municipalities_mg.ttl`; the queries run over them together with
-`ontology/edgv-hidrografia.ttl` and `ontology/wbmg.ttl`.
+`ontology/edgv-hidrografia.ttl` and `ontology/wbmg.ttl`. The streams (córregos, ribeirões) are in two more files
+and are used only where a query says so. The other queries also work with the streams loaded: query 7 then lists the streams
+of the municipality too, and the counts of rivers and lines are higher.
 
 {index}
 """
@@ -99,6 +102,11 @@ def table(result, csv_path):
     return "\n".join(lines), len(rows)
 
 
+def add_streams(data):
+    for name in ("streams_mg.ttl", "stream_features_mg.ttl"):
+        data.parse(config.PROCESSED / name)
+
+
 def main():
     data = Graph().parse(config.PROCESSED / "waterbodies_mg.ttl")
     data.parse(config.PROCESSED / "municipalities_mg.ttl")
@@ -116,19 +124,28 @@ def main():
     index = "\n".join(f"{i}. [{t}](#{anchor(t)})" for i, t in enumerate(titles, 1))
     doc = [HEADER.format(date=time.strftime("%Y-%m-%d"), triples=n_data, parts=parts, page=PAGE, index=index)]
 
+    with_streams = False
     for path in sorted(QUERIES.glob("*.rq")):
         text = path.read_text(encoding="utf-8")
         meta = parse_header(text)
+        if meta.get("data") == "streams" and not with_streams:
+            add_streams(data)      # these queries come last, so the ones above run without the streams
+            with_streams = True
+        assert with_streams == (meta.get("data") == "streams"), "queries that need the streams must come last"
         start = time.perf_counter()
         md, n = table(data.query(text), RESULTS / (path.stem + ".csv"))
         secs = time.perf_counter() - start
         print(f"{path.name}: {n} rows in {secs:.1f} s")
         sparql = "\n".join(l for l in text.splitlines() if not l.startswith("# ")).strip()
         link = f"{PAGE}#query={urllib.parse.quote(sparql, safe='')}"
+        if with_streams:
+            link = link.replace("#query=", "?streams=1#query=")
+        streams = ["**Data.** Also needs the streams: `data/processed/streams_mg.ttl` and "
+                   "`data/processed/stream_features_mg.ttl`.", ""] if with_streams else []
         change = [f"**To reuse it, change** {meta['change']}.", ""] if "change" in meta else []
         doc += [f"## {meta.get('title', path.stem)}", "",
                 f"**Question.** {meta.get('question', '')}", "",
-                *change,
+                *streams, *change,
                 f"File: [`queries/{path.name}`](../queries/{path.name}) · [open it on the query page]({link})", "",
                 "```sparql", sparql, "```", "",
                 f"**Result** ({n} row{'s' if n != 1 else ''}, "

@@ -44,9 +44,9 @@
 <https://w3id.org/fair-bc250-mg/ontology>
     a owl:Ontology ;
     owl:imports <https://w3id.org/fair-bc250-mg/edgv> ;
-    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.6.0> ;
-    owl:versionInfo "0.6.0 - municipalities: external mappings of edgv:Municipio, and the note on geo:sfWithin and geo:sfIntersects extended to them; no class or property of this ontology changed; 0.5.9 - notes only: the geometry of a water feature is the collection of its parts' geometries with every vertex, no longer simplified; no class or property changed; 0.5.7 - notes only, for complete rivers in the data: how the parts of a water feature are grouped across short name gaps, and why drainage lines outside the state are kept; no class or property changed; 0.5.6 - location computed per feature from the IBGE state boundary: geo:sfWithin wd:Q39109 only when the geometry lies entirely in Minas Gerais, geo:sfIntersects wd:Q39109 when it intersects (crosses or touches) the border without lying entirely in the state, none when it lies outside; 0.5.4 - review fixes: dataset-specific restrictions (Minas Gerais, IBGE id, source feature) removed from WaterBody, which is equivalent to edgv:Massa_Dagua, and left to the SHACL shapes; Pluvial only relatedMatch to ephemeral flow; GeoNames seeAlso in the https namespace; Inlet definition, labels and annotation declarations; 0.5.3 - links for Pluvial, geometriaAproximada, navegavel, larguraMedia and the drainage relations, Enseada also to Wikidata Q31615; 0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
-    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.5.9> ;
+    owl:versionIRI <https://w3id.org/fair-bc250-mg/ontology/0.7.0> ;
+    owl:versionInfo "0.7.0 - streams and state boundary in the data: external mappings of edgv:Unidade_Federacao, link from edgv:geocodigo to Wikidata P1585, and the note on the location; no class or property of this ontology changed; 0.6.0 - municipalities: external mappings of edgv:Municipio, and the note on geo:sfWithin and geo:sfIntersects extended to them; no class or property of this ontology changed; 0.5.9 - notes only: the geometry of a water feature is the collection of its parts' geometries with every vertex, no longer simplified; no class or property changed; 0.5.7 - notes only, for complete rivers in the data: how the parts of a water feature are grouped across short name gaps, and why drainage lines outside the state are kept; no class or property changed; 0.5.6 - location computed per feature from the IBGE state boundary: geo:sfWithin wd:Q39109 only when the geometry lies entirely in Minas Gerais, geo:sfIntersects wd:Q39109 when it intersects (crosses or touches) the border without lying entirely in the state, none when it lies outside; 0.5.4 - review fixes: dataset-specific restrictions (Minas Gerais, IBGE id, source feature) removed from WaterBody, which is equivalent to edgv:Massa_Dagua, and left to the SHACL shapes; Pluvial only relatedMatch to ephemeral flow; GeoNames seeAlso in the https namespace; Inlet definition, labels and annotation declarations; 0.5.3 - links for Pluvial, geometriaAproximada, navegavel, larguraMedia and the drainage relations, Enseada also to Wikidata Q31615; 0.5.2 - external links for Ilha, Canal, Vala, landforms, Enseada, Oceano, drainage type and three attributes; 0.5.1 - geometry of polygons and drainage lines stated in the ET-EDGV layer; 0.5.0 - feature type from Wikidata and GeoNames where IBGE has none; River no longer assigned to features with polygons of unknown or other type" ;
+    owl:priorVersion <https://w3id.org/fair-bc250-mg/ontology/0.6.0> ;
     rdfs:label "Water bodies of Minas Gerais ontology (BC250)"@en ,
                "Ontologia de massas d'água de Minas Gerais (BC250)"@pt ;
     dct:description "Application ontology for the FAIRified water bodies of IBGE's BC250 2025, clipped to Minas Gerais. Built on an OWL/SKOS encoding of ET-EDGV 3.0 hydrography; reuses GeoSPARQL, PROV-O and SKOS; aligned with ENVO, GeoNames, Wikidata, INSPIRE Hydrography, IGN France topo, WHOW Hydrography and OGC HY_Features; follows the water feature analysis of Brodaric, Hahmann and Gruninger (2019)."@en ;
@@ -55,7 +55,7 @@
                    <https://www.geonames.org/ontology> , <http://inspire.ec.europa.eu/featureconcept> ;
     dct:creator "Felipe Torres Schowantz" ;
     dct:created "2026-10-29"^^xsd:date ;
-    dct:modified "2026-12-29"^^xsd:date ;
+    dct:modified "2026-12-31"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source <https://geoservicos.ibge.gov.br/geoserver/wfs> ;
     vann:preferredNamespacePrefix "wbo" ;
@@ -398,10 +398,11 @@ geo:hasGeometry a owl:ObjectProperty ;
 # these data sfIntersects is stated only when the resource is not entirely within:
 # GeoSPARQL's sfWithin implies sfIntersects, but the implication is not
 # materialised, so "touches Minas Gerais" is geo:sfWithin|geo:sfIntersects.
-# The boundary is not in the RDF, so the relation is materialised.
+# The boundary is in data/processed/municipalities_mg.ttl (state:31, an
+# edgv:Unidade_Federacao), so the relation can be computed again from the data.
 # The same two properties relate the resources to the municipalities (edgv:Municipio):
 # sfWithin the one that holds the whole resource, otherwise sfIntersects each one that
-# holds a piece of it (scripts/14_municipalities.py, data/processed/municipalities_mg.ttl).
+# holds a piece of it (scripts/14_municipalities.py and 15_streams.py).
 geo:sfWithin a owl:ObjectProperty ;
     rdfs:domain geo:SpatialObject ; rdfs:range geo:SpatialObject ;
     rdfs:label "within"@en , "dentro de"@pt ;
@@ -454,6 +455,8 @@ edgv:artificial rdfs:seeAlso <http://inspire.ec.europa.eu/codelist/OriginValue> 
     skos:scopeNote "true corresponds to INSPIRE OriginValue manMade, false to natural; IGN topo:artif is the same flag."@en .
 edgv:regime rdfs:seeAlso <http://inspire.ec.europa.eu/codelist/HydrologicalPersistenceValue> , topo:regime .
 edgv:Trecho_Drenagem skos:closeMatch inspire:WatercourseLink .
+edgv:geocodigo rdfs:seeAlso wd:P1585 .   # Brazilian municipality code; geocodigo also codes the states
+edgv:Unidade_Federacao skos:exactMatch wd:Q485258 ; skos:closeMatch gn:A.ADM1 .   # federative unit of Brazil; first-order division
 edgv:Municipio skos:exactMatch wd:Q3184121 ; skos:closeMatch gn:A.ADM2 .   # municipality of Brazil; second-order division
 edgv:Barragem skos:closeMatch inspire:DamOrWeir , gn:S.DAM , wd:Q12323 .
 

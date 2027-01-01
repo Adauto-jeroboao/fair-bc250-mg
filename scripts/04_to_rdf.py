@@ -31,8 +31,9 @@ crosses a border water body, or a water feature made only of such lines).
 geo:sfIntersects is stated only for resources that are not within: GeoSPARQL's
 sfWithin implies sfIntersects, but that implication is not materialised, so
 "touches Minas Gerais" is geo:sfWithin|geo:sfIntersects. A water feature is within
-when every one of its parts is within. The boundary is not published, so the
-relation is materialised here, not computed at query time.
+when every one of its parts is within. The relation is materialised here, so no
+spatial function is needed at query time; the boundary is published too
+(14_municipalities.py).
 """
 import urllib.parse
 
@@ -189,8 +190,8 @@ def add_drainage(g, row, feature_of):
         g.add((ds, EDGV.tipoTrechoDrenagem, DRAINAGE_TYPES[row.tipotrechodrenagem]))
     add_bool(g, ds, EDGV.navegavel, row.navegavel)
     add_bool(g, ds, EDGV.encoberto, row.encoberto)
-    # IBGE fills larguraMedia with 0 when it was not measured (all 1,066 filled values
-    # in MG are 0); a width of 0 m is not a value, so it is treated as missing.
+    # IBGE fills larguraMedia with 0 when it was not measured (1,910 of the 1,912
+    # filled values in the data are 0); a width of 0 m is not a value, so it is treated as missing.
     if pd.notna(row.larguramedia) and row.larguramedia > 0:
         g.add((ds, EDGV.larguraMedia, Literal(f"{row.larguramedia:g}", datatype=XSD.decimal)))
     for water_fid in crossed_by(row):

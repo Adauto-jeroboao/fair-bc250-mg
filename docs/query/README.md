@@ -14,12 +14,15 @@ to install. It is at
   `ontology/wbmg.ttl`, `ontology/edgv-hidrografia.ttl` (about 91 MB, sent compressed;
   ~582,000 triples). A release made before the municipalities were added has no
   `municipalities_mg.ttl`; the page then works with the other three files.
+- Loads the streams (córregos, ribeirões, ...; `streams_mg.ttl` and `stream_features_mg.ttl`, 110 MB, about 25 MB
+  compressed) only on request: button "Add the streams", or `?streams=1` in the address. The
+  same queries then find them too.
 - Loads them into [Oxigraph](https://github.com/oxigraph/oxigraph), a SPARQL 1.1
   engine compiled to WebAssembly, inside a Web Worker. The page stays responsive
   and every query runs on the visitor's computer. There is no server, no account,
   no cookies and no analytics.
 - Offers ready-made queries (all lakes on the map; the water of one municipality; the
-  municipalities of one river; reservoirs shared by several municipalities; municipalities
+  municipalities where only streams flow; the municipalities of one river; reservoirs shared by several municipalities; municipalities
   with the most lakes; the water two municipalities share; lakes by the ET-EDGV route and
   by `wbo:Lake`; a river by name; reservoirs; a feature's Wikidata and
   GeoNames links and IBGE provenance; IBGE vs gazetteer disagreements; polygons
@@ -86,6 +89,7 @@ documentation already public in the repository).
 |---|---|
 | `.../query/` | Data from branch `main` (default) |
 | `.../query/?ref=v0.5.6` | Data from a tag or branch, e.g. the release cited in a paper |
+| `.../query/?streams=1` | Loads the streams too, from the start |
 | `.../query/?data=local` | Data from the same server, `../../data/processed/` and `../../ontology/` (local testing) |
 | `.../query/#query=...` | Opens with this query in the editor (made by "Copy link to this query") |
 
@@ -103,9 +107,9 @@ does not work, because browsers do not start module workers from `file://` URLs.
 
 ## Measured (Chrome-based desktop browser)
 
-- Loading into Oxigraph: 7 to 10 s in four runs (530,903 triples of water and 49,817 of
+- Loading into Oxigraph: 7 to 10 s in four runs (530,903 triples of water and 49,831 of
   municipalities, plus about 1,700 in the two ontologies: about 582,400 loaded), measured from a
-  local server. The municipalities take about 0.3 s of it. The download
+  local server. The municipalities take about 0.3 s of it. Adding the streams (910,241 triples) takes about 10 s more. The download
   from raw.githubusercontent.com comes on top; it took about 2 s for the 20 MB of release 0.5.6. The example queries
   take from 1 ms to about 0.7 s; a river name shared by many rivers (Rio Preto) takes about 1 s.
 - Results checked against the same queries run with rdflib (see also `docs/sparql-queries.md`):
@@ -121,9 +125,9 @@ does not work, because browsers do not start module workers from `file://` URLs.
 
 ## Limits
 
-- Streams (córregos, ribeirões) that cross no water body polygon are not in the data, and rivers
+- Unnamed drainage lines outside the water body polygons are not in the data, and rivers
   are complete only within Minas Gerais (see "Which rivers are in the data" in the main README).
-- The whole dataset is downloaded to the visitor's browser (about 91 MB, about 24 MB compressed, cached by
+- The whole dataset is downloaded to the visitor's browser (about 92 MB, about 24 MB compressed, without the streams; cached by
   the browser for a few minutes) and kept in its memory. This is fine on
   desktops and recent phones; a much larger dataset would need a SPARQL
   server instead.
